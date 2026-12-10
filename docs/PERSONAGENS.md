@@ -36,7 +36,7 @@ Em 2087, uma fenda aberta durante o festival de verão de Asakusa liga Neo-Tóqu
 
 - **Origem:** neto do dono de um dojo de kendō em Asakusa que estava para fechar.
 - **Personalidade:** calmo, fala pouco, protege os mais novos.
-- **Estilo de jogo:** fica no meio da multidão e corta em arco na direção em que anda.
+- **Estilo de jogo:** fica no meio da multidão e corta em arco o yokai mais próximo.
 - **Especial:** um único corte que atravessa a tela inteira.
 
 ### Yumi Shirakawa · Onmyōji 陰

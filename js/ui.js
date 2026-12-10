@@ -1,0 +1,212 @@
+// Menus, HUD e telas em HTML. O canvas cuida só do jogo em si.
+
+import { HEROES, META_UPGRADES, PASSIVES, RUN, WEAPONS, metaUpgradeCost } from './config.js';
+import { upgradeLevel } from './storage.js';
+import { formatTime } from './utils.js';
+
+const $ = (id) => document.getElementById(id);
+
+const SCREENS = ['menu', 'dojo', 'ranking', 'levelup', 'pause', 'gameover'];
+
+const KIND_LABEL = { weapon: 'Arma', passive: 'Passiva', reward: 'Recompensa' };
+
+export class UI {
+  constructor() {
+    this.hudCache = {};
+  }
+
+  // ---------- Navegação ----------
+
+  show(name) {
+    for (const screen of SCREENS) $(`screen-${screen}`).classList.toggle('hidden', screen !== name);
+  }
+
+  hideScreens() {
+    for (const screen of SCREENS) $(`screen-${screen}`).classList.add('hidden');
+  }
+
+  setHudVisible(visible) {
+    $('hud').classList.toggle('hidden', !visible);
+    this.hudCache = {};
+  }
+
+  // ---------- Menu principal ----------
+
+  renderMenu(save, onSelectHero) {
+    $('menu-coins').textContent = save.coins;
+    const list = $('hero-list');
+    list.replaceChildren(
+      ...HEROES.map((hero) => {
+        const card = document.createElement('button');
+        card.className = 'hero-card';
+        card.classList.toggle('selected', hero.id === save.selectedHero);
+        card.style.setProperty('--hero-color', hero.color);
+        card.innerHTML = `
+          <div class="hero-avatar">${hero.glyph}</div>
+          <span class="role">${hero.role}</span>
+          <h3>${hero.name}</h3>
+          <p>${hero.description}</p>
+          <p>Especial: <strong>${hero.ultimate.name}</strong></p>`;
+        card.addEventListener('click', () => onSelectHero(hero.id));
+        return card;
+      }),
+    );
+  }
+
+  // ---------- Dojo ----------
+
+  renderDojo(save, onBuy) {
+    $('dojo-coins').textContent = save.coins;
+    $('dojo-list').replaceChildren(
+      ...META_UPGRADES.map((upgrade) => {
+        const level = upgradeLevel(save, upgrade.id);
+        const maxed = level >= upgrade.maxLevel;
+        const cost = metaUpgradeCost(upgrade, level);
+        const card = document.createElement('div');
+        card.className = 'card dojo';
+        card.innerHTML = `
+          <span class="level">${level}/${upgrade.maxLevel}</span>
+          <h3>${upgrade.name}</h3>
+          <p>${upgrade.description}</p>`;
+        const button = document.createElement('button');
+        button.className = 'btn';
+        button.textContent = maxed ? 'Completo' : `Treinar (${cost} moedas)`;
+        button.disabled = maxed || save.coins < cost;
+        button.addEventListener('click', () => onBuy(upgrade, cost));
+        card.append(button);
+        return card;
+      }),
+    );
+  }
+
+  // ---------- Ranking ----------
+
+  renderRanking(entries) {
+    const list = $('ranking-list');
+    if (entries.length === 0) {
+      const empty = document.createElement('li');
+      empty.innerHTML = '<span></span><span>Nenhuma partida ainda. Que tal a primeira?</span><span></span>';
+      list.replaceChildren(empty);
+      return;
+    }
+    list.replaceChildren(
+      ...entries.map((entry, index) => {
+        const hero = HEROES.find((h) => h.id === entry.heroId);
+        const item = document.createElement('li');
+        item.innerHTML = `
+          <span class="pos">${index + 1}</span>
+          <span><strong></strong><br /><span class="meta">${hero?.role ?? ''} · ${formatTime(entry.time)} · ${entry.kills} abates · Nv ${entry.level}${entry.victory ? ' · vitória' : ''}</span></span>
+          <span class="score">${entry.score}</span>`;
+        // textContent evita que um nome digitado vire HTML.
+        item.querySelector('strong').textContent = entry.name || 'Anônimo';
+        return item;
+      }),
+    );
+  }
+
+  // ---------- Subida de nível ----------
+
+  showLevelUp(choices, onPick) {
+    this.show('levelup');
+    $('levelup-list').replaceChildren(
+      ...choices.map((choice, index) => {
+        const card = document.createElement('button');
+        card.className = 'card';
+        const levelText = choice.level ? (choice.isNew ? 'Nova' : `Nv ${choice.level}`) : '';
+        card.innerHTML = `
+          <span class="level">${levelText}</span>
+          <span class="tag">${KIND_LABEL[choice.kind]}</span>
+          <h3>${choice.name}</h3>
+          <p>${choice.description}</p>
+          <p class="hint">Tecla ${index + 1}</p>`;
+        card.addEventListener('click', () => {
+          this.clearLevelUpKeys();
+          onPick(choice);
+        });
+        return card;
+      }),
+    );
+    // Atalho de teclado: 1, 2 ou 3.
+    this.clearLevelUpKeys();
+    this.levelUpKeys = (event) => {
+      const choice = choices[Number(event.key) - 1];
+      if (!choice || event.repeat) return;
+      this.clearLevelUpKeys();
+      onPick(choice);
+    };
+    window.addEventListener('keydown', this.levelUpKeys);
+  }
+
+  clearLevelUpKeys() {
+    if (this.levelUpKeys) window.removeEventListener('keydown', this.levelUpKeys);
+    this.levelUpKeys = null;
+  }
+
+  // ---------- Pausa ----------
+
+  showPause(game) {
+    this.show('pause');
+    const weapons = game.weapons.map((w) => `<span>${WEAPONS[w.id].name}</span><strong>Nv ${w.level}</strong>`);
+    const passives = Object.entries(game.passives).map(
+      ([id, level]) => `<span>${PASSIVES[id].name}</span><strong>Nv ${level}</strong>`,
+    );
+    $('pause-build').innerHTML = [...weapons, ...passives].join('');
+  }
+
+  // ---------- Fim de partida ----------
+
+  showGameOver(result, score, position, playerName) {
+    this.show('gameover');
+    $('gameover-title').textContent = result.victory ? 'Vitória! Neo-Tóquio está a salvo' : 'Fim de jogo';
+    const rows = [
+      ['Tempo', formatTime(result.time)],
+      ['Abates', result.kills],
+      ['Nível', result.level],
+      ['Moedas ganhas', result.coinsEarned],
+      ['Pontuação', score],
+      ['Ranking', position ? `${position}º lugar` : 'fora do top 10'],
+    ];
+    $('gameover-stats').innerHTML = rows.map(([label, value]) => `<span>${label}</span><strong>${value}</strong>`).join('');
+    $('player-name').value = playerName;
+  }
+
+  // ---------- HUD ----------
+
+  updateHud(game) {
+    const { player } = game;
+    this.set('hud-time', formatTime(game.time));
+    this.set('hud-kills', `${game.kills} abates`);
+    this.set('hud-coins', `${game.coins} moedas`);
+    this.set('hud-level', `Nv ${game.level}`);
+    this.set('hud-hp', `${Math.ceil(Math.max(0, player.hp))} / ${Math.round(player.stats.maxHp)}`);
+    this.setWidth('xp-fill', game.xp / game.xpNext);
+    this.setWidth('hp-fill', player.hp / player.stats.maxHp);
+
+    const charge = game.ultimateCharge / RUN.ultimateCharge;
+    const fill = `${Math.round(charge * 100)}%`;
+    if (this.hudCache.ult !== fill) {
+      $('ult-fill').style.height = fill;
+      this.hudCache.ult = fill;
+    }
+    const ready = game.ultimateReady;
+    if (this.hudCache.ready !== ready) {
+      $('btn-ult').classList.toggle('ready', ready);
+      $('btn-ult').disabled = !ready;
+      this.hudCache.ready = ready;
+    }
+  }
+
+  /** Só mexe no DOM quando o texto muda, para não pesar a cada quadro. */
+  set(id, text) {
+    if (this.hudCache[id] === text) return;
+    $(id).textContent = text;
+    this.hudCache[id] = text;
+  }
+
+  setWidth(id, ratio) {
+    const value = `${Math.round(Math.max(0, Math.min(1, ratio)) * 100)}%`;
+    if (this.hudCache[id] === value) return;
+    $(id).style.width = value;
+    this.hudCache[id] = value;
+  }
+}

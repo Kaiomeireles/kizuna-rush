@@ -39,7 +39,7 @@ export class LocalLeaderboard {
 
   /** Registra uma partida e devolve a posição dela (1 = primeiro) ou null. */
   async submit(entry) {
-    const record = { ...entry, week: weekId(), date: new Date().toISOString() };
+    const record = { ...entry, week: weekId(), date: entry.date ?? new Date().toISOString() };
     const entries = [...this.read(), record]
       .sort((a, b) => b.score - a.score)
       .slice(0, MAX_ENTRIES);
