@@ -118,7 +118,7 @@ export class UI {
           <span class="tag">${KIND_LABEL[choice.kind]}</span>
           <h3>${choice.name}</h3>
           <p>${choice.description}</p>
-          <p class="hint">Tecla ${index + 1}</p>`;
+          <p class="hint key-hint">Tecla ${index + 1}</p>`;
         card.addEventListener('click', () => {
           this.clearLevelUpKeys();
           onPick(choice);
