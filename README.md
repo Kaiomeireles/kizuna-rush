@@ -22,6 +22,7 @@
   <a href="#versões">Versões</a> ·
   <a href="PATCH_NOTES.md">Notas de atualização</a> ·
   <a href="ROADMAP.md">Roadmap</a> ·
+  <a href="#contribuir">Contribuir</a> ·
   <a href="#english">English</a>
 </p>
 
@@ -172,6 +173,17 @@ npm run gifs
 npm run simular
 ```
 
+## Contribuir
+
+Ideias, correções e yokais novos são bem-vindos. Só o mantenedor envia commits direto para a `main`, então a ajuda chega por pull request:
+
+1. Faça um fork e crie uma branch, por exemplo `fix/katana-sem-alvo`.
+2. Faça seus commits seguindo o [guia de contribuição](CONTRIBUTING.md).
+3. Abra um pull request para a `main` e preencha o modelo.
+4. O mantenedor revisa e faz o merge.
+
+Para ideias grandes, abra uma issue antes.
+
 ## Documentação
 
 - [Design do jogo](docs/GAME_DESIGN.md)
@@ -210,6 +222,10 @@ git clone https://github.com/Kaiomeireles/kizuna-rush.git
 cd kizuna-rush
 npx serve .
 ```
+
+### Contributing
+
+Ideas, fixes and new yokai are welcome. Only the maintainer commits straight to `main`, so please fork the repo, work on a branch, and open a pull request to `main`. The maintainer reviews every pull request before merging. See [CONTRIBUTING.md](CONTRIBUTING.md) (in Portuguese) for the commit conventions.
 
 ### Originality
 
