@@ -6,10 +6,26 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+## [0.1.1] Demo Kodama 木霊 - 2026-12-10
+
+Primeiro ajuste da demo. Detalhes e motivos nas [notas de atualização](PATCH_NOTES.md).
+
 ### Adicionado
 - README novo com banner animado, GIFs do jogo, vitrine dos heróis e lista de versões.
 - Gerador de GIFs (`npm run gifs`) que grava cenas do jogo de verdade.
-- Este CHANGELOG.
+- Guia de contribuição por pull request e modelo de pull request.
+- Plano de versões: ajustes a qualquer momento nas demos e toda semana no sábado depois da 1.0.
+- Aviso visual ao levar dano: o herói pisca, a tela pisca em vermelho e o dano aparece em número.
+- Ícone do site.
+
+### Alterado
+- Orbes de espírito andam até o herói, o ímã base subiu e o primeiro nível ficou mais barato.
+- Dano por contato vem em golpes, com 0,4 s de proteção depois de cada um.
+- Yokais nascem logo além da borda da tela, em qualquer formato de tela.
+- Partidas curtas rendem mais moedas, e três treinos do Dojo ficaram mais baratos.
+
+### Corrigido
+- A dica de atalho de teclado não aparece mais na tela de toque.
 
 ## [0.1.0] Demo Kodama 木霊 - 2026-12-10
 
@@ -34,5 +50,6 @@ Primeira demo jogável.
 - Sair da partida depois de morrer não grava mais o resultado duas vezes no ranking.
 - As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
 
-[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/commits/main
+[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.1.1...main
+[0.1.1]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.0
