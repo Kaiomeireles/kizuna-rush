@@ -1,0 +1,140 @@
+# Roadmap
+
+Uma funcionalidade pequena por dia. Cada item vira uma branch, de 3 a 8 commits e um merge na `main` (ver [CONTRIBUTING.md](CONTRIBUTING.md)). A ordem pode mudar conforme o jogo for testado.
+
+Legenda: `[x]` pronto · `[ ]` a fazer
+
+## v0.1 · Primeira versão jogável (10/12/2026)
+
+- [x] Documentos de design: GDD, personagens, mapas, progressão e modelo de dados
+- [x] Controles por teclado e joystick virtual
+- [x] Três heróis: Akari (ninja), Daichi (samurai) e Yumi (onmyōji)
+- [x] Quatro yokais e o chefe Gashadokuro
+- [x] Cinco armas com cinco níveis e seis passivas
+- [x] Especial Kizuna
+- [x] Dojo com melhorias permanentes
+- [x] Ranking local
+
+## Semana 1 · Sensação de jogo
+
+- [ ] Som: efeitos curtos de acerto, coleta e subida de nível (Web Audio, sem arquivos)
+- [ ] Botão de som ligado/desligado salvo no aparelho
+- [ ] Números de dano crítico em amarelo (chance de crítico de 5%)
+- [ ] Animação de entrada nas cartas de subida de nível
+- [ ] Barra de vida acima do herói
+- [ ] Contador de FPS opcional (tecla F)
+- [ ] Testes automatizados das fórmulas de XP e pontuação
+
+## Semana 2 · Mais variedade
+
+- [ ] Yokai Kitsune: some e reaparece perto do herói
+- [ ] Yokai Tengu: mergulha em linha reta
+- [ ] Arma nova: Kusarigama (corrente que gira e volta)
+- [ ] Passiva nova: Armadura de Bambu (reduz dano recebido)
+- [ ] Baú dourado ao derrotar chefe (escolhe 1 entre 3 recompensas raras)
+- [ ] Evento aos 7:00: horda de Hitodama vindo de um lado só
+- [ ] Ajuste de balanceamento com base nas partidas da semana
+
+## Semana 3 · Evoluções
+
+- [ ] Sistema de evolução: arma nível 5 + passiva certa vira arma lendária
+- [ ] Evolução: Shuriken + Passo do Vento = Fūma Tempestade
+- [ ] Evolução: Katana + Força = Lâmina da Aurora
+- [ ] Evolução: Ofuda + Amplitude = Grande Selo
+- [ ] Evolução: Kitsunebi + Foco = Nove Chamas
+- [ ] Evolução: Taiko + Vigor = Trovão de Raijin
+- [ ] Tela de enciclopédia com as evoluções descobertas
+
+## Semana 4 · Ranking online
+
+- [ ] API do placar semanal (função serverless + banco de dados)
+- [ ] `OnlineLeaderboard` com a mesma interface do ranking local
+- [ ] Aba "Esta semana" e aba "Recordes" na tela de ranking
+- [ ] Validação básica no servidor contra pontuações impossíveis
+- [ ] Apelido salvo e filtro de palavras ofensivas
+- [ ] Mensagem quando o jogador entra no top 10 da semana
+- [ ] Fallback para ranking local quando estiver sem internet
+
+## Semana 5 · Novos heróis
+
+- [ ] Kenji Arimura, arqueiro de kyūdō
+- [ ] Hina Mizushiro, miko com cura e barreira
+- [ ] Sistema de desbloqueio de heróis por conquistas
+- [ ] Especial único do Kenji: Chuva de Flechas
+- [ ] Especial único da Hina: Sino Sagrado
+- [ ] Tela de herói com história e estatísticas
+- [ ] Balanceamento dos cinco heróis
+
+## Semana 6 · Mapa 2: Caminho dos Mil Torii (Kyoto)
+
+- [ ] Estrutura de mapas a partir de dados (`MAPS` no config)
+- [ ] Tela de seleção de mapa
+- [ ] Cenário de Kyoto: torii em sequência e paleta vermelha
+- [ ] Regra especial: corredores entre os torii
+- [ ] Chefe Jorōgumo, que prende o herói com teias
+- [ ] Desbloqueio do mapa ao vencer em Asakusa
+- [ ] Recorde separado por mapa
+
+## Semana 7 · Conquistas e missões
+
+- [ ] Sistema de conquistas com 20 objetivos
+- [ ] Missões diárias (3 por dia, renovam à meia-noite)
+- [ ] Recompensa em moedas por missão
+- [ ] Notificação de conquista durante a partida
+- [ ] Tela de conquistas
+- [ ] Estatísticas totais: abates, tempo jogado, partidas
+- [ ] Testes das regras de conquista
+
+## Semana 8 · Celular de verdade
+
+- [ ] PWA: instalar na tela inicial e jogar offline
+- [ ] Vibração ao tomar dano (quando o aparelho permitir)
+- [ ] Modo retrato otimizado
+- [ ] Opção de joystick fixo no canto
+- [ ] Ajuste automático de qualidade para manter 60 FPS
+- [ ] Ícone e tela de abertura
+- [ ] Teste em aparelhos Android e iOS
+
+## Semana 9 · Mapa 3: Dōtonbori (Osaka)
+
+- [ ] Cenário com canal, pontes e letreiros
+- [ ] Regra especial: água deixa o herói mais lento
+- [ ] Yokai Rokurokubi: ataca de longe com o pescoço
+- [ ] Chefe Ōmukade
+- [ ] Herói Gonta Ōyama, lutador de sumō
+- [ ] Música de fundo gerada por código
+- [ ] Balanceamento do mapa
+
+## Semana 10 · Arte e polimento
+
+- [ ] Sprites originais em pixel art para os três primeiros heróis
+- [ ] Sprites dos yokais comuns
+- [ ] Animação de andar e de tomar dano
+- [ ] Partículas de pétalas reagindo aos golpes
+- [ ] Tela de vitória com resumo da build
+- [ ] Opção de daltonismo (formas além das cores)
+- [ ] Revisão de acessibilidade dos menus
+
+## Semana 11 · Qualidade de código
+
+- [ ] Testes unitários com Vitest para game.js e weapons.js
+- [ ] ESLint e Prettier com verificação no GitHub Actions
+- [ ] Deploy automático no GitHub Pages pelo Actions
+- [ ] Documentação de arquitetura com diagrama
+- [ ] Refatorar renderer em camadas
+- [ ] Medir desempenho com 300 yokais e registrar no README
+- [ ] Guia "como criar uma arma nova"
+
+## Semana 12 · Temporada 1
+
+- [ ] Modo Desafio: partida com regras da semana
+- [ ] Herói Nao Fujiwara, mecânica de Akihabara com drones
+- [ ] Mapa Parque dos Cervos (Nara)
+- [ ] Skins de cor desbloqueáveis no Dojo
+- [ ] Página de notas de atualização dentro do jogo
+- [ ] Vídeo curto de gameplay no README
+- [ ] Lançamento da v1.0 com tag e release no GitHub
+
+## Depois
+
+Sapporo e Okinawa, modo cooperativo local, editor de builds, tradução completa para inglês e japonês.
