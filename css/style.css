@@ -239,6 +239,13 @@ h2 {
   color: var(--muted);
 }
 
+/* Atalhos de teclado não fazem sentido em tela de toque. */
+@media (hover: none) and (pointer: coarse) {
+  .key-hint {
+    display: none;
+  }
+}
+
 .wallet {
   margin: 0;
   color: var(--gold);
