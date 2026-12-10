@@ -4,6 +4,12 @@ Uma funcionalidade pequena por dia. Cada item vira uma branch, de 3 a 8 commits 
 
 Legenda: `[x]` pronto · `[ ]` a fazer
 
+## Como as versões saem
+
+- **Demos (v0.x):** uma demo nova com nome de yokai quando junta conteúdo, e ajustes de balanceamento como v0.1.1, v0.1.2 a qualquer momento, para deixar a 1.0 redonda.
+- **Depois da 1.0:** patches de balanceamento v1.0.1, v1.0.2... **todo sábado**, e atualizações de conteúdo v1.1, v1.2...
+- Regras completas no [CONTRIBUTING.md](CONTRIBUTING.md#versões).
+
 ## v0.1 · Primeira versão jogável (10/12/2026)
 
 - [x] Documentos de design: GDD, personagens, mapas, progressão e modelo de dados
