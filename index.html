@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="Kizuna Rush: roguelite de sobrevivência no navegador. Estudantes com poderes defendem Neo-Tóquio de uma invasão de yokais." />
+  <meta name="theme-color" content="#0d0a1a" />
+  <title>Kizuna Rush 絆ラッシュ</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="game" aria-label="Área do jogo"></canvas>
+
+  <!-- HUD: informações da partida em andamento -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="xp-bar"><div id="xp-fill"></div><span id="hud-level">Nv 1</span></div>
+      <div class="hud-row">
+        <span id="hud-time">00:00</span>
+        <span id="hud-kills">0 abates</span>
+        <span id="hud-coins">0 moedas</span>
+        <button id="btn-pause" class="icon-btn" aria-label="Pausar">II</button>
+      </div>
+    </div>
+    <div class="hud-bottom">
+      <div class="hp-bar"><div id="hp-fill"></div><span id="hud-hp">100</span></div>
+      <button id="btn-ult" class="ult-btn" disabled>
+        <span class="ult-label">KIZUNA</span>
+        <span id="ult-fill"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Telas (menus) controladas por js/ui.js -->
+  <div id="screens">
+    <section id="screen-menu" class="screen">
+      <h1 class="logo">KIZUNA RUSH<small>絆ラッシュ</small></h1>
+      <p class="tagline">Neo-Tóquio foi invadida por yokais. Escolha seu herói e sobreviva por 10 minutos.</p>
+      <div id="hero-list" class="hero-list"></div>
+      <div class="menu-actions">
+        <button id="btn-start" class="btn primary">Jogar</button>
+        <button id="btn-dojo" class="btn">Dojo</button>
+        <button id="btn-ranking" class="btn">Ranking</button>
+      </div>
+      <p class="wallet">Moedas: <strong id="menu-coins">0</strong></p>
+      <p class="hint">Mover: WASD, setas ou arraste o dedo · Especial: Espaço · Pausa: P</p>
+    </section>
+
+    <section id="screen-dojo" class="screen hidden">
+      <h2>Dojo</h2>
+      <p class="tagline">Melhorias permanentes que valem para todas as partidas.</p>
+      <p class="wallet">Moedas: <strong id="dojo-coins">0</strong></p>
+      <div id="dojo-list" class="card-list"></div>
+      <button class="btn" data-back>Voltar</button>
+    </section>
+
+    <section id="screen-ranking" class="screen hidden">
+      <h2>Ranking</h2>
+      <p class="tagline">Seus melhores resultados neste aparelho. O ranking online vem em breve.</p>
+      <ol id="ranking-list" class="ranking"></ol>
+      <button class="btn" data-back>Voltar</button>
+    </section>
+
+    <section id="screen-levelup" class="screen overlay hidden">
+      <h2>Subiu de nível!</h2>
+      <p class="tagline">Escolha uma melhoria</p>
+      <div id="levelup-list" class="card-list choices"></div>
+    </section>
+
+    <section id="screen-pause" class="screen overlay hidden">
+      <h2>Pausado</h2>
+      <div id="pause-build" class="build"></div>
+      <div class="menu-actions">
+        <button id="btn-resume" class="btn primary">Continuar</button>
+        <button id="btn-quit" class="btn">Desistir</button>
+      </div>
+    </section>
+
+    <section id="screen-gameover" class="screen overlay hidden">
+      <h2 id="gameover-title">Fim de jogo</h2>
+      <div id="gameover-stats" class="stats"></div>
+      <label class="name-field">
+        Seu nome no ranking
+        <input id="player-name" maxlength="16" autocomplete="off" placeholder="Anônimo" />
+      </label>
+      <div class="menu-actions">
+        <button id="btn-again" class="btn primary">Jogar de novo</button>
+        <button id="btn-menu" class="btn">Menu</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
