@@ -30,8 +30,16 @@ Para ideias grandes, abra uma issue antes, assim ninguém trabalha à toa. Perso
 
 ## Versões
 
-- Antes da 1.0, cada versão é uma **demo** com nome de yokai: v0.1.0 "Kodama", v0.2.0 "Kappa", v0.3.0 "Tengu" e assim por diante.
-- A 1.0 é o lançamento. Depois vêm 1.1, 1.2, 1.3...
+| Fase | Tipo de versão | Exemplo | Quando sai |
+| --- | --- | --- | --- |
+| Demo | Demo nova com nome de yokai | v0.2.0 "Kappa", v0.3.0 "Tengu" | Quando junta conteúdo novo suficiente |
+| Demo | Ajuste de balanceamento ou correção | v0.1.1, v0.1.2, v0.1.3 | A qualquer momento, sempre que o teste mostrar algo a ajustar |
+| Lançamento | Versão completa | v1.0.0 | Quando a demo estiver redonda |
+| Depois da 1.0 | Ajuste de balanceamento ou correção | v1.0.1, v1.0.2, v1.0.3 | Toda semana, no **sábado** |
+| Depois da 1.0 | Atualização com conteúdo novo | v1.1.0, v1.2.0, v1.3.0 | Quando a funcionalidade fica pronta |
+
+- Nas demos o balanceamento muda o tempo todo, de propósito: é a fase de deixar a 1.0 perfeita.
+- Depois da 1.0, os ajustes se juntam durante a semana e saem num patch só, no sábado.
 - Toda versão tem release no GitHub e entrada no [PATCH_NOTES.md](PATCH_NOTES.md), com buffs, nerfs e o motivo de cada mudança ([como decidimos](docs/BALANCEAMENTO.md)).
 
 ## Ritmo
