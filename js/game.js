@@ -19,7 +19,9 @@ import { TAU, compact, dist2, pick, rand, shuffle } from './utils.js';
 import { updateWeapon } from './weapons.js';
 
 const PLAYER_RADIUS = 15;
-const BASE_MAGNET = 70;
+const BASE_MAGNET = 90;
+// Orbes fora do ímã andam devagar até o herói, para nenhum abate se perder.
+const ORB_DRIFT_SPEED = 55;
 
 export class Game {
   /**
@@ -315,12 +317,15 @@ export class Game {
     const magnet = player.stats.magnet;
     for (const item of this.pickups) {
       const d2 = dist2(item, player);
+      const distance = Math.sqrt(d2) || 1;
       if (item.pulled || d2 < magnet * magnet) {
         item.pulled = true;
-        const distance = Math.sqrt(d2) || 1;
         const speed = 380 + (item.pullTime = (item.pullTime ?? 0) + dt) * 600;
         item.x += ((player.x - item.x) / distance) * Math.min(speed * dt, distance);
         item.y += ((player.y - item.y) / distance) * Math.min(speed * dt, distance);
+      } else if (item.kind === 'xp') {
+        item.x += ((player.x - item.x) / distance) * ORB_DRIFT_SPEED * dt;
+        item.y += ((player.y - item.y) / distance) * ORB_DRIFT_SPEED * dt;
       }
       if (dist2(item, player) < (player.radius + 6) ** 2) {
         item.dead = true;
