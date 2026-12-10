@@ -224,4 +224,4 @@ export const META_UPGRADES = [
 export const metaUpgradeCost = (upgrade, level) => Math.round(upgrade.baseCost * (1 + level * 0.8));
 
 // ---------- Progressão de nível ----------
-export const xpToNextLevel = (level) => Math.floor(3 + level * 3 + Math.pow(level, 2.2));
+export const xpToNextLevel = (level) => Math.floor(1 + level * 3 + Math.pow(level, 2.2));
