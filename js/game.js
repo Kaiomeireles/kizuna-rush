@@ -20,6 +20,13 @@ import { updateWeapon } from './weapons.js';
 
 const PLAYER_RADIUS = 15;
 const BASE_MAGNET = 90;
+// Dano por contato vem em golpes. Depois de cada golpe o herói fica
+// protegido por um instante, então uma multidão não derrete a vida em
+// um segundo. Cada yokai extra encostando aumenta o golpe em 25% (até 3x).
+const HIT_INVULNERABILITY = 0.4;
+const HIT_DAMAGE_FACTOR = 0.3; // golpe = dps x fator; um yokai sozinho tira 75% do dano por segundo de antes
+const CROWD_BONUS = 0.25;
+const CROWD_CAP = 8;
 // Orbes fora do ímã andam até o herói, devagar no começo e cada vez mais
 // rápido, para nenhum abate se perder mesmo com o herói correndo.
 const ORB_DRIFT_SPEED = 55;
@@ -48,7 +55,7 @@ export class Game {
       coinMultiplier: 1 + meta('fortuna') * 0.1,
     };
 
-    this.player = { x: 0, y: 0, radius: PLAYER_RADIUS, facing: 0, hp: stats.maxHp, hurtTimer: 0, stats };
+    this.player = { x: 0, y: 0, radius: PLAYER_RADIUS, facing: 0, hp: stats.maxHp, hurtTimer: 0, invulnerable: 0, stats };
     this.weapons = [{ id: hero.weapon, level: 1, timer: 0.3 }];
     this.passives = {};
 
@@ -103,6 +110,7 @@ export class Game {
     if (direction.x !== 0 || direction.y !== 0) player.facing = Math.atan2(direction.y, direction.x);
     player.hp = Math.min(player.stats.maxHp, player.hp + player.stats.regen * dt);
     player.hurtTimer = Math.max(0, player.hurtTimer - dt);
+    player.invulnerable = Math.max(0, player.invulnerable - dt);
   }
 
   // ---------------------------------------------------------------
@@ -171,6 +179,8 @@ export class Game {
   updateEnemies(dt) {
     const { player } = this;
     const farLimit = Math.hypot(this.view.width, this.view.height) * 1.2;
+    let touching = 0;
+    let strongest = 0;
 
     for (const enemy of this.enemies) {
       const dx = player.x - enemy.x;
@@ -210,13 +220,26 @@ export class Game {
       enemy.knockY *= 0.85;
       enemy.hitFlash = Math.max(0, enemy.hitFlash - dt);
 
-      // Encostou no herói: causa dano contínuo.
-      const touch = enemy.radius + player.radius;
-      if (distance < touch) {
-        player.hp -= enemy.def.dps * dt;
-        player.hurtTimer = 0.15;
+      // Encostou no herói: conta para o próximo golpe.
+      if (distance < enemy.radius + player.radius) {
+        touching++;
+        strongest = Math.max(strongest, enemy.def.dps);
       }
     }
+
+    if (touching > 0 && player.invulnerable <= 0) this.hurtPlayer(strongest, touching);
+  }
+
+  hurtPlayer(dps, touching) {
+    const { player } = this;
+    const crowd = 1 + CROWD_BONUS * Math.min(touching - 1, CROWD_CAP);
+    const damage = dps * HIT_DAMAGE_FACTOR * crowd;
+    player.hp -= damage;
+    player.hurtTimer = 0.15;
+    player.invulnerable = HIT_INVULNERABILITY;
+    this.floatText(player.x, player.y - 28, `-${Math.round(damage)}`, '#ff5b4a');
+    this.effects.push({ kind: 'hurt', life: 0.25, maxLife: 0.25 });
+    this.shake(3);
   }
 
   damageEnemy(enemy, amount, { knockback = 0, from = null } = {}) {
