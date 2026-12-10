@@ -9,21 +9,23 @@ Duas camadas de progressão: uma que zera a cada partida (níveis e armas) e uma
 XP necessário para passar do nível `n` para `n + 1`:
 
 ```
-xpParaProximo(n) = floor(3 + 3n + n^2,2)
+xpParaProximo(n) = floor(1 + 3n + n^2,2)
 ```
 
 | Nível | XP para o próximo |
 | --- | --- |
-| 1 | 7 |
-| 5 | 52 |
-| 10 | 191 |
-| 20 | 791 |
+| 1 | 5 |
+| 5 | 50 |
+| 10 | 189 |
+| 20 | 789 |
 
 Ao subir, o jogo pausa e mostra 3 cartas sorteadas entre:
 
 - **Arma nova** (até 4 armas ao mesmo tempo);
 - **Nível de arma** (cada arma vai até o nível 5);
 - **Passiva** (cada passiva vai até o nível 5).
+
+Orbes fora do alcance do ímã andam devagar até o herói, então nenhum abate se perde.
 
 Quando tudo está no máximo, as cartas viram Onigiri (+30 de vida) e Bolsa de Moedas (+15 moedas).
 
