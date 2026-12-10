@@ -127,16 +127,14 @@ export class Game {
 
   spawnEnemy(type) {
     const def = ENEMIES[type];
-    // Surge num anel logo fora da tela, em direção aleatória.
-    const angle = rand(0, TAU);
-    const distance = Math.hypot(this.view.width, this.view.height) / 2 + RUN.spawnRadiusPadding;
+    const { x, y } = this.edgePoint(rand(0, TAU));
     const hpScale = def.boss ? 1 : 1 + (this.time / RUN.duration) * 2.2;
     const hp = def.hp * hpScale;
     this.enemies.push({
       type,
       def,
-      x: this.player.x + Math.cos(angle) * distance,
-      y: this.player.y + Math.sin(angle) * distance,
+      x,
+      y,
       hp,
       maxHp: hp,
       radius: def.radius,
@@ -146,6 +144,21 @@ export class Game {
       hitFlash: 0,
       dead: false,
     });
+  }
+
+  /**
+   * Ponto logo fora da borda da tela, na direção `angle` a partir do herói.
+   * Em tela larga, os yokais nascem perto das laterais e não num círculo
+   * enorme, então a ação começa rápido em qualquer tamanho de tela.
+   */
+  edgePoint(angle) {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const halfW = this.view.width / 2;
+    const halfH = this.view.height / 2;
+    const toEdge = Math.min(cos ? halfW / Math.abs(cos) : Infinity, sin ? halfH / Math.abs(sin) : Infinity);
+    const distance = toEdge + RUN.spawnRadiusPadding;
+    return { x: this.player.x + cos * distance, y: this.player.y + sin * distance };
   }
 
   rebuildGrid() {
@@ -164,10 +177,10 @@ export class Game {
 
       // Yokais muito longe "reaparecem" perto do herói, para não sumir da ação.
       if (distance > farLimit && !enemy.def.boss) {
-        const angle = Math.atan2(dy, dx) + Math.PI + rand(-0.6, 0.6);
-        const radius = Math.hypot(this.view.width, this.view.height) / 2 + RUN.spawnRadiusPadding;
-        enemy.x = player.x - Math.cos(angle) * radius;
-        enemy.y = player.y - Math.sin(angle) * radius;
+        // Reaparece do lado para onde o herói está indo.
+        const point = this.edgePoint(Math.atan2(dy, dx) + rand(-0.6, 0.6));
+        enemy.x = point.x;
+        enemy.y = point.y;
         continue;
       }
 
