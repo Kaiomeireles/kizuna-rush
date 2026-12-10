@@ -47,8 +47,10 @@ js/input.js           teclado e joystick virtual
 js/spatial-hash.js    grade espacial para colisões rápidas
 js/storage.js         save no localStorage
 js/leaderboard.js     ranking (interface pronta para versão online)
+js/stats.js           estatísticas de cada partida para o balanceamento
 js/main.js            liga tudo e roda o laço do jogo
-docs/                 design do jogo, personagens, mapas, progressão e modelo de dados
+docs/                 design do jogo, personagens, mapas, progressão, dados e balanceamento
+tools/simular.mjs     simula partidas com um bot para medir o balanceamento
 ```
 
 ## Rodar no computador
@@ -70,6 +72,8 @@ Depois abra o endereço que aparecer no terminal.
 - [Mapas](docs/MAPAS.md)
 - [Progressão](docs/PROGRESSAO.md)
 - [Modelo de dados](docs/MODELO_DE_DADOS.md)
+- [Balanceamento](docs/BALANCEAMENTO.md)
+- [Notas de atualização (buffs e nerfs)](PATCH_NOTES.md)
 - [Roadmap](ROADMAP.md)
 - [Como contribuir](CONTRIBUTING.md)
 

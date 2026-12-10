@@ -522,6 +522,9 @@ export class Game {
       kills: this.kills,
       level: this.level,
       coinsEarned,
+      // Build final, usada nas estatísticas de balanceamento.
+      weapons: this.weapons.map(({ id, level }) => ({ id, level })),
+      passives: { ...this.passives },
     });
   }
 

@@ -5,6 +5,7 @@ import { Game } from './game.js';
 import { Input } from './input.js';
 import { leaderboard, scoreFor } from './leaderboard.js';
 import { Renderer } from './renderer.js';
+import { recordRun } from './stats.js';
 import { loadSave, writeSave } from './storage.js';
 import { UI } from './ui.js';
 
@@ -74,6 +75,7 @@ async function handleGameOver(result) {
   save.runs += 1;
   save.bestTime = Math.max(save.bestTime, result.time);
   writeSave(save);
+  recordRun(result);
 
   const score = scoreFor(result);
   lastRunDate = new Date().toISOString();
