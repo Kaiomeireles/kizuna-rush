@@ -1,0 +1,544 @@
+// Regras de uma partida: herói, yokais, armas, coleta, níveis e fim de jogo.
+// Esta classe não desenha nada; quem desenha é o renderer.js.
+
+import {
+  BOSSES,
+  ENEMIES,
+  FALLBACK_REWARDS,
+  MAX_PASSIVE_LEVEL,
+  MAX_WEAPONS,
+  PASSIVES,
+  RUN,
+  WAVES,
+  WEAPONS,
+  xpToNextLevel,
+} from './config.js';
+import { SpatialHash } from './spatial-hash.js';
+import { upgradeLevel } from './storage.js';
+import { TAU, compact, dist2, pick, rand, shuffle } from './utils.js';
+import { updateWeapon } from './weapons.js';
+
+const PLAYER_RADIUS = 15;
+const BASE_MAGNET = 70;
+
+export class Game {
+  /**
+   * @param {object} hero   entrada de HEROES
+   * @param {object} save   progresso salvo (melhorias do Dojo)
+   * @param {object} events { onLevelUp(choices), onGameOver(result) }
+   */
+  constructor(hero, save, events) {
+    this.hero = hero;
+    this.events = events;
+    this.view = { width: 800, height: 600 };
+
+    const meta = (id) => upgradeLevel(save, id);
+    const stats = {
+      maxHp: hero.stats.maxHp + meta('vida') * 10,
+      speed: hero.stats.speed * (1 + meta('rapidez') * 0.04),
+      damage: hero.stats.damage * (1 + meta('poder') * 0.05),
+      area: hero.stats.area,
+      cooldown: hero.stats.cooldown,
+      magnet: BASE_MAGNET * (1 + meta('ima') * 0.15),
+      regen: meta('cura') * 0.3,
+      coinMultiplier: 1 + meta('fortuna') * 0.1,
+    };
+
+    this.player = { x: 0, y: 0, radius: PLAYER_RADIUS, facing: 0, hp: stats.maxHp, hurtTimer: 0, stats };
+    this.weapons = [{ id: hero.weapon, level: 1, timer: 0.3 }];
+    this.passives = {};
+
+    this.enemies = [];
+    this.projectiles = [];
+    this.pickups = [];
+    this.effects = [];
+    this.texts = [];
+    this.grid = new SpatialHash(64);
+
+    this.time = 0;
+    this.kills = 0;
+    this.level = 1;
+    this.xp = 0;
+    this.xpNext = xpToNextLevel(1);
+    this.coins = 0;
+    this.ultimateCharge = 0;
+    this.pendingLevelUps = 0;
+    this.spawnTimer = 0.5;
+    this.bossIndex = 0;
+    this.shakeAmount = 0;
+    this.state = 'playing'; // playing | levelup | paused | over
+  }
+
+  // ---------------------------------------------------------------
+  // Laço principal
+  // ---------------------------------------------------------------
+
+  update(dt, input) {
+    if (this.state !== 'playing') return;
+    this.time += dt;
+
+    this.updatePlayer(dt, input.direction);
+    this.updateSpawns(dt);
+    this.rebuildGrid();
+    this.updateEnemies(dt);
+    for (const weapon of this.weapons) updateWeapon(weapon, this, dt);
+    this.updateProjectiles(dt);
+    this.updatePickups(dt);
+    this.updateEffects(dt);
+    this.cleanup();
+
+    if (this.player.hp <= 0) return this.finish(false);
+    if (this.time >= RUN.duration) return this.finish(true);
+    if (this.pendingLevelUps > 0) this.openLevelUp();
+  }
+
+  updatePlayer(dt, direction) {
+    const { player } = this;
+    player.x += direction.x * player.stats.speed * dt;
+    player.y += direction.y * player.stats.speed * dt;
+    if (direction.x !== 0 || direction.y !== 0) player.facing = Math.atan2(direction.y, direction.x);
+    player.hp = Math.min(player.stats.maxHp, player.hp + player.stats.regen * dt);
+    player.hurtTimer = Math.max(0, player.hurtTimer - dt);
+  }
+
+  // ---------------------------------------------------------------
+  // Yokais
+  // ---------------------------------------------------------------
+
+  updateSpawns(dt) {
+    const boss = BOSSES[this.bossIndex];
+    if (boss && this.time >= boss.at) {
+      this.spawnEnemy(boss.type);
+      this.announce(`${ENEMIES[boss.type].name} apareceu!`, '#ff5b4a');
+      this.bossIndex++;
+    }
+
+    this.spawnTimer -= dt;
+    if (this.spawnTimer > 0 || this.enemies.length >= RUN.maxEnemies) return;
+
+    // Quanto mais tempo de partida, mais rápido e em grupos maiores.
+    this.spawnTimer = Math.max(0.16, 1.0 - this.time * 0.0016);
+    const batch = 1 + Math.floor(this.time / 75);
+    const pool = [...WAVES].reverse().find((wave) => this.time >= wave.from).pool;
+    for (let i = 0; i < batch; i++) this.spawnEnemy(pick(pool));
+  }
+
+  spawnEnemy(type) {
+    const def = ENEMIES[type];
+    // Surge num anel logo fora da tela, em direção aleatória.
+    const angle = rand(0, TAU);
+    const distance = Math.hypot(this.view.width, this.view.height) / 2 + RUN.spawnRadiusPadding;
+    const hpScale = def.boss ? 1 : 1 + (this.time / RUN.duration) * 2.2;
+    const hp = def.hp * hpScale;
+    this.enemies.push({
+      type,
+      def,
+      x: this.player.x + Math.cos(angle) * distance,
+      y: this.player.y + Math.sin(angle) * distance,
+      hp,
+      maxHp: hp,
+      radius: def.radius,
+      speed: def.speed * rand(0.9, 1.1),
+      knockX: 0,
+      knockY: 0,
+      hitFlash: 0,
+      dead: false,
+    });
+  }
+
+  rebuildGrid() {
+    this.grid.clear();
+    for (const enemy of this.enemies) this.grid.insert(enemy);
+  }
+
+  updateEnemies(dt) {
+    const { player } = this;
+    const farLimit = Math.hypot(this.view.width, this.view.height) * 1.2;
+
+    for (const enemy of this.enemies) {
+      const dx = player.x - enemy.x;
+      const dy = player.y - enemy.y;
+      const distance = Math.hypot(dx, dy) || 1;
+
+      // Yokais muito longe "reaparecem" perto do herói, para não sumir da ação.
+      if (distance > farLimit && !enemy.def.boss) {
+        const angle = Math.atan2(dy, dx) + Math.PI + rand(-0.6, 0.6);
+        const radius = Math.hypot(this.view.width, this.view.height) / 2 + RUN.spawnRadiusPadding;
+        enemy.x = player.x - Math.cos(angle) * radius;
+        enemy.y = player.y - Math.sin(angle) * radius;
+        continue;
+      }
+
+      let vx = (dx / distance) * enemy.speed;
+      let vy = (dy / distance) * enemy.speed;
+
+      // Separação leve para os yokais não virarem uma bolinha só.
+      this.grid.query(enemy.x, enemy.y, enemy.radius * 2, (other) => {
+        if (other === enemy) return;
+        const ox = enemy.x - other.x;
+        const oy = enemy.y - other.y;
+        const min = enemy.radius + other.radius;
+        const d2 = ox * ox + oy * oy;
+        if (d2 > 0 && d2 < min * min) {
+          const d = Math.sqrt(d2);
+          const push = ((min - d) / min) * 60;
+          vx += (ox / d) * push;
+          vy += (oy / d) * push;
+        }
+      });
+
+      enemy.x += (vx + enemy.knockX) * dt;
+      enemy.y += (vy + enemy.knockY) * dt;
+      enemy.knockX *= 0.85;
+      enemy.knockY *= 0.85;
+      enemy.hitFlash = Math.max(0, enemy.hitFlash - dt);
+
+      // Encostou no herói: causa dano contínuo.
+      const touch = enemy.radius + player.radius;
+      if (distance < touch) {
+        player.hp -= enemy.def.dps * dt;
+        player.hurtTimer = 0.15;
+      }
+    }
+  }
+
+  damageEnemy(enemy, amount, { knockback = 0, from = null } = {}) {
+    if (enemy.dead) return;
+    enemy.hp -= amount;
+    enemy.hitFlash = 0.08;
+    if (knockback && from && !enemy.def.boss) {
+      const angle = Math.atan2(enemy.y - from.y, enemy.x - from.x);
+      enemy.knockX += Math.cos(angle) * knockback;
+      enemy.knockY += Math.sin(angle) * knockback;
+    }
+    this.floatText(enemy.x, enemy.y - enemy.radius, Math.round(amount), '#ffffff');
+    if (enemy.hp <= 0) this.killEnemy(enemy);
+  }
+
+  killEnemy(enemy) {
+    enemy.dead = true;
+    this.kills++;
+    this.ultimateCharge = Math.min(RUN.ultimateCharge, this.ultimateCharge + 1);
+
+    // Orbes de espírito (XP). Chefes soltam uma chuva delas.
+    const orbs = enemy.def.boss ? 20 : 1;
+    for (let i = 0; i < orbs; i++) {
+      this.pickups.push({
+        kind: 'xp',
+        x: enemy.x + (orbs > 1 ? rand(-40, 40) : 0),
+        y: enemy.y + (orbs > 1 ? rand(-40, 40) : 0),
+        value: enemy.def.xp / orbs,
+      });
+    }
+    if (Math.random() < enemy.def.coinChance) {
+      this.pickups.push({ kind: 'coin', x: enemy.x + 8, y: enemy.y, value: enemy.def.coins ?? 1 });
+    }
+    if (enemy.def.boss) {
+      this.pickups.push({ kind: 'heal', x: enemy.x, y: enemy.y + 20, value: 40 });
+      this.shake(12);
+    }
+
+    for (let i = 0; i < 6; i++) {
+      this.effects.push({
+        kind: 'spark',
+        x: enemy.x,
+        y: enemy.y,
+        vx: rand(-120, 120),
+        vy: rand(-120, 120),
+        life: 0.35,
+        maxLife: 0.35,
+        color: enemy.def.color,
+      });
+    }
+
+    // Limite de orbes no chão: as mais antigas viram XP direto.
+    while (this.pickups.length > RUN.maxGems) {
+      const old = this.pickups.shift();
+      if (old.kind === 'xp') this.gainXp(old.value);
+    }
+  }
+
+  // ---------------------------------------------------------------
+  // Projéteis, coleta e efeitos
+  // ---------------------------------------------------------------
+
+  updateProjectiles(dt) {
+    for (const p of this.projectiles) {
+      p.life -= dt;
+      p.spin += dt * 14;
+      if (p.life <= 0) {
+        p.dead = true;
+        continue;
+      }
+
+      if (p.kind === 'shuriken') {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        this.grid.query(p.x, p.y, p.radius + 50, (enemy) => {
+          if (enemy.dead || p.hits.has(enemy)) return;
+          const reach = p.radius + enemy.radius;
+          if (dist2(p, enemy) > reach * reach) return;
+          p.hits.add(enemy);
+          this.damageEnemy(enemy, p.damage, { knockback: 50, from: p });
+          if (p.hits.size >= p.pierce) {
+            p.dead = true;
+            return false;
+          }
+        });
+      }
+
+      if (p.kind === 'ofuda') {
+        const dx = p.tx - p.x;
+        const dy = p.ty - p.y;
+        const distance = Math.hypot(dx, dy);
+        const step = p.speed * dt;
+        if (distance <= step) {
+          this.explode(p.tx, p.ty, p.blast, p.damage);
+          p.dead = true;
+        } else {
+          p.x += (dx / distance) * step;
+          p.y += (dy / distance) * step;
+        }
+      }
+    }
+  }
+
+  explode(x, y, radius, damage) {
+    this.forEnemiesInRadius(x, y, radius, (enemy) => {
+      this.damageEnemy(enemy, damage, { knockback: 70, from: { x, y } });
+    });
+    this.effects.push({ kind: 'explosion', x, y, radius, life: 0.3, maxLife: 0.3, color: '#b9a4ff' });
+  }
+
+  updatePickups(dt) {
+    const { player } = this;
+    const magnet = player.stats.magnet;
+    for (const item of this.pickups) {
+      const d2 = dist2(item, player);
+      if (item.pulled || d2 < magnet * magnet) {
+        item.pulled = true;
+        const distance = Math.sqrt(d2) || 1;
+        const speed = 380 + (item.pullTime = (item.pullTime ?? 0) + dt) * 600;
+        item.x += ((player.x - item.x) / distance) * Math.min(speed * dt, distance);
+        item.y += ((player.y - item.y) / distance) * Math.min(speed * dt, distance);
+      }
+      if (dist2(item, player) < (player.radius + 6) ** 2) {
+        item.dead = true;
+        this.collect(item);
+      }
+    }
+  }
+
+  collect(item) {
+    if (item.kind === 'xp') this.gainXp(item.value);
+    if (item.kind === 'coin') {
+      this.coins += item.value;
+      this.floatText(this.player.x, this.player.y - 26, `+${item.value}`, '#ffb020');
+    }
+    if (item.kind === 'heal') {
+      this.player.hp = Math.min(this.player.stats.maxHp, this.player.hp + item.value);
+      this.floatText(this.player.x, this.player.y - 26, `+${item.value}`, '#3ecf6e');
+    }
+  }
+
+  gainXp(amount) {
+    this.xp += amount;
+    while (this.xp >= this.xpNext) {
+      this.xp -= this.xpNext;
+      this.level++;
+      this.xpNext = xpToNextLevel(this.level);
+      this.pendingLevelUps++;
+    }
+  }
+
+  updateEffects(dt) {
+    for (const effect of this.effects) {
+      effect.life -= dt;
+      if (effect.kind === 'spark') {
+        effect.x += effect.vx * dt;
+        effect.y += effect.vy * dt;
+      }
+      if (effect.life <= 0) effect.dead = true;
+    }
+    for (const text of this.texts) {
+      text.life -= dt;
+      text.y -= 40 * dt;
+      if (text.life <= 0) text.dead = true;
+    }
+    this.shakeAmount = Math.max(0, this.shakeAmount - dt * 30);
+  }
+
+  cleanup() {
+    compact(this.enemies);
+    compact(this.projectiles);
+    compact(this.pickups);
+    compact(this.effects);
+    compact(this.texts);
+  }
+
+  // ---------------------------------------------------------------
+  // Consultas usadas pelas armas
+  // ---------------------------------------------------------------
+
+  nearestEnemy(point, maxDistance) {
+    let best = null;
+    let bestD2 = maxDistance * maxDistance;
+    for (const enemy of this.enemies) {
+      const d2 = dist2(point, enemy);
+      if (!enemy.dead && d2 < bestD2) {
+        best = enemy;
+        bestD2 = d2;
+      }
+    }
+    return best;
+  }
+
+  forEnemiesInRadius(x, y, radius, visit) {
+    this.grid.query(x, y, radius + 50, (enemy) => {
+      if (enemy.dead) return;
+      const dx = enemy.x - x;
+      const dy = enemy.y - y;
+      const reach = radius + enemy.radius;
+      if (dx * dx + dy * dy <= reach * reach) visit(enemy);
+    });
+  }
+
+  enemiesInRadius(x, y, radius) {
+    const found = [];
+    this.forEnemiesInRadius(x, y, radius, (enemy) => found.push(enemy));
+    return found;
+  }
+
+  // ---------------------------------------------------------------
+  // Especial (Kizuna)
+  // ---------------------------------------------------------------
+
+  get ultimateReady() {
+    return this.ultimateCharge >= RUN.ultimateCharge;
+  }
+
+  useUltimate() {
+    if (this.state !== 'playing' || !this.ultimateReady) return;
+    this.ultimateCharge = 0;
+    const { ultimate } = this.hero;
+    const damage = ultimate.damage * this.player.stats.damage * (1 + this.time / RUN.duration);
+    const reach = Math.hypot(this.view.width, this.view.height) / 2;
+    this.forEnemiesInRadius(this.player.x, this.player.y, reach, (enemy) => {
+      this.damageEnemy(enemy, damage, { knockback: 220, from: this.player });
+    });
+    this.effects.push({
+      kind: 'ultimate',
+      style: this.hero.id,
+      x: this.player.x,
+      y: this.player.y,
+      radius: reach,
+      life: 0.9,
+      maxLife: 0.9,
+      color: this.hero.color,
+    });
+    this.announce(ultimate.name, this.hero.color);
+    this.shake(14);
+  }
+
+  // ---------------------------------------------------------------
+  // Subida de nível
+  // ---------------------------------------------------------------
+
+  openLevelUp() {
+    this.state = 'levelup';
+    this.events.onLevelUp(this.rollChoices());
+  }
+
+  /** Sorteia 3 opções entre armas novas, armas a melhorar e passivas. */
+  rollChoices() {
+    const options = [];
+    const owned = new Map(this.weapons.map((w) => [w.id, w]));
+
+    for (const [id, data] of Object.entries(WEAPONS)) {
+      const weapon = owned.get(id);
+      if (weapon && weapon.level < data.levels.length) {
+        options.push({ kind: 'weapon', id, name: data.name, description: data.description, level: weapon.level + 1 });
+      } else if (!weapon && this.weapons.length < MAX_WEAPONS) {
+        options.push({ kind: 'weapon', id, name: data.name, description: data.description, level: 1, isNew: true });
+      }
+    }
+    for (const [id, data] of Object.entries(PASSIVES)) {
+      const level = this.passives[id] ?? 0;
+      if (level < MAX_PASSIVE_LEVEL) {
+        options.push({ kind: 'passive', id, name: data.name, description: data.description, level: level + 1 });
+      }
+    }
+
+    const choices = shuffle(options).slice(0, 3);
+    if (choices.length === 0) {
+      for (const [id, data] of Object.entries(FALLBACK_REWARDS)) {
+        choices.push({ kind: 'reward', id, name: data.name, description: data.description });
+      }
+    }
+    return choices;
+  }
+
+  applyChoice(choice) {
+    if (choice.kind === 'weapon') {
+      const weapon = this.weapons.find((w) => w.id === choice.id);
+      if (weapon) weapon.level++;
+      else this.weapons.push({ id: choice.id, level: 1, timer: 0.2 });
+    }
+    if (choice.kind === 'passive') {
+      this.passives[choice.id] = (this.passives[choice.id] ?? 0) + 1;
+      PASSIVES[choice.id].apply(this.player.stats, this.player);
+    }
+    if (choice.kind === 'reward') {
+      if (choice.id === 'onigiri') this.player.hp = Math.min(this.player.stats.maxHp, this.player.hp + 30);
+      if (choice.id === 'bolsa') this.coins += 15;
+    }
+
+    this.pendingLevelUps--;
+    if (this.pendingLevelUps > 0) {
+      this.events.onLevelUp(this.rollChoices());
+    } else {
+      this.state = 'playing';
+    }
+  }
+
+  // ---------------------------------------------------------------
+  // Pausa e fim de partida
+  // ---------------------------------------------------------------
+
+  togglePause() {
+    if (this.state === 'playing') this.state = 'paused';
+    else if (this.state === 'paused') this.state = 'playing';
+  }
+
+  finish(victory) {
+    if (this.state === 'over') return;
+    this.state = 'over';
+    const minutes = Math.floor(this.time / 60);
+    const coinsEarned = Math.floor((this.coins + minutes * 3 + (victory ? 100 : 0)) * this.player.stats.coinMultiplier);
+    this.events.onGameOver({
+      victory,
+      heroId: this.hero.id,
+      time: this.time,
+      kills: this.kills,
+      level: this.level,
+      coinsEarned,
+    });
+  }
+
+  // ---------------------------------------------------------------
+  // Pequenos efeitos visuais
+  // ---------------------------------------------------------------
+
+  floatText(x, y, text, color) {
+    if (this.texts.length > 80) return;
+    this.texts.push({ x: x + rand(-6, 6), y, text: String(text), color, life: 0.6, maxLife: 0.6 });
+  }
+
+  announce(text, color) {
+    this.effects.push({ kind: 'banner', text, color, life: 2, maxLife: 2 });
+  }
+
+  shake(amount) {
+    this.shakeAmount = Math.max(this.shakeAmount, amount);
+  }
+}

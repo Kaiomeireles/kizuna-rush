@@ -140,7 +140,7 @@ export const WEAPONS = {
   },
   katana: {
     name: 'Katana',
-    description: 'Corte em arco na direção do movimento.',
+    description: 'Corte em arco no yokai mais próximo.',
     levels: [
       { damage: 24, cooldown: 1.15, radius: 80, arc: 2.2 },
       { damage: 30, cooldown: 1.05, radius: 90, arc: 2.4 },
@@ -224,4 +224,4 @@ export const META_UPGRADES = [
 export const metaUpgradeCost = (upgrade, level) => Math.round(upgrade.baseCost * (1 + level * 0.8));
 
 // ---------- Progressão de nível ----------
-export const xpToNextLevel = (level) => Math.floor(5 + level * 4 + Math.pow(level, 1.6));
+export const xpToNextLevel = (level) => Math.floor(3 + level * 3 + Math.pow(level, 2.2));

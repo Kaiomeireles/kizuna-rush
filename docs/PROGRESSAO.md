@@ -9,15 +9,15 @@ Duas camadas de progressão: uma que zera a cada partida (níveis e armas) e uma
 XP necessário para passar do nível `n` para `n + 1`:
 
 ```
-xpParaProximo(n) = floor(5 + 4n + n^1,6)
+xpParaProximo(n) = floor(3 + 3n + n^2,2)
 ```
 
 | Nível | XP para o próximo |
 | --- | --- |
-| 1 | 10 |
-| 5 | 38 |
-| 10 | 84 |
-| 20 | 205 |
+| 1 | 7 |
+| 5 | 52 |
+| 10 | 191 |
+| 20 | 791 |
 
 Ao subir, o jogo pausa e mostra 3 cartas sorteadas entre:
 
@@ -32,7 +32,7 @@ Quando tudo está no máximo, as cartas viram Onigiri (+30 de vida) e Bolsa de M
 | Arma | Como ataca | Nível 1 | Nível 5 |
 | --- | --- | --- | --- |
 | Shuriken | Projétil no yokai mais próximo | 10 de dano, 1 projétil | 24 de dano, 4 projéteis, atravessa 3 |
-| Katana | Corte em arco para onde o herói anda | 24 de dano, arco de 126° | 58 de dano, arco de 206° |
+| Katana | Corte em arco no yokai mais próximo | 24 de dano, arco de 126° | 58 de dano, arco de 206° |
 | Ofuda | Talismã que explode em área | 16 de dano, 1 talismã | 38 de dano, 4 talismãs |
 | Kitsunebi | Chamas de raposa que giram em volta | 2 chamas | 5 chamas |
 | Tambor Taiko | Onda de choque que empurra | raio 110 | raio 175 |
