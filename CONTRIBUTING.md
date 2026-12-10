@@ -2,6 +2,19 @@
 
 Regras de trabalho deste repositório. Valem para qualquer pessoa ou automação que fizer commits aqui.
 
+## Quer ajudar? Abra um pull request
+
+O repositório é público e toda ajuda é bem-vinda, mas só o mantenedor envia commits direto para a `main`. Quem é de fora contribui assim:
+
+1. Faça um **fork** do repositório no GitHub.
+2. Crie uma branch no seu fork seguindo os nomes abaixo, por exemplo `fix/katana-sem-alvo`.
+3. Faça commits seguindo as [mensagens de commit](#mensagens-de-commit) deste guia.
+4. Teste no navegador (`npx serve .`) e, se mexeu em balanceamento, rode `npm run simular`.
+5. Abra um **pull request** para a `main` deste repositório e preencha o modelo que aparece.
+6. O mantenedor revisa, pede ajustes se precisar e faz o merge. Nada entra na `main` sem essa revisão.
+
+Para ideias grandes, abra uma issue antes, assim ninguém trabalha à toa. Personagens, nomes e arte precisam seguir a [regra de originalidade](#originalidade).
+
 ## Fluxo de branches
 
 1. A `main` sempre roda e é a versão publicada no GitHub Pages.
@@ -13,7 +26,7 @@ Regras de trabalho deste repositório. Valem para qualquer pessoa ou automação
    - `chore/<nome>` para configuração e manutenção
 3. A branch vai para o GitHub (`git push origin <branch>`) antes do merge.
 4. Ao terminar, merge na `main` com `git merge --no-ff`, para o histórico mostrar o que veio junto.
-5. Sem pull request por enquanto. A branch **fica no GitHub** depois do merge, como registro do trabalho.
+5. O mantenedor faz merge direto, sem pull request. Contribuições de fora chegam por pull request, como explicado acima. A branch **fica no GitHub** depois do merge, como registro do trabalho.
 
 ## Versões
 
