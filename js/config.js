@@ -213,10 +213,10 @@ export const FALLBACK_REWARDS = {
 
 // ---------- Dojo: melhorias permanentes compradas com moedas ----------
 export const META_UPGRADES = [
-  { id: 'vida', name: 'Treino de Resistência', description: '+10 de vida máxima', maxLevel: 5, baseCost: 40 },
+  { id: 'vida', name: 'Treino de Resistência', description: '+10 de vida máxima', maxLevel: 5, baseCost: 25 },
   { id: 'poder', name: 'Treino de Força', description: '+5% de dano', maxLevel: 5, baseCost: 60 },
-  { id: 'rapidez', name: 'Treino de Corrida', description: '+4% de velocidade', maxLevel: 5, baseCost: 50 },
-  { id: 'ima', name: 'Meditação', description: '+15% de alcance para coletar', maxLevel: 5, baseCost: 40 },
+  { id: 'rapidez', name: 'Treino de Corrida', description: '+4% de velocidade', maxLevel: 5, baseCost: 35 },
+  { id: 'ima', name: 'Meditação', description: '+15% de alcance para coletar', maxLevel: 5, baseCost: 25 },
   { id: 'fortuna', name: 'Gato da Sorte', description: '+10% de moedas por partida', maxLevel: 5, baseCost: 70 },
   { id: 'cura', name: 'Chá Verde', description: 'Regenera 0,3 de vida por segundo', maxLevel: 5, baseCost: 80 },
 ];

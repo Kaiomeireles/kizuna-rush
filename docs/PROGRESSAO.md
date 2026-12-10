@@ -61,15 +61,15 @@ Quando tudo está no máximo, as cartas viram Onigiri (+30 de vida) e Bolsa de M
 Moedas ganhas numa partida:
 
 ```
-moedas = (moedas coletadas + 3 por minuto sobrevivido + 100 se vencer) × bônus de Sorte
+moedas = (moedas coletadas + 1 a cada 6 s sobrevividos + 100 se vencer) × bônus de Sorte
 ```
 
 | Treino | Efeito por nível | Nível máx. | Custo do nível 1 |
 | --- | --- | --- | --- |
-| Resistência | +10 de vida | 5 | 40 |
+| Resistência | +10 de vida | 5 | 25 |
 | Força | +5% de dano | 5 | 60 |
-| Corrida | +4% de velocidade | 5 | 50 |
-| Meditação | +15% de alcance de coleta | 5 | 40 |
+| Corrida | +4% de velocidade | 5 | 35 |
+| Meditação | +15% de alcance de coleta | 5 | 25 |
 | Gato da Sorte | +10% de moedas | 5 | 70 |
 | Chá Verde | +0,3 de vida por segundo | 5 | 80 |
 
