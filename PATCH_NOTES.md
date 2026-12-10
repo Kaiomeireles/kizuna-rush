@@ -16,6 +16,67 @@ Valores aparecem como `antes → depois`.
 
 ---
 
+## Demo v0.1.1 · "Kodama" 木霊
+
+*Primeiro ajuste da demo, feito depois de jogar a versão publicada no navegador. O começo da partida estava parado demais e a morte vinha sem aviso.*
+
+### 🔺 BUFF · Orbes de espírito
+
+- Ímã base: `70 → 90`
+- **Novo:** orbes fora do ímã andam até o herói e aceleram com o tempo, então sempre chegam.
+- XP para sair do nível 1: `7 → 5`
+
+> **Nota de design:** a shuriken mata yokais a até 600 px, e os orbes ficavam no lugar. No teste, aos 0:45 a Akari tinha 24 abates e ainda estava no nível 1, e o primeiro nível só veio em 1:18. Agora ele chega em 10 a 25 s, dependendo do herói e de como você se move. O ímã continua valendo, porque puxa na hora o que está perto.
+
+### 🔄 AJUSTE · Dano por contato
+
+- **Antes:** cada yokai encostado tirava vida sem parar, e o dano de todos somava.
+- **Depois:** o contato causa um golpe e o herói fica `0,4 s` protegido, piscando.
+- Golpe = `30%` do dano por segundo do yokai mais forte, `+25%` por yokai extra encostado, até `3x`.
+
+> **Nota de design:** cercado, o herói perdia 55 de vida em cerca de 1 segundo. Nos testes simulados a dificuldade geral ficou parecida, mas a morte deixou de ser instantânea: parado no meio da horda, o Daichi passou de 55 s para 90 s de vida. Agora a tela pisca em vermelho e o dano aparece em número, então dá tempo de reagir.
+
+### 🔄 AJUSTE · Onde os yokais nascem
+
+- **Antes:** num círculo do tamanho da diagonal da tela.
+- **Depois:** logo além da borda visível, em qualquer formato de tela.
+
+> **Nota de design:** em monitor largo os yokais nasciam a uns 900 px e os primeiros 30 segundos ficavam vazios. Isso também deixou o meio da partida um pouco mais apertado, veja abaixo.
+
+### 🔺 BUFF · Dojo
+
+| Treino | Custo do nível 1 |
+| --- | --- |
+| Resistência | `40 → 25` |
+| Meditação | `40 → 25` |
+| Corrida | `50 → 35` |
+
+- Moedas por tempo: `3 por minuto completo → 1 a cada 6 segundos`
+
+> **Nota de design:** uma partida de 1:20 rendia 4 moedas, então a primeira compra levava umas 10 partidas. Agora sai em 2. Treino comprado é o que dá vontade de jogar mais uma.
+
+### 🐛 Correções
+
+- O site ganhou ícone. Antes o navegador mostrava um erro por não achar o ícone.
+- A dica "Tecla 1/2/3" não aparece mais na tela de toque.
+
+### 📊 De olho na v0.1.2
+
+60 partidas simuladas depois dos ajustes (20 por herói, cartas ao acaso):
+
+| Herói | Vitórias | Tempo médio |
+| --- | --- | --- |
+| Daichi | 55% | 8:42 |
+| Akari | 25% | 7:12 |
+| Yumi | 20% | 6:36 |
+
+- **Daichi** segue bem acima dos outros. Candidato a 🔻 na vida inicial.
+- **Yumi** caiu de 35% para 20%. Com os yokais nascendo mais perto, os ofuda lentos sofrem. Candidata a 🔺.
+- **Ofuda** ficou com a menor taxa entre as armas (25%), o que bate com a Yumi.
+- **Ímã Espiritual** subiu de último para o meio da lista (36%), por causa dos orbes que andam.
+
+---
+
 ## Demo v0.1.0 · "Kodama" 木霊
 
 *Kodama é o espírito que mora nas árvores antigas. Primeira demo jogável.*

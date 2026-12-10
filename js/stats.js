@@ -23,7 +23,7 @@ export function recordRun(result) {
     kills: result.kills,
     level: result.level,
     victory: result.victory,
-    version: '0.1.0',
+    version: '0.1.1',
     date: new Date().toISOString(),
   };
   const runs = [...loadRuns(), run].slice(-MAX_RUNS);
