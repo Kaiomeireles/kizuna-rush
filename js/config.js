@@ -1,0 +1,227 @@
+// Todos os números de balanceamento ficam aqui, separados da lógica.
+// Para criar um inimigo, arma ou herói novo, basta adicionar uma entrada.
+
+export const RUN = {
+  duration: 600, // 10 minutos para vencer
+  maxEnemies: 320,
+  maxGems: 450,
+  spawnRadiusPadding: 80, // distância além da borda da tela onde os yokais surgem
+  ultimateCharge: 60, // abates para encher a barra do especial
+};
+
+// ---------- Heróis ----------
+// Estudantes da Academia Kizuna, cada um com uma arma inicial.
+export const HEROES = [
+  {
+    id: 'akari',
+    name: 'Akari Tsujimoto',
+    role: 'Ninja',
+    glyph: '忍',
+    color: '#ff4d8d',
+    description: 'A mais rápida da academia. Lança shurikens no yokai mais próximo.',
+    stats: { maxHp: 80, speed: 215, damage: 1, area: 1, cooldown: 0.95 },
+    weapon: 'shuriken',
+    ultimate: { name: 'Tempestade de Kunai', damage: 120 },
+  },
+  {
+    id: 'daichi',
+    name: 'Daichi Morikawa',
+    role: 'Samurai',
+    glyph: '侍',
+    color: '#ffb020',
+    description: 'Lento, mas cada corte de katana derruba vários yokais de uma vez.',
+    stats: { maxHp: 130, speed: 165, damage: 1.25, area: 1, cooldown: 1 },
+    weapon: 'katana',
+    ultimate: { name: 'Corte do Horizonte', damage: 200 },
+  },
+  {
+    id: 'yumi',
+    name: 'Yumi Shirakawa',
+    role: 'Onmyōji',
+    glyph: '陰',
+    color: '#7c5cff',
+    description: 'Maga dos selos. Seus ofuda explodem e atingem grupos inteiros.',
+    stats: { maxHp: 95, speed: 180, damage: 1, area: 1.25, cooldown: 1 },
+    weapon: 'ofuda',
+    ultimate: { name: 'Selo dos Mil Ofuda', damage: 160 },
+  },
+];
+
+// ---------- Yokais ----------
+// dps = dano por segundo enquanto encosta no herói.
+export const ENEMIES = {
+  hitodama: {
+    name: 'Hitodama',
+    glyph: '魂',
+    color: '#5ad1ff',
+    hp: 9,
+    speed: 82,
+    dps: 10,
+    radius: 11,
+    xp: 1,
+    coinChance: 0.03,
+  },
+  kappa: {
+    name: 'Kappa',
+    glyph: '河',
+    color: '#3ecf6e',
+    hp: 24,
+    speed: 68,
+    dps: 14,
+    radius: 14,
+    xp: 2,
+    coinChance: 0.05,
+  },
+  karakasa: {
+    name: 'Karakasa',
+    glyph: '傘',
+    color: '#ff9f43',
+    hp: 16,
+    speed: 118,
+    dps: 12,
+    radius: 12,
+    xp: 2,
+    coinChance: 0.05,
+  },
+  oni: {
+    name: 'Oni',
+    glyph: '鬼',
+    color: '#ff5b4a',
+    hp: 80,
+    speed: 54,
+    dps: 24,
+    radius: 20,
+    xp: 6,
+    coinChance: 0.25,
+  },
+  gashadokuro: {
+    name: 'Gashadokuro',
+    glyph: '骸',
+    color: '#e8e1ff',
+    hp: 2400,
+    speed: 46,
+    dps: 40,
+    radius: 46,
+    xp: 60,
+    coinChance: 1,
+    coins: 25,
+    boss: true,
+  },
+};
+
+// Quais yokais aparecem em cada fase da partida (em segundos).
+export const WAVES = [
+  { from: 0, pool: ['hitodama'] },
+  { from: 45, pool: ['hitodama', 'hitodama', 'kappa'] },
+  { from: 120, pool: ['hitodama', 'kappa', 'karakasa'] },
+  { from: 240, pool: ['kappa', 'karakasa', 'oni', 'hitodama'] },
+  { from: 420, pool: ['karakasa', 'oni', 'kappa', 'oni'] },
+];
+
+// Chefes aparecem uma vez, no tempo indicado.
+export const BOSSES = [
+  { at: 300, type: 'gashadokuro' },
+  { at: 540, type: 'gashadokuro' },
+];
+
+// ---------- Armas ----------
+// Cada nível é uma linha com os atributos daquele nível (1 a 5).
+export const WEAPONS = {
+  shuriken: {
+    name: 'Shuriken',
+    description: 'Atira no yokai mais próximo.',
+    levels: [
+      { damage: 10, cooldown: 0.75, count: 1, pierce: 1, speed: 520 },
+      { damage: 13, cooldown: 0.7, count: 2, pierce: 1, speed: 540 },
+      { damage: 16, cooldown: 0.62, count: 2, pierce: 2, speed: 560 },
+      { damage: 19, cooldown: 0.55, count: 3, pierce: 2, speed: 580 },
+      { damage: 24, cooldown: 0.48, count: 4, pierce: 3, speed: 600 },
+    ],
+  },
+  katana: {
+    name: 'Katana',
+    description: 'Corte em arco na direção do movimento.',
+    levels: [
+      { damage: 24, cooldown: 1.15, radius: 80, arc: 2.2 },
+      { damage: 30, cooldown: 1.05, radius: 90, arc: 2.4 },
+      { damage: 38, cooldown: 0.95, radius: 100, arc: 2.6 },
+      { damage: 46, cooldown: 0.88, radius: 110, arc: 3.0 },
+      { damage: 58, cooldown: 0.8, radius: 125, arc: 3.6 },
+    ],
+  },
+  ofuda: {
+    name: 'Ofuda',
+    description: 'Talismã que explode em área.',
+    levels: [
+      { damage: 16, cooldown: 1.5, count: 1, radius: 55, range: 360 },
+      { damage: 20, cooldown: 1.4, count: 2, radius: 60, range: 380 },
+      { damage: 25, cooldown: 1.3, count: 2, radius: 70, range: 400 },
+      { damage: 30, cooldown: 1.2, count: 3, radius: 78, range: 420 },
+      { damage: 38, cooldown: 1.05, count: 4, radius: 88, range: 450 },
+    ],
+  },
+  kitsunebi: {
+    name: 'Kitsunebi',
+    description: 'Chamas de raposa giram ao seu redor.',
+    levels: [
+      { damage: 8, count: 2, radius: 75, spin: 3.0, tick: 0.45 },
+      { damage: 10, count: 3, radius: 80, spin: 3.2, tick: 0.42 },
+      { damage: 12, count: 3, radius: 90, spin: 3.5, tick: 0.4 },
+      { damage: 15, count: 4, radius: 95, spin: 3.8, tick: 0.36 },
+      { damage: 19, count: 5, radius: 105, spin: 4.2, tick: 0.32 },
+    ],
+  },
+  taiko: {
+    name: 'Tambor Taiko',
+    description: 'Onda de choque que empurra os yokais.',
+    levels: [
+      { damage: 12, cooldown: 3.0, radius: 110, knockback: 160 },
+      { damage: 16, cooldown: 2.8, radius: 125, knockback: 180 },
+      { damage: 20, cooldown: 2.6, radius: 140, knockback: 200 },
+      { damage: 25, cooldown: 2.3, radius: 155, knockback: 220 },
+      { damage: 32, cooldown: 2.0, radius: 175, knockback: 260 },
+    ],
+  },
+};
+
+export const MAX_WEAPONS = 4;
+
+// ---------- Melhorias passivas (escolhidas ao subir de nível) ----------
+export const PASSIVES = {
+  forca: { name: 'Força', description: '+10% de dano', apply: (s) => (s.damage *= 1.1) },
+  foco: { name: 'Foco', description: '-8% de recarga das armas', apply: (s) => (s.cooldown *= 0.92) },
+  vigor: {
+    name: 'Vigor',
+    description: '+20 de vida máxima e cura 20',
+    apply: (s, player) => {
+      s.maxHp += 20;
+      player.hp = Math.min(s.maxHp, player.hp + 20);
+    },
+  },
+  vento: { name: 'Passo do Vento', description: '+8% de velocidade', apply: (s) => (s.speed *= 1.08) },
+  ima: { name: 'Ímã Espiritual', description: '+30% de alcance para coletar', apply: (s) => (s.magnet *= 1.3) },
+  amplitude: { name: 'Amplitude', description: '+10% de área dos golpes', apply: (s) => (s.area *= 1.1) },
+};
+
+export const MAX_PASSIVE_LEVEL = 5;
+
+// Quando não há mais nada para melhorar, estas opções aparecem.
+export const FALLBACK_REWARDS = {
+  onigiri: { name: 'Onigiri', description: 'Recupera 30 de vida' },
+  bolsa: { name: 'Bolsa de Moedas', description: '+15 moedas' },
+};
+
+// ---------- Dojo: melhorias permanentes compradas com moedas ----------
+export const META_UPGRADES = [
+  { id: 'vida', name: 'Treino de Resistência', description: '+10 de vida máxima', maxLevel: 5, baseCost: 40 },
+  { id: 'poder', name: 'Treino de Força', description: '+5% de dano', maxLevel: 5, baseCost: 60 },
+  { id: 'rapidez', name: 'Treino de Corrida', description: '+4% de velocidade', maxLevel: 5, baseCost: 50 },
+  { id: 'ima', name: 'Meditação', description: '+15% de alcance para coletar', maxLevel: 5, baseCost: 40 },
+  { id: 'fortuna', name: 'Gato da Sorte', description: '+10% de moedas por partida', maxLevel: 5, baseCost: 70 },
+  { id: 'cura', name: 'Chá Verde', description: 'Regenera 0,3 de vida por segundo', maxLevel: 5, baseCost: 80 },
+];
+
+export const metaUpgradeCost = (upgrade, level) => Math.round(upgrade.baseCost * (1 + level * 0.8));
+
+// ---------- Progressão de nível ----------
+export const xpToNextLevel = (level) => Math.floor(5 + level * 4 + Math.pow(level, 1.6));
