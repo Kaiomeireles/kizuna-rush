@@ -20,8 +20,10 @@ import { updateWeapon } from './weapons.js';
 
 const PLAYER_RADIUS = 15;
 const BASE_MAGNET = 90;
-// Orbes fora do ímã andam devagar até o herói, para nenhum abate se perder.
+// Orbes fora do ímã andam até o herói, devagar no começo e cada vez mais
+// rápido, para nenhum abate se perder mesmo com o herói correndo.
 const ORB_DRIFT_SPEED = 55;
+const ORB_DRIFT_ACCEL = 40;
 
 export class Game {
   /**
@@ -337,8 +339,10 @@ export class Game {
         item.x += ((player.x - item.x) / distance) * Math.min(speed * dt, distance);
         item.y += ((player.y - item.y) / distance) * Math.min(speed * dt, distance);
       } else if (item.kind === 'xp') {
-        item.x += ((player.x - item.x) / distance) * ORB_DRIFT_SPEED * dt;
-        item.y += ((player.y - item.y) / distance) * ORB_DRIFT_SPEED * dt;
+        item.age = (item.age ?? 0) + dt;
+        const step = (ORB_DRIFT_SPEED + item.age * ORB_DRIFT_ACCEL) * dt;
+        item.x += ((player.x - item.x) / distance) * step;
+        item.y += ((player.y - item.y) / distance) * step;
       }
       if (dist2(item, player) < (player.radius + 6) ** 2) {
         item.dead = true;
