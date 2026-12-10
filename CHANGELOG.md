@@ -1,0 +1,38 @@
+# Changelog
+
+Tudo que muda no Kizuna Rush fica registrado aqui. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamento ficam explicadas nas [notas de atualização](PATCH_NOTES.md).
+
+## [Não lançado]
+
+### Adicionado
+- README novo com banner animado, GIFs do jogo, vitrine dos heróis e lista de versões.
+- Gerador de GIFs (`npm run gifs`) que grava cenas do jogo de verdade.
+- Este CHANGELOG.
+
+## [0.1.0] Demo Kodama 木霊 - 2026-12-10
+
+Primeira demo jogável.
+
+### Adicionado
+- Partida de até 10 minutos em Asakusa com ataque automático e controle por teclado ou toque.
+- Três heróis: Akari (ninja), Daichi (samurai) e Yumi (onmyōji), cada um com especial próprio.
+- Cinco armas com 5 níveis: Shuriken, Katana, Ofuda, Kitsunebi e Taiko.
+- Seis passivas e escolha de 1 entre 3 melhorias a cada nível.
+- Cinco yokais do folclore, incluindo o chefe Gashadokuro aos 5 e aos 9 minutos.
+- Dojo com seis treinos permanentes comprados com moedas.
+- Ranking local com top 10 e nome do jogador.
+- Estatísticas de cada partida salvas no navegador e simulador de balanceamento.
+- Documentação de design, personagens, mapas, progressão, dados e balanceamento.
+
+### Alterado
+- Curva de XP mais íngreme para as builds não fecharem cedo demais. Detalhes nas [notas de atualização](PATCH_NOTES.md).
+- A Katana mira o yokai mais próximo em vez de cortar na direção do movimento.
+
+### Corrigido
+- Sair da partida depois de morrer não grava mais o resultado duas vezes no ranking.
+- As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
+
+[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/commits/main
+[0.1.0]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.0
