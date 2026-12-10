@@ -1,0 +1,55 @@
+// Funções matemáticas pequenas usadas em todo o jogo.
+
+export const TAU = Math.PI * 2;
+
+export const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+export const rand = (min, max) => min + Math.random() * (max - min);
+
+export const randInt = (min, max) => Math.floor(rand(min, max + 1));
+
+export const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+/** Distância ao quadrado: evita Math.sqrt nas checagens de colisão. */
+export const dist2 = (a, b) => {
+  const dx = a.x - b.x;
+  const dy = a.y - b.y;
+  return dx * dx + dy * dy;
+};
+
+export const angleTo = (from, to) => Math.atan2(to.y - from.y, to.x - from.x);
+
+/** Diferença entre dois ângulos no intervalo [-PI, PI]. */
+export const angleDiff = (a, b) => {
+  let d = (a - b) % TAU;
+  if (d > Math.PI) d -= TAU;
+  if (d < -Math.PI) d += TAU;
+  return d;
+};
+
+export const formatTime = (seconds) => {
+  const s = Math.max(0, Math.floor(seconds));
+  const mm = String(Math.floor(s / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return `${mm}:${ss}`;
+};
+
+/** Embaralha uma cópia da lista (Fisher-Yates). */
+export const shuffle = (list) => {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+};
+
+/** Remove itens marcados como mortos sem criar um array novo. */
+export const compact = (list) => {
+  let write = 0;
+  for (let read = 0; read < list.length; read++) {
+    if (!list[read].dead) list[write++] = list[read];
+  }
+  list.length = write;
+  return list;
+};

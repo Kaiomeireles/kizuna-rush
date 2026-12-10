@@ -1,0 +1,34 @@
+// Salva o progresso permanente (moedas e Dojo) no localStorage do navegador.
+
+const SAVE_KEY = 'kizuna-rush:save:v1';
+
+const defaultSave = () => ({
+  coins: 0,
+  upgrades: {}, // { vida: 2, poder: 1, ... }
+  selectedHero: 'akari',
+  playerName: '',
+  runs: 0,
+  bestTime: 0,
+});
+
+export function loadSave() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return defaultSave();
+    const data = JSON.parse(raw);
+    return { ...defaultSave(), ...data, upgrades: { ...(data.upgrades ?? {}) } };
+  } catch {
+    // Navegação privada ou save corrompido: começa do zero sem travar o jogo.
+    return defaultSave();
+  }
+}
+
+export function writeSave(save) {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+  } catch {
+    // Sem espaço ou sem permissão: o jogo continua, só não salva.
+  }
+}
+
+export const upgradeLevel = (save, id) => save.upgrades[id] ?? 0;
