@@ -230,6 +230,9 @@ export class Renderer {
     ctx.arc(x, y, radius * 3, 0, TAU);
     ctx.fill();
 
+    // Pisca enquanto está protegido depois de um golpe.
+    const blinking = player.invulnerable > 0 && Math.floor(player.invulnerable * 20) % 2 === 0;
+    ctx.globalAlpha = blinking ? 0.45 : 1;
     ctx.fillStyle = player.hurtTimer > 0 ? '#ffffff' : hero.color;
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, TAU);
@@ -247,6 +250,7 @@ export class Renderer {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(hero.glyph, x, y + 1);
+    ctx.globalAlpha = 1;
   }
 
   drawWeapons(game) {
@@ -383,6 +387,10 @@ export class Renderer {
 
     for (const e of game.effects) {
       const t = e.life / e.maxLife;
+      if (e.kind === 'hurt') {
+        ctx.fillStyle = `rgba(255, 40, 60, ${0.22 * t})`;
+        ctx.fillRect(0, 0, width, height);
+      }
       if (e.kind === 'ultimate') {
         ctx.fillStyle = hexToRgba(e.color, 0.25 * t);
         ctx.fillRect(0, 0, width, height);
