@@ -11,8 +11,15 @@ Regras de trabalho deste repositório. Valem para qualquer pessoa ou automação
    - `docs/<nome>` para documentação
    - `refactor/<nome>` para reorganização sem mudar comportamento
    - `chore/<nome>` para configuração e manutenção
-3. Ao terminar, merge na `main` com `git merge --no-ff`, para o histórico mostrar o que veio junto.
-4. Sem pull request por enquanto. A branch é apagada depois do merge.
+3. A branch vai para o GitHub (`git push origin <branch>`) antes do merge.
+4. Ao terminar, merge na `main` com `git merge --no-ff`, para o histórico mostrar o que veio junto.
+5. Sem pull request por enquanto. A branch **fica no GitHub** depois do merge, como registro do trabalho.
+
+## Versões
+
+- Antes da 1.0, cada versão é uma **demo** com nome de yokai: v0.1.0 "Kodama", v0.2.0 "Kappa", v0.3.0 "Tengu" e assim por diante.
+- A 1.0 é o lançamento. Depois vêm 1.1, 1.2, 1.3...
+- Toda versão tem release no GitHub e entrada no [PATCH_NOTES.md](PATCH_NOTES.md), com buffs, nerfs e o motivo de cada mudança ([como decidimos](docs/BALANCEAMENTO.md)).
 
 ## Ritmo
 
