@@ -1,0 +1,431 @@
+// Desenha o mundo no canvas. Lê o estado do Game, mas nunca altera regras.
+
+import { TAU, rand } from './utils.js';
+
+const GRID = 96; // espaçamento das linhas da rua
+const DECOR_CELL = 420; // tamanho do bloco usado para sortear decoração
+const PETALS = 40;
+
+export class Renderer {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.width = 0;
+    this.height = 0;
+    this.petals = Array.from({ length: PETALS }, () => this.newPetal(true));
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+  }
+
+  resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.width = window.innerWidth;
+    this.height = window.innerHeight;
+    this.canvas.width = Math.floor(this.width * dpr);
+    this.canvas.height = Math.floor(this.height * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  newPetal(anywhere = false) {
+    return {
+      x: rand(0, window.innerWidth),
+      y: anywhere ? rand(0, window.innerHeight) : rand(-40, -10),
+      size: rand(3, 6),
+      speed: rand(25, 60),
+      sway: rand(0, TAU),
+      spin: rand(0, TAU),
+    };
+  }
+
+  /** Quadro do menu: só o cenário com a câmera passeando devagar. */
+  renderIdle(time, dt) {
+    const camera = { x: time * 30, y: time * 12 };
+    this.drawBackground(camera);
+    this.drawPetals(dt);
+  }
+
+  render(game, input, dt) {
+    const { ctx } = this;
+    const shake = game.shakeAmount;
+    const camera = {
+      x: game.player.x - this.width / 2 + (shake ? rand(-shake, shake) : 0),
+      y: game.player.y - this.height / 2 + (shake ? rand(-shake, shake) : 0),
+    };
+
+    this.drawBackground(camera);
+
+    ctx.save();
+    ctx.translate(-camera.x, -camera.y);
+    this.drawPickups(game);
+    this.drawEffects(game, 'ground');
+    this.drawEnemies(game);
+    this.drawWeapons(game);
+    this.drawPlayer(game);
+    this.drawProjectiles(game);
+    this.drawEffects(game, 'top');
+    this.drawTexts(game);
+    ctx.restore();
+
+    this.drawPetals(dt);
+    this.drawScreenEffects(game);
+    this.drawJoystick(input.joystickVisual);
+  }
+
+  // ---------- Cenário ----------
+
+  drawBackground(camera) {
+    const { ctx, width, height } = this;
+    const gradient = ctx.createLinearGradient(0, 0, 0, height);
+    gradient.addColorStop(0, '#120c24');
+    gradient.addColorStop(1, '#0a0716');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+
+    // Linhas da rua (presas ao mundo, por isso se movem com a câmera).
+    ctx.strokeStyle = 'rgba(124, 92, 255, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    const offsetX = -((camera.x % GRID) + GRID) % GRID;
+    const offsetY = -((camera.y % GRID) + GRID) % GRID;
+    for (let x = offsetX; x < width; x += GRID) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
+    }
+    for (let y = offsetY; y < height; y += GRID) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+    }
+    ctx.stroke();
+
+    // Decoração sorteada por bloco: sempre a mesma no mesmo lugar.
+    const startX = Math.floor(camera.x / DECOR_CELL) - 1;
+    const startY = Math.floor(camera.y / DECOR_CELL) - 1;
+    const endX = Math.floor((camera.x + width) / DECOR_CELL) + 1;
+    const endY = Math.floor((camera.y + height) / DECOR_CELL) + 1;
+    for (let cx = startX; cx <= endX; cx++) {
+      for (let cy = startY; cy <= endY; cy++) {
+        const h = hash(cx, cy);
+        const x = cx * DECOR_CELL + (h % 300) + 60 - camera.x;
+        const y = cy * DECOR_CELL + ((h >> 8) % 300) + 60 - camera.y;
+        const kind = h % 7;
+        if (kind === 0 || kind === 3) this.drawLantern(x, y);
+        else if (kind === 1) this.drawTorii(x, y);
+      }
+    }
+  }
+
+  drawLantern(x, y) {
+    const { ctx } = this;
+    const glow = ctx.createRadialGradient(x, y, 2, x, y, 60);
+    glow.addColorStop(0, 'rgba(255, 91, 74, 0.35)');
+    glow.addColorStop(1, 'rgba(255, 91, 74, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(x - 60, y - 60, 120, 120);
+    ctx.fillStyle = '#c9332a';
+    ctx.beginPath();
+    ctx.ellipse(x, y, 11, 15, 0, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = '#2a1408';
+    ctx.fillRect(x - 7, y - 18, 14, 4);
+    ctx.fillRect(x - 7, y + 14, 14, 4);
+  }
+
+  drawTorii(x, y) {
+    const { ctx } = this;
+    ctx.fillStyle = 'rgba(214, 58, 46, 0.55)';
+    ctx.fillRect(x - 34, y - 30, 7, 60); // pilar esquerdo
+    ctx.fillRect(x + 27, y - 30, 7, 60); // pilar direito
+    ctx.fillRect(x - 46, y - 40, 92, 8); // viga de cima (kasagi)
+    ctx.fillRect(x - 38, y - 24, 76, 5); // viga de baixo (nuki)
+  }
+
+  drawPetals(dt) {
+    const { ctx } = this;
+    ctx.fillStyle = 'rgba(255, 170, 200, 0.75)';
+    for (let i = 0; i < this.petals.length; i++) {
+      const p = this.petals[i];
+      p.sway += dt * 1.5;
+      p.spin += dt * 2;
+      p.y += p.speed * dt;
+      p.x += Math.sin(p.sway) * 20 * dt - 10 * dt;
+      if (p.y > this.height + 10 || p.x < -20) this.petals[i] = this.newPetal();
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, p.size, p.size * 0.55, p.spin, 0, TAU);
+      ctx.fill();
+    }
+  }
+
+  // ---------- Entidades ----------
+
+  drawPickups(game) {
+    const { ctx } = this;
+    for (const item of game.pickups) {
+      if (item.kind === 'xp') {
+        const size = item.value >= 3 ? 7 : 5;
+        ctx.fillStyle = '#5ad1ff';
+        ctx.beginPath();
+        ctx.moveTo(item.x, item.y - size);
+        ctx.lineTo(item.x + size * 0.7, item.y);
+        ctx.lineTo(item.x, item.y + size);
+        ctx.lineTo(item.x - size * 0.7, item.y);
+        ctx.fill();
+      } else if (item.kind === 'coin') {
+        // Moeda antiga japonesa: dourada com furo quadrado no meio.
+        ctx.fillStyle = '#ffb020';
+        ctx.beginPath();
+        ctx.arc(item.x, item.y, 7, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = '#3a2400';
+        ctx.fillRect(item.x - 2, item.y - 2, 4, 4);
+      } else if (item.kind === 'heal') {
+        // Onigiri: triângulo de arroz com faixa de alga.
+        ctx.fillStyle = '#f6f2e8';
+        ctx.beginPath();
+        ctx.moveTo(item.x, item.y - 11);
+        ctx.lineTo(item.x + 11, item.y + 8);
+        ctx.lineTo(item.x - 11, item.y + 8);
+        ctx.fill();
+        ctx.fillStyle = '#1f3b2a';
+        ctx.fillRect(item.x - 5, item.y + 1, 10, 7);
+      }
+    }
+  }
+
+  drawEnemies(game) {
+    const { ctx } = this;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const enemy of game.enemies) {
+      const { x, y, radius, def } = enemy;
+      ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : def.color;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, TAU);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(13, 10, 26, 0.85)';
+      ctx.font = `700 ${Math.round(radius * 1.1)}px "Hiragino Sans", "Noto Sans JP", sans-serif`;
+      ctx.fillText(def.glyph, x, y + 1);
+
+      if (def.boss) {
+        const w = radius * 2.4;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+        ctx.fillRect(x - w / 2, y - radius - 16, w, 6);
+        ctx.fillStyle = '#ff5b4a';
+        ctx.fillRect(x - w / 2, y - radius - 16, w * Math.max(0, enemy.hp / enemy.maxHp), 6);
+      }
+    }
+  }
+
+  drawPlayer(game) {
+    const { ctx } = this;
+    const { player, hero } = game;
+    const { x, y, radius, facing } = player;
+
+    // Sombra e brilho na cor do herói.
+    const glow = ctx.createRadialGradient(x, y, radius * 0.5, x, y, radius * 3);
+    glow.addColorStop(0, hexToRgba(hero.color, 0.35));
+    glow.addColorStop(1, hexToRgba(hero.color, 0));
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(x, y, radius * 3, 0, TAU);
+    ctx.fill();
+
+    ctx.fillStyle = player.hurtTimer > 0 ? '#ffffff' : hero.color;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, TAU);
+    ctx.fill();
+
+    // Faixa na testa (hachimaki) apontando para onde o herói anda.
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(x, y, radius + 3, facing - 0.5, facing + 0.5);
+    ctx.stroke();
+
+    ctx.fillStyle = '#120c22';
+    ctx.font = `800 ${radius + 2}px "Hiragino Sans", "Noto Sans JP", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(hero.glyph, x, y + 1);
+  }
+
+  drawWeapons(game) {
+    const { ctx } = this;
+    for (const weapon of game.weapons) {
+      if (weapon.id !== 'kitsunebi' || !weapon.orbs) continue;
+      for (const orb of weapon.orbs) {
+        const glow = ctx.createRadialGradient(orb.x, orb.y, 2, orb.x, orb.y, 20);
+        glow.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+        glow.addColorStop(0.35, 'rgba(120, 200, 255, 0.8)');
+        glow.addColorStop(1, 'rgba(120, 200, 255, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(orb.x, orb.y, 20, 0, TAU);
+        ctx.fill();
+      }
+    }
+  }
+
+  drawProjectiles(game) {
+    const { ctx } = this;
+    for (const p of game.projectiles) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.spin);
+      if (p.kind === 'shuriken') {
+        ctx.fillStyle = '#e6e6f0';
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const a = (i / 4) * TAU;
+          ctx.lineTo(Math.cos(a) * 9, Math.sin(a) * 9);
+          ctx.lineTo(Math.cos(a + TAU / 8) * 3, Math.sin(a + TAU / 8) * 3);
+        }
+        ctx.fill();
+      } else if (p.kind === 'ofuda') {
+        // Talismã de papel com a marca vermelha.
+        ctx.fillStyle = '#fff4d6';
+        ctx.fillRect(-5, -9, 10, 18);
+        ctx.fillStyle = '#d63a2e';
+        ctx.fillRect(-2, -6, 4, 12);
+      }
+      ctx.restore();
+    }
+  }
+
+  drawEffects(game, layer) {
+    const { ctx } = this;
+    for (const e of game.effects) {
+      const t = e.life / e.maxLife; // 1 no começo, 0 no fim
+      if (layer === 'ground' && e.kind === 'ring') {
+        ctx.strokeStyle = hexToRgba(e.color, t);
+        ctx.lineWidth = 6 * t + 1;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.radius * (1.1 - t * 0.6), 0, TAU);
+        ctx.stroke();
+      }
+      if (layer !== 'top') continue;
+      if (e.kind === 'slash') {
+        ctx.strokeStyle = hexToRgba(e.color, t);
+        ctx.lineWidth = 10 * t + 2;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.radius * 0.85, e.angle - e.arc / 2, e.angle + e.arc / 2);
+        ctx.stroke();
+      } else if (e.kind === 'explosion') {
+        ctx.fillStyle = hexToRgba(e.color, 0.45 * t);
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.radius * (1.2 - t * 0.4), 0, TAU);
+        ctx.fill();
+      } else if (e.kind === 'spark') {
+        ctx.fillStyle = hexToRgba(e.color, t);
+        ctx.fillRect(e.x - 2, e.y - 2, 4, 4);
+      } else if (e.kind === 'ultimate') {
+        this.drawUltimate(e, t);
+      }
+    }
+  }
+
+  drawUltimate(e, t) {
+    const { ctx } = this;
+    const grow = 1 - t;
+    ctx.strokeStyle = hexToRgba(e.color, t);
+    if (e.style === 'daichi') {
+      // Um corte horizontal que atravessa a tela.
+      ctx.lineWidth = 30 * t;
+      ctx.beginPath();
+      ctx.moveTo(e.x - e.radius * 1.5, e.y);
+      ctx.lineTo(e.x + e.radius * 1.5, e.y);
+      ctx.stroke();
+    } else if (e.style === 'akari') {
+      // Raios de kunai saindo do herói.
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * TAU;
+        ctx.moveTo(e.x + Math.cos(a) * e.radius * grow * 0.3, e.y + Math.sin(a) * e.radius * grow * 0.3);
+        ctx.lineTo(e.x + Math.cos(a) * e.radius * grow, e.y + Math.sin(a) * e.radius * grow);
+      }
+      ctx.stroke();
+    } else {
+      // Círculos de selo se expandindo.
+      ctx.lineWidth = 4;
+      for (let i = 1; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.radius * grow * (i / 3), 0, TAU);
+        ctx.stroke();
+      }
+    }
+  }
+
+  drawTexts(game) {
+    const { ctx } = this;
+    ctx.font = '700 14px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    for (const text of game.texts) {
+      ctx.fillStyle = hexToRgba(text.color, Math.min(1, text.life / text.maxLife + 0.2));
+      ctx.fillText(text.text, text.x, text.y);
+    }
+  }
+
+  // ---------- Camada de tela ----------
+
+  drawScreenEffects(game) {
+    const { ctx, width, height } = this;
+
+    // Borda vermelha quando a vida está baixa.
+    const hpRatio = game.player.hp / game.player.stats.maxHp;
+    if (hpRatio < 0.3) {
+      const vignette = ctx.createRadialGradient(width / 2, height / 2, Math.min(width, height) * 0.3, width / 2, height / 2, Math.max(width, height) * 0.7);
+      vignette.addColorStop(0, 'rgba(255, 0, 40, 0)');
+      vignette.addColorStop(1, `rgba(255, 0, 40, ${0.35 * (1 - hpRatio / 0.3)})`);
+      ctx.fillStyle = vignette;
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    for (const e of game.effects) {
+      const t = e.life / e.maxLife;
+      if (e.kind === 'ultimate') {
+        ctx.fillStyle = hexToRgba(e.color, 0.25 * t);
+        ctx.fillRect(0, 0, width, height);
+      }
+      if (e.kind === 'banner') {
+        const alpha = Math.min(1, t * 3);
+        ctx.fillStyle = `rgba(0, 0, 0, ${0.45 * alpha})`;
+        ctx.fillRect(0, height * 0.3 - 34, width, 68);
+        ctx.fillStyle = hexToRgba(e.color, alpha);
+        ctx.font = `900 italic ${Math.min(42, width / 14)}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(e.text, width / 2, height * 0.3);
+      }
+    }
+  }
+
+  drawJoystick(joystick) {
+    if (!joystick) return;
+    const { ctx } = this;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(joystick.originX, joystick.originY, joystick.radius, 0, TAU);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.beginPath();
+    ctx.arc(joystick.knobX, joystick.knobY, 22, 0, TAU);
+    ctx.fill();
+  }
+}
+
+/** Número pseudoaleatório estável para cada bloco do mapa. */
+function hash(x, y) {
+  let h = (x * 374761393 + y * 668265263) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+function hexToRgba(hex, alpha) {
+  const value = parseInt(hex.slice(1), 16);
+  const r = (value >> 16) & 255;
+  const g = (value >> 8) & 255;
+  const b = value & 255;
+  return `rgba(${r}, ${g}, ${b}, ${Math.max(0, Math.min(1, alpha))})`;
+}
