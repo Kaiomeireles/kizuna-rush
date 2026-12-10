@@ -558,8 +558,10 @@ export class Game {
   finish(victory) {
     if (this.state === 'over') return;
     this.state = 'over';
-    const minutes = Math.floor(this.time / 60);
-    const coinsEarned = Math.floor((this.coins + minutes * 3 + (victory ? 100 : 0)) * this.player.stats.coinMultiplier);
+    // 1 moeda a cada 6 segundos sobrevividos, para até uma partida curta
+    // render alguma coisa no Dojo.
+    const survivalCoins = Math.floor(this.time / 6);
+    const coinsEarned = Math.floor((this.coins + survivalCoins + (victory ? 100 : 0)) * this.player.stats.coinMultiplier);
     this.events.onGameOver({
       victory,
       heroId: this.hero.id,
