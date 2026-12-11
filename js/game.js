@@ -127,7 +127,7 @@ export class Game {
   updateSpawns(dt) {
     const boss = BOSSES[this.bossIndex];
     if (boss && this.time >= boss.at) {
-      this.spawnEnemy(boss.type);
+      this.spawnEnemy(boss.type, { hpMult: boss.hpMult });
       this.announce(`${ENEMIES[boss.type].name} apareceu!`, '#ff5b4a');
       this.bossIndex++;
     }
@@ -142,10 +142,10 @@ export class Game {
     for (let i = 0; i < batch; i++) this.spawnEnemy(pick(pool));
   }
 
-  spawnEnemy(type) {
+  spawnEnemy(type, { hpMult = 1 } = {}) {
     const def = ENEMIES[type];
     const { x, y } = this.edgePoint(rand(0, TAU));
-    const hpScale = def.boss ? 1 : 1 + this.progress * SCALING.hp;
+    const hpScale = def.boss ? hpMult : 1 + this.progress * SCALING.hp;
     const speedScale = def.boss ? 1 : 1 + this.progress * SCALING.speed;
     const hp = def.hp * hpScale;
     this.enemies.push({

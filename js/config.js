@@ -98,9 +98,9 @@ export const ENEMIES = {
     name: 'Gashadokuro',
     glyph: '骸',
     color: '#e8e1ff',
-    hp: 2400,
-    speed: 46,
-    dps: 40,
+    hp: 8000,
+    speed: 64,
+    dps: 45,
     radius: 46,
     xp: 60,
     coinChance: 1,
@@ -133,10 +133,12 @@ export const WAVES = [
   { from: 380, pool: ['karakasa', 'oni', 'kappa', 'oni'] },
 ];
 
-// Chefes aparecem uma vez, no tempo indicado.
+// Chefes aparecem uma vez, no tempo indicado. hpMult multiplica a vida base.
 export const BOSSES = [
-  { at: 300, type: 'gashadokuro' },
-  { at: 540, type: 'gashadokuro' },
+  { at: 210, type: 'gashadokuro', hpMult: 0.3 },
+  { at: 330, type: 'gashadokuro', hpMult: 0.6 },
+  { at: 450, type: 'gashadokuro', hpMult: 1 },
+  { at: 550, type: 'gashadokuro', hpMult: 1.4 },
 ];
 
 // ---------- Armas ----------
