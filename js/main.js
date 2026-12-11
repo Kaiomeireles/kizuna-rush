@@ -1,5 +1,6 @@
 // Ponto de entrada: liga controles, regras, desenho e telas, e roda o laço.
 
+import { audio } from './audio.js';
 import { HEROES } from './config.js';
 import { Game } from './game.js';
 import { Input } from './input.js';
@@ -9,7 +10,8 @@ import { recordRun } from './stats.js';
 import { loadSave, writeSave } from './storage.js';
 import { UI } from './ui.js';
 
-const canvas = document.getElementById('game');
+const $ = (id) => document.getElementById(id);
+const canvas = $('game');
 const input = new Input(canvas);
 const renderer = new Renderer(canvas);
 const ui = new UI();
@@ -22,6 +24,7 @@ let lastRunDate = null; // usado para renomear a partida no ranking
 
 function openMenu() {
   game = null;
+  audio.startMusic('menu');
   ui.setHudVisible(false);
   ui.renderMenu(save, selectHero);
   ui.show('menu');
@@ -55,7 +58,13 @@ async function openRanking() {
 
 function startRun() {
   const hero = HEROES.find((h) => h.id === save.selectedHero) ?? HEROES[0];
-  game = new Game(hero, save, { onLevelUp: handleLevelUp, onGameOver: handleGameOver });
+  game = new Game(hero, save, {
+    onLevelUp: handleLevelUp,
+    onGameOver: handleGameOver,
+    onSound: (name, value) => audio.play(name, value),
+  });
+  audio.resume();
+  audio.startMusic('battle');
   input.reset();
   ui.hideScreens();
   ui.setHudVisible(true);
@@ -70,6 +79,8 @@ function handleLevelUp(choices) {
 }
 
 async function handleGameOver(result) {
+  audio.resume(); // pode ter vindo de "Desistir" com o som pausado
+  audio.startMusic('menu');
   ui.setHudVisible(false);
   save.coins += result.coinsEarned;
   save.runs += 1;
@@ -95,12 +106,43 @@ async function handleGameOver(result) {
 function togglePause() {
   if (!game || (game.state !== 'playing' && game.state !== 'paused')) return;
   game.togglePause();
-  if (game.state === 'paused') ui.showPause(game);
-  else ui.hideScreens();
+  if (game.state === 'paused') {
+    audio.suspend();
+    ui.showPause(game);
+  } else {
+    audio.resume();
+    ui.hideScreens();
+  }
 }
+
+// ---------- Som ----------
+
+function applyMuted() {
+  audio.setMuted(save.muted);
+  $('btn-sound').classList.toggle('off', save.muted);
+  $('btn-sound-menu').textContent = save.muted ? 'Som: desligado' : 'Som: ligado';
+  $('btn-sound-menu').setAttribute('aria-pressed', String(!save.muted));
+}
+
+function toggleMuted() {
+  document.activeElement?.blur(); // para a barra de espaço não apertar o botão de novo
+  save.muted = !save.muted;
+  writeSave(save);
+  applyMuted();
+}
+
+// O navegador só libera o áudio depois de um gesto do jogador.
+for (const type of ['pointerdown', 'keydown', 'touchend']) {
+  window.addEventListener(type, () => audio.unlock(), { passive: true });
+}
+document.addEventListener('click', (event) => {
+  if (event.target.closest('button')) audio.play('click');
+});
 
 // ---------- Botões e atalhos ----------
 
+$('btn-sound').addEventListener('click', toggleMuted);
+$('btn-sound-menu').addEventListener('click', toggleMuted);
 document.getElementById('btn-start').addEventListener('click', startRun);
 document.getElementById('btn-dojo').addEventListener('click', openDojo);
 document.getElementById('btn-ranking').addEventListener('click', openRanking);
@@ -116,6 +158,10 @@ document.getElementById('player-name').addEventListener('change', (event) => {
   save.playerName = event.target.value.trim().slice(0, 16);
   writeSave(save);
   if (lastRunDate) leaderboard.rename(lastRunDate, save.playerName || 'Anônimo');
+});
+
+window.addEventListener('keydown', (event) => {
+  if (event.key.toLowerCase() === 'm' && event.target.tagName !== 'INPUT') toggleMuted();
 });
 
 input.onUltimate = () => game?.useUltimate();
@@ -139,6 +185,7 @@ function frame(now) {
     game.view.width = renderer.width;
     game.view.height = renderer.height;
     game.update(dt, input);
+    audio.setIntensity(game.progress);
     renderer.render(game, input, game.state === 'playing' ? dt : 0);
     if (game.state !== 'over') ui.updateHud(game);
   } else {
@@ -149,5 +196,6 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+applyMuted();
 openMenu();
 requestAnimationFrame(frame);

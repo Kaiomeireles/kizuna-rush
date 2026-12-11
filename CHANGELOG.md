@@ -6,6 +6,10 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+### Adicionado
+- Som: 21 efeitos e música de fundo gerados por código (Web Audio), sem arquivos de áudio.
+- Botão de som no HUD e no menu, e tecla M. A escolha fica salva.
+
 ## [0.1.2] Demo Kodama 木霊 - 2026-12-11
 
 Segundo ajuste da demo: mais difícil. Detalhes e motivos nas [notas de atualização](PATCH_NOTES.md).

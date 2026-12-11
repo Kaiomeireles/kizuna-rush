@@ -39,6 +39,7 @@ const BEHAVIORS = {
         hits: new Set(),
       });
     }
+    game.sound('shuriken');
     return true;
   },
 
@@ -66,6 +67,7 @@ const BEHAVIORS = {
       maxLife: 0.22,
       color: game.hero.color,
     });
+    game.sound('katana');
     return true;
   },
 
@@ -88,6 +90,7 @@ const BEHAVIORS = {
         life: 2,
       });
     }
+    game.sound('ofuda');
     return true;
   },
 
@@ -107,6 +110,7 @@ const BEHAVIORS = {
       color: '#ffd27a',
     });
     game.shake(4);
+    game.sound('taiko');
     return true;
   },
 };
