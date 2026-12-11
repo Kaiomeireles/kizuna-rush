@@ -10,7 +10,8 @@ import { recordRun } from './stats.js';
 import { loadSave, writeSave } from './storage.js';
 import { UI } from './ui.js';
 
-const canvas = document.getElementById('game');
+const $ = (id) => document.getElementById(id);
+const canvas = $('game');
 const input = new Input(canvas);
 const renderer = new Renderer(canvas);
 const ui = new UI();
@@ -116,6 +117,20 @@ function togglePause() {
 
 // ---------- Som ----------
 
+function applyMuted() {
+  audio.setMuted(save.muted);
+  $('btn-sound').classList.toggle('off', save.muted);
+  $('btn-sound-menu').textContent = save.muted ? 'Som: desligado' : 'Som: ligado';
+  $('btn-sound-menu').setAttribute('aria-pressed', String(!save.muted));
+}
+
+function toggleMuted() {
+  document.activeElement?.blur(); // para a barra de espaço não apertar o botão de novo
+  save.muted = !save.muted;
+  writeSave(save);
+  applyMuted();
+}
+
 // O navegador só libera o áudio depois de um gesto do jogador.
 for (const type of ['pointerdown', 'keydown', 'touchend']) {
   window.addEventListener(type, () => audio.unlock(), { passive: true });
@@ -126,6 +141,8 @@ document.addEventListener('click', (event) => {
 
 // ---------- Botões e atalhos ----------
 
+$('btn-sound').addEventListener('click', toggleMuted);
+$('btn-sound-menu').addEventListener('click', toggleMuted);
 document.getElementById('btn-start').addEventListener('click', startRun);
 document.getElementById('btn-dojo').addEventListener('click', openDojo);
 document.getElementById('btn-ranking').addEventListener('click', openRanking);
@@ -141,6 +158,10 @@ document.getElementById('player-name').addEventListener('change', (event) => {
   save.playerName = event.target.value.trim().slice(0, 16);
   writeSave(save);
   if (lastRunDate) leaderboard.rename(lastRunDate, save.playerName || 'Anônimo');
+});
+
+window.addEventListener('keydown', (event) => {
+  if (event.key.toLowerCase() === 'm' && event.target.tagName !== 'INPUT') toggleMuted();
 });
 
 input.onUltimate = () => game?.useUltimate();
@@ -175,5 +196,6 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+applyMuted();
 openMenu();
 requestAnimationFrame(frame);

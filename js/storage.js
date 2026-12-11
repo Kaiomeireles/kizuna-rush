@@ -9,6 +9,7 @@ const defaultSave = () => ({
   playerName: '',
   runs: 0,
   bestTime: 0,
+  muted: false,
 });
 
 export function loadSave() {
