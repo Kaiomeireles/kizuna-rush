@@ -23,6 +23,7 @@ let lastRunDate = null; // usado para renomear a partida no ranking
 
 function openMenu() {
   game = null;
+  audio.startMusic('menu');
   ui.setHudVisible(false);
   ui.renderMenu(save, selectHero);
   ui.show('menu');
@@ -62,6 +63,7 @@ function startRun() {
     onSound: (name, value) => audio.play(name, value),
   });
   audio.resume();
+  audio.startMusic('battle');
   input.reset();
   ui.hideScreens();
   ui.setHudVisible(true);
@@ -77,6 +79,7 @@ function handleLevelUp(choices) {
 
 async function handleGameOver(result) {
   audio.resume(); // pode ter vindo de "Desistir" com o som pausado
+  audio.startMusic('menu');
   ui.setHudVisible(false);
   save.coins += result.coinsEarned;
   save.runs += 1;
@@ -161,6 +164,7 @@ function frame(now) {
     game.view.width = renderer.width;
     game.view.height = renderer.height;
     game.update(dt, input);
+    audio.setIntensity(game.progress);
     renderer.render(game, input, game.state === 'playing' ? dt : 0);
     if (game.state !== 'over') ui.updateHud(game);
   } else {

@@ -4,6 +4,18 @@
 
 const MASTER_VOLUME = 0.7;
 const SFX_VOLUME = 0.9;
+const MUSIC_VOLUME = 0.38;
+
+// Música: o agendador olha um pouco à frente e marca as notas no relógio do
+// áudio, que é muito mais preciso que setTimeout.
+const SCHEDULE_AHEAD = 0.35; // segundos
+const SCHEDULE_EVERY = 100; // milissegundos
+const BASE_NOTE = 220; // lá, base da escala
+const BASS_PATTERN = [0, 0, 2, 1];
+const MUSIC = {
+  menu: { bpm: 74, pluck: 0.3, drums: false, bass: false },
+  battle: { bpm: [92, 132], pluck: [0.35, 0.8], drums: true, bass: true },
+};
 
 // Escala hirajoshi (típica do koto): dá o clima japonês às notas.
 // Semitons a partir da nota base.
@@ -35,6 +47,12 @@ export class AudioEngine {
     this.lastPlayed = {};
     this.xpChain = 0;
     this.lastXp = 0;
+    this.musicMode = null; // 'menu' | 'battle' | null
+    this.intensity = 0; // 0 a 1, sobe com a partida
+    this.musicTimer = null;
+    this.step = 0;
+    this.nextStepTime = 0;
+    this.degree = 4;
   }
 
   /** Cria o AudioContext (precisa vir de um gesto do jogador). */
@@ -56,12 +74,17 @@ export class AudioEngine {
     this.sfx = this.ctx.createGain();
     this.sfx.gain.value = SFX_VOLUME;
     this.sfx.connect(this.master);
+    this.music = this.ctx.createGain();
+    this.music.gain.value = MUSIC_VOLUME;
+    this.music.connect(this.master);
 
     // Um segundo de ruído branco, reaproveitado por todos os efeitos.
     const length = this.ctx.sampleRate;
     this.noiseBuffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
     const data = this.noiseBuffer.getChannelData(0);
     for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+
+    if (this.musicMode) this.beginMusic();
   }
 
   setMuted(muted) {
@@ -126,6 +149,82 @@ export class AudioEngine {
   drum({ volume = 0.5, pitch = 150, delay = 0, out = this.sfx } = {}) {
     this.tone({ freq: pitch, to: pitch * 0.3, duration: 0.32, volume, delay, type: 'sine', out });
     this.noise({ from: 900, to: 200, type: 'lowpass', duration: 0.08, volume: volume * 0.6, delay, out });
+  }
+
+  // ---------------------------------------------------------------
+  // Música
+  // ---------------------------------------------------------------
+
+  /** Começa a trilha: 'menu' (calma) ou 'battle' (taiko, baixo e koto). */
+  startMusic(mode) {
+    if (this.musicMode === mode) return;
+    this.musicMode = mode;
+    this.step = 0;
+    if (this.ctx) this.beginMusic();
+  }
+
+  stopMusic() {
+    this.musicMode = null;
+    clearInterval(this.musicTimer);
+    this.musicTimer = null;
+  }
+
+  /** Quanto mais perto do fim da partida, mais rápida e cheia a trilha. */
+  setIntensity(value) {
+    this.intensity = Math.max(0, Math.min(1, value));
+  }
+
+  beginMusic() {
+    clearInterval(this.musicTimer);
+    this.nextStepTime = this.ctx.currentTime + 0.1;
+    this.musicTimer = setInterval(() => this.scheduleMusic(), SCHEDULE_EVERY);
+  }
+
+  /** Valor da trilha de batalha que cresce com a intensidade. */
+  tune(setting) {
+    return Array.isArray(setting) ? setting[0] + (setting[1] - setting[0]) * this.intensity : setting;
+  }
+
+  scheduleMusic() {
+    if (!this.musicMode) return;
+    const config = MUSIC[this.musicMode];
+    while (this.nextStepTime < this.ctx.currentTime + SCHEDULE_AHEAD) {
+      const stepLength = 60 / this.tune(config.bpm) / 2; // colcheia
+      this.playStep(config, this.step, this.nextStepTime - this.ctx.currentTime, stepLength);
+      this.nextStepTime += stepLength;
+      this.step++;
+    }
+  }
+
+  playStep(config, step, delay, stepLength) {
+    const out = this.music;
+
+    // Bordão: nota longa que muda a cada dois compassos.
+    if (step % 32 === 0) {
+      const root = step % 64 === 0 ? 55 : 49;
+      this.tone({ freq: root, duration: stepLength * 32, volume: 0.16, attack: 1.2, delay, out });
+      this.tone({ freq: root * 1.5, type: 'triangle', duration: stepLength * 32, volume: 0.05, attack: 1.6, delay, out });
+    }
+
+    if (config.drums) {
+      // Taiko: forte no tempo 1, fraco no meio e batidas rápidas quando esquenta.
+      if (step % 16 === 0) this.drum({ volume: 0.4, pitch: 105, delay, out });
+      else if (step % 8 === 0 && this.intensity > 0.25) this.drum({ volume: 0.22, pitch: 130, delay, out });
+      else if (step % 16 === 14 && this.intensity > 0.6) this.drum({ volume: 0.14, pitch: 170, delay, out });
+    }
+
+    if (config.bass && this.intensity > 0.45 && step % 4 === 0) {
+      const degree = BASS_PATTERN[(step / 4) % BASS_PATTERN.length];
+      this.tone({ freq: scaleNote(55, degree), type: 'triangle', duration: stepLength * 3, volume: 0.13, delay, out });
+    }
+
+    // Koto: passeia pela escala, mais notas quanto mais intensa a música.
+    if (step % 2 === 0 && Math.random() < this.tune(config.pluck)) {
+      this.degree = Math.max(0, Math.min(9, this.degree + Math.floor(Math.random() * 5) - 2));
+      const freq = scaleNote(BASE_NOTE, this.degree);
+      this.tone({ freq, type: 'triangle', duration: 0.7, volume: 0.1, attack: 0.003, delay, out });
+      this.tone({ freq: freq * 2, duration: 0.3, volume: 0.03, attack: 0.003, delay, out });
+    }
   }
 
   // ---------------------------------------------------------------
