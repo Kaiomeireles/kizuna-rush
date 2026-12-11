@@ -23,8 +23,8 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 
 ## Semana 1 · Sensação de jogo
 
-- [ ] Som: efeitos curtos de acerto, coleta e subida de nível (Web Audio, sem arquivos)
-- [ ] Botão de som ligado/desligado salvo no aparelho
+- [x] Som: efeitos curtos de acerto, coleta e subida de nível (Web Audio, sem arquivos)
+- [x] Botão de som ligado/desligado salvo no aparelho
 - [ ] Números de dano crítico em amarelo (chance de crítico de 5%)
 - [ ] Animação de entrada nas cartas de subida de nível
 - [ ] Barra de vida acima do herói
@@ -108,7 +108,7 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 - [ ] Yokai Rokurokubi: ataca de longe com o pescoço
 - [ ] Chefe Ōmukade
 - [ ] Herói Gonta Ōyama, lutador de sumō
-- [ ] Música de fundo gerada por código
+- [x] Música de fundo gerada por código
 - [ ] Balanceamento do mapa
 
 ## Semana 10 · Arte e polimento
