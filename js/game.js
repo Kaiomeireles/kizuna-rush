@@ -189,6 +189,10 @@ export class Game {
       knockY: 0,
       hitFlash: 0,
       dead: false,
+      // Só chefes: contagem para o próximo ataque e fase de fúria.
+      attackTimer: def.boss ? 2.5 : 0,
+      attackCount: 0,
+      enraged: false,
     });
   }
 
@@ -232,8 +236,10 @@ export class Game {
         continue;
       }
 
-      let vx = (dx / distance) * enemy.speed;
-      let vy = (dy / distance) * enemy.speed;
+      if (enemy.def.boss) this.updateBoss(enemy, dt);
+      const enrageBoost = enemy.enraged ? enemy.def.attack.enrageSpeed : 1;
+      let vx = (dx / distance) * enemy.speed * enrageBoost;
+      let vy = (dy / distance) * enemy.speed * enrageBoost;
 
       // Separação leve para os yokais não virarem uma bolinha só.
       this.grid.query(enemy.x, enemy.y, enemy.radius * 2, (other) => {
@@ -349,6 +355,61 @@ export class Game {
         pool: withPool ? HAZARDS.poolDuration : 0,
         poolDps: HAZARDS.poolDps,
       });
+    }
+  }
+
+  /** Ataques do chefe, em ciclo: pancada, círculo de marcas, chamar yokais. */
+  updateBoss(boss, dt) {
+    const attack = boss.def.attack;
+    if (!boss.enraged && boss.hp / boss.maxHp <= attack.enrageAt) {
+      boss.enraged = true;
+      this.announce(`${boss.def.name} enfureceu!`, '#ff5b4a');
+      this.shake(10);
+    }
+
+    boss.attackTimer -= dt;
+    if (boss.attackTimer > 0) return;
+    boss.attackTimer = boss.enraged ? attack.enragedInterval : attack.interval;
+    const step = boss.attackCount++ % 3;
+    const { player } = this;
+    const delay = attack.slamDelay * (boss.enraged ? 0.85 : 1);
+    const hazard = (x, y, pool = 0) =>
+      this.addHazard({ x, y, radius: attack.slamRadius, delay, damage: attack.slamDamage, pool, poolDps: attack.poolDps });
+
+    if (step === 0) {
+      // Pancada: três marcas em triângulo em volta de onde o herói vai estar.
+      const cx = player.x + player.vx * delay * 0.8;
+      const cy = player.y + player.vy * delay * 0.8;
+      hazard(cx, cy);
+      for (let i = 0; i < 2; i++) {
+        const angle = rand(0, TAU);
+        hazard(cx + Math.cos(angle) * attack.slamRadius * 1.5, cy + Math.sin(angle) * attack.slamRadius * 1.5);
+      }
+    } else if (step === 1) {
+      // Círculo de marcas em volta do chefe, com uma porta aberta para escapar.
+      const offset = rand(0, TAU);
+      for (let i = attack.ringGap; i < attack.ringCount; i++) {
+        const angle = offset + (i / attack.ringCount) * TAU;
+        this.addHazard({
+          x: boss.x + Math.cos(angle) * attack.ringDistance,
+          y: boss.y + Math.sin(angle) * attack.ringDistance,
+          radius: attack.ringRadius,
+          delay,
+          damage: attack.slamDamage,
+          pool: attack.poolDuration,
+          poolDps: attack.poolDps,
+        });
+      }
+    } else {
+      // Chama yokais e deixa uma poça de maldição sob o herói.
+      for (let i = 0; i < attack.summon; i++) {
+        const angle = (i / attack.summon) * TAU;
+        this.spawnEnemy('hitodama', {
+          x: boss.x + Math.cos(angle) * (boss.radius + 30),
+          y: boss.y + Math.sin(angle) * (boss.radius + 30),
+        });
+      }
+      hazard(player.x, player.y, attack.poolDuration);
     }
   }
 

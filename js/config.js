@@ -106,6 +106,23 @@ export const ENEMIES = {
     coinChance: 1,
     coins: 25,
     boss: true,
+    // Ataques do chefe: sempre avisam no chão antes de machucar.
+    attack: {
+      interval: 4.8, // segundos entre ataques
+      enragedInterval: 3.0, // abaixo de 50% de vida
+      enrageAt: 0.5,
+      enrageSpeed: 1.3,
+      slamRadius: 90,
+      slamDamage: 30,
+      slamDelay: 1.3,
+      ringCount: 8, // marcas em círculo ao redor do chefe
+      ringRadius: 70,
+      ringDistance: 190,
+      ringGap: 2, // marcas seguidas que ficam de fora: a porta para escapar
+      poolDuration: 3.5, // a marca vira poça de maldição depois da explosão
+      poolDps: 12,
+      summon: 6, // hitodama chamados a cada terceiro ataque
+    },
   },
 };
 
