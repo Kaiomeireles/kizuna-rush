@@ -388,6 +388,30 @@ h2 {
 }
 
 /* Ranking e resultados */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tab {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+.tab[aria-selected='true'] {
+  border-color: var(--gold);
+  background: rgba(255, 176, 32, 0.16);
+}
+
+.ranking .notice {
+  display: block;
+  text-align: center;
+  color: var(--muted);
+  padding: 14px 4px;
+}
+
 .ranking {
   margin: 0;
   padding: 0;

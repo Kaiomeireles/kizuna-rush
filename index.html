@@ -59,7 +59,12 @@
 
     <section id="screen-ranking" class="screen hidden">
       <h2>Ranking</h2>
-      <p class="tagline">Seus melhores resultados neste aparelho. O ranking online vem em breve.</p>
+      <p id="ranking-tagline" class="tagline"></p>
+      <div id="ranking-tabs" class="tabs" role="tablist">
+        <button class="btn tab" role="tab" data-scope="local">Neste aparelho</button>
+        <button class="btn tab" role="tab" data-scope="week">Mundo · semana</button>
+        <button class="btn tab" role="tab" data-scope="all">Mundo · sempre</button>
+      </div>
       <ol id="ranking-list" class="ranking"></ol>
       <button class="btn" data-back>Voltar</button>
     </section>

@@ -105,6 +105,6 @@ O comportamento fica em `js/weapons.js`, numa função com o mesmo nome da arma.
 }
 ```
 
-### Ranking online (planejado)
+### Ranking online
 
-A classe `LocalLeaderboard` expõe `top(limit)` e `submit(entry)`, ambos assíncronos. Um `OnlineLeaderboard` com a mesma interface vai falar com uma API (por exemplo, uma função serverless com banco de dados) e filtrar por `week`. O resto do jogo não precisa mudar.
+A classe `OnlineLeaderboard` (`js/online.js`) fala com o Supabase e lê e grava a tabela `scores` (`supabase/schema.sql`). Cada linha tem os campos da partida acima, mais `seconds` (o `time` do jogo), `week` e o identificador anônimo do aparelho, que nunca é devolvido ao jogo. Passo a passo e regras de segurança em [RANKING_ONLINE.md](RANKING_ONLINE.md).

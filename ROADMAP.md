@@ -53,13 +53,13 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 
 ## Semana 4 · Ranking online
 
-- [ ] API do placar semanal (função serverless + banco de dados)
-- [ ] `OnlineLeaderboard` com a mesma interface do ranking local
-- [ ] Aba "Esta semana" e aba "Recordes" na tela de ranking
-- [ ] Validação básica no servidor contra pontuações impossíveis
+- [x] API do placar semanal (Supabase: banco + funções de envio)
+- [x] `OnlineLeaderboard` com a mesma interface do ranking local
+- [x] Aba "Esta semana" e aba "Recordes" na tela de ranking
+- [x] Validação básica no servidor contra pontuações impossíveis
 - [ ] Apelido salvo e filtro de palavras ofensivas
 - [ ] Mensagem quando o jogador entra no top 10 da semana
-- [ ] Fallback para ranking local quando estiver sem internet
+- [x] Fallback para ranking local quando estiver sem internet
 
 ## Semana 5 · Novos heróis
 
