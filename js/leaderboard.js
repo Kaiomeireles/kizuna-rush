@@ -9,9 +9,13 @@ const MAX_ENTRIES = 10;
 export const scoreFor = ({ time, kills, level, victory }) =>
   Math.floor(time) * 10 + kills + level * 50 + (victory ? 2000 : 0);
 
-/** Identificador da semana (ex.: "2026-W50"), usado pelo ranking semanal. */
+/**
+ * Identificador da semana ISO (ex.: "2026-W50"), usado pelo ranking semanal.
+ * Conta em UTC, igual ao banco (supabase/schema.sql), para que a aba
+ * "Semana" do ranking do mundo não mostre a semana errada no domingo à noite.
+ */
 export function weekId(date = new Date()) {
-  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
   const day = d.getUTCDay() || 7;
   d.setUTCDate(d.getUTCDate() + 4 - day);
   const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
