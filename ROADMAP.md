@@ -29,7 +29,7 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 - [ ] Animação de entrada nas cartas de subida de nível
 - [ ] Barra de vida acima do herói
 - [ ] Contador de FPS opcional (tecla F)
-- [ ] Testes automatizados das fórmulas de XP e pontuação
+- [x] Testes automatizados das fórmulas de XP e pontuação
 
 ## Semana 2 · Mais variedade
 

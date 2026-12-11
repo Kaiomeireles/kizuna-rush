@@ -156,6 +156,7 @@ js/main.js            liga tudo e roda o laço do jogo
 docs/                 design do jogo, personagens, mapas, progressão, dados e balanceamento
 tools/simular.mjs     simula partidas com um bot para medir o balanceamento
 tools/gerar-gifs.mjs  grava os GIFs deste README a partir do jogo de verdade
+tests/                testes das fórmulas (npm test)
 ```
 
 ## Rodar no computador
@@ -170,10 +171,11 @@ npx serve .
 
 Depois abra o endereço que aparecer no terminal.
 
-Para gerar de novo os GIFs do README e rodar o simulador de balanceamento:
+Para rodar os testes, gerar de novo os GIFs do README e rodar o simulador de balanceamento:
 
 ```bash
 npm install
+npm test
 npm run gifs
 npm run simular
 ```

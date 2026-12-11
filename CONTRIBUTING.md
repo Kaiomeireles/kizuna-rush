@@ -9,7 +9,7 @@ O repositório é público e toda ajuda é bem-vinda, mas só o mantenedor envia
 1. Faça um **fork** do repositório no GitHub.
 2. Crie uma branch no seu fork seguindo os nomes abaixo, por exemplo `fix/katana-sem-alvo`.
 3. Faça commits seguindo as [mensagens de commit](#mensagens-de-commit) deste guia.
-4. Teste no navegador (`npx serve .`) e, se mexeu em balanceamento, rode `npm run simular`.
+4. Rode `npm test`, teste no navegador (`npx serve .`) e, se mexeu em balanceamento, rode `npm run simular`.
 5. Abra um **pull request** para a `main` deste repositório e preencha o modelo que aparece.
 6. O mantenedor revisa, pede ajustes se precisar e faz o merge. Nada entra na `main` sem essa revisão.
 
@@ -73,7 +73,7 @@ docs: descreve as evoluções de arma no PROGRESSAO.md
 - JavaScript puro em módulos ES, sem framework.
 - Números de balanceamento ficam em `js/config.js`, nunca espalhados na lógica.
 - Nomes de variáveis em inglês; textos do jogo, comentários e documentação em português.
-- Teste no navegador antes do merge: abrir o jogo, jogar pelo menos uma partida curta e checar o console.
+- Antes do merge: `npm test` passando, o jogo aberto no navegador, pelo menos uma partida curta e o console sem erros.
 
 ## Originalidade
 
