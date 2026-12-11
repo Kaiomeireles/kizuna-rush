@@ -1,5 +1,6 @@
 // Ponto de entrada: liga controles, regras, desenho e telas, e roda o laço.
 
+import { audio } from './audio.js';
 import { HEROES } from './config.js';
 import { Game } from './game.js';
 import { Input } from './input.js';
@@ -55,7 +56,12 @@ async function openRanking() {
 
 function startRun() {
   const hero = HEROES.find((h) => h.id === save.selectedHero) ?? HEROES[0];
-  game = new Game(hero, save, { onLevelUp: handleLevelUp, onGameOver: handleGameOver });
+  game = new Game(hero, save, {
+    onLevelUp: handleLevelUp,
+    onGameOver: handleGameOver,
+    onSound: (name, value) => audio.play(name, value),
+  });
+  audio.resume();
   input.reset();
   ui.hideScreens();
   ui.setHudVisible(true);
@@ -70,6 +76,7 @@ function handleLevelUp(choices) {
 }
 
 async function handleGameOver(result) {
+  audio.resume(); // pode ter vindo de "Desistir" com o som pausado
   ui.setHudVisible(false);
   save.coins += result.coinsEarned;
   save.runs += 1;
@@ -95,9 +102,24 @@ async function handleGameOver(result) {
 function togglePause() {
   if (!game || (game.state !== 'playing' && game.state !== 'paused')) return;
   game.togglePause();
-  if (game.state === 'paused') ui.showPause(game);
-  else ui.hideScreens();
+  if (game.state === 'paused') {
+    audio.suspend();
+    ui.showPause(game);
+  } else {
+    audio.resume();
+    ui.hideScreens();
+  }
 }
+
+// ---------- Som ----------
+
+// O navegador só libera o áudio depois de um gesto do jogador.
+for (const type of ['pointerdown', 'keydown', 'touchend']) {
+  window.addEventListener(type, () => audio.unlock(), { passive: true });
+}
+document.addEventListener('click', (event) => {
+  if (event.target.closest('button')) audio.play('click');
+});
 
 // ---------- Botões e atalhos ----------
 

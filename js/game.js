@@ -40,7 +40,7 @@ export class Game {
   /**
    * @param {object} hero   entrada de HEROES
    * @param {object} save   progresso salvo (melhorias do Dojo)
-   * @param {object} events { onLevelUp(choices), onGameOver(result) }
+   * @param {object} events { onLevelUp(choices), onGameOver(result), onSound(name) opcional }
    */
   constructor(hero, save, events) {
     this.hero = hero;
@@ -137,6 +137,7 @@ export class Game {
     if (boss && this.time >= boss.at) {
       this.spawnEnemy(boss.type, { hpMult: boss.hpMult });
       this.announce(`${ENEMIES[boss.type].name} apareceu!`, '#ff5b4a');
+      this.sound('boss');
       this.bossIndex++;
     }
 
@@ -167,6 +168,7 @@ export class Game {
       this.spawnEnemy(enemy, this.edgePoint(angle));
     }
     this.announce(label, '#ffb020');
+    this.sound('horn');
   }
 
   spawnEnemy(type, { x, y, hpMult = 1 } = {}) {
@@ -288,6 +290,7 @@ export class Game {
     this.floatText(player.x, player.y - 28, `-${Math.round(amount)}`, '#ff5b4a');
     this.effects.push({ kind: 'hurt', life: 0.25, maxLife: 0.25 });
     this.shake(3);
+    this.sound('hurt');
   }
 
   // ---------------------------------------------------------------
@@ -300,6 +303,7 @@ export class Game {
    */
   addHazard({ x, y, radius, delay, damage, pool = 0, poolDps = 0 }) {
     this.hazards.push({ x, y, radius, delay, damage, pool, poolDps, age: 0, state: 'warning', dead: false });
+    this.sound('warn');
   }
 
   updateHazards(dt) {
@@ -314,6 +318,7 @@ export class Game {
         if (inside) this.damagePlayer(hazard.damage);
         this.effects.push({ kind: 'explosion', x: hazard.x, y: hazard.y, radius: hazard.radius, life: 0.35, maxLife: 0.35, color: '#ff4d4d' });
         this.shake(5);
+        this.sound('burst');
         if (hazard.pool > 0) {
           hazard.state = 'pool';
           hazard.age = 0;
@@ -364,6 +369,7 @@ export class Game {
     if (!boss.enraged && boss.hp / boss.maxHp <= attack.enrageAt) {
       boss.enraged = true;
       this.announce(`${boss.def.name} enfureceu!`, '#ff5b4a');
+      this.sound('boss');
       this.shake(10);
     }
 
@@ -423,6 +429,7 @@ export class Game {
       enemy.knockY += Math.sin(angle) * knockback;
     }
     this.floatText(enemy.x, enemy.y - enemy.radius, Math.round(amount), '#ffffff');
+    this.sound('hit');
     if (enemy.hp <= 0) this.killEnemy(enemy);
   }
 
@@ -430,6 +437,7 @@ export class Game {
     enemy.dead = true;
     this.kills++;
     this.ultimateCharge = Math.min(RUN.ultimateCharge, this.ultimateCharge + 1);
+    this.sound(enemy.def.boss ? 'bossdown' : 'kill');
 
     // Orbes de espírito (XP). Chefes soltam uma chuva delas.
     const orbs = enemy.def.boss ? 20 : 1;
@@ -519,6 +527,7 @@ export class Game {
       this.damageEnemy(enemy, damage, { knockback: 70, from: { x, y } });
     });
     this.effects.push({ kind: 'explosion', x, y, radius, life: 0.3, maxLife: 0.3, color: '#b9a4ff' });
+    this.sound('explode');
   }
 
   updatePickups(dt) {
@@ -546,6 +555,7 @@ export class Game {
   }
 
   collect(item) {
+    this.sound(item.kind);
     if (item.kind === 'xp') this.gainXp(item.value);
     if (item.kind === 'coin') {
       this.coins += item.value;
@@ -654,6 +664,7 @@ export class Game {
       color: this.hero.color,
     });
     this.announce(ultimate.name, this.hero.color);
+    this.sound('ultimate');
     this.shake(14);
   }
 
@@ -663,6 +674,7 @@ export class Game {
 
   openLevelUp() {
     this.state = 'levelup';
+    this.sound('levelup');
     this.events.onLevelUp(this.rollChoices());
   }
 
@@ -730,6 +742,7 @@ export class Game {
   finish(victory) {
     if (this.state === 'over') return;
     this.state = 'over';
+    this.sound(victory ? 'victory' : 'gameover');
     // 1 moeda a cada 6 segundos sobrevividos, para até uma partida curta
     // render alguma coisa no Dojo.
     const survivalCoins = Math.floor(this.time / 6);
@@ -754,6 +767,11 @@ export class Game {
   floatText(x, y, text, color) {
     if (this.texts.length > 80) return;
     this.texts.push({ x: x + rand(-6, 6), y, text: String(text), color, life: 0.6, maxLife: 0.6 });
+  }
+
+  /** Avisa quem toca o som (a interface); sem ouvinte, como no simulador, não faz nada. */
+  sound(name, value) {
+    this.events.onSound?.(name, value);
   }
 
   announce(text, color) {
