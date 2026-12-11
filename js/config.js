@@ -113,7 +113,7 @@ export const ENEMIES = {
       enrageAt: 0.5,
       enrageSpeed: 1.3,
       slamRadius: 90,
-      slamDamage: 30,
+      slamDamage: 22,
       slamDelay: 1.3,
       ringCount: 8, // marcas em círculo ao redor do chefe
       ringRadius: 70,
@@ -121,7 +121,7 @@ export const ENEMIES = {
       ringGap: 2, // marcas seguidas que ficam de fora: a porta para escapar
       poolDuration: 3.5, // a marca vira poça de maldição depois da explosão
       poolDps: 12,
-      summon: 6, // hitodama chamados a cada terceiro ataque
+      summon: 5, // hitodama chamados a cada terceiro ataque
     },
   },
 };
@@ -152,7 +152,7 @@ export const WAVES = [
 
 // Chefes aparecem uma vez, no tempo indicado. hpMult multiplica a vida base.
 export const BOSSES = [
-  { at: 210, type: 'gashadokuro', hpMult: 0.3 },
+  { at: 210, type: 'gashadokuro', hpMult: 0.2 },
   { at: 330, type: 'gashadokuro', hpMult: 0.6 },
   { at: 450, type: 'gashadokuro', hpMult: 1 },
   { at: 550, type: 'gashadokuro', hpMult: 1.4 },
@@ -173,7 +173,7 @@ export const HAZARDS = {
   interval: [7, 2.6], // intervalo no início e no fim da partida
   radius: [62, 92],
   delay: [1.5, 1.0], // tempo de aviso
-  damage: [20, 42], // dano da explosão
+  damage: [16, 34], // dano da explosão
   countEvery: 150, // a cada N segundos, +1 marca por rodada
   poolFrom: 200,
   poolDuration: 4,
