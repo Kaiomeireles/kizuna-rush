@@ -196,6 +196,7 @@ Para ideias grandes, abra uma issue antes.
 - [Mapas](docs/MAPAS.md)
 - [Progressão](docs/PROGRESSAO.md)
 - [Modelo de dados](docs/MODELO_DE_DADOS.md)
+- [Ranking online](docs/RANKING_ONLINE.md)
 - [Balanceamento](docs/BALANCEAMENTO.md)
 - [Notas de atualização (buffs e nerfs)](PATCH_NOTES.md)
 - [CHANGELOG](CHANGELOG.md)
