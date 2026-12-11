@@ -4,6 +4,7 @@
 import {
   BOSSES,
   ENEMIES,
+  EVENTS,
   FALLBACK_REWARDS,
   MAX_PASSIVE_LEVEL,
   MAX_WEAPONS,
@@ -78,6 +79,7 @@ export class Game {
     this.pendingLevelUps = 0;
     this.spawnTimer = 0.5;
     this.bossIndex = 0;
+    this.eventIndex = 0;
     this.shakeAmount = 0;
     this.state = 'playing'; // playing | levelup | paused | over
   }
@@ -132,6 +134,12 @@ export class Game {
       this.bossIndex++;
     }
 
+    const event = EVENTS[this.eventIndex];
+    if (event && this.time >= event.at) {
+      this.spawnRing(event);
+      this.eventIndex++;
+    }
+
     this.spawnTimer -= dt;
     if (this.spawnTimer > 0 || this.enemies.length >= RUN.maxEnemies) return;
 
@@ -142,9 +150,23 @@ export class Game {
     for (let i = 0; i < batch; i++) this.spawnEnemy(pick(pool));
   }
 
-  spawnEnemy(type, { hpMult = 1 } = {}) {
+  /** Um círculo de yokais se fecha em volta do herói, com uma brecha para escapar. */
+  spawnRing({ enemy, count, label }) {
+    const gapCenter = rand(0, TAU);
+    const gapHalf = 0.45; // radianos livres de cada lado do centro da brecha
+    for (let i = 0; i < count; i++) {
+      const angle = (i / count) * TAU;
+      const fromGap = Math.abs(((angle - gapCenter + Math.PI * 3) % TAU) - Math.PI);
+      if (Math.PI - fromGap < gapHalf) continue;
+      this.spawnEnemy(enemy, this.edgePoint(angle));
+    }
+    this.announce(label, '#ffb020');
+  }
+
+  spawnEnemy(type, { x, y, hpMult = 1 } = {}) {
     const def = ENEMIES[type];
-    const { x, y } = this.edgePoint(rand(0, TAU));
+    // Por padrão surge logo fora da borda da tela, em direção aleatória.
+    if (x === undefined) ({ x, y } = this.edgePoint(rand(0, TAU)));
     const hpScale = def.boss ? hpMult : 1 + this.progress * SCALING.hp;
     const speedScale = def.boss ? 1 : 1 + this.progress * SCALING.speed;
     const hp = def.hp * hpScale;

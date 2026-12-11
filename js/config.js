@@ -141,6 +141,14 @@ export const BOSSES = [
   { at: 550, type: 'gashadokuro', hpMult: 1.4 },
 ];
 
+// Eventos: um círculo de yokais fecha em volta do herói, com uma brecha para fugir.
+export const EVENTS = [
+  { at: 130, enemy: 'hitodama', count: 34, label: 'Cerco de almas!' },
+  { at: 250, enemy: 'karakasa', count: 26, label: 'Cerco de guarda-chuvas!' },
+  { at: 370, enemy: 'kappa', count: 30, label: 'Cerco dos Kappa!' },
+  { at: 480, enemy: 'oni', count: 18, label: 'Cerco de Oni!' },
+];
+
 // ---------- Armas ----------
 // Cada nível é uma linha com os atributos daquele nível (1 a 5).
 export const WEAPONS = {
