@@ -4,11 +4,14 @@
 import {
   BOSSES,
   ENEMIES,
+  EVENTS,
   FALLBACK_REWARDS,
   MAX_PASSIVE_LEVEL,
   MAX_WEAPONS,
   PASSIVES,
   RUN,
+  SCALING,
+  SPAWN,
   WAVES,
   WEAPONS,
   xpToNextLevel,
@@ -76,6 +79,7 @@ export class Game {
     this.pendingLevelUps = 0;
     this.spawnTimer = 0.5;
     this.bossIndex = 0;
+    this.eventIndex = 0;
     this.shakeAmount = 0;
     this.state = 'playing'; // playing | levelup | paused | over
   }
@@ -117,28 +121,54 @@ export class Game {
   // Yokais
   // ---------------------------------------------------------------
 
+  /** Quanto da partida já passou, de 0 a 1. */
+  get progress() {
+    return Math.min(1, this.time / RUN.duration);
+  }
+
   updateSpawns(dt) {
     const boss = BOSSES[this.bossIndex];
     if (boss && this.time >= boss.at) {
-      this.spawnEnemy(boss.type);
+      this.spawnEnemy(boss.type, { hpMult: boss.hpMult });
       this.announce(`${ENEMIES[boss.type].name} apareceu!`, '#ff5b4a');
       this.bossIndex++;
+    }
+
+    const event = EVENTS[this.eventIndex];
+    if (event && this.time >= event.at) {
+      this.spawnRing(event);
+      this.eventIndex++;
     }
 
     this.spawnTimer -= dt;
     if (this.spawnTimer > 0 || this.enemies.length >= RUN.maxEnemies) return;
 
     // Quanto mais tempo de partida, mais rápido e em grupos maiores.
-    this.spawnTimer = Math.max(0.16, 1.0 - this.time * 0.0016);
-    const batch = 1 + Math.floor(this.time / 75);
+    this.spawnTimer = Math.max(SPAWN.minInterval, SPAWN.startInterval - this.time * SPAWN.intervalDecay);
+    const batch = 1 + Math.floor(this.time / SPAWN.batchEvery);
     const pool = [...WAVES].reverse().find((wave) => this.time >= wave.from).pool;
     for (let i = 0; i < batch; i++) this.spawnEnemy(pick(pool));
   }
 
-  spawnEnemy(type) {
+  /** Um círculo de yokais se fecha em volta do herói, com uma brecha para escapar. */
+  spawnRing({ enemy, count, label }) {
+    const gapCenter = rand(0, TAU);
+    const gapHalf = 0.45; // radianos livres de cada lado do centro da brecha
+    for (let i = 0; i < count; i++) {
+      const angle = (i / count) * TAU;
+      const fromGap = Math.abs(((angle - gapCenter + Math.PI * 3) % TAU) - Math.PI);
+      if (Math.PI - fromGap < gapHalf) continue;
+      this.spawnEnemy(enemy, this.edgePoint(angle));
+    }
+    this.announce(label, '#ffb020');
+  }
+
+  spawnEnemy(type, { x, y, hpMult = 1 } = {}) {
     const def = ENEMIES[type];
-    const { x, y } = this.edgePoint(rand(0, TAU));
-    const hpScale = def.boss ? 1 : 1 + (this.time / RUN.duration) * 2.2;
+    // Por padrão surge logo fora da borda da tela, em direção aleatória.
+    if (x === undefined) ({ x, y } = this.edgePoint(rand(0, TAU)));
+    const hpScale = def.boss ? hpMult : 1 + this.progress * SCALING.hp;
+    const speedScale = def.boss ? 1 : 1 + this.progress * SCALING.speed;
     const hp = def.hp * hpScale;
     this.enemies.push({
       type,
@@ -148,7 +178,7 @@ export class Game {
       hp,
       maxHp: hp,
       radius: def.radius,
-      speed: def.speed * rand(0.9, 1.1),
+      speed: def.speed * speedScale * rand(0.9, 1.1),
       knockX: 0,
       knockY: 0,
       hitFlash: 0,
@@ -223,7 +253,8 @@ export class Game {
       // Encostou no herói: conta para o próximo golpe.
       if (distance < enemy.radius + player.radius) {
         touching++;
-        strongest = Math.max(strongest, enemy.def.dps);
+        const scale = enemy.def.boss ? 1 : 1 + this.progress * SCALING.damage;
+        strongest = Math.max(strongest, enemy.def.dps * scale);
       }
     }
 

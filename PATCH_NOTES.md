@@ -16,6 +16,47 @@ Valores aparecem como `antes → depois`.
 
 ---
 
+## Demo v0.1.2 · "Kodama" 木霊
+
+*Segundo ajuste da demo, depois de jogar a v0.1.1 e achar fácil demais: dava para ficar dando espaço o tempo todo e os chefes caíam rápido.*
+
+### 🔻 NERF · Yokais comuns
+
+| Yokai | Vida | Velocidade | Dano de contato |
+| --- | --- | --- | --- |
+| Hitodama | `9 → 10` | `82 → 90` | `10 → 11` |
+| Kappa | `24 → 28` | `68 → 76` | `14 → 15` |
+| Karakasa | `16 → 18` | `118 → 128` | `12 → 13` |
+| Oni | `80 → 105` | `54 → 66` | `24 → 28` |
+
+> **Nota de design:** jogando, dava para ficar dando espaço o tempo todo, porque os yokais eram bem mais lentos que o herói. Numa simulação com bot que escolhe boas melhorias, 100% das partidas chegavam aos 10 minutos.
+
+### 🔄 AJUSTE · Yokais ficam mais fortes com o tempo
+
+- Vida extra no minuto 10: `+220% → +200%`
+- **Novo:** velocidade até `+22%` e dano de contato até `+45%` no minuto 10
+- Grupos de yokais: `+1 a cada 75 s → a cada 80 s`, com intervalo mínimo de `0,16 s` (igual a antes)
+- Oni entra na partida aos `4:00 → 3:20`, Kappa aos `0:45 → 0:30` e Karakasa aos `2:00 → 1:40`
+
+> **Nota de design:** antes só a vida subia, então o fim da partida era igual ao começo, só mais demorado. Agora o herói precisa andar melhor no fim e não só bater por mais tempo.
+
+### 🔺 BUFF · Chefes (Gashadokuro)
+
+| | Antes | Depois |
+| --- | --- | --- |
+| Quantidade | 2 (5:00 e 9:00) | 4 (3:30, 5:30, 7:30 e 9:10) |
+| Vida | `2400` | `8000` base × `0,3 / 0,6 / 1 / 1,4` |
+| Velocidade | `46` | `56` |
+| Dano de contato | `40` | `45` |
+
+> **Nota de design:** o chefe caía em poucos segundos e não mudava nada na partida. Agora cada chefe é uma luta, e o primeiro chega cedo para o jogador aprender.
+
+### ✨ NOVO · Cerco de yokais
+
+Aos 2:10, 4:10, 6:10 e 8:00 um círculo de yokais se fecha em volta do herói. Sempre sobra uma brecha, então dá para escapar se você se mexer na hora. Os yokais do cerco vêm de um só tipo: Hitodama, Karakasa, Kappa e Oni, nessa ordem.
+
+---
+
 ## Demo v0.1.1 · "Kodama" 木霊
 
 *Primeiro ajuste da demo, feito depois de jogar a versão publicada no navegador. O começo da partida estava parado demais e a morte vinha sem aviso.*

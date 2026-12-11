@@ -6,6 +6,13 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+### Adicionado
+- Cerco de yokais: um círculo se fecha em volta do herói, com uma brecha para escapar.
+- Quatro chefes em vez de dois, cada um mais forte que o anterior.
+
+### Alterado
+- Yokais comuns mais rápidos, resistentes e perigosos, e mais ainda com o passar da partida.
+
 ## [0.1.1] Demo Kodama 木霊 - 2026-12-10
 
 Primeiro ajuste da demo. Detalhes e motivos nas [notas de atualização](PATCH_NOTES.md).
