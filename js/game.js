@@ -9,6 +9,8 @@ import {
   MAX_WEAPONS,
   PASSIVES,
   RUN,
+  SCALING,
+  SPAWN,
   WAVES,
   WEAPONS,
   xpToNextLevel,
@@ -117,6 +119,11 @@ export class Game {
   // Yokais
   // ---------------------------------------------------------------
 
+  /** Quanto da partida já passou, de 0 a 1. */
+  get progress() {
+    return Math.min(1, this.time / RUN.duration);
+  }
+
   updateSpawns(dt) {
     const boss = BOSSES[this.bossIndex];
     if (boss && this.time >= boss.at) {
@@ -129,8 +136,8 @@ export class Game {
     if (this.spawnTimer > 0 || this.enemies.length >= RUN.maxEnemies) return;
 
     // Quanto mais tempo de partida, mais rápido e em grupos maiores.
-    this.spawnTimer = Math.max(0.16, 1.0 - this.time * 0.0016);
-    const batch = 1 + Math.floor(this.time / 75);
+    this.spawnTimer = Math.max(SPAWN.minInterval, SPAWN.startInterval - this.time * SPAWN.intervalDecay);
+    const batch = 1 + Math.floor(this.time / SPAWN.batchEvery);
     const pool = [...WAVES].reverse().find((wave) => this.time >= wave.from).pool;
     for (let i = 0; i < batch; i++) this.spawnEnemy(pick(pool));
   }
@@ -138,7 +145,8 @@ export class Game {
   spawnEnemy(type) {
     const def = ENEMIES[type];
     const { x, y } = this.edgePoint(rand(0, TAU));
-    const hpScale = def.boss ? 1 : 1 + (this.time / RUN.duration) * 2.2;
+    const hpScale = def.boss ? 1 : 1 + this.progress * SCALING.hp;
+    const speedScale = def.boss ? 1 : 1 + this.progress * SCALING.speed;
     const hp = def.hp * hpScale;
     this.enemies.push({
       type,
@@ -148,7 +156,7 @@ export class Game {
       hp,
       maxHp: hp,
       radius: def.radius,
-      speed: def.speed * rand(0.9, 1.1),
+      speed: def.speed * speedScale * rand(0.9, 1.1),
       knockX: 0,
       knockY: 0,
       hitFlash: 0,
@@ -223,7 +231,8 @@ export class Game {
       // Encostou no herói: conta para o próximo golpe.
       if (distance < enemy.radius + player.radius) {
         touching++;
-        strongest = Math.max(strongest, enemy.def.dps);
+        const scale = enemy.def.boss ? 1 : 1 + this.progress * SCALING.damage;
+        strongest = Math.max(strongest, enemy.def.dps * scale);
       }
     }
 

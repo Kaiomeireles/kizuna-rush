@@ -54,9 +54,9 @@ export const ENEMIES = {
     name: 'Hitodama',
     glyph: '魂',
     color: '#5ad1ff',
-    hp: 9,
-    speed: 82,
-    dps: 10,
+    hp: 10,
+    speed: 90,
+    dps: 11,
     radius: 11,
     xp: 1,
     coinChance: 0.03,
@@ -65,9 +65,9 @@ export const ENEMIES = {
     name: 'Kappa',
     glyph: '河',
     color: '#3ecf6e',
-    hp: 24,
-    speed: 68,
-    dps: 14,
+    hp: 28,
+    speed: 76,
+    dps: 15,
     radius: 14,
     xp: 2,
     coinChance: 0.05,
@@ -76,9 +76,9 @@ export const ENEMIES = {
     name: 'Karakasa',
     glyph: '傘',
     color: '#ff9f43',
-    hp: 16,
-    speed: 118,
-    dps: 12,
+    hp: 18,
+    speed: 128,
+    dps: 13,
     radius: 12,
     xp: 2,
     coinChance: 0.05,
@@ -87,9 +87,9 @@ export const ENEMIES = {
     name: 'Oni',
     glyph: '鬼',
     color: '#ff5b4a',
-    hp: 80,
-    speed: 54,
-    dps: 24,
+    hp: 105,
+    speed: 66,
+    dps: 28,
     radius: 20,
     xp: 6,
     coinChance: 0.25,
@@ -109,13 +109,28 @@ export const ENEMIES = {
   },
 };
 
+// Quanto os yokais comuns ficam mais fortes com o tempo de partida.
+export const SCALING = {
+  hp: 2, // vida chega a +200% no minuto 10
+  speed: 0.22, // velocidade chega a +22%
+  damage: 0.45, // dano de contato chega a +45%
+};
+
+// Ritmo de surgimento dos yokais.
+export const SPAWN = {
+  startInterval: 0.9,
+  intervalDecay: 0.0018, // por segundo de partida
+  minInterval: 0.16,
+  batchEvery: 80, // a cada N segundos, +1 yokai por grupo
+};
+
 // Quais yokais aparecem em cada fase da partida (em segundos).
 export const WAVES = [
   { from: 0, pool: ['hitodama'] },
-  { from: 45, pool: ['hitodama', 'hitodama', 'kappa'] },
-  { from: 120, pool: ['hitodama', 'kappa', 'karakasa'] },
-  { from: 240, pool: ['kappa', 'karakasa', 'oni', 'hitodama'] },
-  { from: 420, pool: ['karakasa', 'oni', 'kappa', 'oni'] },
+  { from: 30, pool: ['hitodama', 'hitodama', 'kappa'] },
+  { from: 100, pool: ['hitodama', 'kappa', 'karakasa'] },
+  { from: 200, pool: ['kappa', 'karakasa', 'oni', 'hitodama'] },
+  { from: 380, pool: ['karakasa', 'oni', 'kappa', 'oni'] },
 ];
 
 // Chefes aparecem uma vez, no tempo indicado.
