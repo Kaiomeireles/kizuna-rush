@@ -4,6 +4,9 @@ export const TAU = Math.PI * 2;
 
 export const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
+/** Interpola de a até b conforme t (0 a 1). */
+export const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+
 export const rand = (min, max) => min + Math.random() * (max - min);
 
 export const randInt = (min, max) => Math.floor(rand(min, max + 1));

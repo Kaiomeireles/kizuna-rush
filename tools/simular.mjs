@@ -1,7 +1,7 @@
 // Simula partidas com um bot para medir o balanceamento, sem navegador.
 // Uso: node tools/simular.mjs 20   (20 partidas por herói)
 //
-// O bot foge dos yokais próximos, busca orbes de espírito e escolhe cartas
+// O bot foge dos yokais próximos, desvia das áreas de perigo, busca orbes de espírito e escolhe cartas
 // ao acaso. Não joga como uma pessoa, mas mostra diferenças grandes entre
 // heróis, armas e passivas.
 
@@ -30,6 +30,17 @@ function botDirection(game) {
     if (d < 110) {
       x += (dx / d) * (110 - d);
       y += (dy / d) * (110 - d);
+    }
+  }
+  // Desvia das áreas de perigo no chão, como um jogador faria.
+  for (const hazard of game.hazards) {
+    const dx = player.x - hazard.x;
+    const dy = player.y - hazard.y;
+    const d = Math.hypot(dx, dy) || 1;
+    const reach = hazard.radius + 50;
+    if (d < reach) {
+      x += (dx / d) * (reach - d) * 2;
+      y += (dy / d) * (reach - d) * 2;
     }
   }
   let nearest = null;

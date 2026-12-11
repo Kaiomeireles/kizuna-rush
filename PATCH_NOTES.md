@@ -45,7 +45,7 @@ Valores aparecem como `antes → depois`.
 | | Antes | Depois |
 | --- | --- | --- |
 | Quantidade | 2 (5:00 e 9:00) | 4 (3:30, 5:30, 7:30 e 9:10) |
-| Vida | `2400` | `8000` base × `0,3 / 0,6 / 1 / 1,4` |
+| Vida | `2400` | `8000` base × `0,2 / 0,6 / 1 / 1,4` (1600 a 11200) |
 | Velocidade | `46` | `56` |
 | Dano de contato | `40` | `45` |
 
@@ -54,6 +54,40 @@ Valores aparecem como `antes → depois`.
 ### ✨ NOVO · Cerco de yokais
 
 Aos 2:10, 4:10, 6:10 e 8:00 um círculo de yokais se fecha em volta do herói. Sempre sobra uma brecha, então dá para escapar se você se mexer na hora. Os yokais do cerco vêm de um só tipo: Hitodama, Karakasa, Kappa e Oni, nessa ordem.
+
+### ✨ NOVO · Áreas de perigo no chão
+
+- A partir de `0:40` aparecem marcas vermelhas perto do herói. O círculo enche durante o aviso (`1,5 s` no começo, `1 s` no fim) e explode: quem está dentro toma `16` de dano no começo e `34` no fim.
+- A primeira marca de cada rodada mira à frente de onde você está indo; as outras caem espalhadas. A cada 2:30 de partida entra uma marca a mais por rodada.
+- A partir de `3:20` a explosão deixa uma poça roxa por `4 s`, que tira `12` de vida por segundo de quem fica nela.
+
+> **Nota de design:** dar espaço e bater sem se mexer funcionava bem demais. As marcas sempre avisam antes, então a morte é culpa de quem não olha o chão, não do acaso.
+
+### ✨ NOVO · Ataques do chefe
+
+O Gashadokuro ataca em ciclo, sempre avisando no chão primeiro:
+
+1. **Pancada:** três marcas em volta de onde você vai estar (`22` de dano).
+2. **Círculo:** marcas em volta do chefe, com uma porta aberta para escapar. Viram poça.
+3. **Chamado:** cinco Hitodama e uma poça embaixo de você.
+
+Abaixo de 50% de vida ele **enfurece**: anda `30%` mais rápido e ataca a cada `3 s` em vez de `4,8 s`.
+
+> **Nota de design:** o Daichi precisa chegar perto para acertar, então o círculo deixa o centro livre de marcas e o ataque fica sempre com uma saída.
+
+### 📊 De olho na v0.1.3
+
+Simulação com bot que escolhe boas melhorias (16 partidas por herói) e desvia das marcas:
+
+| Herói | Antes | Depois |
+| --- | --- | --- |
+| Daichi | 100% | 31% |
+| Yumi | 100% | 25% |
+| Akari | 100% | 0% |
+
+- **Akari** (80 de vida) sofre mais com o dano das marcas. Candidata a 🔺 na vida inicial se os dados reais confirmarem.
+- Com cartas ao acaso, nenhum herói passa do primeiro chefe. Um jogador que concentra as melhorias vai bem melhor.
+- O bot é conservador: ele não tem pressa de matar o chefe. Pessoas devem vencer mais.
 
 ---
 
