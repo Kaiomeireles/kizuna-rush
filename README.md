@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://kaiomeireles.github.io/kizuna-rush/"><img alt="Jogar agora" src="https://img.shields.io/badge/jogar_agora-navegador-ff4d8d?style=for-the-badge"></a>
-  <img alt="Versão" src="https://img.shields.io/badge/demo-v0.1.1_Kodama-ffb020?style=for-the-badge">
+  <img alt="Versão" src="https://img.shields.io/badge/demo-v0.1.2_Kodama-ffb020?style=for-the-badge">
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-puro-7c5cff?style=for-the-badge&logo=javascript&logoColor=white">
   <img alt="Celular" src="https://img.shields.io/badge/celular-suportado-3ecf6e?style=for-the-badge">
 </p>
@@ -91,12 +91,14 @@ História completa de cada um e os próximos heróis em [Personagens](docs/PERSO
 | | Yokai | O que faz |
 | --- | --- | --- |
 | 魂 | **Hitodama** | Chama de alma. Fraca, chega em bando desde o começo. |
-| 河 | **Kappa** | Mais resistente, aparece aos 45 segundos. |
+| 河 | **Kappa** | Mais resistente, aparece aos 30 segundos. |
 | 傘 | **Karakasa** | Guarda-chuva assombrado e rápido. Exige movimento. |
 | 鬼 | **Oni** | Lento, aguenta muito e bate forte. Às vezes larga moedas. |
-| 骸 | **Gashadokuro** | Chefe esqueleto gigante, aos 5 e aos 9 minutos. |
+| 骸 | **Gashadokuro** | Chefe esqueleto gigante, quatro vezes por partida. Ataca marcando o chão e enfurece com metade da vida. |
 
 Todos vêm do folclore japonês tradicional. Nada é tirado de anime ou jogo existente.
+
+**Atenção ao chão:** marcas vermelhas avisam onde vai explodir. Saia de dentro do círculo antes que ele feche.
 
 ## Armas e melhorias
 
@@ -116,7 +118,8 @@ Até o lançamento, cada versão é uma demo com nome de yokai. Depois vem a 1.0
 
 | Versão | Nome | Estado | O que traz |
 | --- | --- | --- | --- |
-| v0.1.1 | Kodama 木霊 | 🟢 atual | Começo mais rápido, aviso de dano e Dojo mais barato |
+| v0.1.2 | Kodama 木霊 | 🟢 atual | Mais difícil: chefes fortes, cerco de yokais e áreas de perigo no chão |
+| v0.1.1 | Kodama 木霊 | ✅ lançada | Começo mais rápido, aviso de dano e Dojo mais barato |
 | v0.1.0 | Kodama 木霊 | ✅ lançada | 3 heróis, 5 armas, 5 yokais, Dojo e ranking local |
 | v0.2.0 | Kappa 河童 | 🛠️ em produção | Sons, novos yokais e evoluções de arma |
 | v0.3.0 | Tengu 天狗 | 📅 planejada | Ranking online semanal |
