@@ -6,6 +6,10 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+## [0.1.2] Demo Kodama 木霊 - 2026-12-11
+
+Segundo ajuste da demo: mais difícil. Detalhes e motivos nas [notas de atualização](PATCH_NOTES.md).
+
 ### Adicionado
 - Cerco de yokais: um círculo se fecha em volta do herói, com uma brecha para escapar.
 - Quatro chefes em vez de dois, cada um mais forte que o anterior.
@@ -59,6 +63,7 @@ Primeira demo jogável.
 - Sair da partida depois de morrer não grava mais o resultado duas vezes no ranking.
 - As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
 
-[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.1.1...main
+[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.1.2...main
+[0.1.2]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.2
 [0.1.1]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.0
