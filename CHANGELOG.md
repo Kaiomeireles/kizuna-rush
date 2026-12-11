@@ -11,6 +11,9 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - Botão de som no HUD e no menu, e tecla M. A escolha fica salva.
 - Ranking do mundo (semana e de sempre) no Supabase, com validação no banco e volta para o ranking do aparelho sem internet. Fica desligado até configurar `js/online-config.js`; veja [docs/RANKING_ONLINE.md](docs/RANKING_ONLINE.md).
 
+### Corrigido
+- A semana do ranking agora é contada em UTC, igual ao banco. Antes, no domingo depois das 21h (horário de Brasília), a aba "Semana" do ranking do mundo procurava a semana anterior.
+
 ## [0.1.2] Demo Kodama 木霊 - 2026-12-11
 
 Segundo ajuste da demo: mais difícil. Detalhes e motivos nas [notas de atualização](PATCH_NOTES.md).
