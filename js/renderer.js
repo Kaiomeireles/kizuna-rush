@@ -1,5 +1,6 @@
 // Desenha o mundo no canvas. Lê o estado do Game, mas nunca altera regras.
 
+import { SpriteLibrary } from './sprites.js';
 import { TAU, rand } from './utils.js';
 
 const GRID = 96; // espaçamento das linhas da rua
@@ -12,6 +13,8 @@ export class Renderer {
     this.ctx = canvas.getContext('2d');
     this.width = 0;
     this.height = 0;
+    this.sprites = new SpriteLibrary();
+    this.sprites.loadAll();
     this.petals = Array.from({ length: PETALS }, () => this.newPetal(true));
     this.resize();
     window.addEventListener('resize', () => this.resize());
@@ -277,23 +280,35 @@ export class Renderer {
     // Pisca enquanto está protegido depois de um golpe.
     const blinking = player.invulnerable > 0 && Math.floor(player.invulnerable * 20) % 2 === 0;
     ctx.globalAlpha = blinking ? 0.45 : 1;
-    ctx.fillStyle = player.hurtTimer > 0 ? '#ffffff' : hero.color;
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, TAU);
-    ctx.fill();
 
-    // Faixa na testa (hachimaki) apontando para onde o herói anda.
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(x, y, radius + 3, facing - 0.5, facing + 0.5);
-    ctx.stroke();
+    if (this.sprites.has(hero.id)) {
+      this.sprites.draw(ctx, hero.id, {
+        x,
+        y,
+        angle: facing,
+        time: game.time,
+        speed: Math.hypot(player.vx, player.vy),
+        flash: player.hurtTimer > 0 ? 0.85 : 0,
+      });
+    } else {
+      ctx.fillStyle = player.hurtTimer > 0 ? '#ffffff' : hero.color;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, TAU);
+      ctx.fill();
 
-    ctx.fillStyle = '#120c22';
-    ctx.font = `800 ${radius + 2}px "Hiragino Sans", "Noto Sans JP", sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(hero.glyph, x, y + 1);
+      // Faixa na testa (hachimaki) apontando para onde o herói anda.
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(x, y, radius + 3, facing - 0.5, facing + 0.5);
+      ctx.stroke();
+
+      ctx.fillStyle = '#120c22';
+      ctx.font = `800 ${radius + 2}px "Hiragino Sans", "Noto Sans JP", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(hero.glyph, x, y + 1);
+    }
     ctx.globalAlpha = 1;
   }
 

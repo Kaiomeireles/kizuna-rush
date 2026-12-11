@@ -1,0 +1,97 @@
+// Carrega e desenha os sprites dos heróis. Não conhece regras do jogo.
+// Se a arte de um herói não existe ou falha ao carregar, `has` devolve false
+// e o renderer usa o desenho de círculo de sempre.
+
+import { SPRITES } from './config.js';
+
+const TAU = Math.PI * 2;
+
+/** Linha do arquivo para um ângulo em radianos (0 = leste, sentido horário). */
+export function directionIndex(angle, directions = SPRITES.directions) {
+  const step = TAU / directions;
+  const index = Math.round((((angle % TAU) + TAU) % TAU) / step);
+  return index % directions;
+}
+
+/** Coluna do arquivo para o tempo atual, repetindo a animação em laço. */
+export function frameIndex(time, { frames, fps }) {
+  return Math.floor(time * fps) % frames;
+}
+
+/** Animação que o herói deve tocar dada a velocidade atual. */
+export function animationFor(speed) {
+  return speed > SPRITES.runSpeed ? 'run' : 'idle';
+}
+
+export class SpriteLibrary {
+  constructor() {
+    this.sheets = new Map(); // "herói/animação" -> { image, ok }
+    this.flash = null; // canvas auxiliar para o clarão de dano
+  }
+
+  /** Começa a carregar todas as animações de um herói. */
+  load(heroId) {
+    for (const name of Object.keys(SPRITES.animations)) {
+      const key = `${heroId}/${name}`;
+      if (this.sheets.has(key)) continue;
+      const sheet = { image: new Image(), ok: false };
+      sheet.image.onload = () => {
+        sheet.ok = true;
+      };
+      sheet.image.onerror = () => {
+        console.warn(`Sprite não encontrado: ${SPRITES.path}/${key}.png`);
+      };
+      sheet.image.src = `${SPRITES.path}/${key}.png`;
+      this.sheets.set(key, sheet);
+    }
+  }
+
+  /** Carrega a arte de todos os heróis marcados como prontos. */
+  loadAll() {
+    for (const id of SPRITES.heroes) this.load(id);
+  }
+
+  /** True quando todas as animações do herói estão carregadas. */
+  has(heroId) {
+    return Object.keys(SPRITES.animations).every((name) => this.sheets.get(`${heroId}/${name}`)?.ok);
+  }
+
+  /**
+   * Desenha um quadro com os pés logo abaixo de (x, y), o centro do herói. `flash` (0 a 1) clareia o desenho
+   * inteiro, usado quando o herói toma dano.
+   */
+  draw(ctx, heroId, { x, y, angle, time, speed, flash = 0 }) {
+    const name = animationFor(speed);
+    const sheet = this.sheets.get(`${heroId}/${name}`);
+    const size = SPRITES.frameSize;
+    const col = frameIndex(time, SPRITES.animations[name]);
+    const row = directionIndex(angle);
+    const out = SPRITES.drawSize;
+    const dx = x - out / 2;
+    const dy = y + SPRITES.groundOffset - out * SPRITES.feetAt;
+
+    ctx.drawImage(sheet.image, col * size, row * size, size, size, dx, dy, out, out);
+    if (flash > 0) this.drawFlash(ctx, sheet.image, col * size, row * size, dx, dy, out, flash);
+  }
+
+  /** Cópia branca do quadro por cima, só onde o quadro tem pixels. */
+  drawFlash(ctx, image, sx, sy, dx, dy, out, amount) {
+    const size = SPRITES.frameSize;
+    if (!this.flash) {
+      this.flash = document.createElement('canvas');
+      this.flash.width = size;
+      this.flash.height = size;
+    }
+    const fctx = this.flash.getContext('2d');
+    fctx.clearRect(0, 0, size, size);
+    fctx.globalCompositeOperation = 'source-over';
+    fctx.drawImage(image, sx, sy, size, size, 0, 0, size, size);
+    fctx.globalCompositeOperation = 'source-in';
+    fctx.fillStyle = '#ffffff';
+    fctx.fillRect(0, 0, size, size);
+    const previous = ctx.globalAlpha;
+    ctx.globalAlpha = previous * amount;
+    ctx.drawImage(this.flash, 0, 0, size, size, dx, dy, out, out);
+    ctx.globalAlpha = previous;
+  }
+}
