@@ -9,6 +9,8 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 ### Adicionado
 - Cerco de yokais: um círculo se fecha em volta do herói, com uma brecha para escapar.
 - Quatro chefes em vez de dois, cada um mais forte que o anterior.
+- Áreas de perigo no chão: avisam em vermelho, explodem e deixam poça de maldição.
+- Ataques do chefe, com avisos no chão e fase de fúria abaixo de 50% de vida.
 
 ### Alterado
 - Yokais comuns mais rápidos, resistentes e perigosos, e mais ainda com o passar da partida.
