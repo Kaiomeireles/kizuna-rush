@@ -113,7 +113,8 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 
 ## Semana 10 · Arte e polimento
 
-- [ ] Sprites originais em pixel art para os três primeiros heróis
+- [x] Suporte a sprites dos heróis no jogo (8 direções, parado e correr) e guia de arte
+- [ ] Sprites originais, renderizados dos modelos 3D, para os três primeiros heróis (Akari, Daichi, Yumi)
 - [ ] Sprites dos yokais comuns
 - [ ] Animação de andar e de tomar dano
 - [ ] Partículas de pétalas reagindo aos golpes

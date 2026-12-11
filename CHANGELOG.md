@@ -6,6 +6,11 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+### Adicionado
+- Suporte a sprites dos heróis: 8 direções, animação de parado e de correr, clarão branco ao tomar dano. Herói sem arte continua com o círculo.
+- Visualizador de sprites (`tools/sprites.html`) que confere o tamanho dos arquivos e mostra as animações.
+- Guia [docs/ARTE_PERSONAGENS.md](docs/ARTE_PERSONAGENS.md): do modelo 3D ao sprite no jogo.
+
 ## [0.1.3] Demo Kodama 木霊 - 2026-12-12
 
 Terceiro ajuste da demo: som, ranking do mundo e mais leitura do que acontece na tela. Detalhes nas [notas de atualização](PATCH_NOTES.md).
