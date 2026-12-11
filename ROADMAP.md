@@ -27,7 +27,7 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 - [x] Botão de som ligado/desligado salvo no aparelho
 - [ ] Números de dano crítico em amarelo (chance de crítico de 5%)
 - [ ] Animação de entrada nas cartas de subida de nível
-- [ ] Barra de vida acima do herói
+- [x] Barra de vida acima do herói
 - [ ] Contador de FPS opcional (tecla F)
 - [x] Testes automatizados das fórmulas de XP e pontuação
 

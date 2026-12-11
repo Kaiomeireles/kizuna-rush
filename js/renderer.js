@@ -64,6 +64,7 @@ export class Renderer {
     this.drawPlayer(game);
     this.drawProjectiles(game);
     this.drawEffects(game, 'top');
+    this.drawPlayerHealth(game, dt);
     this.drawTexts(game);
     ctx.restore();
 
@@ -294,6 +295,36 @@ export class Renderer {
     ctx.textBaseline = 'middle';
     ctx.fillText(hero.glyph, x, y + 1);
     ctx.globalAlpha = 1;
+  }
+
+  /**
+   * Barra de vida acima do herói. A parte clara mostra o dano recebido há
+   * pouco e encolhe devagar, para dar para ver quanto um golpe tirou.
+   */
+  drawPlayerHealth(game, dt) {
+    const { ctx } = this;
+    const { player } = game;
+    const ratio = Math.max(0, Math.min(1, player.hp / player.stats.maxHp));
+
+    if (this.healthGame !== game) {
+      this.healthGame = game;
+      this.healthTrail = ratio;
+    }
+    // Cura aparece na hora; dano deixa um rastro que alcança a vida em ~1 s.
+    this.healthTrail = ratio > this.healthTrail ? ratio : Math.max(ratio, this.healthTrail - dt * 0.9);
+
+    const w = 38;
+    const h = 5;
+    const x = player.x - w / 2;
+    const y = player.y - player.radius - 15;
+    const color = ratio > 0.6 ? '#5be37d' : ratio > 0.3 ? '#ffd23f' : '#ff5b4a';
+
+    ctx.fillStyle = 'rgba(8, 5, 18, 0.75)';
+    ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.fillRect(x, y, w * this.healthTrail, h);
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w * ratio, h);
   }
 
   drawWeapons(game) {
