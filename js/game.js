@@ -6,6 +6,7 @@ import {
   ENEMIES,
   EVENTS,
   FALLBACK_REWARDS,
+  HAZARDS,
   MAX_PASSIVE_LEVEL,
   MAX_WEAPONS,
   PASSIVES,
@@ -18,7 +19,7 @@ import {
 } from './config.js';
 import { SpatialHash } from './spatial-hash.js';
 import { upgradeLevel } from './storage.js';
-import { TAU, compact, dist2, pick, rand, shuffle } from './utils.js';
+import { TAU, compact, dist2, lerp, pick, rand, shuffle } from './utils.js';
 import { updateWeapon } from './weapons.js';
 
 const PLAYER_RADIUS = 15;
@@ -58,7 +59,7 @@ export class Game {
       coinMultiplier: 1 + meta('fortuna') * 0.1,
     };
 
-    this.player = { x: 0, y: 0, radius: PLAYER_RADIUS, facing: 0, hp: stats.maxHp, hurtTimer: 0, invulnerable: 0, stats };
+    this.player = { x: 0, y: 0, vx: 0, vy: 0, radius: PLAYER_RADIUS, facing: 0, hp: stats.maxHp, hurtTimer: 0, invulnerable: 0, stats };
     this.weapons = [{ id: hero.weapon, level: 1, timer: 0.3 }];
     this.passives = {};
 
@@ -66,6 +67,7 @@ export class Game {
     this.projectiles = [];
     this.pickups = [];
     this.effects = [];
+    this.hazards = [];
     this.texts = [];
     this.grid = new SpatialHash(64);
 
@@ -80,6 +82,7 @@ export class Game {
     this.spawnTimer = 0.5;
     this.bossIndex = 0;
     this.eventIndex = 0;
+    this.hazardTimer = HAZARDS.startAt;
     this.shakeAmount = 0;
     this.state = 'playing'; // playing | levelup | paused | over
   }
@@ -96,6 +99,7 @@ export class Game {
     this.updateSpawns(dt);
     this.rebuildGrid();
     this.updateEnemies(dt);
+    this.updateHazards(dt);
     for (const weapon of this.weapons) updateWeapon(weapon, this, dt);
     this.updateProjectiles(dt);
     this.updatePickups(dt);
@@ -109,8 +113,10 @@ export class Game {
 
   updatePlayer(dt, direction) {
     const { player } = this;
-    player.x += direction.x * player.stats.speed * dt;
-    player.y += direction.y * player.stats.speed * dt;
+    player.vx = direction.x * player.stats.speed;
+    player.vy = direction.y * player.stats.speed;
+    player.x += player.vx * dt;
+    player.y += player.vy * dt;
     if (direction.x !== 0 || direction.y !== 0) player.facing = Math.atan2(direction.y, direction.x);
     player.hp = Math.min(player.stats.maxHp, player.hp + player.stats.regen * dt);
     player.hurtTimer = Math.max(0, player.hurtTimer - dt);
@@ -261,16 +267,89 @@ export class Game {
     if (touching > 0 && player.invulnerable <= 0) this.hurtPlayer(strongest, touching);
   }
 
+  /** Golpe de contato: dano por golpe, com bônus de multidão e proteção curta. */
   hurtPlayer(dps, touching) {
-    const { player } = this;
     const crowd = 1 + CROWD_BONUS * Math.min(touching - 1, CROWD_CAP);
-    const damage = dps * HIT_DAMAGE_FACTOR * crowd;
-    player.hp -= damage;
+    this.damagePlayer(dps * HIT_DAMAGE_FACTOR * crowd);
+    this.player.invulnerable = HIT_INVULNERABILITY;
+  }
+
+  /** Tira vida do herói e mostra o aviso na tela. Usado por golpes e áreas de perigo. */
+  damagePlayer(amount) {
+    const { player } = this;
+    player.hp -= amount;
     player.hurtTimer = 0.15;
-    player.invulnerable = HIT_INVULNERABILITY;
-    this.floatText(player.x, player.y - 28, `-${Math.round(damage)}`, '#ff5b4a');
+    this.floatText(player.x, player.y - 28, `-${Math.round(amount)}`, '#ff5b4a');
     this.effects.push({ kind: 'hurt', life: 0.25, maxLife: 0.25 });
     this.shake(3);
+  }
+
+  // ---------------------------------------------------------------
+  // Áreas de perigo no chão e ataques dos chefes
+  // ---------------------------------------------------------------
+
+  /**
+   * Marca uma área no chão. Primeiro avisa (delay), depois explode causando
+   * dano uma vez e, se pool > 0, vira uma poça que machuca por contato.
+   */
+  addHazard({ x, y, radius, delay, damage, pool = 0, poolDps = 0 }) {
+    this.hazards.push({ x, y, radius, delay, damage, pool, poolDps, age: 0, state: 'warning', dead: false });
+  }
+
+  updateHazards(dt) {
+    this.spawnPlayerHazards(dt);
+    const { player } = this;
+
+    for (const hazard of this.hazards) {
+      hazard.age += dt;
+      const inside = dist2(hazard, player) < (hazard.radius + player.radius * 0.5) ** 2;
+
+      if (hazard.state === 'warning' && hazard.age >= hazard.delay) {
+        if (inside) this.damagePlayer(hazard.damage);
+        this.effects.push({ kind: 'explosion', x: hazard.x, y: hazard.y, radius: hazard.radius, life: 0.35, maxLife: 0.35, color: '#ff4d4d' });
+        this.shake(5);
+        if (hazard.pool > 0) {
+          hazard.state = 'pool';
+          hazard.age = 0;
+        } else {
+          hazard.dead = true;
+        }
+      } else if (hazard.state === 'pool') {
+        if (inside) {
+          player.hp -= hazard.poolDps * dt;
+          player.hurtTimer = 0.15;
+        }
+        if (hazard.age >= hazard.pool) hazard.dead = true;
+      }
+    }
+  }
+
+  /** De tempos em tempos, marca o chão perto de onde o herói está indo. */
+  spawnPlayerHazards(dt) {
+    if (this.time < HAZARDS.startAt) return;
+    this.hazardTimer -= dt;
+    if (this.hazardTimer > 0) return;
+
+    const p = this.progress;
+    this.hazardTimer = lerp(HAZARDS.interval[0], HAZARDS.interval[1], p) * rand(0.85, 1.15);
+    const count = 1 + Math.floor(this.time / HAZARDS.countEvery);
+    const delay = lerp(HAZARDS.delay[0], HAZARDS.delay[1], p);
+    const withPool = this.time >= HAZARDS.poolFrom;
+
+    for (let i = 0; i < count; i++) {
+      // A primeira mira à frente do herói; as outras caem espalhadas ao redor.
+      const aimed = i === 0;
+      const spread = aimed ? 0 : 230;
+      this.addHazard({
+        x: this.player.x + this.player.vx * delay * HAZARDS.lead + rand(-spread, spread),
+        y: this.player.y + this.player.vy * delay * HAZARDS.lead + rand(-spread, spread),
+        radius: lerp(HAZARDS.radius[0], HAZARDS.radius[1], p) * rand(0.9, 1.1),
+        delay,
+        damage: lerp(HAZARDS.damage[0], HAZARDS.damage[1], p),
+        pool: withPool ? HAZARDS.poolDuration : 0,
+        poolDps: HAZARDS.poolDps,
+      });
+    }
   }
 
   damageEnemy(enemy, amount, { knockback = 0, from = null } = {}) {
@@ -449,6 +528,7 @@ export class Game {
     compact(this.projectiles);
     compact(this.pickups);
     compact(this.effects);
+    compact(this.hazards);
     compact(this.texts);
   }
 

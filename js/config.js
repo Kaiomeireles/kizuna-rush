@@ -149,6 +149,21 @@ export const EVENTS = [
   { at: 480, enemy: 'oni', count: 18, label: 'Cerco de Oni!' },
 ];
 
+// Áreas de perigo no chão. Aparecem perto do herói, avisam em vermelho
+// e explodem; a partir de poolFrom também deixam uma poça de maldição.
+export const HAZARDS = {
+  startAt: 40,
+  interval: [7, 2.6], // intervalo no início e no fim da partida
+  radius: [62, 92],
+  delay: [1.5, 1.0], // tempo de aviso
+  damage: [20, 42], // dano da explosão
+  countEvery: 150, // a cada N segundos, +1 marca por rodada
+  poolFrom: 200,
+  poolDuration: 4,
+  poolDps: 12,
+  lead: 0.7, // mira à frente de onde o herói está indo
+};
+
 // ---------- Armas ----------
 // Cada nível é uma linha com os atributos daquele nível (1 a 5).
 export const WEAPONS = {

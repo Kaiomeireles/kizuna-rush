@@ -57,6 +57,7 @@ export class Renderer {
     ctx.save();
     ctx.translate(-camera.x, -camera.y);
     this.drawPickups(game);
+    this.drawHazards(game);
     this.drawEffects(game, 'ground');
     this.drawEnemies(game);
     this.drawWeapons(game);
@@ -187,6 +188,48 @@ export class Renderer {
         ctx.fill();
         ctx.fillStyle = '#1f3b2a';
         ctx.fillRect(item.x - 5, item.y + 1, 10, 7);
+      }
+    }
+  }
+
+  /** Áreas de perigo: círculo vermelho que enche até explodir, depois poça roxa. */
+  drawHazards(game) {
+    const { ctx } = this;
+    for (const h of game.hazards) {
+      if (h.state === 'warning') {
+        const t = Math.min(1, h.age / h.delay);
+        const blink = 0.5 + 0.5 * Math.sin(h.age * 18);
+        ctx.fillStyle = `rgba(255, 40, 60, ${0.10 + 0.12 * t})`;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.radius, 0, TAU);
+        ctx.fill();
+        // O miolo cresce até encostar na borda: quando fechar, explode.
+        ctx.fillStyle = `rgba(255, 70, 70, ${0.18 + 0.25 * t})`;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.radius * t, 0, TAU);
+        ctx.fill();
+        ctx.strokeStyle = `rgba(255, 90, 90, ${0.55 + 0.4 * blink * t})`;
+        ctx.lineWidth = 3;
+        ctx.setLineDash([10, 8]);
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.radius, 0, TAU);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      } else {
+        const fade = Math.min(1, (h.pool - h.age) / 0.6);
+        const pulse = 0.5 + 0.5 * Math.sin(h.age * 6);
+        const glow = ctx.createRadialGradient(h.x, h.y, h.radius * 0.2, h.x, h.y, h.radius);
+        glow.addColorStop(0, `rgba(150, 60, 220, ${0.35 * fade})`);
+        glow.addColorStop(1, `rgba(90, 20, 160, ${(0.25 + 0.15 * pulse) * fade})`);
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.radius, 0, TAU);
+        ctx.fill();
+        ctx.strokeStyle = `rgba(200, 120, 255, ${0.6 * fade})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.radius, 0, TAU);
+        ctx.stroke();
       }
     }
   }
