@@ -5,6 +5,8 @@ import { HEROES } from './config.js';
 import { Game } from './game.js';
 import { Input } from './input.js';
 import { leaderboard, scoreFor } from './leaderboard.js';
+import { ONLINE_CONFIG } from './online-config.js';
+import { OnlineLeaderboard } from './online.js';
 import { Renderer } from './renderer.js';
 import { recordRun } from './stats.js';
 import { loadSave, writeSave } from './storage.js';
@@ -18,7 +20,11 @@ const ui = new UI();
 const save = loadSave();
 
 let game = null;
+const online = new OnlineLeaderboard(ONLINE_CONFIG);
+
 let lastRunDate = null; // usado para renomear a partida no ranking
+let lastOnlineId = null; // id da partida no ranking mundial
+let rankingRequest = 0; // descarta respostas de abas que já não estão abertas
 
 // ---------- Telas ----------
 
@@ -49,9 +55,25 @@ function buyUpgrade(upgrade, cost) {
   ui.renderDojo(save, buyUpgrade);
 }
 
-async function openRanking() {
-  ui.renderRanking(await leaderboard.top());
+async function openRanking(scope = 'local') {
+  const request = ++rankingRequest;
+  ui.setRankingTabs(scope, online.enabled);
   ui.show('ranking');
+
+  if (scope === 'local') {
+    const entries = await leaderboard.top();
+    if (request === rankingRequest) ui.renderRanking(entries);
+    return;
+  }
+  ui.renderRanking([], 'Carregando o ranking do mundo…');
+  try {
+    const entries = await online.top({ scope });
+    if (request === rankingRequest) ui.renderRanking(entries);
+  } catch {
+    if (request !== rankingRequest) return;
+    ui.setRankingTabs('local', online.enabled);
+    ui.renderRanking(await leaderboard.top(), 'Sem conexão com o ranking do mundo. Mostrando o do aparelho.');
+  }
 }
 
 // ---------- Partida ----------
@@ -90,7 +112,7 @@ async function handleGameOver(result) {
 
   const score = scoreFor(result);
   lastRunDate = new Date().toISOString();
-  const position = await leaderboard.submit({
+  const entry = {
     name: save.playerName || 'Anônimo',
     heroId: result.heroId,
     time: Math.floor(result.time),
@@ -99,8 +121,25 @@ async function handleGameOver(result) {
     victory: result.victory,
     score,
     date: lastRunDate,
-  });
-  ui.showGameOver(result, score, position, save.playerName);
+  };
+  const position = await leaderboard.submit(entry);
+  lastOnlineId = null;
+  ui.showGameOver(result, score, position, save.playerName, online.enabled);
+  if (online.enabled) sendToWorld(entry);
+}
+
+/** Envia a partida ao ranking do mundo sem travar a tela: se falhar, fica só no aparelho. */
+async function sendToWorld(entry) {
+  try {
+    const { id, rank, weekRank } = await online.submit(entry);
+    lastOnlineId = id;
+    ui.setWorldRank(`${rank}º do mundo · ${weekRank}º da semana`);
+    // O jogador pode ter digitado outro nome enquanto a partida era enviada.
+    const typed = save.playerName || 'Anônimo';
+    if (typed !== entry.name) online.rename(id, typed).catch(() => {});
+  } catch {
+    ui.setWorldRank('sem conexão, ficou só no aparelho');
+  }
 }
 
 function togglePause() {
@@ -145,7 +184,11 @@ $('btn-sound').addEventListener('click', toggleMuted);
 $('btn-sound-menu').addEventListener('click', toggleMuted);
 document.getElementById('btn-start').addEventListener('click', startRun);
 document.getElementById('btn-dojo').addEventListener('click', openDojo);
-document.getElementById('btn-ranking').addEventListener('click', openRanking);
+document.getElementById('btn-ranking').addEventListener('click', () => openRanking());
+$('ranking-tabs').addEventListener('click', (event) => {
+  const scope = event.target.closest('[data-scope]')?.dataset.scope;
+  if (scope) openRanking(scope);
+});
 document.getElementById('btn-again').addEventListener('click', startRun);
 document.getElementById('btn-menu').addEventListener('click', openMenu);
 document.getElementById('btn-resume').addEventListener('click', togglePause);
@@ -158,6 +201,7 @@ document.getElementById('player-name').addEventListener('change', (event) => {
   save.playerName = event.target.value.trim().slice(0, 16);
   writeSave(save);
   if (lastRunDate) leaderboard.rename(lastRunDate, save.playerName || 'Anônimo');
+  if (lastOnlineId) online.rename(lastOnlineId, save.playerName || 'Anônimo').catch(() => {});
 });
 
 window.addEventListener('keydown', (event) => {

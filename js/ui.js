@@ -81,15 +81,36 @@ export class UI {
 
   // ---------- Ranking ----------
 
-  renderRanking(entries) {
+  /** Marca a aba escolhida e esconde as abas do mundo quando o ranking online está desligado. */
+  setRankingTabs(scope, onlineEnabled) {
+    for (const tab of $('ranking-tabs').children) {
+      const isWorld = tab.dataset.scope !== 'local';
+      tab.classList.toggle('hidden', isWorld && !onlineEnabled);
+      tab.setAttribute('aria-selected', String(tab.dataset.scope === scope));
+    }
+    $('ranking-tabs').classList.toggle('hidden', !onlineEnabled);
+    $('ranking-tagline').textContent = onlineEnabled
+      ? 'Seus melhores resultados e o ranking do mundo todo.'
+      : 'Seus melhores resultados neste aparelho. O ranking do mundo todo vem em breve.';
+  }
+
+  /** `notice` aparece no lugar da lista (carregando, sem conexão) ou acima dela. */
+  renderRanking(entries, notice = null) {
     const list = $('ranking-list');
-    if (entries.length === 0) {
+    const rows = [];
+    if (notice) {
+      const item = document.createElement('li');
+      item.className = 'notice';
+      item.textContent = notice;
+      rows.push(item);
+    }
+    if (entries.length === 0 && !notice) {
       const empty = document.createElement('li');
       empty.innerHTML = '<span></span><span>Nenhuma partida ainda. Que tal a primeira?</span><span></span>';
-      list.replaceChildren(empty);
-      return;
+      rows.push(empty);
     }
     list.replaceChildren(
+      ...rows,
       ...entries.map((entry, index) => {
         const hero = HEROES.find((h) => h.id === entry.heroId);
         const item = document.createElement('li');
@@ -155,7 +176,7 @@ export class UI {
 
   // ---------- Fim de partida ----------
 
-  showGameOver(result, score, position, playerName) {
+  showGameOver(result, score, position, playerName, showWorld = false) {
     this.show('gameover');
     $('gameover-title').textContent = result.victory ? 'Vitória! Neo-Tóquio está a salvo' : 'Fim de jogo';
     const rows = [
@@ -166,8 +187,15 @@ export class UI {
       ['Pontuação', score],
       ['Ranking', position ? `${position}º lugar` : 'fora do top 10'],
     ];
+    if (showWorld) rows.push(['Ranking mundial', '<span id="stat-world">enviando…</span>']);
     $('gameover-stats').innerHTML = rows.map(([label, value]) => `<span>${label}</span><strong>${value}</strong>`).join('');
     $('player-name').value = playerName;
+  }
+
+  /** Mostra a posição no ranking mundial quando a resposta chega. */
+  setWorldRank(text) {
+    const target = document.getElementById('stat-world');
+    if (target) target.textContent = text;
   }
 
   // ---------- HUD ----------
