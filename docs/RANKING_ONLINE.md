@@ -6,13 +6,13 @@ Sem configuração, nada disso aparece e o jogo usa só o ranking do aparelho.
 
 ## Por que Supabase
 
-| Opção | Plano grátis | Por que sim ou não |
-| --- | --- | --- |
-| **Supabase** | 500 MB de banco, 2 projetos | Postgres de verdade, regras de segurança no próprio banco, API REST pronta. **Escolhido.** |
-| Firebase (Firestore) | 1 GB, leituras e escritas por dia | Funciona, mas regras de validação são mais limitadas para uma tabela de ranking. |
-| Cloudflare D1 + Worker | 5 GB, 100 mil requisições por dia | Ótimo, mas exige escrever e publicar uma API própria. |
+| Opção | Por que sim ou não |
+| --- | --- |
+| **Supabase** | Postgres de verdade, regras de segurança no próprio banco e API REST pronta. Tem plano gratuito. **Escolhido.** |
+| Firebase (Firestore) | Funciona e tem plano gratuito, mas validar uma tabela de ranking com regras é mais limitado. |
+| Cloudflare D1 + Worker | Ótimo e gratuito para começar, mas exige escrever e publicar uma API própria. |
 
-Limites mudam com o tempo: confira a página de preços antes de lançar para muita gente. No plano grátis o Supabase **pausa projetos sem uso por uma semana**; é só reativar no painel.
+Limites e regras dos planos gratuitos mudam: confira a página de preços do Supabase antes de lançar para muita gente. Projetos gratuitos sem uso podem ser pausados; se acontecer, reative no painel.
 
 ## Ligar em 5 passos
 
