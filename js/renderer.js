@@ -18,6 +18,8 @@ export class Renderer {
     this.sprites.loadAll();
     this.sprites.loadYokai();
     this.sprites.loadProps();
+    this.sprites.loadProjectiles();
+    this.sprites.loadEffects();
     this.map = MAPS[0]; // mapa desenhado; a partida troca para o dela
     this.animOffsets = new WeakMap(); // cada yokai anda em um ponto diferente do ciclo
     this.petals = Array.from({ length: PETALS }, () => this.newPetal(true));
@@ -480,6 +482,7 @@ export class Renderer {
         this.drawKusari(game, p);
         continue;
       }
+      if (this.sprites.drawProjectile(ctx, p.sprite ?? p.kind, p.x, p.y, p.spin)) continue;
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.spin);
@@ -515,6 +518,7 @@ export class Renderer {
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
     ctx.setLineDash([]);
+    if (this.sprites.drawProjectile(ctx, 'foice', p.x, p.y, p.spin)) return;
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(p.spin);
@@ -565,29 +569,44 @@ export class Renderer {
     const grow = 1 - t;
     ctx.strokeStyle = hexToRgba(e.color, t);
     if (e.style === 'daichi') {
-      // Um corte horizontal que atravessa a tela.
-      ctx.lineWidth = 30 * t;
-      ctx.beginPath();
-      ctx.moveTo(e.x - e.radius * 1.5, e.y);
-      ctx.lineTo(e.x + e.radius * 1.5, e.y);
-      ctx.stroke();
+      // Uma onda de corte que atravessa a tela.
+      const width = e.radius * 3;
+      if (!this.sprites.drawEffect(ctx, 'corte', e.x, e.y, width, width * 0.5, 0, Math.min(1, t * 1.6))) {
+        ctx.lineWidth = 30 * t;
+        ctx.beginPath();
+        ctx.moveTo(e.x - e.radius * 1.5, e.y);
+        ctx.lineTo(e.x + e.radius * 1.5, e.y);
+        ctx.stroke();
+      }
     } else if (e.style === 'akari') {
-      // Raios de kunai saindo do herói.
+      // Kunai voando para fora do herói, em todas as direções.
       ctx.lineWidth = 3;
       ctx.beginPath();
       for (let i = 0; i < 24; i++) {
         const a = (i / 24) * TAU;
-        ctx.moveTo(e.x + Math.cos(a) * e.radius * grow * 0.3, e.y + Math.sin(a) * e.radius * grow * 0.3);
-        ctx.lineTo(e.x + Math.cos(a) * e.radius * grow, e.y + Math.sin(a) * e.radius * grow);
+        const d = e.radius * grow;
+        const hasSprite = this.sprites.drawProjectile(ctx, 'kunai', e.x + Math.cos(a) * d, e.y + Math.sin(a) * d, a + Math.PI / 2, 1.1);
+        if (hasSprite) {
+          ctx.globalAlpha = 0.35 * t;
+          ctx.moveTo(e.x + Math.cos(a) * d * 0.5, e.y + Math.sin(a) * d * 0.5);
+          ctx.lineTo(e.x + Math.cos(a) * d * 0.95, e.y + Math.sin(a) * d * 0.95);
+        } else {
+          ctx.moveTo(e.x + Math.cos(a) * e.radius * grow * 0.3, e.y + Math.sin(a) * e.radius * grow * 0.3);
+          ctx.lineTo(e.x + Math.cos(a) * e.radius * grow, e.y + Math.sin(a) * e.radius * grow);
+        }
       }
       ctx.stroke();
+      ctx.globalAlpha = 1;
     } else {
-      // Círculos de selo se expandindo.
-      ctx.lineWidth = 4;
-      for (let i = 1; i <= 3; i++) {
-        ctx.beginPath();
-        ctx.arc(e.x, e.y, e.radius * grow * (i / 3), 0, TAU);
-        ctx.stroke();
+      // Selo mágico que se abre e gira, com círculos de fundo.
+      const size = e.radius * 2 * Math.max(0.15, grow);
+      if (!this.sprites.drawEffect(ctx, 'selo', e.x, e.y, size, size, grow * 1.6, Math.min(1, t * 2.2))) {
+        ctx.lineWidth = 4;
+        for (let i = 1; i <= 3; i++) {
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.radius * grow * (i / 3), 0, TAU);
+          ctx.stroke();
+        }
       }
     }
   }

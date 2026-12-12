@@ -31,11 +31,12 @@ const BEHAVIORS = {
       const angle = base + (i - (stats.count - 1) / 2) * spread;
       game.projectiles.push({
         kind: 'shuriken',
+        sprite: weapon.id === 'fuma' ? 'fuma' : 'shuriken',
         x: game.player.x,
         y: game.player.y,
         vx: Math.cos(angle) * stats.speed,
         vy: Math.sin(angle) * stats.speed,
-        radius: 7,
+        radius: weapon.id === 'fuma' ? 12 : 7,
         damage: stats.damage,
         pierce: stats.pierce,
         life: 1.3,
@@ -83,6 +84,7 @@ const BEHAVIORS = {
       const target = targets[Math.floor(Math.random() * targets.length)];
       game.projectiles.push({
         kind: 'ofuda',
+        sprite: weapon.id === 'granselo' ? 'granselo' : 'ofuda',
         x: game.player.x,
         y: game.player.y,
         tx: target.x + rand(-12, 12),

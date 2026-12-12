@@ -1,6 +1,6 @@
 // Menus, HUD e telas em HTML. O canvas cuida só do jogo em si.
 
-import { ENEMIES, EVOLUTIONS, HEROES, MAPS, META_UPGRADES, PASSIVES, RUN, WEAPONS, isMapUnlocked, metaUpgradeCost } from './config.js';
+import { ABILITY_ART, ENEMIES, EVOLUTIONS, HEROES, MAPS, META_UPGRADES, PASSIVES, RUN, WEAPONS, WEAPON_ART, isMapUnlocked, metaUpgradeCost } from './config.js';
 import { LORE_ENEMIES, LORE_HEROES, LORE_MAPS, LORE_PASSIVES, LORE_WEAPONS, LORE_WORLD } from './lore.js';
 import { upgradeLevel } from './storage.js';
 import { formatTime } from './utils.js';
@@ -8,6 +8,17 @@ import { formatTime } from './utils.js';
 const $ = (id) => document.getElementById(id);
 
 const SCREENS = ['menu', 'dojo', 'codex', 'ranking', 'levelup', 'pause', 'gameover'];
+
+/** Ícone de uma arma (renderizado no Blender). Se o arquivo não existir, o ícone some e o resto fica igual. */
+function weaponIcon(id, folder = WEAPON_ART.iconPath) {
+  const img = document.createElement('img');
+  img.className = 'icon';
+  img.alt = '';
+  img.draggable = false;
+  img.addEventListener('error', () => img.remove());
+  img.src = `${folder}/${id}.png`;
+  return img;
+}
 
 const KIND_LABEL = { weapon: 'Arma', passive: 'Passiva', reward: 'Recompensa', evolution: 'Evolução' };
 
@@ -127,7 +138,7 @@ export class UI {
     };
     $('codex-tagline').textContent = taglines[tab];
 
-    const entry = (tag, title, recipe, text, found = true) => {
+    const entry = (tag, title, recipe, text, found = true, icon = null, folder = WEAPON_ART.iconPath) => {
       const card = document.createElement('div');
       card.className = `card codex${found ? ' found' : ''}`;
       card.innerHTML = '<span class="tag"></span><h3></h3><p class="recipe"></p><p class="desc"></p>';
@@ -135,6 +146,7 @@ export class UI {
       card.querySelector('h3').textContent = title;
       card.querySelector('.recipe').textContent = recipe;
       card.querySelector('.desc').textContent = text;
+      if (icon && found) card.prepend(weaponIcon(icon, folder));
       return card;
     };
 
@@ -149,14 +161,15 @@ export class UI {
           `${WEAPONS[evolution.weapon].name} no nível máximo + ${PASSIVES[evolution.passive].name}`,
           found ? LORE_WEAPONS[evolution.into] ?? result.description : 'Ainda não descoberta.',
           found,
+          evolution.into,
         );
       });
     } else if (tab === 'armas') {
       cards = Object.entries(WEAPONS)
         .filter(([, weapon]) => !weapon.evolved)
-        .map(([id, weapon]) => entry('Arma', weapon.name, weapon.description, LORE_WEAPONS[id] ?? ''));
+        .map(([id, weapon]) => entry('Arma', weapon.name, weapon.description, LORE_WEAPONS[id] ?? '', true, id));
       cards.push(
-        ...Object.entries(PASSIVES).map(([id, passive]) => entry('Virtude', passive.name, passive.description, LORE_PASSIVES[id] ?? '')),
+        ...Object.entries(PASSIVES).map(([id, passive]) => entry('Virtude', passive.name, passive.description, LORE_PASSIVES[id] ?? '', true, id, ABILITY_ART.iconPath)),
       );
     } else if (tab === 'yokais') {
       cards = Object.entries(ENEMIES).map(([id, enemy]) => entry(`Yokai ${enemy.glyph}`, enemy.name, '', LORE_ENEMIES[id] ?? ''));
@@ -231,6 +244,8 @@ export class UI {
           <h3>${choice.name}</h3>
           <p>${choice.description}</p>
           <p class="hint key-hint">Tecla ${index + 1}</p>`;
+        if (choice.kind === 'weapon' || choice.kind === 'evolution') card.prepend(weaponIcon(choice.id));
+        else if (choice.kind === 'passive') card.prepend(weaponIcon(choice.id, ABILITY_ART.iconPath));
         card.addEventListener('click', () => {
           this.clearLevelUpKeys();
           onPick(choice);
@@ -259,10 +274,12 @@ export class UI {
   showPause(game) {
     this.show('pause');
     const weapons = game.weapons.map(
-      (w) => `<span>${WEAPONS[w.id].name}</span><strong>${WEAPONS[w.id].evolved ? 'Lendária' : `Nv ${w.level}`}</strong>`,
+      (w) =>
+        `<span class="with-icon"><img class="icon-small" alt="" src="${WEAPON_ART.iconPath}/${w.id}.png" onerror="this.remove()">${WEAPONS[w.id].name}</span><strong>${WEAPONS[w.id].evolved ? 'Lendária' : `Nv ${w.level}`}</strong>`,
     );
     const passives = Object.entries(game.passives).map(
-      ([id, level]) => `<span>${PASSIVES[id].name}</span><strong>Nv ${level}</strong>`,
+      ([id, level]) =>
+        `<span class="with-icon"><img class="icon-small" alt="" src="${ABILITY_ART.iconPath}/${id}.png" onerror="this.remove()">${PASSIVES[id].name}</span><strong>Nv ${level}</strong>`,
     );
     $('pause-build').innerHTML = [...weapons, ...passives].join('');
   }

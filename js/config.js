@@ -53,6 +53,22 @@ export const PROPS = {
   size: { torii: 118, ishidoro: 82, momiji: 128, estatua: 77, chochin: 77 }, // 32 px por unidade do Blender
 };
 
+// Armas renderizadas do Blender (tools/blender/armas.py): ícones para as cartas e sprites vistos de cima
+// para o que voa na tela. `size` é o lado do quadro na tela. Sem o arquivo, o jogo desenha formas simples.
+export const WEAPON_ART = {
+  iconPath: 'assets/sprites/armas',
+  projectilePath: 'assets/sprites/projeteis',
+  size: { shuriken: 28, fuma: 46, ofuda: 30, granselo: 48, foice: 42, kunai: 42 },
+};
+
+// Habilidades renderizadas do Blender (tools/blender/habilidades.py): amuletos das virtudes (passivas)
+// e os efeitos dos especiais. Sem o arquivo, o jogo desenha as formas simples de antes.
+export const ABILITY_ART = {
+  iconPath: 'assets/sprites/habilidades',
+  effectPath: 'assets/sprites/efeitos',
+  effects: ['corte', 'selo'],
+};
+
 // ---------- Heróis ----------
 // Estudantes da Academia Kizuna, cada um com uma arma inicial.
 export const HEROES = [
