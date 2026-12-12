@@ -526,3 +526,68 @@ h2 {
     font-size: 13px;
   }
 }
+
+/* Seleção de mapa */
+.section-title {
+  margin: 6px 0 -4px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.map-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 760px;
+}
+
+.map-card {
+  width: 220px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 2px solid var(--panel-border);
+  background: var(--panel);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: transform 0.1s, border-color 0.1s;
+}
+
+.map-card:hover:not(:disabled),
+.map-card:focus-visible {
+  transform: translateY(-3px);
+  outline: none;
+}
+
+.map-card.selected {
+  border-color: var(--map-color, var(--pink));
+  box-shadow: 0 0 16px var(--map-color, var(--pink));
+}
+
+.map-card:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.map-card .city {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--map-color, var(--cyan));
+}
+
+.map-card h3 {
+  margin: 4px 0;
+  font-size: 17px;
+}
+
+.map-card p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}

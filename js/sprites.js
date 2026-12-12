@@ -2,7 +2,7 @@
 // Se a arte de um herói não existe ou falha ao carregar, `has` devolve false
 // e o renderer usa o desenho de círculo de sempre.
 
-import { SPRITES, YOKAI_SPRITES } from './config.js';
+import { PROPS, SPRITES, YOKAI_SPRITES } from './config.js';
 
 const TAU = Math.PI * 2;
 
@@ -76,6 +76,29 @@ export class SpriteLibrary {
       sheet.image.src = new URL(`../${YOKAI_SPRITES.path}/${id}/move.png`, import.meta.url).href;
       this.sheets.set(key, sheet);
     }
+  }
+
+  /** Começa a carregar as peças de cenário. Sem o arquivo, a peça é desenhada com formas simples. */
+  loadProps() {
+    for (const name of Object.keys(PROPS.size)) {
+      const key = `prop/${name}`;
+      if (this.sheets.has(key)) continue;
+      const sheet = { image: new Image(), ok: false };
+      sheet.image.onload = () => {
+        sheet.ok = true;
+      };
+      sheet.image.src = new URL(`../${PROPS.path}/${name}.png`, import.meta.url).href;
+      this.sheets.set(key, sheet);
+    }
+  }
+
+  /** Desenha a peça com a base em (x, y). Devolve false se a arte ainda não existe. */
+  drawProp(ctx, name, x, y, scale = 1) {
+    const sheet = this.sheets.get(`prop/${name}`);
+    if (!sheet?.ok) return false;
+    const out = PROPS.size[name] * scale;
+    ctx.drawImage(sheet.image, 0, 0, PROPS.frameSize, PROPS.frameSize, x - out / 2, y - out * PROPS.baseAt, out, out);
+    return true;
   }
 
   hasYokai(id) {

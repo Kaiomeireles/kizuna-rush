@@ -1,6 +1,6 @@
 // Menus, HUD e telas em HTML. O canvas cuida só do jogo em si.
 
-import { HEROES, META_UPGRADES, PASSIVES, RUN, WEAPONS, metaUpgradeCost } from './config.js';
+import { HEROES, MAPS, META_UPGRADES, PASSIVES, RUN, WEAPONS, isMapUnlocked, metaUpgradeCost } from './config.js';
 import { upgradeLevel } from './storage.js';
 import { formatTime } from './utils.js';
 
@@ -32,7 +32,7 @@ export class UI {
 
   // ---------- Menu principal ----------
 
-  renderMenu(save, onSelectHero) {
+  renderMenu(save, onSelectHero, onSelectMap) {
     $('menu-coins').textContent = save.coins;
     const list = $('hero-list');
     list.replaceChildren(
@@ -48,6 +48,39 @@ export class UI {
           <p>${hero.description}</p>
           <p>Especial: <strong>${hero.ultimate.name}</strong></p>`;
         card.addEventListener('click', () => onSelectHero(hero.id));
+        return card;
+      }),
+    );
+    this.renderMaps(save, onSelectMap);
+  }
+
+  /** Cartas dos mapas: o mapa trancado mostra o que falta para liberar. */
+  renderMaps(save, onSelectMap) {
+    $('map-list').replaceChildren(
+      ...MAPS.map((map) => {
+        const unlocked = isMapUnlocked(map, save.wins);
+        const best = save.bestTimeByMap?.[map.id];
+        const card = document.createElement('button');
+        card.className = 'map-card';
+        card.classList.toggle('selected', unlocked && map.id === save.selectedMap);
+        card.style.setProperty('--map-color', map.palette.accent);
+        card.disabled = !unlocked;
+        const lockedBy = map.unlock ? MAPS.find((m) => m.id === map.unlock.map)?.name : '';
+        card.innerHTML = `
+          <span class="city"></span>
+          <h3></h3>
+          <p class="desc"></p>
+          <p class="state"></p>`;
+        // textContent: os textos vêm dos dados, mas assim nada vira HTML por acidente.
+        card.querySelector('.city').textContent = map.city;
+        card.querySelector('h3').textContent = map.name;
+        card.querySelector('.desc').textContent = map.description;
+        card.querySelector('.state').textContent = unlocked
+          ? best
+            ? `Melhor tempo: ${formatTime(best)}`
+            : 'Ainda sem recorde'
+          : `Vença em ${lockedBy} para liberar`;
+        card.addEventListener('click', () => onSelectMap(map.id));
         return card;
       }),
     );
@@ -179,7 +212,7 @@ export class UI {
 
   showGameOver(result, score, position, playerName, showWorld = false) {
     this.show('gameover');
-    $('gameover-title').textContent = result.victory ? 'Vitória! Neo-Tóquio está a salvo' : 'Fim de jogo';
+    $('gameover-title').textContent = result.victory ? (MAPS.find((m) => m.id === result.mapId) ?? MAPS[0]).victoryText : 'Fim de jogo';
     const rows = [
       ['Tempo', formatTime(result.time)],
       ['Abates', result.kills],

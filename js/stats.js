@@ -17,6 +17,7 @@ export function loadRuns() {
 export function recordRun(result) {
   const run = {
     heroId: result.heroId,
+    mapId: result.mapId,
     weapons: result.weapons,
     passives: result.passives,
     time: Math.floor(result.time),
