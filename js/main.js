@@ -1,3 +1,32 @@
+let lastError = '';
+
+function frame(now) {
+  // Agenda o próximo quadro antes de tudo: se algo der erro, o jogo não congela de vez.
+  requestAnimationFrame(frame);
+  const realDt = (now - last) / 1000;
+  const dt = Math.min(0.05, realDt); // limita o passo se a aba travar
+  last = now;
+  countFps(realDt);
+
+  try {
+    if (game) {
+      game.view.width = renderer.width;
+      game.view.height = renderer.height;
+      game.update(dt, input);
+      audio.setIntensity(game.progress);
+      renderer.render(game, input, game.state === 'playing' ? dt : 0);
+      if (game.state !== 'over') ui.updateHud(game);
+    } else {
+      idleTime += dt;
+      renderer.renderIdle(idleTime, dt);
+    }
+  } catch (error) {
+    // Mostra cada erro diferente uma vez só, para não encher o console a 60 por segundo.
+    if (error.message !== lastError) console.error('Erro no quadro do jogo:', error);
+    lastError = error.message;
+  }
+}
+
 // Ponto de entrada: liga controles, regras, desenho e telas, e roda o laço.
 
 import { audio } from './audio.js';

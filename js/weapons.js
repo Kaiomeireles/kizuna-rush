@@ -166,7 +166,12 @@ export function updateWeapon(weapon, game, dt) {
 
   weapon.timer -= dt;
   if (weapon.timer > 0) return;
-  const fired = BEHAVIORS[kind](weapon, game, stats);
+  const behavior = BEHAVIORS[kind];
+  if (!behavior) {
+    weapon.timer = 1; // arma sem comportamento conhecido (arquivo antigo no cache): ignora em vez de travar o jogo
+    return;
+  }
+  const fired = behavior(weapon, game, stats);
   // Se não havia alvo, tenta de novo logo em vez de esperar a recarga inteira.
   weapon.timer = fired ? stats.cooldown : 0.15;
 }

@@ -6,6 +6,9 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+### Corrigido
+- O jogo não congela mais se um quadro der erro: o laço agenda o próximo quadro antes de tudo e mostra o erro no console uma vez. Uma arma sem comportamento conhecido (por exemplo, por arquivo antigo no cache do navegador) é ignorada em vez de derrubar o jogo.
+
 ## [0.2.0] Demo Kappa 河童 - 2026-12-12
 
 Quarta demo: novos yokais, arma nova, evoluções de arma e o primeiro mapa novo, com arte 3D nos personagens e no cenário. Detalhes nas [notas de atualização](PATCH_NOTES.md).

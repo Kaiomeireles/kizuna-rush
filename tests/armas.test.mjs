@@ -71,3 +71,19 @@ test('sem yokais por perto a Kusarigama não dispara', () => {
   run(game, 0.5);
   assert.equal(game.projectiles.length, 0);
 });
+
+test('uma arma sem comportamento conhecido é ignorada em vez de derrubar o jogo', async () => {
+  const { Game } = await import('../js/game.js');
+  const { HEROES } = await import('../js/config.js');
+  const game = new Game(HEROES[0], { upgrades: {} }, { onLevelUp() {}, onGameOver() {} });
+  game.view = { width: 800, height: 450 };
+  game.spawnTimer = 999;
+  // Simula um comportamento ausente: uma arma nos dados sem função em BEHAVIORS.
+  const { WEAPONS } = await import('../js/config.js');
+  WEAPONS.misteriosa = { name: 'x', description: 'x', levels: [{ damage: 1, cooldown: 1 }] };
+  game.weapons.push({ id: 'misteriosa', level: 1, timer: 0 });
+  assert.doesNotThrow(() => {
+    for (let i = 0; i < 120; i++) game.update(1 / 60, { direction: { x: 0, y: 0 } });
+  });
+  delete WEAPONS.misteriosa;
+});
