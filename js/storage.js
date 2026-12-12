@@ -6,6 +6,9 @@ const defaultSave = () => ({
   coins: 0,
   upgrades: {}, // { vida: 2, poder: 1, ... }
   selectedHero: 'akari',
+  selectedMap: 'asakusa',
+  wins: {}, // { asakusa: true }: mapas em que já venceu
+  bestTimeByMap: {}, // { asakusa: 540 }: melhor tempo em segundos
   playerName: '',
   runs: 0,
   bestTime: 0,
@@ -18,7 +21,13 @@ export function loadSave() {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return defaultSave();
     const data = JSON.parse(raw);
-    return { ...defaultSave(), ...data, upgrades: { ...(data.upgrades ?? {}) } };
+    return {
+      ...defaultSave(),
+      ...data,
+      upgrades: { ...(data.upgrades ?? {}) },
+      wins: { ...(data.wins ?? {}) },
+      bestTimeByMap: { ...(data.bestTimeByMap ?? {}) },
+    };
   } catch {
     // Navegação privada ou save corrompido: começa do zero sem travar o jogo.
     return defaultSave();

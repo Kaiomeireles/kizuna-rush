@@ -1,5 +1,6 @@
 // Desenha o mundo no canvas. Lê o estado do Game, mas nunca altera regras.
 
+import { MAPS } from './config.js';
 import { SpriteLibrary } from './sprites.js';
 import { TAU, rand } from './utils.js';
 
@@ -16,6 +17,8 @@ export class Renderer {
     this.sprites = new SpriteLibrary();
     this.sprites.loadAll();
     this.sprites.loadYokai();
+    this.sprites.loadProps();
+    this.map = MAPS[0]; // mapa desenhado; a partida troca para o dela
     this.animOffsets = new WeakMap(); // cada yokai anda em um ponto diferente do ciclo
     this.petals = Array.from({ length: PETALS }, () => this.newPetal(true));
     this.resize();
@@ -51,6 +54,7 @@ export class Renderer {
 
   render(game, input, dt) {
     const { ctx } = this;
+    this.map = game.map;
     const shake = game.shakeAmount;
     const camera = {
       x: game.player.x - this.width / 2 + (shake ? rand(-shake, shake) : 0),
@@ -82,14 +86,15 @@ export class Renderer {
 
   drawBackground(camera) {
     const { ctx, width, height } = this;
+    const { palette, scenery } = this.map;
     const gradient = ctx.createLinearGradient(0, 0, 0, height);
-    gradient.addColorStop(0, '#120c24');
-    gradient.addColorStop(1, '#0a0716');
+    gradient.addColorStop(0, palette.skyTop);
+    gradient.addColorStop(1, palette.skyBottom);
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, width, height);
 
     // Linhas da rua (presas ao mundo, por isso se movem com a câmera).
-    ctx.strokeStyle = 'rgba(124, 92, 255, 0.12)';
+    ctx.strokeStyle = palette.grid;
     ctx.lineWidth = 1;
     ctx.beginPath();
     const offsetX = -((camera.x % GRID) + GRID) % GRID;
@@ -109,16 +114,89 @@ export class Renderer {
     const startY = Math.floor(camera.y / DECOR_CELL) - 1;
     const endX = Math.floor((camera.x + width) / DECOR_CELL) + 1;
     const endY = Math.floor((camera.y + height) / DECOR_CELL) + 1;
-    for (let cx = startX; cx <= endX; cx++) {
-      for (let cy = startY; cy <= endY; cy++) {
+    for (let cy = startY; cy <= endY; cy++) {
+      for (let cx = startX; cx <= endX; cx++) {
         const h = hash(cx, cy);
         const x = cx * DECOR_CELL + (h % 300) + 60 - camera.x;
         const y = cy * DECOR_CELL + ((h >> 8) % 300) + 60 - camera.y;
-        const kind = h % 7;
-        if (kind === 0 || kind === 3) this.drawLantern(x, y);
-        else if (kind === 1) this.drawTorii(x, y);
+        if (scenery === 'kyoto') this.decorateKyoto(h, x, y);
+        else this.decorateAsakusa(h, x, y);
       }
     }
+    if (scenery === 'kyoto') this.drawMist(camera);
+  }
+
+  decorateAsakusa(h, x, y) {
+    const kind = h % 7;
+    if (kind === 0 || kind === 3) this.drawLantern(x, y);
+    else if (kind === 1) this.drawTorii(x, y);
+  }
+
+  /**
+   * Kyoto: fileiras de torii formando corredores, lanternas de pedra, bordos vermelhos,
+   * estátuas de raposa e lanternas de papel.
+   */
+  decorateKyoto(h, x, y) {
+    const kind = h % 9;
+    if (kind === 0 || kind === 1) {
+      // Fileira de cinco portões, na horizontal ou na vertical.
+      const vertical = (h >> 4) % 2 === 1;
+      for (let i = 0; i < 5; i++) {
+        const gx = vertical ? x : x + (i - 2) * 86;
+        const gy = vertical ? y + (i - 2) * 70 : y;
+        if (!this.sprites.drawProp(this.ctx, 'torii', gx, gy)) this.drawTorii(gx, gy);
+      }
+    } else if (kind === 2 || kind === 3) {
+      if (!this.sprites.drawProp(this.ctx, 'ishidoro', x, y)) this.drawStoneLantern(x, y);
+    } else if (kind === 4 || kind === 5) {
+      if (!this.sprites.drawProp(this.ctx, 'momiji', x, y)) this.drawMaple(x, y);
+    } else if (kind === 6) {
+      if (!this.sprites.drawProp(this.ctx, 'estatua', x, y)) this.drawStoneLantern(x, y);
+    } else if (kind === 7) {
+      if (!this.sprites.drawProp(this.ctx, 'chochin', x, y)) this.drawLantern(x, y);
+    }
+  }
+
+  drawStoneLantern(x, y) {
+    const { ctx } = this;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 6, 18, 6, 0, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = '#8a8499';
+    ctx.fillRect(x - 5, y - 18, 10, 24); // coluna
+    ctx.fillRect(x - 14, y - 26, 28, 9); // caixa de luz
+    ctx.fillStyle = '#ffcc7a';
+    ctx.fillRect(x - 8, y - 24, 16, 5);
+    ctx.fillStyle = '#6f6a7d';
+    ctx.fillRect(x - 18, y - 34, 36, 9); // telhado
+  }
+
+  drawMaple(x, y) {
+    const { ctx } = this;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 4, 34, 10, 0, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = '#3b2418';
+    ctx.fillRect(x - 5, y - 34, 10, 38);
+    for (const [dx, dy, r, color] of [[0, -62, 34, '#c9332a'], [-22, -48, 24, '#e2552d'], [22, -50, 25, '#d94427'], [4, -78, 22, '#ee6a35']]) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x + dx, y + dy, r, 0, TAU);
+      ctx.fill();
+    }
+  }
+
+  /** Névoa vermelha de montanha: faixas que sobem do chão, presas à tela. */
+  drawMist(camera) {
+    const { ctx, width, height } = this;
+    const sway = Math.sin((camera.x + camera.y) * 0.002) * 20;
+    const mist = ctx.createLinearGradient(0, height * 0.55, 0, height);
+    mist.addColorStop(0, 'rgba(255, 91, 74, 0)');
+    mist.addColorStop(1, `rgba(255, 91, 74, ${0.1 + sway * 0.001})`);
+    ctx.fillStyle = mist;
+    ctx.fillRect(0, height * 0.55, width, height * 0.45);
   }
 
   drawLantern(x, y) {
@@ -148,7 +226,7 @@ export class Renderer {
 
   drawPetals(dt) {
     const { ctx } = this;
-    ctx.fillStyle = 'rgba(255, 170, 200, 0.75)';
+    ctx.fillStyle = this.map.palette.petal;
     for (let i = 0; i < this.petals.length; i++) {
       const p = this.petals[i];
       p.sway += dt * 1.5;

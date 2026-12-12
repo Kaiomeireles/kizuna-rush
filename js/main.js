@@ -1,7 +1,7 @@
 // Ponto de entrada: liga controles, regras, desenho e telas, e roda o laço.
 
 import { audio } from './audio.js';
-import { HEROES } from './config.js';
+import { HEROES, isMapUnlocked, mapById } from './config.js';
 import { Game } from './game.js';
 import { Input } from './input.js';
 import { leaderboard, scoreFor } from './leaderboard.js';
@@ -30,16 +30,31 @@ let rankingRequest = 0; // descarta respostas de abas que já não estão aberta
 
 function openMenu() {
   game = null;
+  renderer.map = currentMap();
   audio.startMusic('menu');
   ui.setHudVisible(false);
-  ui.renderMenu(save, selectHero);
+  ui.renderMenu(save, selectHero, selectMap);
   ui.show('menu');
 }
 
 function selectHero(heroId) {
   save.selectedHero = heroId;
   writeSave(save);
-  ui.renderMenu(save, selectHero);
+  ui.renderMenu(save, selectHero, selectMap);
+}
+
+/** Mapa escolhido, ou o primeiro se o salvo estiver trancado. */
+function currentMap() {
+  const map = mapById(save.selectedMap);
+  return isMapUnlocked(map, save.wins) ? map : mapById('asakusa');
+}
+
+function selectMap(mapId) {
+  if (!isMapUnlocked(mapById(mapId), save.wins)) return;
+  save.selectedMap = mapId;
+  writeSave(save);
+  renderer.map = currentMap();
+  ui.renderMenu(save, selectHero, selectMap);
 }
 
 function openDojo() {
@@ -80,11 +95,16 @@ async function openRanking(scope = 'local') {
 
 function startRun() {
   const hero = HEROES.find((h) => h.id === save.selectedHero) ?? HEROES[0];
-  game = new Game(hero, save, {
-    onLevelUp: handleLevelUp,
-    onGameOver: handleGameOver,
-    onSound: (name, value) => audio.play(name, value),
-  });
+  game = new Game(
+    hero,
+    save,
+    {
+      onLevelUp: handleLevelUp,
+      onGameOver: handleGameOver,
+      onSound: (name, value) => audio.play(name, value),
+    },
+    currentMap(),
+  );
   audio.resume();
   audio.startMusic('battle');
   input.reset();
@@ -107,6 +127,8 @@ async function handleGameOver(result) {
   save.coins += result.coinsEarned;
   save.runs += 1;
   save.bestTime = Math.max(save.bestTime, result.time);
+  save.bestTimeByMap[result.mapId] = Math.max(save.bestTimeByMap[result.mapId] ?? 0, Math.floor(result.time));
+  if (result.victory) save.wins[result.mapId] = true;
   writeSave(save);
   recordRun(result);
 
@@ -273,6 +295,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+renderer.map = currentMap();
 applyMuted();
 applyFps();
 openMenu();

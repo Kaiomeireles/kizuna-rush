@@ -2,18 +2,16 @@
 // Esta classe não desenha nada; quem desenha é o renderer.js.
 
 import {
-  BOSSES,
   ENEMIES,
-  EVENTS,
   FALLBACK_REWARDS,
   HAZARDS,
+  MAPS,
   MAX_PASSIVE_LEVEL,
   MAX_WEAPONS,
   PASSIVES,
   RUN,
   SCALING,
   SPAWN,
-  WAVES,
   WEAPONS,
   xpToNextLevel,
 } from './config.js';
@@ -41,9 +39,11 @@ export class Game {
    * @param {object} hero   entrada de HEROES
    * @param {object} save   progresso salvo (melhorias do Dojo)
    * @param {object} events { onLevelUp(choices), onGameOver(result), onSound(name) opcional }
+   * @param {object} map    entrada de MAPS (ondas, chefes e eventos da partida); o primeiro mapa por padrão
    */
-  constructor(hero, save, events) {
+  constructor(hero, save, events, map = MAPS[0]) {
     this.hero = hero;
+    this.map = map;
     this.events = events;
     this.view = { width: 800, height: 600 };
 
@@ -133,7 +133,7 @@ export class Game {
   }
 
   updateSpawns(dt) {
-    const boss = BOSSES[this.bossIndex];
+    const boss = this.map.bosses[this.bossIndex];
     if (boss && this.time >= boss.at) {
       this.spawnEnemy(boss.type, { hpMult: boss.hpMult });
       this.announce(`${ENEMIES[boss.type].name} apareceu!`, '#ff5b4a');
@@ -141,7 +141,7 @@ export class Game {
       this.bossIndex++;
     }
 
-    const event = EVENTS[this.eventIndex];
+    const event = this.map.events[this.eventIndex];
     if (event && this.time >= event.at) {
       this.spawnRing(event);
       this.eventIndex++;
@@ -153,7 +153,7 @@ export class Game {
     // Quanto mais tempo de partida, mais rápido e em grupos maiores.
     this.spawnTimer = Math.max(SPAWN.minInterval, SPAWN.startInterval - this.time * SPAWN.intervalDecay);
     const batch = 1 + Math.floor(this.time / SPAWN.batchEvery);
-    const pool = [...WAVES].reverse().find((wave) => this.time >= wave.from).pool;
+    const pool = [...this.map.waves].reverse().find((wave) => this.time >= wave.from).pool;
     for (let i = 0; i < batch; i++) this.spawnEnemy(pick(pool));
   }
 
@@ -843,6 +843,7 @@ export class Game {
     this.events.onGameOver({
       victory,
       heroId: this.hero.id,
+      mapId: this.map.id,
       time: this.time,
       kills: this.kills,
       level: this.level,

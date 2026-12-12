@@ -44,6 +44,15 @@ export const YOKAI_SPRITES = {
   scale: { hitodama: 6.4, kappa: 5.8, karakasa: 6.2, oni: 5.0, gashadokuro: 4.3, kitsune: 5.8, tengu: 5.4 },
 };
 
+// Peças de cenário renderizadas do Blender (tools/blender/cenario.py): um PNG de uma vista por peça.
+// `size` é o lado do quadro na tela. Sem o arquivo, o renderer desenha a peça com formas simples.
+export const PROPS = {
+  path: 'assets/sprites/props',
+  frameSize: 192,
+  baseAt: 0.84, // altura da base da peça dentro do quadro, de 0 (topo) a 1 (base)
+  size: { torii: 150, ishidoro: 96, momiji: 190, estatua: 96, chochin: 64 },
+};
+
 // ---------- Heróis ----------
 // Estudantes da Academia Kizuna, cada um com uma arma inicial.
 export const HEROES = [
@@ -250,6 +259,71 @@ export const HAZARDS = {
   poolDps: 12,
   lead: 0.7, // mira à frente de onde o herói está indo
 };
+
+// ---------- Mapas ----------
+// Cada mapa é uma arena infinita com cenário, paleta, ondas de yokais, chefes e eventos próprios.
+// `unlock` diz o que libera o mapa: vencer uma partida em outro mapa. Sem `unlock`, já nasce liberado.
+export const MAPS = [
+  {
+    id: 'asakusa',
+    name: 'Neo-Tóquio · Asakusa',
+    city: 'Tóquio',
+    description: 'Ruas de neon, lanternas e portões torii. O mapa de introdução.',
+    scenery: 'asakusa',
+    palette: {
+      skyTop: '#120c24',
+      skyBottom: '#0a0716',
+      grid: 'rgba(124, 92, 255, 0.12)',
+      petal: 'rgba(255, 170, 200, 0.75)',
+      accent: '#ff4d8d',
+    },
+    victoryText: 'Vitória! Neo-Tóquio está a salvo',
+    waves: WAVES,
+    bosses: BOSSES,
+    events: EVENTS,
+    unlock: null,
+  },
+  {
+    id: 'kyoto',
+    name: 'Caminho dos Mil Torii',
+    city: 'Kyoto',
+    description: 'Corredores de portões vermelhos na montanha. Aqui as Kitsune e os Tengu mandam.',
+    scenery: 'kyoto',
+    palette: {
+      skyTop: '#1d0a0e',
+      skyBottom: '#0c0407',
+      grid: 'rgba(255, 91, 74, 0.10)',
+      petal: 'rgba(255, 140, 60, 0.85)',
+      accent: '#ff5b4a',
+    },
+    victoryText: 'Vitória! O caminho dos torii está livre',
+    waves: [
+      { from: 0, pool: ['hitodama'] },
+      { from: 25, pool: ['hitodama', 'kitsune'] },
+      { from: 90, pool: ['hitodama', 'kitsune', 'tengu'] },
+      { from: 190, pool: ['kitsune', 'tengu', 'oni', 'karakasa'] },
+      { from: 370, pool: ['tengu', 'kitsune', 'oni', 'kappa'] },
+    ],
+    bosses: [
+      { at: 210, type: 'gashadokuro', hpMult: 0.2 },
+      { at: 330, type: 'gashadokuro', hpMult: 0.6 },
+      { at: 450, type: 'gashadokuro', hpMult: 1 },
+      { at: 550, type: 'gashadokuro', hpMult: 1.4 },
+    ],
+    events: [
+      { at: 120, enemy: 'kitsune', count: 26, label: 'Cerco das Kitsune!' },
+      { at: 240, enemy: 'tengu', count: 16, label: 'Revoada de Tengu!' },
+      { at: 340, enemy: 'hitodama', count: 38, label: 'Cerco de almas!' },
+      { at: 470, enemy: 'oni', count: 18, label: 'Cerco de Oni!' },
+    ],
+    unlock: { type: 'vitoria', map: 'asakusa' },
+  },
+];
+
+export const mapById = (id) => MAPS.find((map) => map.id === id) ?? MAPS[0];
+
+/** Mapa liberado? Sem `unlock`, sim; com `unlock`, só depois de vencer o mapa pedido. */
+export const isMapUnlocked = (map, wins = {}) => !map.unlock || Boolean(wins[map.unlock.map]);
 
 // ---------- Armas ----------
 // Cada nível é uma linha com os atributos daquele nível (1 a 5).
