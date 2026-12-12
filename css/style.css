@@ -80,6 +80,22 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.hud-fps {
+  margin-left: auto;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.hud-fps.low {
+  color: #ff5b4a;
+}
+
+/* Com o contador à vista, ele empurra os botões para a direita. */
+.hud-fps:not(.hidden) + .icon-btn {
+  margin-left: 10px;
+}
+
 .xp-bar,
 .hp-bar {
   position: relative;

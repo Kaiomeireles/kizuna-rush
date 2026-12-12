@@ -14,6 +14,7 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - Barra de vida acima do herói, com um rastro claro que mostra quanto o último golpe tirou.
 - Golpe crítico: 5% de chance de dano dobrado, com o número maior e em amarelo.
 - As cartas de subida de nível entram uma depois da outra. Quem pede menos movimento no aparelho não vê a animação.
+- Contador de FPS na tecla F, no canto do HUD. Fica vermelho abaixo de 45 e a escolha fica salva.
 
 ### Corrigido
 - A semana do ranking agora é contada em UTC, igual ao banco. Antes, no domingo depois das 21h (horário de Brasília), a aba "Semana" do ranking do mundo procurava a semana anterior.

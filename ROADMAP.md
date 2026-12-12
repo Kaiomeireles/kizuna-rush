@@ -28,7 +28,7 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 - [x] Números de dano crítico em amarelo (chance de crítico de 5%)
 - [x] Animação de entrada nas cartas de subida de nível
 - [x] Barra de vida acima do herói
-- [ ] Contador de FPS opcional (tecla F)
+- [x] Contador de FPS opcional (tecla F)
 - [x] Testes automatizados das fórmulas de XP e pontuação
 
 ## Semana 2 · Mais variedade

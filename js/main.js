@@ -205,8 +205,39 @@ document.getElementById('player-name').addEventListener('change', (event) => {
 });
 
 window.addEventListener('keydown', (event) => {
-  if (event.key.toLowerCase() === 'm' && event.target.tagName !== 'INPUT') toggleMuted();
+  if (event.target.tagName === 'INPUT' || event.repeat) return;
+  const key = event.key.toLowerCase();
+  if (key === 'm') toggleMuted();
+  if (key === 'f') toggleFps();
 });
+
+// ---------- Contador de FPS (tecla F) ----------
+
+const fps = { frames: 0, elapsed: 0 };
+
+function applyFps() {
+  $('hud-fps').classList.toggle('hidden', !save.showFps);
+}
+
+function toggleFps() {
+  save.showFps = !save.showFps;
+  writeSave(save);
+  applyFps();
+}
+
+/** Conta quadros e atualiza o número duas vezes por segundo. */
+function countFps(seconds) {
+  if (!save.showFps) return;
+  fps.frames++;
+  fps.elapsed += seconds;
+  if (fps.elapsed < 0.5) return;
+  const value = Math.round(fps.frames / fps.elapsed);
+  const label = $('hud-fps');
+  label.textContent = `${value} FPS`;
+  label.classList.toggle('low', value < 45);
+  fps.frames = 0;
+  fps.elapsed = 0;
+}
 
 input.onUltimate = () => game?.useUltimate();
 input.onPause = togglePause;
@@ -222,8 +253,10 @@ let last = performance.now();
 let idleTime = 0;
 
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); // limita o passo se a aba travar
+  const realDt = (now - last) / 1000;
+  const dt = Math.min(0.05, realDt); // limita o passo se a aba travar
   last = now;
+  countFps(realDt);
 
   if (game) {
     game.view.width = renderer.width;
@@ -241,5 +274,6 @@ function frame(now) {
 }
 
 applyMuted();
+applyFps();
 openMenu();
 requestAnimationFrame(frame);

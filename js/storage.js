@@ -10,6 +10,7 @@ const defaultSave = () => ({
   runs: 0,
   bestTime: 0,
   muted: false,
+  showFps: false,
 });
 
 export function loadSave() {
