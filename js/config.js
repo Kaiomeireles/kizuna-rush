@@ -2,6 +2,7 @@
 // Para criar um inimigo, arma ou herói novo, basta adicionar uma entrada.
 
 import { ASAKUSA_ARENA } from './data/asakusa.js';
+import { KYOTO_ARENA } from './data/kyoto.js';
 import { PATIO_ARENA } from './data/patio.js';
 
 export const RUN = {
@@ -53,7 +54,7 @@ export const PROPS = {
   path: 'assets/sprites/props',
   frameSize: 192,
   baseAt: 0.84, // altura da base da peça dentro do quadro, de 0 (topo) a 1 (base)
-  size: { torii: 118, ishidoro: 82, momiji: 128, estatua: 77, chochin: 77, pilar: 99, pedra: 154, sino: 140, sakura: 140, boneco: 90, poste: 123, vending: 79, hovercar: 118, yatai: 118, holotorre: 128, painel: 140, lanterna: 118, portao: 246 }, // 32 px por unidade do Blender
+  size: { torii: 118, ishidoro: 82, momiji: 128, estatua: 77, chochin: 77, pilar: 99, pedra: 154, sino: 140, sakura: 140, boneco: 90, poste: 123, vending: 79, hovercar: 118, yatai: 118, holotorre: 128, painel: 140, lanterna: 118, portao: 246, toriiG: 256, cedro: 307, bambu: 146 }, // 32 px por unidade do Blender
 };
 
 // Armas renderizadas do Blender (tools/blender/armas.py): ícones para as cartas e sprites vistos de cima
@@ -310,6 +311,8 @@ export const MAPS = [
     city: 'Kyoto',
     description: 'Corredores de portões vermelhos na montanha. Aqui as Kitsune e os Tengu mandam.',
     scenery: 'kyoto',
+    arena: KYOTO_ARENA,
+    ambient: 'fireflies',
     palette: {
       skyTop: '#1d0a0e',
       skyBottom: '#0c0407',
