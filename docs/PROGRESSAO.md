@@ -37,6 +37,7 @@ Quando tudo está no máximo, as cartas viram Onigiri (+30 de vida) e Bolsa de M
 | Katana | Corte em arco no yokai mais próximo | 24 de dano, arco de 126° | 58 de dano, arco de 206° |
 | Ofuda | Talismã que explode em área | 16 de dano, 1 talismã | 38 de dano, 4 talismãs |
 | Kitsunebi | Chamas de raposa que giram em volta | 2 chamas | 5 chamas |
+| Kusarigama | Foice na ponta de uma corrente: sai até o alcance, volta e corta nas duas passadas | 14 de dano, 1 foice, alcance 190 | 32 de dano, 3 foices, alcance 280 |
 | Tambor Taiko | Onda de choque que empurra | raio 110 | raio 175 |
 
 ### Passivas

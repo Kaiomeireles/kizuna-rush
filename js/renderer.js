@@ -475,6 +475,10 @@ export class Renderer {
   drawProjectiles(game) {
     const { ctx } = this;
     for (const p of game.projectiles) {
+      if (p.kind === 'kusari') {
+        this.drawKusari(game, p);
+        continue;
+      }
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.spin);
@@ -496,6 +500,31 @@ export class Renderer {
       }
       ctx.restore();
     }
+  }
+
+  /** Corrente do herói até a foice, e a foice girando na ponta. */
+  drawKusari(game, p) {
+    const { ctx } = this;
+    const { player } = game;
+    ctx.strokeStyle = 'rgba(214, 220, 235, 0.8)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(player.x, player.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.spin);
+    ctx.fillStyle = '#dfe4f2'; // lâmina curva
+    ctx.beginPath();
+    ctx.arc(0, 0, 15, -0.2, Math.PI * 1.15);
+    ctx.arc(0, 2, 9, Math.PI * 1.15, -0.2, true);
+    ctx.fill();
+    ctx.fillStyle = '#4a3a35'; // cabo e peso
+    ctx.fillRect(-3, -3, 6, 6);
+    ctx.restore();
   }
 
   drawEffects(game, layer) {

@@ -599,6 +599,8 @@ export class Game {
         });
       }
 
+      if (p.kind === 'kusari') this.updateKusari(p, dt);
+
       if (p.kind === 'ofuda') {
         const dx = p.tx - p.x;
         const dy = p.ty - p.y;
@@ -613,6 +615,40 @@ export class Game {
         }
       }
     }
+  }
+
+  /** Foice da Kusarigama: sai em linha reta até o alcance e volta ao herói, ferindo cada yokai uma vez por passada. */
+  updateKusari(p, dt) {
+    const { player } = this;
+    p.spin += dt * 10; // além do giro padrão
+    if (p.phase === 'out') {
+      const step = p.speed * dt;
+      p.x += Math.cos(p.angle) * step;
+      p.y += Math.sin(p.angle) * step;
+      p.travelled += step;
+      if (p.travelled >= p.range) {
+        p.phase = 'back';
+        p.hits.clear(); // a volta corta de novo
+      }
+    } else {
+      const dx = player.x - p.x;
+      const dy = player.y - p.y;
+      const distance = Math.hypot(dx, dy);
+      const step = p.speed * 1.15 * dt;
+      if (distance <= step + player.radius) {
+        p.dead = true;
+        return;
+      }
+      p.x += (dx / distance) * step;
+      p.y += (dy / distance) * step;
+    }
+    this.grid.query(p.x, p.y, p.radius + 50, (enemy) => {
+      if (enemy.dead || enemy.phased || p.hits.has(enemy)) return;
+      const reach = p.radius + enemy.radius;
+      if (dist2(p, enemy) > reach * reach) return;
+      p.hits.add(enemy);
+      this.damageEnemy(enemy, p.damage, { knockback: 40, from: p });
+    });
   }
 
   explode(x, y, radius, damage) {

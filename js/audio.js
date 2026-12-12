@@ -37,6 +37,7 @@ const COOLDOWNS = {
   burst: 0.12,
   shuriken: 0.05,
   whoosh: 0.2,
+  kusari: 0.1,
   hurt: 0.15,
   explode: 0.08,
 };
@@ -252,6 +253,12 @@ const EFFECTS = {
   click: (a) => a.tone({ freq: 880, to: 1320, duration: 0.07, volume: 0.12, type: 'triangle' }),
 
   shuriken: (a) => a.noise({ from: 2500, to: 7000, q: 3, duration: 0.07, volume: 0.07 }),
+
+  // Corrente girando e voltando: chiado metálico curto.
+  kusari: (a) => {
+    a.noise({ from: 1800, to: 6000, q: 4, duration: 0.18, volume: 0.1 });
+    a.tone({ freq: 1400, to: 900, type: 'triangle', duration: 0.1, volume: 0.05, delay: 0.05 });
+  },
 
   // Mergulho do Tengu: vento que sobe e some.
   whoosh: (a) => a.noise({ from: 400, to: 3200, q: 1.2, duration: 0.3, volume: 0.14 }),
