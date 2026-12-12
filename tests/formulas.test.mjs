@@ -60,3 +60,8 @@ test('semana do ranking segue a semana ISO em UTC', () => {
   assert.equal(weekId(new Date('2027-01-01T12:00:00Z')), '2026-W53');
   assert.equal(weekId(new Date('2027-01-04T12:00:00Z')), '2027-W01');
 });
+
+test('crítico é raro e dobra o dano', () => {
+  assert.ok(RUN.critChance > 0 && RUN.critChance <= 0.1);
+  assert.equal(RUN.critMultiplier, 2);
+});
