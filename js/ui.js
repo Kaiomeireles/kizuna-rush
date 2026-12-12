@@ -1,6 +1,7 @@
 // Menus, HUD e telas em HTML. O canvas cuida só do jogo em si.
 
-import { EVOLUTIONS, HEROES, MAPS, META_UPGRADES, PASSIVES, RUN, WEAPONS, isMapUnlocked, metaUpgradeCost } from './config.js';
+import { ENEMIES, EVOLUTIONS, HEROES, MAPS, META_UPGRADES, PASSIVES, RUN, WEAPONS, isMapUnlocked, metaUpgradeCost } from './config.js';
+import { LORE_ENEMIES, LORE_HEROES, LORE_MAPS, LORE_PASSIVES, LORE_WEAPONS, LORE_WORLD } from './lore.js';
 import { upgradeLevel } from './storage.js';
 import { formatTime } from './utils.js';
 
@@ -114,25 +115,58 @@ export class UI {
 
   // ---------- Enciclopédia ----------
 
-  /** Receitas de evolução. O resultado fica escondido (???) até ser descoberto numa partida. */
-  renderCodex(save) {
-    $('codex-list').replaceChildren(
-      ...EVOLUTIONS.map((evolution) => {
+  /** Enciclopédia em abas. Evoluções ficam escondidas (???) até serem descobertas numa partida. */
+  renderCodex(save, tab = 'evolucoes') {
+    for (const button of $('codex-tabs').children) button.setAttribute('aria-selected', String(button.dataset.tab === tab));
+    const taglines = {
+      evolucoes: 'Leve uma arma ao nível máximo e escolha a passiva certa. A carta dourada aparece ao subir de nível.',
+      armas: 'Todas as armas vêm do Kura, o arsenal da Academia Kizuna.',
+      yokais: 'Regra dois da Academia: todo yokai foi alguma coisa antes.',
+      mapas: 'Lugares onde o véu entre os mundos está fino.',
+      mundo: 'Como tudo começou.',
+    };
+    $('codex-tagline').textContent = taglines[tab];
+
+    const entry = (tag, title, recipe, text, found = true) => {
+      const card = document.createElement('div');
+      card.className = `card codex${found ? ' found' : ''}`;
+      card.innerHTML = '<span class="tag"></span><h3></h3><p class="recipe"></p><p class="desc"></p>';
+      card.querySelector('.tag').textContent = tag;
+      card.querySelector('h3').textContent = title;
+      card.querySelector('.recipe').textContent = recipe;
+      card.querySelector('.desc').textContent = text;
+      return card;
+    };
+
+    let cards = [];
+    if (tab === 'evolucoes') {
+      cards = EVOLUTIONS.map((evolution) => {
         const found = Boolean(save.evolutions?.[evolution.into]);
         const result = WEAPONS[evolution.into];
-        const card = document.createElement('div');
-        card.className = `card codex${found ? ' found' : ''}`;
-        card.innerHTML = `
-          <span class="tag">Evolução</span>
-          <h3></h3>
-          <p class="recipe"></p>
-          <p class="desc"></p>`;
-        card.querySelector('h3').textContent = found ? result.name : '???';
-        card.querySelector('.recipe').textContent = `${WEAPONS[evolution.weapon].name} no nível máximo + ${PASSIVES[evolution.passive].name}`;
-        card.querySelector('.desc').textContent = found ? result.description : 'Ainda não descoberta.';
-        return card;
-      }),
-    );
+        return entry(
+          'Evolução',
+          found ? result.name : '???',
+          `${WEAPONS[evolution.weapon].name} no nível máximo + ${PASSIVES[evolution.passive].name}`,
+          found ? LORE_WEAPONS[evolution.into] ?? result.description : 'Ainda não descoberta.',
+          found,
+        );
+      });
+    } else if (tab === 'armas') {
+      cards = Object.entries(WEAPONS)
+        .filter(([, weapon]) => !weapon.evolved)
+        .map(([id, weapon]) => entry('Arma', weapon.name, weapon.description, LORE_WEAPONS[id] ?? ''));
+      cards.push(
+        ...Object.entries(PASSIVES).map(([id, passive]) => entry('Virtude', passive.name, passive.description, LORE_PASSIVES[id] ?? '')),
+      );
+    } else if (tab === 'yokais') {
+      cards = Object.entries(ENEMIES).map(([id, enemy]) => entry(`Yokai ${enemy.glyph}`, enemy.name, '', LORE_ENEMIES[id] ?? ''));
+    } else if (tab === 'mapas') {
+      cards = MAPS.map((map) => entry(map.city, map.name, map.description, LORE_MAPS[map.id] ?? ''));
+    } else {
+      cards = [entry('Mundo', 'Fenda sobre o rio Sumida', '', LORE_WORLD)];
+      cards.push(...HEROES.map((hero) => entry(`${hero.role} ${hero.glyph}`, hero.name, hero.description, LORE_HEROES[hero.id] ?? '')));
+    }
+    $('codex-list').replaceChildren(...cards);
   }
 
   // ---------- Ranking ----------

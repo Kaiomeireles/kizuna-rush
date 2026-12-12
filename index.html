@@ -63,7 +63,14 @@
 
     <section id="screen-codex" class="screen hidden">
       <h2>Enciclopédia</h2>
-      <p class="tagline">Evoluções de arma: leve uma arma ao nível máximo e escolha a passiva certa. A carta dourada aparece ao subir de nível.</p>
+      <p id="codex-tagline" class="tagline"></p>
+      <div id="codex-tabs" class="tabs" role="tablist">
+        <button class="btn tab" role="tab" data-tab="evolucoes">Evoluções</button>
+        <button class="btn tab" role="tab" data-tab="armas">Armas</button>
+        <button class="btn tab" role="tab" data-tab="yokais">Yokais</button>
+        <button class="btn tab" role="tab" data-tab="mapas">Mapas</button>
+        <button class="btn tab" role="tab" data-tab="mundo">O mundo</button>
+      </div>
       <div id="codex-list" class="card-list"></div>
       <button class="btn" data-back>Voltar</button>
     </section>
