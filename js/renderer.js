@@ -142,8 +142,8 @@ export class Renderer {
       // Fileira de cinco portões, na horizontal ou na vertical.
       const vertical = (h >> 4) % 2 === 1;
       for (let i = 0; i < 5; i++) {
-        const gx = vertical ? x : x + (i - 2) * 104;
-        const gy = vertical ? y + (i - 2) * 80 : y;
+        const gx = vertical ? x : x + (i - 2) * 128;
+        const gy = vertical ? y + (i - 2) * 92 : y;
         if (!this.sprites.drawProp(this.ctx, 'torii', gx, gy)) this.drawTorii(gx, gy);
       }
     } else if (kind === 2 || kind === 3) {
