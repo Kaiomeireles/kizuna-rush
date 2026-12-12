@@ -13,6 +13,7 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - Testes das fórmulas de XP, Dojo, pontuação e semana do ranking (`npm test`), que também conferem se o jogo e o banco do ranking usam as mesmas regras.
 - Barra de vida acima do herói, com um rastro claro que mostra quanto o último golpe tirou.
 - Golpe crítico: 5% de chance de dano dobrado, com o número maior e em amarelo.
+- As cartas de subida de nível entram uma depois da outra. Quem pede menos movimento no aparelho não vê a animação.
 
 ### Corrigido
 - A semana do ranking agora é contada em UTC, igual ao banco. Antes, no domingo depois das 21h (horário de Brasília), a aba "Semana" do ranking do mundo procurava a semana anterior.

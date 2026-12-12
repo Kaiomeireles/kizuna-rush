@@ -371,6 +371,26 @@ h2 {
 
 .choices .card {
   width: 240px;
+  /* As cartas entram uma depois da outra, como se fossem distribuídas. */
+  animation: card-deal 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes card-deal {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.9) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choices .card {
+    animation: none;
+  }
 }
 
 .card .level {

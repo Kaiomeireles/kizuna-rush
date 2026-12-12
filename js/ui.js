@@ -133,6 +133,7 @@ export class UI {
       ...choices.map((choice, index) => {
         const card = document.createElement('button');
         card.className = 'card';
+        card.style.setProperty('--i', index); // atraso da animação de entrada
         const levelText = choice.level ? (choice.isNew ? 'Nova' : `Nv ${choice.level}`) : '';
         card.innerHTML = `
           <span class="level">${levelText}</span>
