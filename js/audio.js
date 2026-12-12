@@ -36,6 +36,7 @@ const COOLDOWNS = {
   warn: 0.25,
   burst: 0.12,
   shuriken: 0.05,
+  whoosh: 0.2,
   hurt: 0.15,
   explode: 0.08,
 };
@@ -251,6 +252,9 @@ const EFFECTS = {
   click: (a) => a.tone({ freq: 880, to: 1320, duration: 0.07, volume: 0.12, type: 'triangle' }),
 
   shuriken: (a) => a.noise({ from: 2500, to: 7000, q: 3, duration: 0.07, volume: 0.07 }),
+
+  // Mergulho do Tengu: vento que sobe e some.
+  whoosh: (a) => a.noise({ from: 400, to: 3200, q: 1.2, duration: 0.3, volume: 0.14 }),
 
   katana: (a) => {
     a.noise({ from: 5000, to: 600, q: 1.5, duration: 0.2, volume: 0.22 });

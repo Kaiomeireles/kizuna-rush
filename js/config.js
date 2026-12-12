@@ -41,7 +41,7 @@ export const YOKAI_SPRITES = {
   path: 'assets/sprites/yokai',
   animation: { frames: 6, fps: 10 },
   groundOffset: 0.5, // quanto os pés ficam abaixo do centro, em frações do raio
-  scale: { hitodama: 6.4, kappa: 5.8, karakasa: 6.2, oni: 5.0, gashadokuro: 4.3 },
+  scale: { hitodama: 6.4, kappa: 5.8, karakasa: 6.2, oni: 5.0, gashadokuro: 4.3, kitsune: 5.8, tengu: 5.4 },
 };
 
 // ---------- Heróis ----------
@@ -129,6 +129,41 @@ export const ENEMIES = {
     xp: 6,
     coinChance: 0.25,
   },
+  // Kitsune: some e reaparece perto do herói. Enquanto some, não leva nem causa dano.
+  kitsune: {
+    name: 'Kitsune',
+    glyph: '狐',
+    color: '#ff7a59',
+    hp: 24,
+    speed: 92,
+    dps: 14,
+    radius: 13,
+    xp: 3,
+    coinChance: 0.06,
+    blink: {
+      interval: [2.6, 4.2], // segundos andando até sumir
+      vanish: 0.55, // tempo sumida
+      distance: [150, 230], // onde reaparece, a partir do herói
+    },
+  },
+  // Tengu: para, avisa e mergulha em linha reta, rápido, sem desviar.
+  tengu: {
+    name: 'Tengu',
+    glyph: '天',
+    color: '#7a89c9',
+    hp: 44,
+    speed: 72,
+    dps: 18,
+    radius: 15,
+    xp: 4,
+    coinChance: 0.08,
+    dash: {
+      interval: [3.4, 5.4], // segundos andando até o próximo mergulho
+      warn: 0.65, // aviso parado, mostrando a direção
+      speed: 440,
+      duration: 0.55,
+    },
+  },
   gashadokuro: {
     name: 'Gashadokuro',
     glyph: '骸',
@@ -180,9 +215,9 @@ export const SPAWN = {
 export const WAVES = [
   { from: 0, pool: ['hitodama'] },
   { from: 30, pool: ['hitodama', 'hitodama', 'kappa'] },
-  { from: 100, pool: ['hitodama', 'kappa', 'karakasa'] },
-  { from: 200, pool: ['kappa', 'karakasa', 'oni', 'hitodama'] },
-  { from: 380, pool: ['karakasa', 'oni', 'kappa', 'oni'] },
+  { from: 100, pool: ['hitodama', 'kappa', 'karakasa', 'kitsune'] },
+  { from: 200, pool: ['kappa', 'karakasa', 'oni', 'kitsune', 'tengu', 'hitodama'] },
+  { from: 380, pool: ['karakasa', 'oni', 'kappa', 'oni', 'tengu', 'kitsune'] },
 ];
 
 // Chefes aparecem uma vez, no tempo indicado. hpMult multiplica a vida base.

@@ -72,6 +72,8 @@ Em 2087, uma fenda aberta durante o festival de verão de Asakusa liga Neo-Tóqu
 | Kappa | 河 | Criatura dos rios com um prato de água na cabeça | Resistente e lento | 0:45 |
 | Karakasa | 傘 | Guarda-chuva velho que ganhou vida | Rápido e frágil | 2:00 |
 | Oni | 鬼 | Ogro das montanhas | Tanque, bate forte, solta mais moedas | 4:00 |
+| Kitsune | 狐 | Raposa espiritual que muda de lugar e engana | Some um instante e reaparece perto do herói; sumida, não leva nem causa dano | 1:40 |
+| Tengu | 天 | Espírito da montanha com asas e nariz longo | Para, avisa com uma linha vermelha e mergulha em linha reta | 3:20 |
 | **Gashadokuro** | 骸 | Esqueleto gigante feito de ossos de quem morreu de fome | **Chefe** aos 5:00 e 9:00 | 5:00 |
 
 Atributos atuais (vida base, velocidade, dano por segundo ao encostar):
@@ -82,14 +84,14 @@ Atributos atuais (vida base, velocidade, dano por segundo ao encostar):
 | Kappa | 24 | 68 | 14 | 14 | 2 |
 | Karakasa | 16 | 118 | 12 | 12 | 2 |
 | Oni | 80 | 54 | 24 | 20 | 6 |
+| Kitsune | 24 | 92 | 14 | 13 | 3 |
+| Tengu | 44 | 72 | 18 | 15 | 4 |
 | Gashadokuro | 2400 | 46 | 40 | 46 | 60 |
 
 ### Yokais planejados
 
 | Yokai | Ideia de comportamento |
 | --- | --- |
-| Kitsune | Some e reaparece perto do herói |
-| Tengu | Voa em círculo e mergulha em linha reta |
 | Rokurokubi | Pescoço longo: ataca de longe |
 | Nurikabe | Parede que bloqueia o caminho |
 | Yuki-onna | Deixa o chão congelado e deixa o herói mais lento |
