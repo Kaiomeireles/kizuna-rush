@@ -11,6 +11,29 @@ export const RUN = {
   critMultiplier: 2, // dano do golpe crítico
 };
 
+// ---------- Sprites ----------
+// Arte dos personagens, pré-renderizada a partir dos modelos 3D (guia em
+// docs/ARTE_PERSONAGENS.md). Cada animação é um arquivo PNG em que:
+//   colunas = quadros da animação (da esquerda para a direita)
+//   linhas  = direções, na ordem: leste, sudeste, sul, sudoeste, oeste,
+//             noroeste, norte, nordeste (sentido horário, como a tela)
+// Arquivo: <path>/<id do herói>/<animação>.png
+// Herói sem id em `heroes` continua com o desenho de círculo.
+export const SPRITES = {
+  path: 'assets/sprites/heroes',
+  frameSize: 128, // lado de cada quadro no arquivo, em pixels
+  drawSize: 76, // lado do quadro na tela, em pixels do jogo
+  feetAt: 0.85, // altura dos pés dentro do quadro, de 0 (topo) a 1 (base)
+  groundOffset: 12, // quanto os pés ficam abaixo do centro do herói no jogo, em pixels
+  directions: 8,
+  runSpeed: 20, // acima dessa velocidade o herói usa a animação de andar
+  animations: {
+    idle: { frames: 4, fps: 6 },
+    run: { frames: 6, fps: 12 },
+  },
+  heroes: ['akari', 'daichi', 'yumi'], // ids com arte pronta
+};
+
 // ---------- Heróis ----------
 // Estudantes da Academia Kizuna, cada um com uma arma inicial.
 export const HEROES = [

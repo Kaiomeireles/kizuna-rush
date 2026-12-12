@@ -197,6 +197,7 @@ Para ideias grandes, abra uma issue antes.
 
 - [Design do jogo](docs/GAME_DESIGN.md)
 - [Personagens](docs/PERSONAGENS.md)
+- [Arte dos personagens (do 3D ao sprite)](docs/ARTE_PERSONAGENS.md)
 - [Mapas](docs/MAPAS.md)
 - [Progressão](docs/PROGRESSAO.md)
 - [Modelo de dados](docs/MODELO_DE_DADOS.md)

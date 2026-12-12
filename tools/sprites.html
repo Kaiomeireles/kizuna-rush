@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Visualizador de sprites · Kizuna Rush</title>
+<style>
+  body { margin: 0; padding: 24px; background: #1a1230; color: #f4eefc; font: 14px/1.5 system-ui, sans-serif; }
+  canvas { background: #2b2147; border-radius: 12px; image-rendering: auto; display: block; margin: 16px 0; }
+  input, select, button { font: inherit; padding: 4px 8px; }
+  .ok { color: #7be0a0; } .erro { color: #ff7a7a; }
+  li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<h1>Visualizador de sprites</h1>
+<p>Abra com <code>npm start</code> e vá em <code>/tools/sprites.html?hero=akari</code>. Confere o tamanho de cada arquivo e mostra a animação em 8 direções.</p>
+<label>Herói: <input id="hero" value="akari" size="10"></label>
+<label>Zoom: <select id="zoom"><option>1</option><option selected>3</option><option>5</option></select></label>
+<label><input type="checkbox" id="spin" checked> girar sozinho</label>
+<label>Direção: <input type="range" id="dir" min="0" max="7" value="2"></label>
+<ul id="report"></ul>
+<canvas id="view" width="720" height="360"></canvas>
+<script type="module">
+import { SPRITES } from '../js/config.js';
+import { SpriteLibrary } from '../js/sprites.js';
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+if (params.get('hero')) $('hero').value = params.get('hero');
+
+const library = new SpriteLibrary();
+const canvas = $('view');
+const ctx = canvas.getContext('2d');
+let heroId = '';
+
+function start() {
+  heroId = $('hero').value.trim();
+  library.load(heroId);
+  $('report').innerHTML = '';
+  for (const [name, anim] of Object.entries(SPRITES.animations)) {
+    const image = library.sheets.get(`${heroId}/${name}`).image;
+    const expected = [anim.frames * SPRITES.frameSize, SPRITES.directions * SPRITES.frameSize];
+    const li = document.createElement('li');
+    $('report').append(li);
+    const check = () => {
+      const good = image.naturalWidth === expected[0] && image.naturalHeight === expected[1];
+      li.className = good ? 'ok' : 'erro';
+      li.textContent = `${name}.png: ${image.naturalWidth}×${image.naturalHeight} (esperado ${expected[0]}×${expected[1]}) ${good ? '✓' : '✗'}`;
+    };
+    if (image.complete && image.naturalWidth) check();
+    else {
+      li.className = 'erro';
+      li.textContent = `${name}.png: carregando ou não encontrado em ${SPRITES.path}/${heroId}/${name}.png`;
+      image.addEventListener('load', check);
+    }
+  }
+}
+$('hero').addEventListener('change', start);
+start();
+
+function frame(ms) {
+  const time = ms / 1000;
+  const zoom = Number($('zoom').value);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.setTransform(zoom, 0, 0, zoom, 0, 0);
+  const cell = SPRITES.drawSize * 1.1;
+  const perRow = Math.max(1, Math.floor(canvas.width / zoom / cell));
+  const names = Object.keys(SPRITES.animations);
+  const chosen = $('spin').checked ? Math.floor(time / 1.5) % SPRITES.directions : Number($('dir').value);
+  names.forEach((name, row) => {
+    for (let d = 0; d < SPRITES.directions && d < perRow; d++) {
+      const sheet = library.sheets.get(`${heroId}/${name}`);
+      if (!sheet?.ok) continue;
+      const x = cell * (d + 0.5);
+      const y = cell * (row + 0.5);
+      ctx.globalAlpha = d === chosen ? 1 : 0.45;
+      // `speed` força a animação da linha; o ângulo escolhe a direção.
+      library.draw(ctx, heroId, { x, y, angle: (d * Math.PI * 2) / SPRITES.directions, time, speed: name === 'run' ? 999 : 0 });
+    }
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
