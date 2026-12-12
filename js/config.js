@@ -61,6 +61,14 @@ export const WEAPON_ART = {
   size: { shuriken: 28, fuma: 46, ofuda: 30, granselo: 48, foice: 42, kunai: 42 },
 };
 
+// Habilidades renderizadas do Blender (tools/blender/habilidades.py): amuletos das virtudes (passivas)
+// e os efeitos dos especiais. Sem o arquivo, o jogo desenha as formas simples de antes.
+export const ABILITY_ART = {
+  iconPath: 'assets/sprites/habilidades',
+  effectPath: 'assets/sprites/efeitos',
+  effects: ['corte', 'selo'],
+};
+
 // ---------- Heróis ----------
 // Estudantes da Academia Kizuna, cada um com uma arma inicial.
 export const HEROES = [

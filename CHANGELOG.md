@@ -9,6 +9,7 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 ### Adicionado
 - Arte 3D das armas, renderizada no Blender (`tools/blender/armas.py`): 11 ícones (6 armas e 5 evoluções) e 6 sprites vistos de cima para o que voa na tela. Veja [docs/ARTE_ARMAS.md](docs/ARTE_ARMAS.md).
 - Cartas de subida de nível, pausa e Enciclopédia mostram o ícone da arma.
+- Arte 3D das habilidades (`tools/blender/habilidades.py`): seis amuletos omamori para as virtudes e os efeitos dos especiais: kunai voando (Akari), onda de corte (Daichi) e selo mágico (Yumi). Veja [docs/ARTE_HABILIDADES.md](docs/ARTE_HABILIDADES.md).
 
 ## [0.2.0] Demo Kappa 河童 - 2026-12-12
 
