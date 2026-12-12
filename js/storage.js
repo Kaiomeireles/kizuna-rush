@@ -9,6 +9,7 @@ const defaultSave = () => ({
   selectedMap: 'asakusa',
   wins: {}, // { asakusa: true }: mapas em que já venceu
   bestTimeByMap: {}, // { asakusa: 540 }: melhor tempo em segundos
+  evolutions: {}, // { fuma: true }: evoluções de arma já descobertas
   playerName: '',
   runs: 0,
   bestTime: 0,
@@ -27,6 +28,7 @@ export function loadSave() {
       upgrades: { ...(data.upgrades ?? {}) },
       wins: { ...(data.wins ?? {}) },
       bestTimeByMap: { ...(data.bestTimeByMap ?? {}) },
+      evolutions: { ...(data.evolutions ?? {}) },
     };
   } catch {
     // Navegação privada ou save corrompido: começa do zero sem travar o jogo.

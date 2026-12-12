@@ -254,6 +254,15 @@ const EFFECTS = {
 
   shuriken: (a) => a.noise({ from: 2500, to: 7000, q: 3, duration: 0.07, volume: 0.07 }),
 
+  // Evolução de arma: subida brilhante com um estrondo de taiko.
+  evolve: (a) => {
+    a.drum({ volume: 0.5 });
+    [0, 2, 3, 5, 7].forEach((degree, i) => {
+      a.tone({ freq: scaleNote(440, degree), duration: 0.5, volume: 0.12, type: 'triangle', delay: 0.1 + i * 0.09 });
+      a.tone({ freq: scaleNote(440, degree) * 2, duration: 0.4, volume: 0.05, type: 'sine', delay: 0.1 + i * 0.09 });
+    });
+  },
+
   // Corrente girando e voltando: chiado metálico curto.
   kusari: (a) => {
     a.noise({ from: 1800, to: 6000, q: 4, duration: 0.18, volume: 0.1 });

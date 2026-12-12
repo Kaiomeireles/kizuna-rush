@@ -3,6 +3,7 @@
 
 import {
   ENEMIES,
+  EVOLUTIONS,
   FALLBACK_REWARDS,
   HAZARDS,
   MAPS,
@@ -62,6 +63,7 @@ export class Game {
     this.player = { x: 0, y: 0, vx: 0, vy: 0, radius: PLAYER_RADIUS, facing: 0, hp: stats.maxHp, hurtTimer: 0, invulnerable: 0, stats };
     this.weapons = [{ id: hero.weapon, level: 1, timer: 0.3 }];
     this.passives = {};
+    this.evolutions = []; // ids das armas evoluídas nesta partida
 
     this.enemies = [];
     this.projectiles = [];
@@ -807,12 +809,22 @@ export class Game {
     this.events.onLevelUp(this.rollChoices());
   }
 
-  /** Sorteia 3 opções entre armas novas, armas a melhorar e passivas. */
+  /** Evoluções liberadas agora: arma no nível máximo e a passiva certa já escolhida. */
+  availableEvolutions() {
+    return EVOLUTIONS.filter((evolution) => {
+      const weapon = this.weapons.find((w) => w.id === evolution.weapon);
+      return weapon && weapon.level >= WEAPONS[weapon.id].levels.length && (this.passives[evolution.passive] ?? 0) >= 1;
+    });
+  }
+
+  /** Sorteia 3 opções entre armas novas, armas a melhorar e passivas. Evoluções liberadas sempre entram. */
   rollChoices() {
     const options = [];
     const owned = new Map(this.weapons.map((w) => [w.id, w]));
+    const evolvedFrom = new Set(EVOLUTIONS.filter((e) => this.evolutions.includes(e.into)).map((e) => e.weapon));
 
     for (const [id, data] of Object.entries(WEAPONS)) {
+      if (data.evolved || evolvedFrom.has(id)) continue; // arma evoluída só vem pela evolução
       const weapon = owned.get(id);
       if (weapon && weapon.level < data.levels.length) {
         options.push({ kind: 'weapon', id, name: data.name, description: data.description, level: weapon.level + 1 });
@@ -827,7 +839,14 @@ export class Game {
       }
     }
 
-    const choices = shuffle(options).slice(0, 3);
+    const evolutions = this.availableEvolutions().map((evolution) => ({
+      kind: 'evolution',
+      id: evolution.into,
+      from: evolution.weapon,
+      name: WEAPONS[evolution.into].name,
+      description: WEAPONS[evolution.into].description,
+    }));
+    const choices = [...evolutions, ...shuffle(options)].slice(0, 3);
     if (choices.length === 0) {
       for (const [id, data] of Object.entries(FALLBACK_REWARDS)) {
         choices.push({ kind: 'reward', id, name: data.name, description: data.description });
@@ -841,6 +860,17 @@ export class Game {
       const weapon = this.weapons.find((w) => w.id === choice.id);
       if (weapon) weapon.level++;
       else this.weapons.push({ id: choice.id, level: 1, timer: 0.2 });
+    }
+    if (choice.kind === 'evolution') {
+      const weapon = this.weapons.find((w) => w.id === choice.from);
+      weapon.id = choice.id;
+      weapon.level = 1;
+      weapon.timer = 0;
+      this.evolutions.push(choice.id);
+      this.effects.push({ kind: 'ring', x: this.player.x, y: this.player.y, radius: 220, life: 0.6, maxLife: 0.6, color: '#ffd23f' });
+      this.announce(`Evolução: ${choice.name}!`, '#ffd23f');
+      this.sound('evolve');
+      this.shake(8);
     }
     if (choice.kind === 'passive') {
       this.passives[choice.id] = (this.passives[choice.id] ?? 0) + 1;
@@ -886,6 +916,7 @@ export class Game {
       coinsEarned,
       // Build final, usada nas estatísticas de balanceamento.
       weapons: this.weapons.map(({ id, level }) => ({ id, level })),
+      evolutions: [...this.evolutions],
       passives: { ...this.passives },
     });
   }

@@ -1,6 +1,6 @@
 // Desenha o mundo no canvas. Lê o estado do Game, mas nunca altera regras.
 
-import { MAPS } from './config.js';
+import { MAPS, WEAPONS } from './config.js';
 import { SpriteLibrary } from './sprites.js';
 import { TAU, rand } from './utils.js';
 
@@ -458,12 +458,13 @@ export class Renderer {
   drawWeapons(game) {
     const { ctx } = this;
     for (const weapon of game.weapons) {
-      if (weapon.id !== 'kitsunebi' || !weapon.orbs) continue;
+      if ((WEAPONS[weapon.id].kind ?? weapon.id) !== 'kitsunebi' || !weapon.orbs) continue;
+      const tint = WEAPONS[weapon.id].color ?? '#78c8ff';
       for (const orb of weapon.orbs) {
         const glow = ctx.createRadialGradient(orb.x, orb.y, 2, orb.x, orb.y, 20);
         glow.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
-        glow.addColorStop(0.35, 'rgba(120, 200, 255, 0.8)');
-        glow.addColorStop(1, 'rgba(120, 200, 255, 0)');
+        glow.addColorStop(0.35, hexToRgba(tint, 0.8));
+        glow.addColorStop(1, hexToRgba(tint, 0));
         ctx.fillStyle = glow;
         ctx.beginPath();
         ctx.arc(orb.x, orb.y, 20, 0, TAU);
