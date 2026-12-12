@@ -191,6 +191,11 @@ export class Game {
       knockY: 0,
       hitFlash: 0,
       dead: false,
+      alpha: 1,
+      phased: false, // sumida (Kitsune): não leva nem causa dano
+      timer: def.blink ? rand(...def.blink.interval) : def.dash ? rand(...def.dash.interval) : 0,
+      mode: 'walk', // Kitsune: walk | vanish. Tengu: walk | warn | dash
+      dashAngle: 0,
       // Só chefes: contagem para o próximo ataque e fase de fúria.
       attackTimer: def.boss ? 2.5 : 0,
       attackCount: 0,
@@ -239,9 +244,19 @@ export class Game {
       }
 
       if (enemy.def.boss) this.updateBoss(enemy, dt);
+      if (enemy.def.blink && this.updateBlink(enemy, dt)) {
+        enemy.hitFlash = Math.max(0, enemy.hitFlash - dt);
+        continue;
+      }
+      const dashing = enemy.def.dash ? this.updateDash(enemy, dt) : null;
       const enrageBoost = enemy.enraged ? enemy.def.attack.enrageSpeed : 1;
       let vx = (dx / distance) * enemy.speed * enrageBoost;
       let vy = (dy / distance) * enemy.speed * enrageBoost;
+      if (dashing) {
+        // Mergulho: linha reta e rápida; no aviso, fica parado.
+        vx = dashing.vx;
+        vy = dashing.vy;
+      }
 
       // Separação leve para os yokais não virarem uma bolinha só.
       this.grid.query(enemy.x, enemy.y, enemy.radius * 2, (other) => {
@@ -258,6 +273,10 @@ export class Game {
         }
       });
 
+      if (dashing) {
+        enemy.knockX = 0;
+        enemy.knockY = 0;
+      }
       enemy.x += (vx + enemy.knockX) * dt;
       enemy.y += (vy + enemy.knockY) * dt;
       enemy.knockX *= 0.85;
@@ -265,7 +284,7 @@ export class Game {
       enemy.hitFlash = Math.max(0, enemy.hitFlash - dt);
 
       // Encostou no herói: conta para o próximo golpe.
-      if (distance < enemy.radius + player.radius) {
+      if (!enemy.phased && distance < enemy.radius + player.radius) {
         touching++;
         const scale = enemy.def.boss ? 1 : 1 + this.progress * SCALING.damage;
         strongest = Math.max(strongest, enemy.def.dps * scale);
@@ -273,6 +292,77 @@ export class Game {
     }
 
     if (touching > 0 && player.invulnerable <= 0) this.hurtPlayer(strongest, touching);
+  }
+
+  /**
+   * Kitsune: anda até o cronômetro zerar, some um instante e reaparece perto do herói.
+   * Devolve true enquanto está sumida, para o resto do quadro ser ignorado.
+   */
+  updateBlink(enemy, dt) {
+    const blink = enemy.def.blink;
+    enemy.timer -= dt;
+    if (enemy.mode === 'walk') {
+      enemy.alpha = Math.min(1, enemy.alpha + dt * 6);
+      if (enemy.timer > 0) return false;
+      enemy.mode = 'vanish';
+      enemy.timer = blink.vanish;
+      enemy.phased = true;
+      this.puff(enemy);
+      return true;
+    }
+    // Sumida: esmaece, e no fim aparece em outro ponto à distância sorteada.
+    enemy.alpha = Math.max(0, enemy.alpha - dt * 8);
+    if (enemy.timer > 0) return true;
+    const angle = rand(0, TAU);
+    const distance = rand(...blink.distance);
+    enemy.x = this.player.x + Math.cos(angle) * distance;
+    enemy.y = this.player.y + Math.sin(angle) * distance;
+    enemy.mode = 'walk';
+    enemy.phased = false;
+    enemy.timer = rand(...blink.interval);
+    this.puff(enemy);
+    return false;
+  }
+
+  /** Tengu: devolve a velocidade do mergulho quando está avisando ou mergulhando; senão null. */
+  updateDash(enemy, dt) {
+    const dash = enemy.def.dash;
+    enemy.timer -= dt;
+    if (enemy.mode === 'walk') {
+      if (enemy.timer > 0) return null;
+      enemy.mode = 'warn';
+      enemy.timer = dash.warn;
+      enemy.dashAngle = Math.atan2(this.player.y - enemy.y, this.player.x - enemy.x);
+      return { vx: 0, vy: 0 };
+    }
+    if (enemy.mode === 'warn') {
+      if (enemy.timer > 0) return { vx: 0, vy: 0 };
+      enemy.mode = 'dash';
+      enemy.timer = dash.duration;
+      this.sound('whoosh');
+    }
+    if (enemy.timer <= 0) {
+      enemy.mode = 'walk';
+      enemy.timer = rand(...dash.interval);
+      return null;
+    }
+    return { vx: Math.cos(enemy.dashAngle) * dash.speed, vy: Math.sin(enemy.dashAngle) * dash.speed };
+  }
+
+  /** Fumaça curta de quando a Kitsune some e aparece. */
+  puff(enemy) {
+    for (let i = 0; i < 8; i++) {
+      this.effects.push({
+        kind: 'spark',
+        x: enemy.x,
+        y: enemy.y,
+        vx: rand(-90, 90),
+        vy: rand(-90, 90),
+        life: 0.4,
+        maxLife: 0.4,
+        color: enemy.def.color,
+      });
+    }
   }
 
   /** Golpe de contato: dano por golpe, com bônus de multidão e proteção curta. */
@@ -420,7 +510,7 @@ export class Game {
   }
 
   damageEnemy(enemy, amount, { knockback = 0, from = null } = {}) {
-    if (enemy.dead) return;
+    if (enemy.dead || enemy.phased) return;
     const critical = Math.random() < RUN.critChance;
     if (critical) amount *= RUN.critMultiplier;
     enemy.hp -= amount;
@@ -497,7 +587,7 @@ export class Game {
         p.x += p.vx * dt;
         p.y += p.vy * dt;
         this.grid.query(p.x, p.y, p.radius + 50, (enemy) => {
-          if (enemy.dead || p.hits.has(enemy)) return;
+          if (enemy.dead || enemy.phased || p.hits.has(enemy)) return;
           const reach = p.radius + enemy.radius;
           if (dist2(p, enemy) > reach * reach) return;
           p.hits.add(enemy);
@@ -615,7 +705,7 @@ export class Game {
     let bestD2 = maxDistance * maxDistance;
     for (const enemy of this.enemies) {
       const d2 = dist2(point, enemy);
-      if (!enemy.dead && d2 < bestD2) {
+      if (!enemy.dead && !enemy.phased && d2 < bestD2) {
         best = enemy;
         bestD2 = d2;
       }
@@ -625,7 +715,7 @@ export class Game {
 
   forEnemiesInRadius(x, y, radius, visit) {
     this.grid.query(x, y, radius + 50, (enemy) => {
-      if (enemy.dead) return;
+      if (enemy.dead || enemy.phased) return;
       const dx = enemy.x - x;
       const dy = enemy.y - y;
       const reach = radius + enemy.radius;

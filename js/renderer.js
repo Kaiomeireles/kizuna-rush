@@ -246,6 +246,9 @@ export class Renderer {
     ctx.textBaseline = 'middle';
     for (const enemy of game.enemies) {
       const { x, y, radius, def } = enemy;
+      if (enemy.alpha <= 0.02) continue; // Kitsune sumida
+      if (enemy.mode === 'warn') this.drawDashWarning(enemy);
+      ctx.globalAlpha = enemy.alpha;
       if (this.sprites.hasYokai(enemy.type)) {
         if (!this.animOffsets.has(enemy)) this.animOffsets.set(enemy, rand(0, 1));
         this.sprites.drawYokai(ctx, enemy.type, {
@@ -266,6 +269,7 @@ export class Renderer {
         ctx.font = `700 ${Math.round(radius * 1.1)}px "Hiragino Sans", "Noto Sans JP", sans-serif`;
         ctx.fillText(def.glyph, x, y + 1);
       }
+      ctx.globalAlpha = 1;
 
       if (def.boss) {
         const w = radius * 2.4;
@@ -275,6 +279,23 @@ export class Renderer {
         ctx.fillRect(x - w / 2, y - radius - 16, w * Math.max(0, enemy.hp / enemy.maxHp), 6);
       }
     }
+  }
+
+  /** Linha vermelha mostrando por onde o Tengu vai mergulhar. */
+  drawDashWarning(enemy) {
+    const { ctx } = this;
+    const { dash } = enemy.def;
+    const length = dash.speed * dash.duration;
+    const blink = 0.5 + 0.5 * Math.sin(enemy.timer * 30);
+    ctx.save();
+    ctx.strokeStyle = `rgba(255, 80, 80, ${0.35 + 0.4 * blink})`;
+    ctx.lineWidth = enemy.radius * 1.6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(enemy.x, enemy.y);
+    ctx.lineTo(enemy.x + Math.cos(enemy.dashAngle) * length, enemy.y + Math.sin(enemy.dashAngle) * length);
+    ctx.stroke();
+    ctx.restore();
   }
 
   drawPlayer(game) {
