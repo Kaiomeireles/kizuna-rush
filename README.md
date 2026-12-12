@@ -285,7 +285,7 @@ Para ideias grandes, abra uma issue antes. Ao participar, você concorda com o [
 - [CHANGELOG](CHANGELOG.md)
 - [Roadmap](ROADMAP.md)
 - [Como contribuir](CONTRIBUTING.md)
-- [Código de conduta](CODE_OF_CONDUCT.md) · [Segurança](SECURITY.md)
+- [Código de conduta](CODE_OF_CONDUCT.md) · [Segurança](SECURITY.md) · [Licença MIT](LICENSE)
 
 ---
 
@@ -323,6 +323,10 @@ npx serve .
 ### Contributing
 
 Ideas, fixes and new yokai are welcome. Only the maintainer commits straight to `main`, so please fork the repo, work on a branch, and open a pull request to `main`. The maintainer reviews every pull request before merging. See [CONTRIBUTING.md](CONTRIBUTING.md) (in Portuguese) for the commit conventions, the [code of conduct](CODE_OF_CONDUCT.md) and the [security policy](SECURITY.md).
+
+### License
+
+[MIT](LICENSE).
 
 ### Originality
 
