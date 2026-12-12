@@ -59,44 +59,77 @@ def ground_scene(w_units, h_units, world=0.5, sun=0.7, world_color=None):
 
 
 # ---------- Formas rasas ----------
+# Os mapas têm milhares de peças. Criar cada uma com bpy.ops fica lento demais, então as malhas são
+# criadas uma vez por (forma, material) e todas as peças parecidas compartilham a mesma malha.
+
+_meshes = {}
+
+
+def _shared_mesh(kind, vertices, material):
+    key = (kind, vertices, material.name)
+    mesh = _meshes.get(key)
+    if mesh is None:
+        mesh = bpy.data.meshes.new(f'{kind}{len(_meshes)}')
+        if kind == 'cube':
+            v = [(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+            f = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        else:  # disco: cilindro de raio 1 e altura 2
+            v = [(math.cos(i * TAU / vertices), math.sin(i * TAU / vertices), z) for z in (-1, 1) for i in range(vertices)]
+            f = [(i, (i + 1) % vertices, vertices + (i + 1) % vertices, vertices + i) for i in range(vertices)]
+            f += [tuple(reversed(range(vertices))), tuple(range(vertices, 2 * vertices))]
+        mesh.from_pydata(v, [], f)
+        mesh.update()
+        if kind == 'disc':
+            for poly in mesh.polygons:
+                poly.use_smooth = len(poly.vertices) == 4
+        mesh.materials.append(material)
+        _meshes[key] = mesh
+    return mesh
+
+
+def _object(kind, root, loc, scale, material, rot=(0, 0, 0), vertices=0):
+    o = bpy.data.objects.new(kind, _shared_mesh(kind, vertices, material))
+    bpy.context.collection.objects.link(o)
+    o.parent = root
+    o.location = loc
+    o.scale = scale
+    o.rotation_euler = rot
+    return o
+
 
 def flat(root, kind, loc, scale, color, rough=0.85, emit=0.0):
+    if kind == 'cube':
+        return _object('cube', root, loc, scale, mat(color, rough, emit))
     return part(kind, root, loc, scale, mat(color, rough, emit), smooth=False)
 
 
 def disc(root, loc, radius, color, rough=0.85, emit=0.0, height=0.02, vertices=96):
     """Disco liso para areia, lagos, poças e anéis."""
-    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=height * 2)
-    o = bpy.context.active_object
-    o.parent = root
-    o.location = loc
-    o.data.materials.append(mat(color, rough, emit))
-    bpy.ops.object.shade_smooth()
-    return o
+    return _object('disc', root, loc, (radius, radius, height), mat(color, rough, emit), vertices=vertices)
 
 
 def ellipse(root, loc, rx, ry, color, rough=0.85, emit=0.0, rot=0.0, height=0.02):
-    o = disc(root, loc, 1.0, color, rough, emit, height)
-    o.scale = (rx, ry, 1)
-    o.rotation_euler = (0, 0, rot)
-    return o
+    return _object('disc', root, loc, (rx, ry, height), mat(color, rough, emit), (0, 0, rot), vertices=36)
 
 
 def line(root, p1, p2, width, color, emit=0.0, z=0.05, rough=0.6, height=0.015):
     """Faixa reta de (x1, y1) até (x2, y2), por exemplo uma linha de neon."""
     (x1, y1), (x2, y2) = p1, p2
     length = math.hypot(x2 - x1, y2 - y1)
-    o = flat(root, 'cube', ((x1 + x2) / 2, (y1 + y2) / 2, z), (length / 2, width / 2, height), color, rough, emit)
-    o.rotation_euler = (0, 0, math.atan2(y2 - y1, x2 - x1))
-    return o
+    return _object('cube', root, ((x1 + x2) / 2, (y1 + y2) / 2, z), (length / 2, width / 2, height), mat(color, rough, emit),
+                   (0, 0, math.atan2(y2 - y1, x2 - x1)))
 
 
 def ring_of(root, n, radius, size, color, emit=0.0, z=0.05, kind='cube', cx=0.0, cy=0.0, rough=0.6):
     """Anel de pecinhas deitado no chão, por exemplo os traços de um círculo de luz."""
     m = mat(color, rough, emit)
+    scale = (size, size, size) if isinstance(size, (int, float)) else size
     for i in range(n):
         a = i * TAU / n
-        part(kind, root, (cx + math.cos(a) * radius, cy + math.sin(a) * radius, z), size, m, rot=(0, 0, a), smooth=False)
+        if kind == 'cube':
+            _object('cube', root, (cx + math.cos(a) * radius, cy + math.sin(a) * radius, z), scale, m, (0, 0, a))
+        else:
+            part(kind, root, (cx + math.cos(a) * radius, cy + math.sin(a) * radius, z), size, m, rot=(0, 0, a), smooth=False)
 
 
 def polyline(root, points, width, color, emit=0.0, z=0.05, closed=False):
