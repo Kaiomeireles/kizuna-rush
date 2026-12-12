@@ -94,6 +94,38 @@ const BEHAVIORS = {
     return true;
   },
 
+  // Foice na ponta de uma corrente: vai até o alcance, volta até o herói e corta tudo nas duas passadas.
+  // Cada foice mira um yokai diferente, dos mais próximos; sem yokais suficientes, abre em leque.
+  kusarigama(weapon, game, stats) {
+    const { player } = game;
+    const reach = stats.range * player.stats.area;
+    const targets = game.enemies
+      .filter((enemy) => !enemy.dead && !enemy.phased && dist2(player, enemy) < (reach * 1.3) ** 2)
+      .sort((a, b) => dist2(player, a) - dist2(player, b));
+    if (targets.length === 0) return false;
+    for (let i = 0; i < stats.count; i++) {
+      const target = targets[i];
+      const angle = target ? angleTo(player, target) : angleTo(player, targets[0]) + (i / stats.count) * TAU;
+      game.projectiles.push({
+        kind: 'kusari',
+        x: player.x,
+        y: player.y,
+        angle,
+        phase: 'out', // out: indo | back: voltando
+        travelled: 0,
+        range: reach,
+        speed: stats.speed,
+        radius: 17,
+        damage: stats.damage,
+        spin: 0,
+        life: 4,
+        hits: new Set(),
+      });
+    }
+    game.sound('kusari');
+    return true;
+  },
+
   // Onda de choque em volta do herói que empurra os yokais para longe.
   taiko(weapon, game, stats) {
     const { player } = game;

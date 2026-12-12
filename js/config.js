@@ -372,6 +372,17 @@ export const WEAPONS = {
       { damage: 19, count: 5, radius: 105, spin: 4.2, tick: 0.32 },
     ],
   },
+  kusarigama: {
+    name: 'Kusarigama',
+    description: 'Foice presa a uma corrente: sai, corta tudo no caminho e volta.',
+    levels: [
+      { damage: 14, cooldown: 1.9, count: 1, range: 190, speed: 520 },
+      { damage: 17, cooldown: 1.75, count: 1, range: 215, speed: 540 },
+      { damage: 21, cooldown: 1.6, count: 2, range: 235, speed: 560 },
+      { damage: 25, cooldown: 1.45, count: 2, range: 255, speed: 580 },
+      { damage: 32, cooldown: 1.3, count: 3, range: 280, speed: 600 },
+    ],
+  },
   taiko: {
     name: 'Tambor Taiko',
     description: 'Onda de choque que empurra os yokais.',
