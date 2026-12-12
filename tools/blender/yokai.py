@@ -1,0 +1,362 @@
+"""Kizuna Rush: modela, anima e renderiza os yokais em sprites.
+
+Reaproveita câmera, luz, contorno e funções de modelagem de herois.py.
+
+Uso (sem janela):
+  blender -b -P tools/blender/yokai.py -- all saida
+  blender -b -P tools/blender/yokai.py -- oni saida/oni --preview
+
+Gera quadros move_dD_fF.png (128x128, fundo transparente, 6 quadros em laço,
+8 direções). O modelo olha para +X, como os heróis.
+"""
+import math
+import os
+import sys
+
+import bpy
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import herois as H  # noqa: E402
+from herois import chain, joint, limb_chain, mat, part  # noqa: E402
+
+FRAMES = 6
+ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+PI = math.pi
+
+
+def eye(parent, loc, r=0.1, pupil='#1b1020', white='#ffffff', look=0.3):
+    part('sphere', parent, loc, (r * 0.7, r, r * 1.1), mat(white, 0.2))
+    part('sphere', parent, (loc[0] + r * 0.45, loc[1], loc[2]), (r * 0.35, r * 0.55, r * 0.7), mat(pupil, 0.2))
+    part('sphere', parent, (loc[0] + r * 0.62, loc[1] + r * 0.15, loc[2] + r * 0.3), r * 0.18, mat('#ffffff', 0.2, 0.8))
+
+
+# ------------------------------------------------------------------ Hitodama
+
+def build_hitodama():
+    root = joint('root', None)
+    body = joint('body', root, (0, 0, 0.8))
+    glow = '#5ad1ff'
+    core = mat('#bff0ff', 0.4, 1.1)
+    outer = mat(glow, 0.4, 0.9)
+    part('sphere', body, (0, 0, 0), (0.55, 0.55, 0.6), outer)
+    part('sphere', body, (0, 0, 0.05), (0.42, 0.42, 0.46), core)
+    # chamas no topo
+    flames = []
+    for i, (x, y, s) in enumerate(((0.0, 0.0, 1.0), (-0.12, 0.2, 0.7), (-0.1, -0.22, 0.65))):
+        j = joint(f'fl{i}', body, (x, y, 0.45))
+        part('cone', j, (0, 0, 0.35 * s), (0.22 * s, 0.22 * s, 0.4 * s), outer)
+        flames.append(j)
+    # cauda de fogo atrás
+    tail = chain(body, 4, 0.24, (0, 0.3, 0.3), outer, (-0.4, 0, -0.1), 'tl')
+    # rosto triste
+    for s in (-1, 1):
+        part('sphere', body, (0.46, s * 0.19, 0.08), (0.05, 0.075, 0.12), mat('#12304a', 0.3))
+        part('sphere', body, (0.5, s * 0.19 + 0.02, 0.13), 0.025, mat('#ffffff', 0.2, 1))
+    part('sphere', body, (0.5, 0, -0.14), (0.04, 0.09, 0.045), mat('#12304a', 0.3))
+
+    root.scale = (0.78, 0.78, 0.78)
+
+    def pose(f):
+        p = 2 * PI * f / FRAMES
+        body.location.z = 0.8 + 0.1 * math.sin(p)
+        body.rotation_euler = (0, 0.08 * math.sin(p), 0.1 * math.sin(p + 1))
+        for i, j in enumerate(flames):
+            j.scale = (1 + 0.1 * math.sin(p * 2 + i), 1 + 0.1 * math.sin(p * 2 + i), 1 + 0.25 * math.sin(p * 2 + i * 1.7))
+            j.rotation_euler = (0.15 * math.sin(p + i), 0.15 * math.cos(p + i), 0)
+        for i, j in enumerate(tail):
+            j.rotation_euler = (0, -0.35 + 0.2 * math.sin(p - i * 0.9), 0.35 * math.sin(p - i * 0.8))
+
+    return root, pose
+
+
+# --------------------------------------------------------------------- Kappa
+
+def build_kappa():
+    root = joint('root', None)
+    pel = joint('pelvis', root, (0, 0, 0.38))
+    GREEN = '#3ecf6e'
+    DG = '#2a9c52'
+    skin = mat(GREEN, 0.5)
+    belly = mat('#d6f0a8', 0.55)
+    torso = joint('torso', pel, (0, 0, 0.05))
+    part('sphere', torso, (0, 0, 0.28), (0.3, 0.36, 0.34), skin)
+    part('sphere', torso, (0.1, 0, 0.24), (0.22, 0.28, 0.26), belly)
+    # casco nas costas
+    part('sphere', torso, (-0.26, 0, 0.3), (0.14, 0.38, 0.4), mat('#8a5f2b', 0.45))
+    for k in range(-1, 2):
+        part('sphere', torso, (-0.33, k * 0.2, 0.3), (0.05, 0.12, 0.16), mat('#5b3b17', 0.5))
+    head = joint('head', torso, (0.02, 0, 0.78))
+    part('sphere', head, (0, 0, 0), (0.42, 0.47, 0.36), skin)
+    # prato de água na cabeça, com franja
+    part('cyl', head, (-0.02, 0, 0.3), (0.26, 0.28, 0.05), mat('#d9c9a0', 0.4))
+    part('cyl', head, (-0.02, 0, 0.345), (0.2, 0.22, 0.02), mat('#8fd8ff', 0.15, 0.5))
+    for a in range(10):
+        t = a / 10 * 2 * PI
+        part('sphere', head, (-0.02 + 0.3 * math.cos(t), 0.32 * math.sin(t), 0.2), (0.06, 0.06, 0.1), mat('#1c3a2a', 0.5))
+    # bico amarelo e olhos
+    part('sphere', head, (0.4, 0, -0.08), (0.2, 0.22, 0.09), mat('#ffd24a', 0.35))
+    part('sphere', head, (0.46, 0, -0.17), (0.12, 0.17, 0.04), mat('#e6a92a', 0.35))
+    for s in (-1, 1):
+        eye(head, (0.34, s * 0.17, 0.14), 0.1, look=0.3)
+        part('sphere', head, (0.37, s * 0.2, -0.05), (0.03, 0.05, 0.04), mat('#1c3a2a', 0.5))
+    arms, legs = [], []
+    for s, nm in ((1, 'aL'), (-1, 'aR')):
+        a1, a2, h = limb_chain(torso, s, 0.38, 0.2, 0.18, 0.08, 0.07, skin, skin, mat(DG, 0.5), s * 0.34, 0.1, nm)
+        arms.append((a1, a2))
+    for s, nm in ((1, 'lL'), (-1, 'lR')):
+        l1, l2, foot = limb_chain(pel, s, 0.0, 0.2, 0.18, 0.1, 0.09, skin, skin, mat(DG, 0.5), s * 0.16, 0.1, nm)
+        foot.scale = (0.2, 0.15, 0.06)
+        foot.location = (0.07, 0, -0.2)
+        legs.append((l1, l2))
+
+    def pose(f):
+        p = 2 * PI * f / FRAMES
+        pel.location.z = 0.38 + 0.04 * math.cos(2 * p)
+        pel.rotation_euler = (0.06 * math.sin(p), 0.18, 0.1 * math.sin(p))
+        torso.rotation_euler = (-0.08 * math.sin(p), 0.05, -0.1 * math.sin(p))
+        head.rotation_euler = (0, -0.15, 0.08 * math.sin(p + 1))
+        for i, (l1, l2) in enumerate(legs):
+            ph = p + (PI if i else 0)
+            l1.rotation_euler = (0, -0.8 * math.sin(ph), 0)
+            l2.rotation_euler = (0, 1.2 * max(0.0, math.cos(ph)) + 0.15, 0)
+        for i, (a1, a2) in enumerate(arms):
+            side = 1 if i == 0 else -1
+            ph = p + (0 if i else PI)
+            a1.rotation_euler = (side * 0.45, 0.7 * math.sin(ph), 0)
+            a2.rotation_euler = (0, -0.5, 0)
+
+    return root, pose
+
+
+# ------------------------------------------------------------------ Karakasa
+
+def build_karakasa():
+    root = joint('root', None)
+    hop = joint('hop', root, (0, 0, 0.0))
+    ORG = '#ff9f43'
+    paper = mat(ORG, 0.6)
+    dark = mat('#c9631c', 0.55)
+    wood = mat('#6b4423', 0.5)
+    body = joint('body', hop, (0, 0, 0.8))
+    # copa do guarda-chuva (apontando para cima) com gomos
+    canopy = joint('canopy', body, (0, 0, 0.55))
+    canopy.rotation_euler = (0, -0.3, 0)
+    part('cone', canopy, (0, 0, 0.0), (0.68, 0.68, 0.42), paper)
+    part('cone', canopy, (0, 0, 0.1), (0.4, 0.4, 0.33), mat('#ffbf7a', 0.6))
+    part('cyl', canopy, (0, 0, -0.37), (0.7, 0.7, 0.035), dark)
+    for k in range(8):
+        a = k * PI / 4
+        part('cube', canopy, (0.35 * math.cos(a), 0.35 * math.sin(a), -0.04), (0.35, 0.012, 0.012), dark,
+             rot=(0, 0.62, a), smooth=False)
+    part('sphere', canopy, (0, 0, 0.5), (0.05, 0.05, 0.08), wood)
+    # rosto: um olho grande e língua
+    eye(canopy, (0.34, 0, -0.1), 0.14)
+    tongue = joint('tongue', canopy, (0.44, 0, -0.3))
+    part('sphere', tongue, (0.04, 0, -0.14), (0.09, 0.15, 0.26), mat('#ff6f91', 0.4))
+    # cabo (corpo) e braço
+    part('cyl', body, (0, 0, 0.0), (0.06, 0.06, 0.55), wood)
+    part('sphere', body, (0, 0, -0.5), (0.09, 0.09, 0.09), wood)
+    arm = joint('arm', body, (0.0, -0.08, 0.05))
+    part('sphere', arm, (0, -0.2, 0), (0.06, 0.2, 0.06), mat('#f2d7b0', 0.5), rot=(0, 0, 0))
+    part('sphere', arm, (0, -0.4, 0), 0.08, mat('#f2d7b0', 0.5))
+    # perna única com geta
+    leg = joint('leg', hop, (0, 0, 0.8))
+    part('sphere', leg, (0, 0, -0.38), (0.09, 0.09, 0.45), mat('#f2d7b0', 0.5))
+    foot = joint('foot', leg, (0, 0, -0.78))
+    part('cube', foot, (0.04, 0, -0.03), (0.2, 0.12, 0.03), wood, smooth=False)
+    part('cube', foot, (0.12, 0, -0.1), (0.03, 0.1, 0.07), wood, smooth=False)
+    part('cube', foot, (-0.05, 0, -0.1), (0.03, 0.1, 0.07), wood, smooth=False)
+    part('cube', foot, (0.04, 0, 0.0), (0.14, 0.04, 0.012), mat('#d9362c', 0.5), smooth=False)
+
+    def pose(f):
+        p = 2 * PI * f / FRAMES
+        h = abs(math.sin(p / 2 * 2 / 2 * 1)) if False else abs(math.sin(p))
+        hop.location.z = 0.28 * h
+        body.rotation_euler = (0.1 * math.sin(p), 0.18 + 0.12 * math.cos(p), 0)
+        canopy.rotation_euler = (0.05 * math.sin(p + 1), -0.3 - 0.12 * math.cos(p), 0)
+        tongue.rotation_euler = (0, -0.2 + 0.3 * math.sin(p + 0.7), 0.25 * math.sin(p))
+        arm.rotation_euler = (0.5 * math.sin(p + 1), 0, 0.3 * math.sin(p))
+        leg.rotation_euler = (0, -0.1 - 0.25 * h, 0)
+        foot.rotation_euler = (0, 0.3 * h, 0)
+
+    return root, pose
+
+
+# ----------------------------------------------------------------------- Oni
+
+def build_oni():
+    root = joint('root', None)
+    pel = joint('pelvis', root, (0, 0, 0.7))
+    RED = '#ff5b4a'
+    skin = mat(RED, 0.5)
+    deep = mat('#d63a2f', 0.5)
+    torso = joint('torso', pel, (0, 0, 0.0))
+    part('sphere', torso, (0, 0, 0.45), (0.42, 0.58, 0.55), skin)
+    part('sphere', torso, (0.2, 0, 0.55), (0.25, 0.45, 0.3), deep)  # peitoral
+    part('sphere', torso, (0, 0, 0.0), (0.38, 0.45, 0.3), skin)
+    # tanga de pele de tigre
+    part('frustum', pel, (0, 0, -0.1), (0.45, 0.5, 0.22), mat('#ffc83a', 0.55), rot=(PI, 0, 0))
+    for k in range(-2, 3):
+        part('cube', pel, (0.38, k * 0.17, -0.12), (0.03, 0.035, 0.2), mat('#1c1620', 0.5), rot=(0.25 * k, 0, 0.1 * k), smooth=False)
+    part('cyl', pel, (0, 0, 0.1), (0.46, 0.52, 0.05), mat('#3a2a1c', 0.5))
+    head = joint('head', torso, (0.05, 0, 1.12))
+    part('sphere', head, (0, 0, 0), (0.42, 0.45, 0.4), skin)
+    part('sphere', head, (0.3, 0, -0.17), (0.2, 0.3, 0.14), deep)  # queixo
+    # cabelo selvagem
+    for i, (x, y, z, s) in enumerate(((-0.1, 0, 0.35, 0.28), (-0.18, 0.2, 0.28, 0.2), (-0.18, -0.2, 0.28, 0.2), (-0.3, 0, 0.15, 0.22))):
+        part('sphere', head, (x, y, z), (s, s * 1.2, s * 0.9), mat('#1f1b28', 0.4))
+    # chifres de marfim e presas
+    for s in (-1, 1):
+        part('cone', head, (0.12, s * 0.2, 0.42), (0.08, 0.08, 0.28), mat('#fff1c9', 0.35), rot=(s * -0.3, 0.25, 0))
+        part('cone', head, (0.36, s * 0.1, -0.2), (0.035, 0.035, 0.1), mat('#fff6e0', 0.3), rot=(PI, 0, 0))
+        part('sphere', head, (0.36, s * 0.16, 0.06), (0.05, 0.09, 0.08), mat('#ffe14a', 0.3, 0.4))
+        part('sphere', head, (0.4, s * 0.16, 0.06), (0.02, 0.025, 0.05), mat('#1b1020', 0.2))
+        part('cube', head, (0.38, s * 0.15, 0.16), (0.02, 0.1, 0.025), mat('#1f1b28', 0.4), rot=(s * 0.45, 0, 0), smooth=False)
+    arms, legs = [], []
+    for s, nm in ((1, 'aL'), (-1, 'aR')):
+        a1, a2, h = limb_chain(torso, s, 0.8, 0.42, 0.4, 0.15, 0.14, skin, skin, skin, s * 0.6, 0.16, nm)
+        part('sphere', torso, (0, s * 0.6, 0.8), 0.19, deep)
+        arms.append((a1, a2, h))
+    for s, nm in ((1, 'lL'), (-1, 'lR')):
+        l1, l2, foot = limb_chain(pel, s, 0.0, 0.36, 0.34, 0.18, 0.15, skin, skin, deep, s * 0.22, 0.15, nm)
+        foot.scale = (0.26, 0.17, 0.1)
+        foot.location = (0.1, 0, -0.36)
+        legs.append((l1, l2))
+    # kanabo (clava com espinhos) na mão direita
+    club = joint('club', arms[1][1], (0.05, 0, -0.4))
+    club.rotation_euler = (0, -1.1, 0)
+    part('cyl', club, (0, 0, 0.35), (0.06, 0.06, 0.4), mat('#6b4423', 0.5))
+    part('frustum', club, (0, 0, 0.85), (0.2, 0.2, 0.45), mat('#4a3a35', 0.4), rot=(PI, 0, 0))
+    for a in range(6):
+        for z in (0.7, 0.95):
+            t = a * PI / 3 + z
+            part('cone', club, (0.2 * math.cos(t), 0.2 * math.sin(t), z + 0.1), (0.04, 0.04, 0.09), mat('#c9ced8', 0.25),
+                 rot=(0, PI / 2, t), smooth=False)
+
+    def pose(f):
+        p = 2 * PI * f / FRAMES
+        pel.location.z = 0.7 + 0.05 * math.cos(2 * p)
+        pel.rotation_euler = (0.04 * math.sin(p), 0.1, 0.1 * math.sin(p))
+        torso.rotation_euler = (0, 0.1, -0.15 * math.sin(p))
+        head.rotation_euler = (0, -0.1, 0.06 * math.sin(p + 1))
+        for i, (l1, l2) in enumerate(legs):
+            ph = p + (PI if i else 0)
+            l1.rotation_euler = (0, -0.65 * math.sin(ph), 0)
+            l2.rotation_euler = (0, 1.0 * max(0.0, math.cos(ph)) + 0.1, 0)
+        a1, a2, _ = arms[0]
+        a1.rotation_euler = (0.25, 0.5 * math.sin(p), 0)
+        a2.rotation_euler = (0, -0.5, 0)
+        a1, a2, _ = arms[1]
+        a1.rotation_euler = (-0.2, -0.35 - 0.12 * math.sin(p), 0)
+        a2.rotation_euler = (0, -0.7, 0)
+
+    return root, pose
+
+
+# -------------------------------------------------------------- Gashadokuro
+
+def build_gashadokuro():
+    root = joint('root', None)
+    pel = joint('pelvis', root, (0, 0, 0.95))
+    BONE = '#efe9ff'
+    bone = mat(BONE, 0.45)
+    shade = mat('#b9b0d8', 0.5)
+    torso = joint('torso', pel, (0, 0, 0.05))
+    # coluna e costelas
+    part('cyl', torso, (-0.08, 0, 0.5), (0.07, 0.07, 0.55), bone)
+    for k in range(6):
+        z = 0.22 + k * 0.17
+        w = 0.5 - abs(k - 2) * 0.05
+        part('sphere', torso, (0.02, 0, z), (0.3, w, 0.045), bone)
+        part('sphere', torso, (0.18, 0, z), (0.1, w * 0.85, 0.035), shade)
+    part('sphere', torso, (0.2, 0, 0.55), (0.06, 0.07, 0.4), bone)  # esterno
+    part('sphere', pel, (0, 0, 0.0), (0.3, 0.45, 0.2), bone)  # bacia
+    for s in (-1, 1):
+        part('sphere', torso, (-0.05, s * 0.52, 1.0), (0.18, 0.2, 0.12), bone)  # ombros
+    # crânio gigante com olhos brilhantes
+    head = joint('head', torso, (0.05, 0, 1.28))
+    part('sphere', head, (0, 0, 0.05), (0.52, 0.5, 0.48), bone)
+    jaw = joint('jaw', head, (0.1, 0, -0.18))
+    part('sphere', jaw, (0.15, 0, -0.05), (0.32, 0.36, 0.1), bone)
+    for k in range(-3, 4):
+        part('cube', jaw, (0.34, k * 0.09, 0.03), (0.025, 0.03, 0.07), mat('#fffaf0', 0.3), smooth=False)
+        part('cube', head, (0.4, k * 0.09, -0.12), (0.025, 0.03, 0.07), mat('#fffaf0', 0.3), smooth=False)
+    for s in (-1, 1):
+        part('sphere', head, (0.42, s * 0.2, 0.1), (0.1, 0.13, 0.15), mat('#1a1022', 0.3))
+        part('sphere', head, (0.48, s * 0.2, 0.1), (0.04, 0.07, 0.09), mat('#ff3b5c', 0.3, 3.0))
+    part('cone', head, (0.46, 0, -0.04), (0.04, 0.06, 0.1), mat('#1a1022', 0.4), rot=(0, PI / 2, 0), smooth=False)
+    # rachaduras
+    part('cube', head, (0.3, 0.2, 0.36), (0.02, 0.1, 0.01), mat('#6a5f8c', 0.6), rot=(0, 0.6, 0.7), smooth=False)
+    arms, legs = [], []
+    for s, nm in ((1, 'aL'), (-1, 'aR')):
+        a1, a2, hand = limb_chain(torso, s, 1.0, 0.55, 0.5, 0.08, 0.07, bone, bone, bone, s * 0.55, 0.1, nm)
+        for k in range(3):
+            part('sphere', a2, (0.04, (k - 1) * 0.07, -0.58), (0.025, 0.025, 0.12), bone)
+        arms.append((a1, a2))
+    for s, nm in ((1, 'lL'), (-1, 'lR')):
+        l1, l2, foot = limb_chain(pel, s, 0.0, 0.5, 0.45, 0.1, 0.085, bone, bone, shade, s * 0.22, 0.12, nm)
+        foot.scale = (0.26, 0.13, 0.07)
+        foot.location = (0.1, 0, -0.46)
+        legs.append((l1, l2))
+    # almas que flutuam em volta
+    wisps = []
+    for i in range(3):
+        o = joint(f'wo{i}', pel, (0, 0, 0.9))
+        w = joint(f'w{i}', o, (0.85, 0, 0.0))
+        part('sphere', w, (0, 0, 0), (0.1, 0.1, 0.14), mat('#8f5cff', 0.4, 1.0))
+        wisps.append((o, w))
+
+    root.scale = (0.8, 0.8, 0.8)
+
+    def pose(f):
+        p = 2 * PI * f / FRAMES
+        pel.location.z = 0.95 + 0.04 * math.cos(2 * p)
+        pel.rotation_euler = (0.05 * math.sin(p), 0.08, 0.08 * math.sin(p))
+        torso.rotation_euler = (0, 0.06, -0.1 * math.sin(p))
+        head.rotation_euler = (0.08 * math.sin(p + 1), -0.1 + 0.05 * math.sin(p), 0.1 * math.sin(p + 2))
+        jaw.rotation_euler = (0, 0.16 + 0.14 * math.sin(p * 2), 0)
+        for i, (l1, l2) in enumerate(legs):
+            ph = p + (PI if i else 0)
+            l1.rotation_euler = (0, -0.6 * math.sin(ph), 0)
+            l2.rotation_euler = (0, 0.9 * max(0.0, math.cos(ph)) + 0.08, 0)
+        for i, (a1, a2) in enumerate(arms):
+            side = 1 if i == 0 else -1
+            ph = p + (0 if i else PI)
+            a1.rotation_euler = (side * 0.2, 0.55 * math.sin(ph) - 0.15, 0)
+            a2.rotation_euler = (0, -0.5, 0)
+        for i, (o, w) in enumerate(wisps):
+            o.rotation_euler = (0, 0, -p + i * 2 * PI / 3)
+            w.location.z = 0.12 * math.sin(p * 2 + i)
+
+    return root, pose
+
+
+BUILDERS = {
+    'hitodama': build_hitodama,
+    'kappa': build_kappa,
+    'karakasa': build_karakasa,
+    'oni': build_oni,
+    'gashadokuro': build_gashadokuro,
+}
+
+
+def render_yokai(name, outdir, preview=False):
+    os.makedirs(outdir, exist_ok=True)
+    sc = H.setup_scene()
+    root, pose = BUILDERS[name]()
+    for d in range(8):
+        root.rotation_euler = (0, 0, math.radians(-45 * d))
+        for f in range(FRAMES):
+            if preview and f != 0:
+                continue
+            pose(f)
+            bpy.context.view_layer.update()
+            sc.render.filepath = os.path.join(outdir, f'move_d{d}_f{f}.png')
+            bpy.ops.render.render(write_still=True)
+
+
+if __name__ == '__main__':
+    who, out = ARGS[0], ARGS[1]
+    names = list(BUILDERS) if who == 'all' else [who]
+    for n in names:
+        render_yokai(n, os.path.join(out, n) if who == 'all' else out, '--preview' in ARGS)
