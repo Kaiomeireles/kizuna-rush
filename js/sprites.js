@@ -2,7 +2,7 @@
 // Se a arte de um herói não existe ou falha ao carregar, `has` devolve false
 // e o renderer usa o desenho de círculo de sempre.
 
-import { SPRITES } from './config.js';
+import { SPRITES, YOKAI_SPRITES } from './config.js';
 
 const TAU = Math.PI * 2;
 
@@ -21,6 +21,12 @@ export function frameIndex(time, { frames, fps }) {
 /** Animação que o herói deve tocar dada a velocidade atual. */
 export function animationFor(speed) {
   return speed > SPRITES.runSpeed ? 'run' : 'idle';
+}
+
+/** Lado do quadro na tela para um yokai, ou null se ele não tem arte configurada. */
+export function yokaiDrawSize(type, radius) {
+  const scale = YOKAI_SPRITES.scale[type];
+  return scale ? radius * scale : null;
 }
 
 export class SpriteLibrary {
@@ -55,6 +61,38 @@ export class SpriteLibrary {
   /** True quando todas as animações do herói estão carregadas. */
   has(heroId) {
     return Object.keys(SPRITES.animations).every((name) => this.sheets.get(`${heroId}/${name}`)?.ok);
+  }
+
+  /** Começa a carregar a arte de todos os yokais configurados. */
+  loadYokai() {
+    for (const id of Object.keys(YOKAI_SPRITES.scale)) {
+      const key = `yokai/${id}`;
+      if (this.sheets.has(key)) continue;
+      const sheet = { image: new Image(), ok: false };
+      sheet.image.onload = () => {
+        sheet.ok = true;
+      };
+      // Sem arquivo é normal: o yokai fica com o círculo.
+      sheet.image.src = new URL(`../${YOKAI_SPRITES.path}/${id}/move.png`, import.meta.url).href;
+      this.sheets.set(key, sheet);
+    }
+  }
+
+  hasYokai(id) {
+    return Boolean(this.sheets.get(`yokai/${id}`)?.ok);
+  }
+
+  /** Desenha um yokai olhando para `angle`, centrado em (x, y). `flash` (0 a 1) clareia ao tomar dano. */
+  drawYokai(ctx, id, { x, y, radius, angle, time, flash = 0 }) {
+    const sheet = this.sheets.get(`yokai/${id}`);
+    const size = SPRITES.frameSize;
+    const col = frameIndex(time, YOKAI_SPRITES.animation);
+    const row = directionIndex(angle);
+    const out = yokaiDrawSize(id, radius);
+    const dx = x - out / 2;
+    const dy = y + radius * YOKAI_SPRITES.groundOffset - out * SPRITES.feetAt;
+    ctx.drawImage(sheet.image, col * size, row * size, size, size, dx, dy, out, out);
+    if (flash > 0) this.drawFlash(ctx, sheet.image, col * size, row * size, dx, dy, out, flash);
   }
 
   /**

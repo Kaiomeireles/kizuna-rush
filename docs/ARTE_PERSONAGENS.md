@@ -116,6 +116,18 @@ Olhe com atenção: o corpo tem de apontar para o lado certo em cada linha, o ci
 
 Siga o fluxo do [CONTRIBUTING.md](../CONTRIBUTING.md): uma branch por herói (`feature/sprites-akari`) e commits como `feat: sprites da Akari (idle e correr)`.
 
+## Yokais
+
+Os yokais usam o mesmo formato (128 × 128, 8 direções, fundo transparente), mas só têm a animação **`move`**: 6 quadros, 10 por segundo, arquivo de **768 × 1024** em `assets/sprites/yokai/<id>/move.png` (`hitodama`, `kappa`, `karakasa`, `oni`, `gashadokuro`). Eles olham para o herói.
+
+Gerar pelo script, que usa a mesma câmera e luz dos heróis:
+
+```bash
+blender -b -P tools/blender/yokai.py -- all /tmp/quadros-yokai
+```
+
+Monte cada um com `magick montage move_d*_f*.png -tile 6x8 -geometry 128x128+0+0 -background none move.png`. O tamanho na tela é o raio do yokai vezes `YOKAI_SPRITES.scale` no [config.js](../js/config.js); ajuste lá se um yokai parecer pequeno ou grande. Sem o arquivo, o yokai continua com o círculo.
+
 ## Peso dos arquivos
 
 Cada PNG deve ficar abaixo de uns **300 KB**. Passe por `oxipng` ou `pngquant` se passar disso. O jogo baixa tudo antes de usar o herói e roda no celular.
@@ -123,5 +135,4 @@ Cada PNG deve ficar abaixo de uns **300 KB**. Passe por `oxipng` ou `pngquant` s
 ## O que vem depois
 
 - Animação de ataque e de dano (hoje o dano é um clarão branco sobre o sprite).
-- Sprites dos yokais comuns, no mesmo formato, com uma pasta `assets/sprites/yokai/`.
-- Chefe Gashadokuro, que por ser grande pede quadros maiores.
+- Animação de ataque dos yokais e do Gashadokuro (hoje só andam).
