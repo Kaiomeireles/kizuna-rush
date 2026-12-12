@@ -155,7 +155,8 @@ async function handleGameOver(result) {
   const position = await leaderboard.submit(entry);
   lastOnlineId = null;
   ui.showGameOver(result, score, position, save.playerName, online.enabled);
-  if (online.enabled) sendToWorld(entry);
+  // Mapas de teste não vão para o ranking do mundo.
+  if (online.enabled && !mapById(result.mapId).test) sendToWorld(entry);
 }
 
 /** Envia a partida ao ranking do mundo sem travar a tela: se falhar, fica só no aparelho. */

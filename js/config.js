@@ -1,6 +1,8 @@
 // Todos os números de balanceamento ficam aqui, separados da lógica.
 // Para criar um inimigo, arma ou herói novo, basta adicionar uma entrada.
 
+import { PATIO_ARENA } from './data/patio.js';
+
 export const RUN = {
   duration: 600, // 10 minutos para vencer
   maxEnemies: 320,
@@ -50,7 +52,7 @@ export const PROPS = {
   path: 'assets/sprites/props',
   frameSize: 192,
   baseAt: 0.84, // altura da base da peça dentro do quadro, de 0 (topo) a 1 (base)
-  size: { torii: 118, ishidoro: 82, momiji: 128, estatua: 77, chochin: 77 }, // 32 px por unidade do Blender
+  size: { torii: 118, ishidoro: 82, momiji: 128, estatua: 77, chochin: 77, pilar: 99, pedra: 154, sino: 140, sakura: 140, boneco: 90 }, // 32 px por unidade do Blender
 };
 
 // Armas renderizadas do Blender (tools/blender/armas.py): ícones para as cartas e sprites vistos de cima
@@ -335,6 +337,29 @@ export const MAPS = [
     unlock: { type: 'vitoria', map: 'asakusa' },
   },
 ];
+
+/** Mapa de teste feito no Blender (tools/blender/patio.py): arena fechada com obstáculos. */
+MAPS.push({
+  id: 'patio',
+  name: 'Pátio da Academia',
+  city: 'Tóquio · teste',
+  description: 'Arena fechada feita no Blender, com pilares, pedras, sino, sakuras e um lago no caminho.',
+  scenery: 'patio',
+  palette: {
+    skyTop: '#1b1730',
+    skyBottom: '#100c20',
+    grid: 'rgba(124, 92, 255, 0.10)',
+    petal: 'rgba(255, 170, 200, 0.8)',
+    accent: '#c58bff',
+  },
+  victoryText: 'Vitória! O pátio da Academia está a salvo',
+  waves: WAVES,
+  bosses: BOSSES,
+  events: EVENTS,
+  unlock: null,
+  test: true,
+  arena: PATIO_ARENA,
+});
 
 export const mapById = (id) => MAPS.find((map) => map.id === id) ?? MAPS[0];
 
