@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://kaiomeireles.github.io/kizuna-rush/"><img alt="Jogar agora" src="https://img.shields.io/badge/jogar_agora-navegador-ff4d8d?style=for-the-badge"></a>
-  <img alt="Versão" src="https://img.shields.io/badge/demo-v0.2.0_Kappa-3ecf6e?style=for-the-badge">
+  <a href="PATCH_NOTES.md"><img alt="Versão" src="https://img.shields.io/badge/demo-v0.2.0_Kappa-3ecf6e?style=for-the-badge"></a>
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-puro-7c5cff?style=for-the-badge&logo=javascript&logoColor=white">
   <img alt="Celular" src="https://img.shields.io/badge/celular-suportado-3ecf6e?style=for-the-badge">
 </p>
@@ -12,25 +12,55 @@
 <p align="center">
   <b>Roguelite de sobrevivência no navegador.</b><br>
   Em 2087, uma fenda liga Neo-Tóquio ao mundo dos espíritos. Estudantes da Academia Kizuna usam artes tradicionais japonesas para segurar a invasão de yokais.<br>
-  Sobreviva 10 minutos, suba de nível, monte sua build e entre no ranking.
+  Sobreviva 10 minutos, suba de nível, evolua suas armas e entre no ranking.
 </p>
 
 <p align="center">
-  <a href="#como-jogar">Como jogar</a> ·
-  <a href="#heróis">Heróis</a> ·
-  <a href="#yokais">Yokais</a> ·
-  <a href="#versões">Versões</a> ·
+  <a href="#-novidades-da-v020">Novidades</a> ·
+  <a href="#-como-jogar">Como jogar</a> ·
+  <a href="#-heróis">Heróis</a> ·
+  <a href="#-yokais">Yokais</a> ·
+  <a href="#-armas-e-evoluções">Armas</a> ·
+  <a href="#-mapas">Mapas</a> ·
+  <a href="#-onde-estamos">Onde estamos</a> ·
   <a href="PATCH_NOTES.md">Notas de atualização</a> ·
   <a href="ROADMAP.md">Roadmap</a> ·
-  <a href="#contribuir">Contribuir</a> ·
-  <a href="#english">English</a>
+  <a href="#-contribuir">Contribuir</a> ·
+  <a href="#-english">English</a>
 </p>
 
 <p align="center">
-  <img src="docs/media/gameplay.gif" alt="Yumi enfrentando uma horda de yokais em Asakusa" width="720">
+  <a href="https://kaiomeireles.github.io/kizuna-rush/"><img src="docs/media/gameplay.gif" alt="Yumi enfrentando uma horda de yokais em Asakusa" width="720"></a>
 </p>
 
-## Como jogar
+<p align="center"><b><a href="https://kaiomeireles.github.io/kizuna-rush/">▶ Jogar agora, sem instalar nada</a></b></p>
+
+---
+
+## ✨ Novidades da v0.2.0
+
+**Demo Kappa 河童:** a versão que deu cara ao jogo. Todos os heróis e yokais agora são modelos 3D feitos à mão no Blender, e chegaram armas, evoluções e o segundo mapa.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/media/kusarigama.gif" alt="Kusarigama em ação" width="100%"><br><b>Kusarigama</b><br><sub>Uma foice presa a uma corrente: sai, corta e volta cortando de novo.</sub></td>
+    <td align="center" width="50%"><img src="docs/media/evolucao.gif" alt="Shuriken evoluindo para Fūma Tempestade" width="100%"><br><b>Evoluções de arma</b><br><sub>Arma no nível 5 mais a passiva certa vira uma arma lendária.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/media/mapa-kyoto.gif" alt="Mapa de Kyoto" width="100%"><br><b>Caminho dos Mil Torii</b><br><sub>Um mapa novo em Kyoto, liberado ao vencer em Asakusa.</sub></td>
+    <td align="center"><img src="docs/media/mapa-asakusa.gif" alt="Mapa de Asakusa" width="100%"><br><b>Escolha de mapa</b><br><sub>Vitórias e melhor tempo guardados por mapa.</sub></td>
+  </tr>
+</table>
+
+- 🦊 **Kitsune** some e reaparece perto de você. 👺 **Tengu** avisa com uma linha vermelha e mergulha.
+- 📖 **Enciclopédia** no menu com as receitas de evolução e as que você já descobriu.
+- 🎨 **Arte 3D** de Akari, Daichi, Yumi e dos sete yokais, mais o cenário de Kyoto.
+
+Tudo que mudou, com números, está nas [notas de atualização](PATCH_NOTES.md).
+
+---
+
+## 🎮 Como jogar
 
 | Ação | Computador | Celular |
 | --- | --- | --- |
@@ -41,12 +71,13 @@
 | Som ligado/desligado | M | Botão ♪ |
 | Contador de FPS | F | Só no teclado |
 
-1. **Escolha um herói** no menu. Cada um começa com uma arma e um especial diferente.
+1. **Escolha um herói e um mapa** no menu. Cada herói começa com uma arma e um especial diferente.
 2. **Sobreviva.** O herói ataca sozinho. Você só se move e desvia.
 3. **Pegue os orbes de espírito.** Cada nível oferece 3 melhorias: arma nova, nível de arma ou passiva.
-4. **Use o especial** quando a barra encher. Ele limpa a tela nos momentos de aperto.
-5. **Derrote os chefes** aos 5 e aos 9 minutos e aguente até os 10.
-6. **Treine no Dojo.** As moedas da partida compram melhorias permanentes para a próxima.
+4. **Evolua.** Arma no nível 5 e a passiva certa abrem uma carta dourada.
+5. **Use o especial** quando a barra encher. Ele limpa a tela nos momentos de aperto.
+6. **Derrote os chefes** aos 5 e aos 9 minutos e aguente até os 10.
+7. **Treine no Dojo.** As moedas da partida compram melhorias permanentes para a próxima.
 
 <table>
   <tr>
@@ -55,84 +86,94 @@
   </tr>
 </table>
 
-## Heróis
+---
+
+## 🥷 Heróis
+
+Cada herói tem uma arma, um especial e um jeito de jogar. À esquerda, ele em ação; à direita, o modelo 3D girando pelas 8 direções que o jogo usa.
 
 <table>
   <tr>
-    <td align="center" width="33%">
-      <img src="docs/media/heroi-akari.gif" alt="Akari em ação" width="100%"><br>
-      <b>Akari Tsujimoto 忍</b><br>
-      <sub>Ninja · rápida e frágil</sub><br><br>
-      Arma: <b>Shuriken</b><br>
-      Especial: <b>Tempestade de Kunai</b><br>
-      Vida 80 · Velocidade 215
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/media/heroi-daichi.gif" alt="Daichi em ação" width="100%"><br>
-      <b>Daichi Morikawa 侍</b><br>
-      <sub>Samurai · resistente e forte</sub><br><br>
-      Arma: <b>Katana</b><br>
-      Especial: <b>Corte do Horizonte</b><br>
-      Vida 130 · Dano +25%
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/media/heroi-yumi.gif" alt="Yumi em ação" width="100%"><br>
-      <b>Yumi Shirakawa 陰</b><br>
-      <sub>Onmyōji · dano em área</sub><br><br>
-      Arma: <b>Ofuda</b><br>
-      Especial: <b>Selo dos Mil Ofuda</b><br>
-      Vida 95 · Área +25%
-    </td>
+    <td align="center" width="50%"><img src="docs/media/heroi-akari.gif" alt="Akari em ação" width="100%"></td>
+    <td align="center" width="50%"><img src="docs/media/giro-akari.gif" alt="Modelo 3D da Akari girando" width="240"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><b>Akari Tsujimoto 忍 · Ninja</b><br>Rápida e frágil: não deixa nada encostar.<br><sub>Arma <b>Shuriken</b> · Especial <b>Tempestade de Kunai</b> · Vida 80 · Velocidade 215</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/media/heroi-daichi.gif" alt="Daichi em ação" width="100%"></td>
+    <td align="center"><img src="docs/media/giro-daichi.gif" alt="Modelo 3D do Daichi girando" width="240"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><b>Daichi Morikawa 侍 · Samurai</b><br>Resistente e forte: aguenta a multidão e bate de perto.<br><sub>Arma <b>Katana</b> · Especial <b>Corte do Horizonte</b> · Vida 130 · Dano +25%</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/media/heroi-yumi.gif" alt="Yumi em ação" width="100%"></td>
+    <td align="center"><img src="docs/media/giro-yumi.gif" alt="Modelo 3D da Yumi girando" width="240"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><b>Yumi Shirakawa 陰 · Onmyōji</b><br>Controla o campo: selos que explodem em área.<br><sub>Arma <b>Ofuda</b> · Especial <b>Selo dos Mil Ofuda</b> · Vida 95 · Área +25%</sub></td>
   </tr>
 </table>
 
-História completa de cada um e os próximos heróis em [Personagens](docs/PERSONAGENS.md).
+História completa de cada um e os próximos heróis em [Personagens](docs/PERSONAGENS.md). Como a arte 3D é feita: [Arte dos personagens](docs/ARTE_PERSONAGENS.md).
 
-## Yokais
+---
+
+## 👹 Yokais
+
+<p align="center"><img src="docs/media/bestiario.gif" alt="Os sete yokais do jogo" width="100%"></p>
 
 | | Yokai | O que faz |
 | --- | --- | --- |
 | 魂 | **Hitodama** | Chama de alma. Fraca, chega em bando desde o começo. |
 | 河 | **Kappa** | Mais resistente, aparece aos 30 segundos. |
 | 傘 | **Karakasa** | Guarda-chuva assombrado e rápido. Exige movimento. |
-| 鬼 | **Oni** | Lento, aguenta muito e bate forte. Às vezes larga moedas. |
 | 狐 | **Kitsune** | Raposa espiritual: some por um instante e reaparece perto de você. Sumida, não leva dano. |
 | 天 | **Tengu** | Para, avisa com uma linha vermelha e mergulha reto e rápido. Saia da linha. |
+| 鬼 | **Oni** | Lento, aguenta muito e bate forte. Às vezes larga moedas. |
 | 骸 | **Gashadokuro** | Chefe esqueleto gigante, quatro vezes por partida. Ataca marcando o chão e enfurece com metade da vida. |
 
 Todos vêm do folclore japonês tradicional. Nada é tirado de anime ou jogo existente.
 
 **Atenção ao chão:** marcas vermelhas avisam onde vai explodir. Saia de dentro do círculo antes que ele feche.
 
-## Armas e melhorias
+---
 
-| Arma | Como ataca |
-| --- | --- |
-| Shuriken | Leque de estrelas no yokai mais próximo |
-| Katana | Corte em arco no yokai mais próximo |
-| Ofuda | Selos de papel que explodem em área |
-| Kitsunebi | Chamas de raposa que giram em volta do herói |
-| Kusarigama | Foice presa a uma corrente: sai, volta e corta nas duas passadas |
-| Taiko | Batida de tambor que empurra tudo para longe |
+## 🔥 Armas e evoluções
+
+| Arma | Como ataca | Evolui com | Vira |
+| --- | --- | --- | --- |
+| Shuriken | Leque de estrelas no yokai mais próximo | Passo do Vento | **Fūma Tempestade** |
+| Katana | Corte em arco no yokai mais próximo | Força | **Lâmina da Aurora** |
+| Ofuda | Selos de papel que explodem em área | Amplitude | **Grande Selo** |
+| Kitsunebi | Chamas de raposa que giram em volta do herói | Foco | **Nove Chamas** |
+| Taiko | Batida de tambor que empurra tudo para longe | Vigor | **Trovão de Raijin** |
+| Kusarigama | Foice na corrente que sai, volta e corta nas duas passadas | em breve | |
 
 Cada arma vai até o nível 5, e o herói carrega até 4. Passivas: Força, Foco, Vigor, Vento, Ímã e Amplitude. Detalhes em [Progressão](docs/PROGRESSAO.md).
 
-**Evoluções:** uma arma no nível 5 com a passiva certa abre uma carta dourada e vira uma arma lendária: Fūma Tempestade, Lâmina da Aurora, Grande Selo, Nove Chamas e Trovão de Raijin. A Enciclopédia, no menu, guarda as que você descobriu.
+---
 
-## Mapas
+## 🏯 Mapas
 
 | Mapa | Como liberar | O que muda |
 | --- | --- | --- |
 | **Neo-Tóquio · Asakusa** | já liberado | Ruas de neon, lanternas e torii. O mapa de introdução. |
-| **Caminho dos Mil Torii · Kyoto** | vencer em Asakusa | Corredores de torii vermelhos; as Kitsune e os Tengu são os principais yokais. |
+| **Caminho dos Mil Torii · Kyoto** | vencer em Asakusa | Fileiras de torii vermelhos, bordos e muitas Kitsune e Tengu. |
+| Dōtonbori · Osaka | 📅 planejado | Canais, pontes e letreiros. |
 
-## Versões
+Mais sobre cada mapa em [Mapas](docs/MAPAS.md).
 
-Até o lançamento, cada versão é uma demo com nome de yokai. Depois vem a 1.0 e as atualizações 1.1, 1.2...
+---
+
+## 📍 Onde estamos
+
+**Versão atual: v0.2.0 · Kappa 河童** (12/12/2026).
 
 | Versão | Nome | Estado | O que traz |
 | --- | --- | --- | --- |
-| v0.2.0 | Kappa 河童 | 🟢 atual | Kitsune e Tengu, arma Kusarigama, 5 evoluções de arma, mapa de Kyoto e arte 3D dos personagens |
+| v0.2.0 | Kappa 河童 | 🟢 atual | Kitsune e Tengu, arma Kusarigama, 5 evoluções, mapa de Kyoto e arte 3D |
 | v0.1.3 | Kodama 木霊 | ✅ lançada | Som e música, ranking do mundo, golpe crítico e barra de vida no herói |
 | v0.1.2 | Kodama 木霊 | ✅ lançada | Mais difícil: chefes fortes, cerco de yokais e áreas de perigo no chão |
 | v0.1.1 | Kodama 木霊 | ✅ lançada | Começo mais rápido, aviso de dano e Dojo mais barato |
@@ -140,26 +181,42 @@ Até o lançamento, cada versão é uma demo com nome de yokai. Depois vem a 1.0
 | v0.3.0 | Tengu 天狗 | 📅 planejada | Ranking online semanal |
 | v1.0.0 | Lançamento | 📅 planejada | Mapas novos, mais heróis e conquistas |
 
-- [Notas de atualização](PATCH_NOTES.md): buffs, nerfs e o que está de olho no balanceamento.
-- [CHANGELOG](CHANGELOG.md): tudo que mudou em cada versão.
-- [Roadmap](ROADMAP.md): o plano semana a semana.
+**Próximos passos** (marcados no [Roadmap](ROADMAP.md)):
 
-## Tecnologias
+- [ ] Regra especial de Kyoto: corredores entre os torii
+- [ ] Chefe Jorōgumo, que prende o herói com teias
+- [ ] Passiva Armadura de Bambu e baú dourado ao vencer um chefe
+- [ ] Novos heróis: Kenji (arqueiro) e Hina (miko)
+- [ ] Conquistas e missões diárias
+- [ ] PWA: instalar na tela inicial e jogar offline
+
+**Última atualização, em resumo:** Kitsune e Tengu deixam a partida cerca de 14% mais curta para o bot de teste (262 s → 225 s de sobrevivência média). Está de olho nas [notas de atualização](PATCH_NOTES.md).
+
+- 📝 [Notas de atualização](PATCH_NOTES.md): buffs, nerfs e o que está de olho no balanceamento.
+- 📜 [CHANGELOG](CHANGELOG.md): tudo que mudou em cada versão.
+- 🧭 [Roadmap](ROADMAP.md): o plano semana a semana.
+
+---
+
+## 🧰 Tecnologias
 
 - HTML, CSS e JavaScript puro (módulos ES), sem framework e sem etapa de build
 - Canvas 2D para o jogo e DOM para menus e HUD
+- Personagens e cenário modelados e renderizados em 3D com **Blender** por script (`tools/blender/`)
 - `localStorage` para progresso, ranking e estatísticas das partidas
 - GitHub Pages para publicação
 
-## Estrutura
+<details>
+<summary><b>Estrutura do projeto</b></summary>
 
 ```
 index.html            página, HUD e telas
 css/style.css         tema visual
-js/config.js          dados: heróis, yokais, armas, ondas e Dojo
+js/config.js          dados: heróis, yokais, armas, evoluções, mapas, ondas e Dojo
 js/game.js            regras da partida (não desenha nada)
 js/weapons.js         comportamento de cada arma
 js/renderer.js        desenho no canvas
+js/sprites.js         carrega e desenha os sprites dos heróis, yokais e cenário
 js/ui.js              menus, HUD e telas
 js/input.js           teclado e joystick virtual
 js/spatial-hash.js    grade espacial para colisões rápidas
@@ -167,13 +224,18 @@ js/storage.js         save no localStorage
 js/leaderboard.js     ranking (interface pronta para versão online)
 js/stats.js           estatísticas de cada partida para o balanceamento
 js/main.js            liga tudo e roda o laço do jogo
+assets/sprites/       sprites 3D pré-renderizados (heróis, yokais e cenário)
 docs/                 design do jogo, personagens, mapas, progressão, dados e balanceamento
+tools/blender/        scripts que modelam e renderizam os personagens e o cenário
 tools/simular.mjs     simula partidas com um bot para medir o balanceamento
 tools/gerar-gifs.mjs  grava os GIFs deste README a partir do jogo de verdade
-tests/                testes das fórmulas (npm test)
+tests/                testes automatizados (npm test)
 ```
 
-## Rodar no computador
+</details>
+
+<details>
+<summary><b>Rodar no computador</b></summary>
 
 Os módulos ES precisam de um servidor local (abrir o arquivo direto não funciona):
 
@@ -194,7 +256,11 @@ npm run gifs
 npm run simular
 ```
 
-## Contribuir
+</details>
+
+---
+
+## 🤝 Contribuir
 
 Ideias, correções e yokais novos são bem-vindos. Só o mantenedor envia commits direto para a `main`, então a ajuda chega por pull request:
 
@@ -203,9 +269,9 @@ Ideias, correções e yokais novos são bem-vindos. Só o mantenedor envia commi
 3. Abra um pull request para a `main` e preencha o modelo.
 4. O mantenedor revisa e faz o merge.
 
-Para ideias grandes, abra uma issue antes.
+Para ideias grandes, abra uma issue antes. Ao participar, você concorda com o [código de conduta](CODE_OF_CONDUCT.md). Achou uma falha de segurança? Veja a [política de segurança](SECURITY.md).
 
-## Documentação
+## 📚 Documentação
 
 - [Design do jogo](docs/GAME_DESIGN.md)
 - [Personagens](docs/PERSONAGENS.md)
@@ -219,16 +285,24 @@ Para ideias grandes, abra uma issue antes.
 - [CHANGELOG](CHANGELOG.md)
 - [Roadmap](ROADMAP.md)
 - [Como contribuir](CONTRIBUTING.md)
+- [Código de conduta](CODE_OF_CONDUCT.md) · [Segurança](SECURITY.md)
 
 ---
 
-## English
+## 🌐 English
 
 <p align="center"><img src="docs/media/gameplay.gif" alt="Gameplay" width="480"></p>
 
 **Play now:** https://kaiomeireles.github.io/kizuna-rush/
 
-Kizuna Rush is a browser survival roguelite. In 2087 a rift links Neo-Tokyo to the spirit world, and students from Kizuna Academy use traditional Japanese arts to hold back an invasion of yokai. Survive for 10 minutes, level up, build your loadout and climb the leaderboard.
+Kizuna Rush is a browser survival roguelite. In 2087 a rift links Neo-Tokyo to the spirit world, and students from Kizuna Academy use traditional Japanese arts to hold back an invasion of yokai. Survive for 10 minutes, level up, evolve your weapons and climb the leaderboard.
+
+### What's new in v0.2.0 "Kappa"
+
+- Hand-modeled 3D art for all three heroes, all seven yokai and the new map's scenery, rendered in Blender.
+- Two new yokai: **Kitsune** (vanishes and reappears near you) and **Tengu** (telegraphs a straight-line dive).
+- A new weapon, the **Kusarigama**, and five **weapon evolutions** that unlock at level 5 with the right passive.
+- A second map, **Path of a Thousand Torii** (Kyoto), unlocked by winning in Asakusa.
 
 ### How to play
 
@@ -236,7 +310,7 @@ Move with WASD or the arrow keys (or drag anywhere on a touch screen). Your hero
 
 ### Tech
 
-Vanilla HTML, CSS and JavaScript (ES modules), Canvas 2D, `localStorage`, hosted on GitHub Pages. No framework and no build step. Game data lives in `js/config.js`, rules in `js/game.js`, drawing in `js/renderer.js`.
+Vanilla HTML, CSS and JavaScript (ES modules), Canvas 2D, `localStorage`, hosted on GitHub Pages. No framework and no build step. Art is pre-rendered from 3D models with Blender scripts. Game data lives in `js/config.js`, rules in `js/game.js`, drawing in `js/renderer.js`.
 
 ### Run locally
 
@@ -248,7 +322,7 @@ npx serve .
 
 ### Contributing
 
-Ideas, fixes and new yokai are welcome. Only the maintainer commits straight to `main`, so please fork the repo, work on a branch, and open a pull request to `main`. The maintainer reviews every pull request before merging. See [CONTRIBUTING.md](CONTRIBUTING.md) (in Portuguese) for the commit conventions.
+Ideas, fixes and new yokai are welcome. Only the maintainer commits straight to `main`, so please fork the repo, work on a branch, and open a pull request to `main`. The maintainer reviews every pull request before merging. See [CONTRIBUTING.md](CONTRIBUTING.md) (in Portuguese) for the commit conventions, the [code of conduct](CODE_OF_CONDUCT.md) and the [security policy](SECURITY.md).
 
 ### Originality
 
