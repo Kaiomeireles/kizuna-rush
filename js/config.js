@@ -365,6 +365,7 @@ MAPS.push({
   unlock: null,
   test: true,
   arena: PATIO_ARENA,
+  ambient: 'fireflies',
 });
 
 export const mapById = (id) => MAPS.find((map) => map.id === id) ?? MAPS[0];

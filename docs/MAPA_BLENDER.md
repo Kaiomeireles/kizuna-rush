@@ -64,3 +64,8 @@ blender -b -P tools/blender/patio.py -- dados js/data
 - Os projéteis pararem em obstáculos grandes (pedra, muro).
 - Um evento só deste mapa, como yokais saindo do lago.
 - Mais mapas de arena (Dōtonbori com canal e pontes) pelo mesmo caminho.
+
+
+## Visual novo (0.2.1)
+
+O Pátio ganhou luz de fim de tarde: poças douradas nas lanternas e no sino, oito braseiros em volta do dojo, tapetes de pétalas sob as sakuras, ondas no lago e brilho pós-render (`tools/blender/mundo.py`). Os obstáculos e a colisão não mudaram. Com `KIZUNA_PREVIEW=1` o chão renderiza pequeno para conferir rápido.
