@@ -331,12 +331,165 @@ def build_gashadokuro():
     return root, pose
 
 
+# ------------------------------------------------------------------- Kitsune
+
+def build_kitsune():
+    root = joint('root', None)
+    pel = joint('pelvis', root, (0, 0, 0.5))
+    FUR = '#f7f0e6'
+    RED = '#e8453c'
+    fur = mat(FUR, 0.6)
+    red = mat(RED, 0.5)
+    dark = mat('#2a1f33', 0.5)
+    torso = joint('torso', pel, (0, 0, 0.05))
+    part('sphere', torso, (0, 0, 0.3), (0.28, 0.32, 0.36), fur)
+    part('sphere', torso, (0.1, 0, 0.3), (0.2, 0.26, 0.28), mat('#fffaf2', 0.6))
+    part('cyl', pel, (0, 0, 0.12), (0.3, 0.34, 0.05), red)  # faixa
+    # cachecol vermelho de Inari
+    part('cyl', torso, (0, 0, 0.62), (0.2, 0.22, 0.06), red)
+    scarf = chain(torso, 3, 0.18, (0, 0.1, 0.035), red, (-0.15, 0.1, 0.6), 'scarf')
+    head = joint('head', torso, (0.03, 0, 0.88))
+    part('sphere', head, (0, 0, 0), (0.4, 0.4, 0.34), fur)
+    part('sphere', head, (0.36, 0, -0.07), (0.2, 0.15, 0.12), mat('#fffaf2', 0.55))  # focinho
+    part('sphere', head, (0.54, 0, -0.04), 0.05, dark)  # nariz
+    for s in (-1, 1):
+        part('cone', head, (-0.02, s * 0.22, 0.42), (0.13, 0.07, 0.3), fur, rot=(s * -0.15, 0, 0))
+        part('cone', head, (-0.02, s * 0.22, 0.52), (0.07, 0.04, 0.14), dark, rot=(s * -0.15, 0, 0))
+        part('sphere', head, (0.28, s * 0.16, 0.1), (0.04, 0.085, 0.1), mat('#ffb73a', 0.3, 0.5))
+        part('sphere', head, (0.32, s * 0.16, 0.1), (0.02, 0.03, 0.07), dark)
+        part('sphere', head, (0.3, s * 0.2, 0.0), (0.03, 0.08, 0.02), red, rot=(0, 0, s * 0.5))  # marca vermelha
+    arms, legs = [], []
+    for s, nm in ((1, 'aL'), (-1, 'aR')):
+        a1, a2, h = limb_chain(torso, s, 0.5, 0.2, 0.18, 0.07, 0.065, fur, fur, dark, s * 0.3, 0.085, nm)
+        arms.append((a1, a2))
+    for s, nm in ((1, 'lL'), (-1, 'lR')):
+        l1, l2, foot = limb_chain(pel, s, 0.0, 0.25, 0.22, 0.09, 0.08, fur, fur, dark, s * 0.14, 0.09, nm)
+        foot.scale = (0.17, 0.11, 0.06)
+        foot.location = (0.06, 0, -0.23)
+        legs.append((l1, l2))
+    # duas caudas fofas
+    tails = []
+    for k, side in enumerate((-1, 1)):
+        base = joint(f'tailb{k}', pel, (-0.2, side * 0.08, 0.12))
+        segs = chain(base, 4, 0.2, (0, 0.13, 0.13), fur, (0, 0, 0), f'tail{k}')
+        part('sphere', segs[-1], (-0.06, 0, 0), (0.1, 0.1, 0.1), red)
+        tails.append((base, segs))
+    # fogo-fátuo azul
+    fire = joint('fire', root, (0.5, 0.0, 1.0))
+    part('sphere', fire, (0, 0, 0), (0.1, 0.1, 0.14), mat('#7fd6ff', 0.4, 2.0))
+    part('cone', fire, (0, 0, 0.14), (0.06, 0.06, 0.12), mat('#7fd6ff', 0.4, 1.5))
+
+    def pose(f):
+        p = 2 * PI * f / FRAMES
+        pel.location.z = 0.5 + 0.035 * math.cos(2 * p)
+        pel.rotation_euler = (0.05 * math.sin(p), 0.14, 0.1 * math.sin(p))
+        torso.rotation_euler = (0, 0.04, -0.1 * math.sin(p))
+        head.rotation_euler = (0, -0.1, 0.06 * math.sin(p + 1))
+        for i, (l1, l2) in enumerate(legs):
+            ph = p + (PI if i else 0)
+            l1.rotation_euler = (0, -0.85 * math.sin(ph), 0)
+            l2.rotation_euler = (0, 1.2 * max(0.0, math.cos(ph)) + 0.1, 0)
+        for i, (a1, a2) in enumerate(arms):
+            side = 1 if i == 0 else -1
+            ph = p + (0 if i else PI)
+            a1.rotation_euler = (side * 0.3, 0.7 * math.sin(ph), 0)
+            a2.rotation_euler = (0, -0.7, 0)
+        for k, (base, segs) in enumerate(tails):
+            base.rotation_euler = (0, 0.95 + 0.1 * math.sin(p + k), 0.18 * (1 if k else -1))
+            for i, j in enumerate(segs):
+                j.rotation_euler = (0, -0.2 + 0.08 * i + 0.1 * math.sin(p - i * 0.9 + k * 1.5), 0.25 * math.sin(p - i * 0.8 + k))
+        for i, j in enumerate(scarf):
+            j.rotation_euler = (0, 0.4 + 0.2 * math.sin(p - i), 0.3 * math.sin(p - i * 0.7))
+        fire.location.z = 1.0 + 0.08 * math.sin(p * 2)
+        fire.rotation_euler = (0, 0, p)
+
+    return root, pose
+
+
+# -------------------------------------------------------------------- Tengu
+
+def build_tengu():
+    root = joint('root', None)
+    pel = joint('pelvis', root, (0, 0, 0.58))
+    NAVY = '#2c3a6b'
+    skin = mat('#d9473b', 0.5)
+    robe = mat(NAVY, 0.55)
+    white = mat('#f4f0ea', 0.6)
+    black = mat('#17141f', 0.5)
+    torso = joint('torso', pel, (0, 0, 0.05))
+    part('sphere', torso, (0, 0, 0.32), (0.3, 0.38, 0.4), robe)
+    part('sphere', torso, (0.18, 0, 0.35), (0.12, 0.2, 0.3), white)
+    part('cyl', pel, (0, 0, 0.1), (0.3, 0.38, 0.05), mat('#d9b44a', 0.4))
+    part('frustum', pel, (0, 0, -0.12), (0.34, 0.4, 0.2), robe, rot=(PI, 0, 0))  # hakama
+    # pompons brancos do suzukake
+    for k in range(3):
+        part('sphere', torso, (0.26, 0, 0.55 - k * 0.16), 0.055, white)
+    head = joint('head', torso, (0.03, 0, 0.9))
+    part('sphere', head, (0, 0, 0), (0.4, 0.42, 0.38), skin)
+    # nariz longo
+    part('cone', head, (0.55, 0, -0.04), (0.11, 0.11, 0.38), skin, rot=(0, PI / 2, 0))
+    part('sphere', head, (0.36, 0, 0.0), (0.12, 0.13, 0.12), skin)
+    for s in (-1, 1):
+        part('sphere', head, (0.3, s * 0.16, 0.12), (0.05, 0.09, 0.1), mat('#fff3c4', 0.3, 0.4))
+        part('sphere', head, (0.34, s * 0.16, 0.12), (0.02, 0.03, 0.07), black)
+        part('cube', head, (0.33, s * 0.16, 0.24), (0.02, 0.11, 0.03), mat('#ece8f2', 0.5), rot=(s * 0.35, 0, 0), smooth=False)
+    # cabelo branco e tokin (chapeuzinho preto)
+    part('sphere', head, (-0.1, 0, 0.12), (0.36, 0.42, 0.3), mat('#ece8f2', 0.5))
+    part('cube', head, (0.02, 0, 0.42), (0.1, 0.1, 0.08), black, smooth=False)
+    # asas negras
+    wings = []
+    for s in (-1, 1):
+        w = joint(f'wing{s}', torso, (-0.22, s * 0.2, 0.5))
+        part('sphere', w, (-0.1, s * 0.3, 0.05), (0.07, 0.4, 0.3), black, rot=(s * -0.3, 0, 0))
+        part('sphere', w, (-0.1, s * 0.62, 0.15), (0.05, 0.25, 0.2), mat('#2b2638', 0.5), rot=(s * -0.3, 0, 0))
+        wings.append(w)
+    arms, legs = [], []
+    for s, nm in ((1, 'aL'), (-1, 'aR')):
+        a1, a2, h = limb_chain(torso, s, 0.5, 0.22, 0.2, 0.085, 0.075, robe, robe, skin, s * 0.36, 0.085, nm)
+        arms.append((a1, a2))
+    for s, nm in ((1, 'lL'), (-1, 'lR')):
+        l1, l2, foot = limb_chain(pel, s, 0.0, 0.28, 0.25, 0.1, 0.09, robe, white, black, s * 0.15, 0.09, nm)
+        foot.scale = (0.2, 0.13, 0.07)
+        foot.location = (0.07, 0, -0.27)
+        legs.append((l1, l2))
+    # leque de folhas (yatsude) na mão direita
+    fan = joint('fan', arms[1][1], (0.04, 0, -0.26))
+    for k in range(5):
+        a = (k - 2) * 0.4
+        part('cone', fan, (0.0, 0.2 * math.sin(a), 0.2 * math.cos(a)), (0.05, 0.1, 0.22), mat('#4fbf6a', 0.5), rot=(-a, 0, 0), smooth=False)
+
+    def pose(f):
+        p = 2 * PI * f / FRAMES
+        pel.location.z = 0.58 + 0.04 * math.cos(2 * p)
+        pel.rotation_euler = (0.04 * math.sin(p), 0.16, 0.08 * math.sin(p))
+        torso.rotation_euler = (0, 0.06, -0.1 * math.sin(p))
+        head.rotation_euler = (0, -0.12, 0.05 * math.sin(p + 1))
+        for i, (l1, l2) in enumerate(legs):
+            ph = p + (PI if i else 0)
+            l1.rotation_euler = (0, -0.8 * math.sin(ph), 0)
+            l2.rotation_euler = (0, 1.1 * max(0.0, math.cos(ph)) + 0.1, 0)
+        a1, a2 = arms[0]
+        a1.rotation_euler = (0.3, 0.6 * math.sin(p), 0)
+        a2.rotation_euler = (0, -0.6, 0)
+        a1, a2 = arms[1]
+        a1.rotation_euler = (-0.3, -0.5 - 0.1 * math.sin(p), 0)
+        a2.rotation_euler = (0, -0.8, 0)
+        fan.rotation_euler = (0.2 * math.sin(p), -0.3, 0)
+        for i, w in enumerate(wings):
+            s = 1 if i else -1
+            w.rotation_euler = (s * (0.2 + 0.25 * math.sin(p * 1 + i * 0.4)), 0.55, 0)
+
+    return root, pose
+
+
 BUILDERS = {
     'hitodama': build_hitodama,
     'kappa': build_kappa,
     'karakasa': build_karakasa,
     'oni': build_oni,
     'gashadokuro': build_gashadokuro,
+    'kitsune': build_kitsune,
+    'tengu': build_tengu,
 }
 
 
