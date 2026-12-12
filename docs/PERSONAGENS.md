@@ -4,6 +4,8 @@ Todos os personagens são criações originais do Kizuna Rush. Os yokais vêm do
 
 ## Mundo
 
+A história completa, com armas, yokais e lugares, está em [LORE.md](LORE.md).
+
 Em 2087, uma fenda aberta durante o festival de verão de Asakusa liga Neo-Tóquio ao **Yomi**, o mundo dos espíritos. Os yokais atravessam a fenda toda noite. A **Academia Kizuna** reúne estudantes que despertaram poderes ligados a artes tradicionais japonesas. O nome vem de *kizuna* (絆), o laço entre pessoas: os poderes ficam mais fortes quanto mais os estudantes lutam juntos.
 
 ## Heróis jogáveis

@@ -6,6 +6,10 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+### Adicionado
+- Lore do jogo inteiro em [docs/LORE.md](docs/LORE.md): a fenda, a Academia Kizuna, os heróis, as armas, as virtudes, os yokais, os lugares e a trama maior.
+- Enciclopédia em abas (Evoluções, Armas, Yokais, Mapas e O mundo) com a história de cada coisa, em `js/lore.js`.
+
 ## [0.2.0] Demo Kappa 河童 - 2026-12-12
 
 Quarta demo: novos yokais, arma nova, evoluções de arma e o primeiro mapa novo, com arte 3D nos personagens e no cenário. Detalhes nas [notas de atualização](PATCH_NOTES.md).

@@ -70,8 +70,10 @@ function buyUpgrade(upgrade, cost) {
   ui.renderDojo(save, buyUpgrade);
 }
 
+let codexTab = 'evolucoes';
+
 function openCodex() {
-  ui.renderCodex(save);
+  ui.renderCodex(save, codexTab);
   ui.show('codex');
 }
 
@@ -214,6 +216,12 @@ document.getElementById('btn-start').addEventListener('click', startRun);
 document.getElementById('btn-dojo').addEventListener('click', openDojo);
 document.getElementById('btn-ranking').addEventListener('click', () => openRanking());
 document.getElementById('btn-codex').addEventListener('click', openCodex);
+$('codex-tabs').addEventListener('click', (event) => {
+  const tab = event.target.closest('[data-tab]')?.dataset.tab;
+  if (!tab) return;
+  codexTab = tab;
+  ui.renderCodex(save, tab);
+});
 $('ranking-tabs').addEventListener('click', (event) => {
   const scope = event.target.closest('[data-scope]')?.dataset.scope;
   if (scope) openRanking(scope);
