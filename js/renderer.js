@@ -15,6 +15,8 @@ export class Renderer {
     this.height = 0;
     this.sprites = new SpriteLibrary();
     this.sprites.loadAll();
+    this.sprites.loadYokai();
+    this.animOffsets = new WeakMap(); // cada yokai anda em um ponto diferente do ciclo
     this.petals = Array.from({ length: PETALS }, () => this.newPetal(true));
     this.resize();
     window.addEventListener('resize', () => this.resize());
@@ -244,14 +246,26 @@ export class Renderer {
     ctx.textBaseline = 'middle';
     for (const enemy of game.enemies) {
       const { x, y, radius, def } = enemy;
-      ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : def.color;
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, TAU);
-      ctx.fill();
+      if (this.sprites.hasYokai(enemy.type)) {
+        if (!this.animOffsets.has(enemy)) this.animOffsets.set(enemy, rand(0, 1));
+        this.sprites.drawYokai(ctx, enemy.type, {
+          x,
+          y,
+          radius,
+          angle: Math.atan2(game.player.y - y, game.player.x - x),
+          time: game.time + this.animOffsets.get(enemy),
+          flash: enemy.hitFlash > 0 ? 1 : 0,
+        });
+      } else {
+        ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : def.color;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, TAU);
+        ctx.fill();
 
-      ctx.fillStyle = 'rgba(13, 10, 26, 0.85)';
-      ctx.font = `700 ${Math.round(radius * 1.1)}px "Hiragino Sans", "Noto Sans JP", sans-serif`;
-      ctx.fillText(def.glyph, x, y + 1);
+        ctx.fillStyle = 'rgba(13, 10, 26, 0.85)';
+        ctx.font = `700 ${Math.round(radius * 1.1)}px "Hiragino Sans", "Noto Sans JP", sans-serif`;
+        ctx.fillText(def.glyph, x, y + 1);
+      }
 
       if (def.boss) {
         const w = radius * 2.4;

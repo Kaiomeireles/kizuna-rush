@@ -115,7 +115,7 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 
 - [x] Suporte a sprites dos heróis no jogo (8 direções, parado e correr) e guia de arte
 - [x] Sprites originais, renderizados dos modelos 3D, para os três primeiros heróis (Akari, Daichi, Yumi)
-- [ ] Sprites dos yokais comuns
+- [x] Sprites dos yokais (Hitodama, Kappa, Karakasa, Oni e Gashadokuro)
 - [ ] Animação de andar e de tomar dano
 - [ ] Partículas de pétalas reagindo aos golpes
 - [ ] Tela de vitória com resumo da build

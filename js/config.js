@@ -34,6 +34,16 @@ export const SPRITES = {
   heroes: ['akari', 'daichi', 'yumi'], // ids com arte pronta
 };
 
+// Arte dos yokais: um arquivo `move.png` por yokai (6 quadros x 8 direções, mesmo formato dos heróis),
+// em <path>/<id>/move.png. O yokai olha para o herói. Yokai sem arte continua com o círculo.
+// Lado do quadro na tela = raio do yokai x `scale`, então cada um cresce com o tamanho dele no jogo.
+export const YOKAI_SPRITES = {
+  path: 'assets/sprites/yokai',
+  animation: { frames: 6, fps: 10 },
+  groundOffset: 0.5, // quanto os pés ficam abaixo do centro, em frações do raio
+  scale: { hitodama: 6.4, kappa: 5.8, karakasa: 6.2, oni: 5.0, gashadokuro: 4.3 },
+};
+
 // ---------- Heróis ----------
 // Estudantes da Academia Kizuna, cada um com uma arma inicial.
 export const HEROES = [
