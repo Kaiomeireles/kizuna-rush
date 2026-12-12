@@ -19,6 +19,7 @@ export class Renderer {
     this.sprites.loadYokai();
     this.sprites.loadProps();
     this.map = MAPS[0]; // mapa desenhado; a partida troca para o dela
+    this.arenaImages = new Map(); // fundo de cada mapa com arena, carregado quando preciso
     this.animOffsets = new WeakMap(); // cada yokai anda em um ponto diferente do ciclo
     this.petals = Array.from({ length: PETALS }, () => this.newPetal(true));
     this.resize();
@@ -68,9 +69,11 @@ export class Renderer {
     this.drawPickups(game);
     this.drawHazards(game);
     this.drawEffects(game, 'ground');
+    this.drawObstacles(game, 'back');
     this.drawEnemies(game);
     this.drawWeapons(game);
     this.drawPlayer(game);
+    this.drawObstacles(game, 'front');
     this.drawProjectiles(game);
     this.drawEffects(game, 'top');
     this.drawPlayerHealth(game, dt);
@@ -82,9 +85,67 @@ export class Renderer {
     this.drawJoystick(input.joystickVisual);
   }
 
+  // ---------- Obstáculos ----------
+
+  /**
+   * Obstáculos da arena. Os que estão atrás do herói (mais ao norte) são desenhados antes dele e os da frente
+   * depois, para ele passar por trás e pela frente de cada peça.
+   */
+  drawObstacles(game, layer) {
+    const { arena } = game;
+    if (!arena) return;
+    const { ctx } = this;
+    const view = { x: game.player.x, y: game.player.y };
+    for (const obstacle of arena.obstacles) {
+      if (obstacle.type === 'lago') continue; // o lago já faz parte do chão
+      const behind = obstacle.y <= view.y;
+      if ((layer === 'back') !== behind) continue;
+      if (Math.abs(obstacle.x - view.x) > this.width / 2 + 160 || Math.abs(obstacle.y - view.y) > this.height / 2 + 160) continue;
+      // sombra no chão
+      ctx.fillStyle = 'rgba(8, 5, 20, 0.32)';
+      ctx.beginPath();
+      ctx.ellipse(obstacle.x, obstacle.y, obstacle.r * 1.15, obstacle.r * 0.6, 0, 0, TAU);
+      ctx.fill();
+      if (!this.sprites.drawProp(ctx, obstacle.type, obstacle.x, obstacle.y)) {
+        ctx.fillStyle = '#8d8aa0'; // sem arte: um círculo do tamanho da colisão
+        ctx.beginPath();
+        ctx.arc(obstacle.x, obstacle.y - obstacle.r * 0.4, obstacle.r, 0, TAU);
+        ctx.fill();
+      }
+    }
+  }
+
   // ---------- Cenário ----------
 
+  /** Imagem do chão da arena (renderizada no Blender), carregada na primeira vez que o mapa aparece. */
+  arenaImage(arena) {
+    let entry = this.arenaImages.get(arena.image);
+    if (!entry) {
+      entry = { image: new Image(), ok: false };
+      entry.image.onload = () => {
+        entry.ok = true;
+      };
+      entry.image.src = new URL(`../${arena.image}`, import.meta.url).href;
+      this.arenaImages.set(arena.image, entry);
+    }
+    return entry.ok ? entry.image : null;
+  }
+
+  /** Arena fechada: o chão do Blender no lugar certo do mundo e o escuro de fora do muro. */
+  drawArenaGround(camera) {
+    const { ctx, width, height } = this;
+    const { arena, palette } = this.map;
+    const gradient = ctx.createLinearGradient(0, 0, 0, height);
+    gradient.addColorStop(0, palette.skyTop);
+    gradient.addColorStop(1, palette.skyBottom);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+    const image = this.arenaImage(arena);
+    if (image) ctx.drawImage(image, -arena.width / 2 - camera.x, -arena.height / 2 - camera.y, arena.width, arena.height);
+  }
+
   drawBackground(camera) {
+    if (this.map.arena) return this.drawArenaGround(camera);
     const { ctx, width, height } = this;
     const { palette, scenery } = this.map;
     const gradient = ctx.createLinearGradient(0, 0, 0, height);

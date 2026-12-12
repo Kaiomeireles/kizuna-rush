@@ -6,6 +6,10 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+### Adicionado
+- Mapa de teste **Pátio da Academia**, feito no Blender (`tools/blender/patio.py`): arena fechada de 2048 × 1536 px com pilares, pedras, sino, sakuras, bonecos de treino, lanternas e um lago. O herói e os yokais não atravessam os obstáculos. Veja [docs/MAPA_BLENDER.md](docs/MAPA_BLENDER.md).
+- Mapas de teste (`test: true`) não enviam partidas ao ranking do mundo.
+
 ## [0.2.0] Demo Kappa 河童 - 2026-12-12
 
 Quarta demo: novos yokais, arma nova, evoluções de arma e o primeiro mapa novo, com arte 3D nos personagens e no cenário. Detalhes nas [notas de atualização](PATCH_NOTES.md).
