@@ -1,6 +1,6 @@
 {
   "name": "kizuna-rush",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "private": true,
   "description": "Roguelite de sobrevivência no navegador com tema japonês.",
   "type": "module",

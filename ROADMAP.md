@@ -33,9 +33,9 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 
 ## Semana 2 · Mais variedade
 
-- [ ] Yokai Kitsune: some e reaparece perto do herói
-- [ ] Yokai Tengu: mergulha em linha reta
-- [ ] Arma nova: Kusarigama (corrente que gira e volta)
+- [x] Yokai Kitsune: some e reaparece perto do herói
+- [x] Yokai Tengu: mergulha em linha reta
+- [x] Arma nova: Kusarigama (corrente que gira e volta)
 - [ ] Passiva nova: Armadura de Bambu (reduz dano recebido)
 - [ ] Baú dourado ao derrotar chefe (escolhe 1 entre 3 recompensas raras)
 - [ ] Evento aos 7:00: horda de Hitodama vindo de um lado só
@@ -43,13 +43,13 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 
 ## Semana 3 · Evoluções
 
-- [ ] Sistema de evolução: arma nível 5 + passiva certa vira arma lendária
-- [ ] Evolução: Shuriken + Passo do Vento = Fūma Tempestade
-- [ ] Evolução: Katana + Força = Lâmina da Aurora
-- [ ] Evolução: Ofuda + Amplitude = Grande Selo
-- [ ] Evolução: Kitsunebi + Foco = Nove Chamas
-- [ ] Evolução: Taiko + Vigor = Trovão de Raijin
-- [ ] Tela de enciclopédia com as evoluções descobertas
+- [x] Sistema de evolução: arma nível 5 + passiva certa vira arma lendária
+- [x] Evolução: Shuriken + Passo do Vento = Fūma Tempestade
+- [x] Evolução: Katana + Força = Lâmina da Aurora
+- [x] Evolução: Ofuda + Amplitude = Grande Selo
+- [x] Evolução: Kitsunebi + Foco = Nove Chamas
+- [x] Evolução: Taiko + Vigor = Trovão de Raijin
+- [x] Tela de enciclopédia com as evoluções descobertas
 
 ## Semana 4 · Ranking online
 
@@ -73,13 +73,13 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 
 ## Semana 6 · Mapa 2: Caminho dos Mil Torii (Kyoto)
 
-- [ ] Estrutura de mapas a partir de dados (`MAPS` no config)
-- [ ] Tela de seleção de mapa
-- [ ] Cenário de Kyoto: torii em sequência e paleta vermelha
+- [x] Estrutura de mapas a partir de dados (`MAPS` no config)
+- [x] Tela de seleção de mapa
+- [x] Cenário de Kyoto: torii em sequência e paleta vermelha
 - [ ] Regra especial: corredores entre os torii
 - [ ] Chefe Jorōgumo, que prende o herói com teias
-- [ ] Desbloqueio do mapa ao vencer em Asakusa
-- [ ] Recorde separado por mapa
+- [x] Desbloqueio do mapa ao vencer em Asakusa
+- [x] Recorde separado por mapa
 
 ## Semana 7 · Conquistas e missões
 

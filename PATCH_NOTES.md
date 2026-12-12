@@ -16,6 +16,64 @@ Valores aparecem como `antes → depois`.
 
 ---
 
+## Demo v0.2.0 · "Kappa" 河童
+
+*Quarta demo. Pela primeira vez o jogo tem arte 3D nos personagens e um segundo mapa. A parte de balanceamento é o que mais precisa de olho: há yokais, uma arma e cinco evoluções novas.*
+
+### ✨ NOVO · Kitsune
+
+- Vida `24`, velocidade `92`, dano `14/s`. Anda, some por `0,55 s` a cada `2,6–4,2 s` e reaparece a `150–230 px` do herói.
+- Sumida, não leva nem causa dano e não é alvo de nenhuma arma.
+- Aparece em Asakusa a partir de `1:40`.
+
+> **Nota de design:** o objetivo é punir ficar parado esperando o ataque e dar uma razão para armas em área. Se a Kitsune for frustrante, o primeiro ajuste é o tempo sumida, não a vida.
+
+### ✨ NOVO · Tengu
+
+- Vida `44`, velocidade `72`, dano `18/s`. Para por `0,65 s` mostrando uma linha vermelha e mergulha a `440` por `0,55 s`, sem desviar.
+- Aparece em Asakusa a partir de `3:20`.
+
+> **Nota de design:** o aviso na tela existe para a morte ser culpa de quem não olhou, como nas marcas do chão.
+
+### ✨ NOVO · Kusarigama
+
+| Nível | Dano | Recarga | Foices | Alcance |
+| --- | --- | --- | --- | --- |
+| 1 | 14 | 1,9 s | 1 | 190 |
+| 3 | 21 | 1,6 s | 2 | 235 |
+| 5 | 32 | 1,3 s | 3 | 280 |
+
+Corta na ida e na volta, então cada yokai no caminho leva dois golpes. Cada foice mira um yokai diferente.
+
+### ✨ NOVO · Evoluções
+
+| Arma | Passiva | Evolução |
+| --- | --- | --- |
+| Shuriken | Passo do Vento | Fūma Tempestade: 7 shurikens, 34 de dano, atravessa 6 |
+| Katana | Força | Lâmina da Aurora: corte em volta inteira, 95 de dano |
+| Ofuda | Amplitude | Grande Selo: 6 talismãs, 58 de dano, raio 115 |
+| Kitsunebi | Foco | Nove Chamas: 9 chamas, 28 de dano |
+| Tambor Taiko | Vigor | Trovão de Raijin: raio 260, 70 de dano |
+
+> **Nota de design:** a evolução é a recompensa de montar uma build com intenção. A Kusarigama ainda não tem evolução.
+
+### ✨ NOVO · Mapa de Kyoto
+
+Caminho dos Mil Torii: ondas com mais Kitsune e Tengu, eventos próprios e cenário de torii em fileiras. Libera ao vencer em Asakusa. A regra especial dos corredores ainda não está no jogo.
+
+### 📊 De olho na v0.2.0
+
+Simulação com bot (4 partidas por herói, em Asakusa, escolhendo cartas ao acaso). O bot **não** vence nenhuma partida nas duas versões; o número útil é quanto ele aguenta:
+
+| | v0.1.3 | v0.2.0 |
+| --- | --- | --- |
+| Tempo médio de sobrevivência | `262 s` | `225 s` |
+
+- Kitsune e Tengu deixam a partida cerca de `14%` mais curta para o bot. Se as partidas reais mostrarem queda parecida em quem vencia, o primeiro ajuste é a vida deles ou o momento em que entram.
+- Evoluções ainda não foram medidas: o bot escolhe cartas ao acaso e quase nunca monta a combinação certa.
+
+---
+
 ## Demo v0.1.3 · "Kodama" 木霊
 
 *Terceiro ajuste da demo. A v0.1.2 deixou a partida mais difícil; esta traz som e deixa mais fácil ler o que está acontecendo no meio da confusão.*
