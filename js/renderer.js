@@ -7,6 +7,8 @@ import { TAU, rand } from './utils.js';
 const GRID = 96; // espaçamento das linhas da rua
 const DECOR_CELL = 420; // tamanho do bloco usado para sortear decoração
 const PETALS = 40;
+const RAIN_DROPS = 120;
+const FIREFLIES = 34;
 
 export class Renderer {
   constructor(canvas) {
@@ -24,6 +26,8 @@ export class Renderer {
     this.arenaImages = new Map(); // fundo de cada mapa com arena, carregado quando preciso
     this.animOffsets = new WeakMap(); // cada yokai anda em um ponto diferente do ciclo
     this.petals = Array.from({ length: PETALS }, () => this.newPetal(true));
+    this.rain = Array.from({ length: RAIN_DROPS }, () => this.newDrop(true));
+    this.fireflies = Array.from({ length: FIREFLIES }, () => this.newFirefly());
     this.resize();
     window.addEventListener('resize', () => this.resize());
   }
@@ -48,10 +52,26 @@ export class Renderer {
     };
   }
 
+  newDrop(anywhere = false) {
+    return { x: rand(-100, window.innerWidth + 100), y: anywhere ? rand(0, window.innerHeight) : rand(-60, -10), len: rand(10, 24), speed: rand(700, 1100) };
+  }
+
+  newFirefly() {
+    return { x: rand(0, window.innerWidth), y: rand(0, window.innerHeight), phase: rand(0, TAU), speed: rand(6, 18), drift: rand(0, TAU) };
+  }
+
   /** Quadro do menu: só o cenário com a câmera passeando devagar. */
   renderIdle(time, dt) {
-    const camera = { x: time * 30, y: time * 12 };
+    let camera = { x: time * 30, y: time * 12 };
+    const { arena } = this.map;
+    if (arena) {
+      // Em arena fechada a câmera passeia por dentro dela, indo e voltando.
+      const rx = Math.max(0, (arena.width - this.width) / 2 - 20);
+      const ry = Math.max(0, (arena.height - this.height) / 2 - 20);
+      camera = { x: Math.sin(time * 0.07) * rx - this.width / 2, y: Math.sin(time * 0.05 + 1) * ry - this.height / 2 };
+    }
     this.drawBackground(camera);
+    this.drawAmbient(camera, dt);
     this.drawPetals(dt);
   }
 
@@ -82,9 +102,49 @@ export class Renderer {
     this.drawTexts(game);
     ctx.restore();
 
+    this.drawAmbient(camera, dt);
     this.drawPetals(dt);
     this.drawScreenEffects(game);
     this.drawJoystick(input.joystickVisual);
+  }
+
+  // ---------- Ambiente ----------
+
+  /** Clima por cima do mundo (`map.ambient`): chuva de neon, névoa de montanha ou vagalumes. */
+  drawAmbient(camera, dt) {
+    const kind = this.map.ambient;
+    const { ctx, width, height } = this;
+    if (kind === 'rain') {
+      ctx.strokeStyle = 'rgba(170, 220, 255, 0.28)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (const drop of this.rain) {
+        drop.y += drop.speed * dt;
+        drop.x -= drop.speed * 0.18 * dt;
+        if (drop.y > height + 20 || drop.x < -120) Object.assign(drop, this.newDrop(false), { x: rand(0, width + 140) });
+        ctx.moveTo(drop.x, drop.y);
+        ctx.lineTo(drop.x + drop.len * 0.18, drop.y - drop.len);
+      }
+      ctx.stroke();
+    } else if (kind === 'mist') {
+      this.drawMist(camera);
+    } else if (kind === 'fireflies') {
+      const t = performance.now() / 1000;
+      for (const fly of this.fireflies) {
+        fly.x += Math.cos(fly.drift + t * 0.4) * fly.speed * dt;
+        fly.y += Math.sin(fly.drift * 1.3 + t * 0.5) * fly.speed * dt;
+        if (fly.x < -20) fly.x = width + 20;
+        if (fly.x > width + 20) fly.x = -20;
+        if (fly.y < -20) fly.y = height + 20;
+        if (fly.y > height + 20) fly.y = -20;
+        const glow = 0.35 + 0.65 * Math.max(0, Math.sin(t * 1.6 + fly.phase));
+        const halo = ctx.createRadialGradient(fly.x, fly.y, 0, fly.x, fly.y, 11);
+        halo.addColorStop(0, `rgba(255, 240, 150, ${0.9 * glow})`);
+        halo.addColorStop(1, 'rgba(255, 240, 150, 0)');
+        ctx.fillStyle = halo;
+        ctx.fillRect(fly.x - 11, fly.y - 11, 22, 22);
+      }
+    }
   }
 
   // ---------- Obstáculos ----------
@@ -99,15 +159,18 @@ export class Renderer {
     const { ctx } = this;
     const view = { x: game.player.x, y: game.player.y };
     for (const obstacle of arena.obstacles) {
-      if (obstacle.type === 'lago') continue; // o lago já faz parte do chão
+      if (obstacle.draw === false || obstacle.type === 'lago') continue; // só colisão, ou já faz parte do chão
       const behind = obstacle.y <= view.y;
       if ((layer === 'back') !== behind) continue;
       if (Math.abs(obstacle.x - view.x) > this.width / 2 + 160 || Math.abs(obstacle.y - view.y) > this.height / 2 + 160) continue;
-      // sombra no chão
-      ctx.fillStyle = 'rgba(8, 5, 20, 0.32)';
-      ctx.beginPath();
-      ctx.ellipse(obstacle.x, obstacle.y, obstacle.r * 1.15, obstacle.r * 0.6, 0, 0, TAU);
-      ctx.fill();
+      // sombra no chão (`sr` muda o tamanho; 0 desliga)
+      const shadow = obstacle.sr ?? obstacle.r;
+      if (shadow > 0) {
+        ctx.fillStyle = 'rgba(8, 5, 20, 0.32)';
+        ctx.beginPath();
+        ctx.ellipse(obstacle.x, obstacle.y, shadow * 1.15, shadow * 0.6, 0, 0, TAU);
+        ctx.fill();
+      }
       if (!this.sprites.drawProp(ctx, obstacle.type, obstacle.x, obstacle.y)) {
         ctx.fillStyle = '#8d8aa0'; // sem arte: um círculo do tamanho da colisão
         ctx.beginPath();
