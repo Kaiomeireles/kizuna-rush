@@ -2,7 +2,7 @@
 // Se a arte de um herói não existe ou falha ao carregar, `has` devolve false
 // e o renderer usa o desenho de círculo de sempre.
 
-import { PROPS, SPRITES, YOKAI_SPRITES } from './config.js';
+import { PROPS, SPRITES, WEAPON_ART, YOKAI_SPRITES } from './config.js';
 
 const TAU = Math.PI * 2;
 
@@ -98,6 +98,33 @@ export class SpriteLibrary {
     if (!sheet?.ok) return false;
     const out = PROPS.size[name] * scale;
     ctx.drawImage(sheet.image, 0, 0, PROPS.frameSize, PROPS.frameSize, x - out / 2, y - out * PROPS.baseAt, out, out);
+    return true;
+  }
+
+  /** Começa a carregar os projéteis das armas (shuriken, ofuda, foice, kunai). */
+  loadProjectiles() {
+    for (const name of Object.keys(WEAPON_ART.size)) {
+      const key = `proj/${name}`;
+      if (this.sheets.has(key)) continue;
+      const sheet = { image: new Image(), ok: false };
+      sheet.image.onload = () => {
+        sheet.ok = true;
+      };
+      sheet.image.src = new URL(`../${WEAPON_ART.projectilePath}/${name}.png`, import.meta.url).href;
+      this.sheets.set(key, sheet);
+    }
+  }
+
+  /** Desenha o projétil girado em `angle`, centrado em (x, y). Devolve false se a arte ainda não existe. */
+  drawProjectile(ctx, name, x, y, angle = 0, scale = 1) {
+    const sheet = this.sheets.get(`proj/${name}`);
+    if (!sheet?.ok) return false;
+    const out = WEAPON_ART.size[name] * scale;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.drawImage(sheet.image, -out / 2, -out / 2, out, out);
+    ctx.restore();
     return true;
   }
 

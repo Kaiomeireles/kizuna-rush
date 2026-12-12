@@ -615,3 +615,30 @@ h2 {
 .card.codex .recipe {
   color: var(--text);
 }
+
+/* Ícones de arma (arte 3D do Blender) */
+.card .icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 6px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+.choices .card .icon {
+  width: 84px;
+  height: 84px;
+}
+
+.build .with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-small {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}

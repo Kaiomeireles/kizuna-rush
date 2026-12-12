@@ -18,6 +18,7 @@ export class Renderer {
     this.sprites.loadAll();
     this.sprites.loadYokai();
     this.sprites.loadProps();
+    this.sprites.loadProjectiles();
     this.map = MAPS[0]; // mapa desenhado; a partida troca para o dela
     this.animOffsets = new WeakMap(); // cada yokai anda em um ponto diferente do ciclo
     this.petals = Array.from({ length: PETALS }, () => this.newPetal(true));
@@ -480,6 +481,7 @@ export class Renderer {
         this.drawKusari(game, p);
         continue;
       }
+      if (this.sprites.drawProjectile(ctx, p.sprite ?? p.kind, p.x, p.y, p.spin)) continue;
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.spin);
@@ -515,6 +517,7 @@ export class Renderer {
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
     ctx.setLineDash([]);
+    if (this.sprites.drawProjectile(ctx, 'foice', p.x, p.y, p.spin)) return;
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(p.spin);
