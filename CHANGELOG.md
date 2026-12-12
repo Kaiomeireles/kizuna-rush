@@ -6,12 +6,28 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+## [0.2.0] Demo Kappa 河童 - 2026-12-12
+
+Quarta demo: novos yokais, arma nova, evoluções de arma e o primeiro mapa novo, com arte 3D nos personagens e no cenário. Detalhes nas [notas de atualização](PATCH_NOTES.md).
+
 ### Adicionado
+- Yokai Kitsune: some por meio segundo, sem levar nem causar dano, e reaparece perto do herói.
+- Yokai Tengu: para, avisa com uma linha vermelha e mergulha em linha reta e rápido.
+- Arma Kusarigama: foice presa a uma corrente que sai, corta e volta; de 1 a 3 foices nos 5 níveis.
+- Evoluções de arma: arma no nível 5 mais a passiva certa abrem uma carta dourada. Fūma Tempestade, Lâmina da Aurora, Grande Selo, Nove Chamas e Trovão de Raijin.
+- Enciclopédia no menu, com as receitas de evolução e as descobertas.
+- Mapas por dados (`MAPS`), seleção de mapa no menu, vitórias e melhor tempo guardados por mapa.
+- Mapa Caminho dos Mil Torii (Kyoto), liberado ao vencer em Asakusa, com cenário, paleta, ondas e eventos próprios.
+- Arte 3D renderizada no Blender: Akari, Daichi, Yumi, os sete yokais e as peças do cenário de Kyoto (`tools/blender/`).
 - Suporte a sprites dos yokais (`assets/sprites/yokai/<id>/move.png`): 8 direções, andar em laço, olham para o herói e piscam em branco ao tomar dano. Yokai sem arte continua com o círculo.
 - Suporte a sprites dos heróis: 8 direções, animação de parado e de correr, clarão branco ao tomar dano. Herói sem arte continua com o círculo.
 - Visualizador de sprites (`tools/sprites.html`) que confere o tamanho dos arquivos e mostra as animações.
 - Guia [docs/ARTE_PERSONAGENS.md](docs/ARTE_PERSONAGENS.md): do modelo 3D ao sprite no jogo.
 - Sprites originais da Akari, do Daichi e da Yumi (parado e correr, 8 direções), modelados, animados e renderizados por script no Blender (`tools/blender/herois.py`).
+- Sons novos: mergulho do Tengu, corrente da Kusarigama e evolução de arma.
+
+### Mudou
+- Kitsune e Tengu entram nas ondas de Asakusa a partir de 1:40 e 3:20.
 
 ## [0.1.3] Demo Kodama 木霊 - 2026-12-12
 
@@ -87,7 +103,8 @@ Primeira demo jogável.
 - Sair da partida depois de morrer não grava mais o resultado duas vezes no ranking.
 - As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
 
-[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.1.3...main
+[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.0...main
+[0.2.0]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.2.0
 [0.1.3]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.3
 [0.1.2]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.2
 [0.1.1]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.1

@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://kaiomeireles.github.io/kizuna-rush/"><img alt="Jogar agora" src="https://img.shields.io/badge/jogar_agora-navegador-ff4d8d?style=for-the-badge"></a>
-  <img alt="Versão" src="https://img.shields.io/badge/demo-v0.1.3_Kodama-ffb020?style=for-the-badge">
+  <img alt="Versão" src="https://img.shields.io/badge/demo-v0.2.0_Kappa-3ecf6e?style=for-the-badge">
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-puro-7c5cff?style=for-the-badge&logo=javascript&logoColor=white">
   <img alt="Celular" src="https://img.shields.io/badge/celular-suportado-3ecf6e?style=for-the-badge">
 </p>
@@ -96,6 +96,8 @@ História completa de cada um e os próximos heróis em [Personagens](docs/PERSO
 | 河 | **Kappa** | Mais resistente, aparece aos 30 segundos. |
 | 傘 | **Karakasa** | Guarda-chuva assombrado e rápido. Exige movimento. |
 | 鬼 | **Oni** | Lento, aguenta muito e bate forte. Às vezes larga moedas. |
+| 狐 | **Kitsune** | Raposa espiritual: some por um instante e reaparece perto de você. Sumida, não leva dano. |
+| 天 | **Tengu** | Para, avisa com uma linha vermelha e mergulha reto e rápido. Saia da linha. |
 | 骸 | **Gashadokuro** | Chefe esqueleto gigante, quatro vezes por partida. Ataca marcando o chão e enfurece com metade da vida. |
 
 Todos vêm do folclore japonês tradicional. Nada é tirado de anime ou jogo existente.
@@ -110,9 +112,19 @@ Todos vêm do folclore japonês tradicional. Nada é tirado de anime ou jogo exi
 | Katana | Corte em arco no yokai mais próximo |
 | Ofuda | Selos de papel que explodem em área |
 | Kitsunebi | Chamas de raposa que giram em volta do herói |
+| Kusarigama | Foice presa a uma corrente: sai, volta e corta nas duas passadas |
 | Taiko | Batida de tambor que empurra tudo para longe |
 
 Cada arma vai até o nível 5, e o herói carrega até 4. Passivas: Força, Foco, Vigor, Vento, Ímã e Amplitude. Detalhes em [Progressão](docs/PROGRESSAO.md).
+
+**Evoluções:** uma arma no nível 5 com a passiva certa abre uma carta dourada e vira uma arma lendária: Fūma Tempestade, Lâmina da Aurora, Grande Selo, Nove Chamas e Trovão de Raijin. A Enciclopédia, no menu, guarda as que você descobriu.
+
+## Mapas
+
+| Mapa | Como liberar | O que muda |
+| --- | --- | --- |
+| **Neo-Tóquio · Asakusa** | já liberado | Ruas de neon, lanternas e torii. O mapa de introdução. |
+| **Caminho dos Mil Torii · Kyoto** | vencer em Asakusa | Corredores de torii vermelhos; as Kitsune e os Tengu são os principais yokais. |
 
 ## Versões
 
@@ -120,11 +132,11 @@ Até o lançamento, cada versão é uma demo com nome de yokai. Depois vem a 1.0
 
 | Versão | Nome | Estado | O que traz |
 | --- | --- | --- | --- |
-| v0.1.3 | Kodama 木霊 | 🟢 atual | Som e música, ranking do mundo, golpe crítico e barra de vida no herói |
+| v0.2.0 | Kappa 河童 | 🟢 atual | Kitsune e Tengu, arma Kusarigama, 5 evoluções de arma, mapa de Kyoto e arte 3D dos personagens |
+| v0.1.3 | Kodama 木霊 | ✅ lançada | Som e música, ranking do mundo, golpe crítico e barra de vida no herói |
 | v0.1.2 | Kodama 木霊 | ✅ lançada | Mais difícil: chefes fortes, cerco de yokais e áreas de perigo no chão |
 | v0.1.1 | Kodama 木霊 | ✅ lançada | Começo mais rápido, aviso de dano e Dojo mais barato |
 | v0.1.0 | Kodama 木霊 | ✅ lançada | 3 heróis, 5 armas, 5 yokais, Dojo e ranking local |
-| v0.2.0 | Kappa 河童 | 🛠️ em produção | Novos yokais, arma nova e evoluções de arma |
 | v0.3.0 | Tengu 天狗 | 📅 planejada | Ranking online semanal |
 | v1.0.0 | Lançamento | 📅 planejada | Mapas novos, mais heróis e conquistas |
 
