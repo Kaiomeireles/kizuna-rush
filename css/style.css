@@ -591,3 +591,27 @@ h2 {
   font-size: 12px;
   color: var(--muted);
 }
+
+/* Carta de evolução: dourada, para não passar despercebida */
+.card.evolution {
+  border-color: #ffd23f;
+  box-shadow: 0 0 18px rgba(255, 210, 63, 0.55);
+  background: linear-gradient(160deg, rgba(255, 210, 63, 0.16), var(--panel) 60%);
+}
+
+.card.evolution .tag,
+.card.evolution .level {
+  color: #ffd23f;
+}
+
+.card.codex {
+  cursor: default;
+}
+
+.card.codex.found {
+  border-color: #ffd23f;
+}
+
+.card.codex .recipe {
+  color: var(--text);
+}

@@ -1,14 +1,14 @@
 // Menus, HUD e telas em HTML. O canvas cuida só do jogo em si.
 
-import { HEROES, MAPS, META_UPGRADES, PASSIVES, RUN, WEAPONS, isMapUnlocked, metaUpgradeCost } from './config.js';
+import { EVOLUTIONS, HEROES, MAPS, META_UPGRADES, PASSIVES, RUN, WEAPONS, isMapUnlocked, metaUpgradeCost } from './config.js';
 import { upgradeLevel } from './storage.js';
 import { formatTime } from './utils.js';
 
 const $ = (id) => document.getElementById(id);
 
-const SCREENS = ['menu', 'dojo', 'ranking', 'levelup', 'pause', 'gameover'];
+const SCREENS = ['menu', 'dojo', 'codex', 'ranking', 'levelup', 'pause', 'gameover'];
 
-const KIND_LABEL = { weapon: 'Arma', passive: 'Passiva', reward: 'Recompensa' };
+const KIND_LABEL = { weapon: 'Arma', passive: 'Passiva', reward: 'Recompensa', evolution: 'Evolução' };
 
 export class UI {
   constructor() {
@@ -112,6 +112,29 @@ export class UI {
     );
   }
 
+  // ---------- Enciclopédia ----------
+
+  /** Receitas de evolução. O resultado fica escondido (???) até ser descoberto numa partida. */
+  renderCodex(save) {
+    $('codex-list').replaceChildren(
+      ...EVOLUTIONS.map((evolution) => {
+        const found = Boolean(save.evolutions?.[evolution.into]);
+        const result = WEAPONS[evolution.into];
+        const card = document.createElement('div');
+        card.className = `card codex${found ? ' found' : ''}`;
+        card.innerHTML = `
+          <span class="tag">Evolução</span>
+          <h3></h3>
+          <p class="recipe"></p>
+          <p class="desc"></p>`;
+        card.querySelector('h3').textContent = found ? result.name : '???';
+        card.querySelector('.recipe').textContent = `${WEAPONS[evolution.weapon].name} no nível máximo + ${PASSIVES[evolution.passive].name}`;
+        card.querySelector('.desc').textContent = found ? result.description : 'Ainda não descoberta.';
+        return card;
+      }),
+    );
+  }
+
   // ---------- Ranking ----------
 
   /** Marca a aba escolhida e esconde as abas do mundo quando o ranking online está desligado. */
@@ -165,9 +188,9 @@ export class UI {
     $('levelup-list').replaceChildren(
       ...choices.map((choice, index) => {
         const card = document.createElement('button');
-        card.className = 'card';
+        card.className = choice.kind === 'evolution' ? 'card evolution' : 'card';
         card.style.setProperty('--i', index); // atraso da animação de entrada
-        const levelText = choice.level ? (choice.isNew ? 'Nova' : `Nv ${choice.level}`) : '';
+        const levelText = choice.kind === 'evolution' ? 'Lendária' : choice.level ? (choice.isNew ? 'Nova' : `Nv ${choice.level}`) : '';
         card.innerHTML = `
           <span class="level">${levelText}</span>
           <span class="tag">${KIND_LABEL[choice.kind]}</span>
@@ -201,7 +224,9 @@ export class UI {
 
   showPause(game) {
     this.show('pause');
-    const weapons = game.weapons.map((w) => `<span>${WEAPONS[w.id].name}</span><strong>Nv ${w.level}</strong>`);
+    const weapons = game.weapons.map(
+      (w) => `<span>${WEAPONS[w.id].name}</span><strong>${WEAPONS[w.id].evolved ? 'Lendária' : `Nv ${w.level}`}</strong>`,
+    );
     const passives = Object.entries(game.passives).map(
       ([id, level]) => `<span>${PASSIVES[id].name}</span><strong>Nv ${level}</strong>`,
     );

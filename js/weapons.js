@@ -5,11 +5,15 @@
 import { WEAPONS } from './config.js';
 import { TAU, angleDiff, angleTo, dist2, rand } from './utils.js';
 
+/** Comportamento da arma: armas evoluídas se comportam como a arma de origem. */
+export const weaponKind = (id) => WEAPONS[id].kind ?? id;
+
 /** Atributos do nível atual da arma, já com os bônus do jogador. */
 export function weaponStats(weapon, playerStats) {
   const base = WEAPONS[weapon.id].levels[weapon.level - 1];
   return {
     ...base,
+    color: WEAPONS[weapon.id].color,
     damage: base.damage * playerStats.damage,
     cooldown: base.cooldown ? base.cooldown * playerStats.cooldown : 0,
     radius: base.radius ? base.radius * playerStats.area : 0,
@@ -139,7 +143,7 @@ const BEHAVIORS = {
       radius: stats.radius,
       life: 0.35,
       maxLife: 0.35,
-      color: '#ffd27a',
+      color: stats.color ?? '#ffd27a',
     });
     game.shake(4);
     game.sound('taiko');
@@ -153,15 +157,16 @@ const BEHAVIORS = {
  */
 export function updateWeapon(weapon, game, dt) {
   const stats = weaponStats(weapon, game.player.stats);
+  const kind = weaponKind(weapon.id);
 
-  if (weapon.id === 'kitsunebi') {
+  if (kind === 'kitsunebi') {
     updateKitsunebi(weapon, game, dt, stats);
     return;
   }
 
   weapon.timer -= dt;
   if (weapon.timer > 0) return;
-  const fired = BEHAVIORS[weapon.id](weapon, game, stats);
+  const fired = BEHAVIORS[kind](weapon, game, stats);
   // Se não havia alvo, tenta de novo logo em vez de esperar a recarga inteira.
   weapon.timer = fired ? stats.cooldown : 0.15;
 }

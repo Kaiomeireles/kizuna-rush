@@ -396,6 +396,57 @@ export const WEAPONS = {
   },
 };
 
+// ---------- Evoluções ----------
+// Arma no nível máximo + a passiva certa (a partir do nível 1) abrem uma carta de evolução na subida de nível.
+// A arma evoluída ocupa o mesmo espaço, tem um nível só e se comporta como a arma de origem (`kind`).
+export const EVOLUTIONS = [
+  { weapon: 'shuriken', passive: 'vento', into: 'fuma' },
+  { weapon: 'katana', passive: 'forca', into: 'aurora' },
+  { weapon: 'ofuda', passive: 'amplitude', into: 'granselo' },
+  { weapon: 'kitsunebi', passive: 'foco', into: 'novechamas' },
+  { weapon: 'taiko', passive: 'vigor', into: 'trovao' },
+];
+
+Object.assign(WEAPONS, {
+  fuma: {
+    name: 'Fūma Tempestade',
+    description: 'Uma rajada de sete shurikens gigantes que atravessam tudo.',
+    evolved: true,
+    kind: 'shuriken',
+    levels: [{ damage: 34, cooldown: 0.42, count: 7, pierce: 6, speed: 660 }],
+  },
+  aurora: {
+    name: 'Lâmina da Aurora',
+    description: 'Um corte em volta de você inteiro, forte e rápido.',
+    evolved: true,
+    kind: 'katana',
+    levels: [{ damage: 95, cooldown: 0.7, radius: 150, arc: 6.4 }],
+  },
+  granselo: {
+    name: 'Grande Selo',
+    description: 'Seis talismãs enormes que explodem em área.',
+    evolved: true,
+    kind: 'ofuda',
+    levels: [{ damage: 58, cooldown: 0.9, count: 6, radius: 115, range: 480 }],
+  },
+  novechamas: {
+    name: 'Nove Chamas',
+    description: 'Nove chamas de raposa giram em volta de você, mais rápidas.',
+    evolved: true,
+    kind: 'kitsunebi',
+    color: '#c58bff',
+    levels: [{ damage: 28, count: 9, radius: 125, spin: 4.6, tick: 0.28 }],
+  },
+  trovao: {
+    name: 'Trovão de Raijin',
+    description: 'O taiko vira trovão: onda enorme que joga os yokais longe.',
+    evolved: true,
+    kind: 'taiko',
+    color: '#9ad0ff',
+    levels: [{ damage: 70, cooldown: 1.5, radius: 260, knockback: 340 }],
+  },
+});
+
 export const MAX_WEAPONS = 4;
 
 // ---------- Melhorias passivas (escolhidas ao subir de nível) ----------

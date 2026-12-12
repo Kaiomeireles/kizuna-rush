@@ -70,6 +70,11 @@ function buyUpgrade(upgrade, cost) {
   ui.renderDojo(save, buyUpgrade);
 }
 
+function openCodex() {
+  ui.renderCodex(save);
+  ui.show('codex');
+}
+
 async function openRanking(scope = 'local') {
   const request = ++rankingRequest;
   ui.setRankingTabs(scope, online.enabled);
@@ -129,6 +134,7 @@ async function handleGameOver(result) {
   save.bestTime = Math.max(save.bestTime, result.time);
   save.bestTimeByMap[result.mapId] = Math.max(save.bestTimeByMap[result.mapId] ?? 0, Math.floor(result.time));
   if (result.victory) save.wins[result.mapId] = true;
+  for (const id of result.evolutions ?? []) save.evolutions[id] = true;
   writeSave(save);
   recordRun(result);
 
@@ -207,6 +213,7 @@ $('btn-sound-menu').addEventListener('click', toggleMuted);
 document.getElementById('btn-start').addEventListener('click', startRun);
 document.getElementById('btn-dojo').addEventListener('click', openDojo);
 document.getElementById('btn-ranking').addEventListener('click', () => openRanking());
+document.getElementById('btn-codex').addEventListener('click', openCodex);
 $('ranking-tabs').addEventListener('click', (event) => {
   const scope = event.target.closest('[data-scope]')?.dataset.scope;
   if (scope) openRanking(scope);

@@ -40,6 +40,20 @@ Quando tudo está no máximo, as cartas viram Onigiri (+30 de vida) e Bolsa de M
 | Kusarigama | Foice na ponta de uma corrente: sai até o alcance, volta e corta nas duas passadas | 14 de dano, 1 foice, alcance 190 | 32 de dano, 3 foices, alcance 280 |
 | Tambor Taiko | Onda de choque que empurra | raio 110 | raio 175 |
 
+### Evoluções
+
+Uma arma no **nível 5** com a **passiva certa** (nível 1 já basta) abre uma **carta dourada** na subida de nível. Ela sempre aparece entre as três opções. Escolher a carta troca a arma por uma versão lendária, no mesmo espaço, e a arma de origem não volta a ser oferecida. A enciclopédia no menu guarda as evoluções já descobertas.
+
+| Arma | Passiva | Evolução | O que muda |
+| --- | --- | --- | --- |
+| Shuriken | Passo do Vento | Fūma Tempestade | 7 shurikens, 34 de dano, atravessa 6 |
+| Katana | Força | Lâmina da Aurora | corte em volta inteira, 95 de dano, raio 150 |
+| Ofuda | Amplitude | Grande Selo | 6 talismãs, 58 de dano, explosão de raio 115 |
+| Kitsunebi | Foco | Nove Chamas | 9 chamas mais rápidas, 28 de dano |
+| Tambor Taiko | Vigor | Trovão de Raijin | raio 260, 70 de dano, empurrão 340, recarga 1,5 s |
+
+A Kusarigama ainda não tem evolução.
+
 ### Passivas
 
 | Passiva | Efeito por nível |
