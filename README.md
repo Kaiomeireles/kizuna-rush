@@ -39,6 +39,7 @@
 | Escolher melhoria | 1, 2 ou 3 | Toque no cartão |
 | Pausar | P ou Esc | Botão II |
 | Som ligado/desligado | M | Botão ♪ |
+| Contador de FPS | F | Só no teclado |
 
 1. **Escolha um herói** no menu. Cada um começa com uma arma e um especial diferente.
 2. **Sobreviva.** O herói ataca sozinho. Você só se move e desvia.
