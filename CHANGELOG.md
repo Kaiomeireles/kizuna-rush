@@ -7,6 +7,7 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 ## [Não lançado]
 
 ### Adicionado
+- **Pátio da Academia com visual novo**: pedra mais escura, dojo com anel de madeira, filete dourado e oito braseiros acesos, luz de fim de tarde nas lanternas e no sino, tapetes de pétalas sob as sakuras, brilho e vagalumes.
 - Base para as arenas feitas no Blender: obstáculos só de enfeite (`solid: false`) ou só de colisão (`draw: false`), margem de muro por mapa, clima por mapa (`ambient`: chuva, névoa ou vagalumes) e `tools/blender/mundo.py`, com as ferramentas de chão, poças de luz e brilho que os mapas dividem.
 - Lore do jogo inteiro em [docs/LORE.md](docs/LORE.md): a fenda, a Academia Kizuna, os heróis, as armas, as virtudes, os yokais, os lugares e a trama maior.
 - Enciclopédia em abas (Evoluções, Armas, Yokais, Mapas e O mundo) com a história de cada coisa, em `js/lore.js`.

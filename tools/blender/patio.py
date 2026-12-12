@@ -22,6 +22,7 @@ import bpy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import herois as H  # noqa: E402
 from herois import joint, mat, part  # noqa: E402
+import mundo as M  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 PI = math.pi
@@ -91,27 +92,40 @@ def ground():
     rnd = random.Random(7)
     hw, hh = W_UNITS / 2, H_UNITS / 2
 
-    flat(root, 'cube', (0, 0, -0.06), (hw + 1, hh + 1, 0.05), '#6e6988')  # chão de pedra
+    flat(root, 'cube', (0, 0, -0.06), (hw + 1, hh + 1, 0.05), '#46425f')  # chão de pedra
     for gx in range(-int(hw), int(hw) + 1, 2):  # junção das lajes
-        flat(root, 'cube', (gx, 0, 0.0), (0.04, hh, 0.02), '#5b5675')
+        flat(root, 'cube', (gx, 0, 0.0), (0.04, hh, 0.02), '#34304f')
     for gy in range(-int(hh), int(hh) + 1, 2):
-        flat(root, 'cube', (0, gy, 0.0), (hw, 0.04, 0.02), '#5b5675')
+        flat(root, 'cube', (0, gy, 0.0), (hw, 0.04, 0.02), '#34304f')
     for _ in range(26):  # lajes mais claras e mais escuras, para não ficar chapado
         x, y = rnd.randrange(-int(hw) + 1, int(hw), 2), rnd.randrange(-int(hh) + 1, int(hh), 2)
-        flat(root, 'cube', (x, y, 0.0), (0.95, 0.95, 0.025), rnd.choice(['#7a7492', '#625d7c', '#746f8e']))
+        flat(root, 'cube', (x, y, 0.0), (0.95, 0.95, 0.025), rnd.choice(['#57527a', '#3f3b5d', '#4d4870']))
 
     # caminhos de pedra clara, em cruz
-    flat(root, 'cube', (0, 0, 0.02), (hw, 1.6, 0.025), '#8f89aa')
-    flat(root, 'cube', (0, 0, 0.02), (1.6, hh, 0.025), '#8f89aa')
+    flat(root, 'cube', (0, 0, 0.02), (hw, 1.6, 0.025), '#736d9a')
+    flat(root, 'cube', (0, 0, 0.02), (1.6, hh, 0.025), '#736d9a')
     for gx in range(-int(hw), int(hw) + 1, 2):
-        flat(root, 'cube', (gx, 0, 0.04), (0.035, 1.6, 0.01), '#6f6a8a')
+        flat(root, 'cube', (gx, 0, 0.04), (0.035, 1.6, 0.01), '#58537d')
     for gy in range(-int(hh), int(hh) + 1, 2):
-        flat(root, 'cube', (0, gy, 0.04), (1.6, 0.035, 0.01), '#6f6a8a')
+        flat(root, 'cube', (0, gy, 0.04), (1.6, 0.035, 0.01), '#58537d')
 
     # areia do dojo, com ancinho desenhado
     disc(root, (0, 0, 0.06), 8.4, '#d7c79c', 0.95)
     for r in (7.2, 5.4, 3.6, 1.8):
         A.ring_of(root, int(r * 14), r, 0.05, '#bba97c', 0, 'xy', z=0.085, kind='cube')
+    # moldura do dojo: anel de madeira, filete vermelho e dourado e os oito braseiros
+    disc(root, (0, 0, 0.055), 10.0, '#3a2a1e', 0.85)
+    for k in range(64):
+        a = k * TAU / 64
+        flat(root, 'cube', (math.cos(a) * 9.35, math.sin(a) * 9.35, 0.08), (0.62, 0.17, 0.018), '#6b4528' if k % 2 else '#7a5230', 0.7).rotation_euler = (0, 0, a)
+    A.ring_of(root, 150, 8.75, 0.07, '#d4a73a', 0, 'xy', z=0.1, kind='cube')
+    A.ring_of(root, 150, 8.55, 0.07, '#b8322d', 0, 'xy', z=0.1, kind='cube')
+    for k in range(8):
+        a = k * TAU / 8 + PI / 8
+        bx, by = math.cos(a) * 9.7, math.sin(a) * 9.7
+        part('cyl', root, (bx, by, 0.18), (0.32, 0.32, 0.18), mat('#2a2236', 0.5))
+        M.disc(root, (bx, by, 0.4), 0.22, '#ffb347', 0.3, 4.5, 0.05, 20)
+        M.spill(root, bx, by, 2.6, '#ff9a3c', 0.55, z=0.5, power=2.0)
     disc(root, (0, 0, 0.09), 0.9, '#b8322d', 0.6)  # marca de onde o herói começa
     disc(root, (0, 0, 0.1), 0.5, '#f4ead0', 0.6)
 
@@ -147,6 +161,39 @@ def ground():
         if math.hypot(x - px, y - py) < pr + 0.6:
             continue
         flat(root, 'cube', (x, y, 0.1), (0.13, 0.08, 0.01), '#f4a6c0', 0.7).rotation_euler = (0, 0, rnd.uniform(0, PI))
+
+    # rachaduras e lajes gastas
+    for _ in range(46):
+        x, y = rnd.uniform(-hw + 2, hw - 2), rnd.uniform(-hh + 2, hh - 2)
+        if math.hypot(x, y) < 9 or math.hypot(x - px, y - py) < pr + 1.5:
+            continue
+        a = rnd.uniform(0, TAU)
+        d = rnd.uniform(0.4, 1.1)
+        M.line(root, (x, y), (x + math.cos(a) * d, y + math.sin(a) * d), 0.04, '#2a2742', z=0.05)
+        M.line(root, (x + math.cos(a) * d, y + math.sin(a) * d), (x + math.cos(a + 0.7) * d * 1.5, y + math.sin(a + 0.7) * d * 1.5), 0.03, '#2a2742', z=0.05)
+
+    # tapetes de pétalas caídas embaixo das sakuras
+    for kind, sx, sy, sr in OBSTACLES:
+        if kind != 'sakura':
+            continue
+        for _ in range(140):
+            a, d = rnd.uniform(0, TAU), abs(rnd.gauss(0, 1.9))
+            M.ellipse(root, (sx + math.cos(a) * d, sy + math.sin(a) * d, 0.11), rnd.uniform(0.07, 0.15), rnd.uniform(0.045, 0.09),
+                      rnd.choice(['#f4a6c0', '#ffc2d6', '#ee8fb0', '#ffd3e1']), 0.7, 0.0, rnd.uniform(0, PI), 0.01)
+        M.spill(root, sx, sy, 5.2, '#ffa8c8', 0.2, z=0.25, power=2.0)
+
+    # ondas na água do lago
+    for k in range(3):
+        M.ellipse(root, (px + [-1.0, 1.4, 0.2][k], py + [0.8, -0.6, 2.0][k], 0.115), 0.5 + 0.3 * k, 0.5 + 0.3 * k, '#9fe0f0', 0.2, 0.5, 0.0, 0.004)
+    M.spill(root, px, py, pr * 1.6, '#5fd8ee', 0.3, z=0.3, power=2.0)
+
+    # luz de fim de tarde: poças douradas, e o sino brilhando
+    glow = {'ishidoro': ('#ffc66a', 4.2, 0.6), 'sino': ('#ffb347', 6.5, 0.38), 'pilar': ('#ff7a4a', 3.4, 0.45), 'boneco': ('#ffd9a0', 1.8, 0.2)}
+    for kind, gx, gy, gr in OBSTACLES:
+        if kind in glow:
+            c, rad, st = glow[kind]
+            M.spill(root, gx, gy - 0.3, rad, c, st, z=0.26 + rnd.random() * 0.01, power=2.2)
+    M.spill(root, 0, 0, 10.5, '#ffe0a8', 0.3, z=0.2, power=2.2)
 
     # muro de pedra em volta e a borda escura de fora
     for side in (-1, 1):
@@ -250,7 +297,9 @@ def render_ground(outdir):
     H.PPU = 1
     sc = H.setup_scene()
     sc.render.use_freestyle = False
-    sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.5  # entardecer
+    bg = sc.world.node_tree.nodes['Background']
+    bg.inputs['Strength'].default_value = 0.5  # entardecer
+    bg.inputs['Color'].default_value = (1.0, 0.78, 0.6, 1.0)
     for o in bpy.data.objects:
         if o.type == 'LIGHT':
             o.data.energy *= 0.7
@@ -261,8 +310,10 @@ def render_ground(outdir):
     cam.data.shift_y = 0
     ground()
     bpy.context.view_layer.update()
+    sc.render.resolution_percentage = 35 if M.PREVIEW else 100
     sc.render.filepath = os.path.join(outdir, 'patio.png')
     bpy.ops.render.render(write_still=True)
+    M.bloom(sc.render.filepath, threshold=72, soft=14, tight=4, gain=0.5, colors=200)
 
 
 def render_props(outdir):
