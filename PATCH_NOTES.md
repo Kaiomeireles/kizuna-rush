@@ -16,6 +16,43 @@ Valores aparecem como `antes → depois`.
 
 ---
 
+## Demo v0.1.3 · "Kodama" 木霊
+
+*Terceiro ajuste da demo. A v0.1.2 deixou a partida mais difícil; esta traz som e deixa mais fácil ler o que está acontecendo no meio da confusão.*
+
+### ✨ NOVO · Som e música
+
+21 efeitos e uma música de fundo, todos gerados por código, sem arquivos de áudio. A música acelera conforme a partida avança. Botão ♪ no HUD, botão no menu e tecla `M`; a escolha fica salva.
+
+### ✨ NOVO · Ranking do mundo
+
+Abas "Semana" e "De sempre" com as partidas de todo mundo, guardadas no Supabase. O banco confere a pontuação e recusa números impossíveis. Sem internet, o jogo mostra o ranking do aparelho. Fica desligado até ser configurado (veja `docs/RANKING_ONLINE.md`).
+
+### 🔺 BUFF · Golpe crítico
+
+- Chance de crítico em qualquer golpe: `0% → 5%`
+- Dano do crítico: `× 2`
+- O número do crítico sai maior e em amarelo.
+
+> **Nota de design:** em média é `+5%` de dano, pouco para mudar o equilíbrio, mas os números amarelos dão a sensação de golpe forte que faltava. Se o jogo ficar fácil demais, o primeiro ajuste é a chance, não o multiplicador.
+
+### ✨ NOVO · Leitura da partida
+
+- **Barra de vida acima do herói**, com um rastro claro que mostra quanto o último golpe tirou. Com marcas no chão e chefes, o dano vem de todo lado.
+- **Cartas de subida de nível** entram uma depois da outra (sem animação para quem pede menos movimento no aparelho).
+- **Contador de FPS** na tecla `F`, para quem quer ver se o aparelho aguenta as hordas.
+
+### 🐛 CORREÇÃO
+
+- A aba "Semana" do ranking do mundo procurava a semana anterior no domingo depois das 21h (horário de Brasília). Agora o jogo conta a semana em UTC, igual ao banco.
+
+### 📊 De olho na v0.1.4
+
+- Com cartas ao acaso, o bot do simulador não passa do primeiro chefe (média de 4 minutos). O bot que escolhe bem vence 0% a 31% (dados da v0.1.2).
+- **Akari** (80 de vida) segue a candidata a 🔺 na vida inicial.
+
+---
+
 ## Demo v0.1.2 · "Kodama" 木霊
 
 *Segundo ajuste da demo, depois de jogar a v0.1.1 e achar fácil demais: dava para ficar dando espaço o tempo todo e os chefes caíam rápido.*

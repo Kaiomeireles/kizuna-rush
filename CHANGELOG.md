@@ -6,6 +6,10 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+## [0.1.3] Demo Kodama 木霊 - 2026-12-12
+
+Terceiro ajuste da demo: som, ranking do mundo e mais leitura do que acontece na tela. Detalhes nas [notas de atualização](PATCH_NOTES.md).
+
 ### Adicionado
 - Som: 21 efeitos e música de fundo gerados por código (Web Audio), sem arquivos de áudio.
 - Botão de som no HUD e no menu, e tecla M. A escolha fica salva.
@@ -76,7 +80,8 @@ Primeira demo jogável.
 - Sair da partida depois de morrer não grava mais o resultado duas vezes no ranking.
 - As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
 
-[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.1.2...main
+[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.1.3...main
+[0.1.3]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.3
 [0.1.2]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.2
 [0.1.1]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.0
