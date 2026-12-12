@@ -421,6 +421,8 @@ export class Game {
 
   damageEnemy(enemy, amount, { knockback = 0, from = null } = {}) {
     if (enemy.dead) return;
+    const critical = Math.random() < RUN.critChance;
+    if (critical) amount *= RUN.critMultiplier;
     enemy.hp -= amount;
     enemy.hitFlash = 0.08;
     if (knockback && from && !enemy.def.boss) {
@@ -428,7 +430,8 @@ export class Game {
       enemy.knockX += Math.cos(angle) * knockback;
       enemy.knockY += Math.sin(angle) * knockback;
     }
-    this.floatText(enemy.x, enemy.y - enemy.radius, Math.round(amount), '#ffffff');
+    if (critical) this.floatText(enemy.x, enemy.y - enemy.radius - 4, `${Math.round(amount)}!`, '#ffd23f', { big: true });
+    else this.floatText(enemy.x, enemy.y - enemy.radius, Math.round(amount), '#ffffff');
     this.sound('hit');
     if (enemy.hp <= 0) this.killEnemy(enemy);
   }
@@ -764,9 +767,10 @@ export class Game {
   // Pequenos efeitos visuais
   // ---------------------------------------------------------------
 
-  floatText(x, y, text, color) {
-    if (this.texts.length > 80) return;
-    this.texts.push({ x: x + rand(-6, 6), y, text: String(text), color, life: 0.6, maxLife: 0.6 });
+  floatText(x, y, text, color, { big = false } = {}) {
+    if (this.texts.length > 80 && !big) return;
+    const life = big ? 0.8 : 0.6;
+    this.texts.push({ x: x + rand(-6, 6), y, text: String(text), color, big, life, maxLife: life });
   }
 
   /** Avisa quem toca o som (a interface); sem ouvinte, como no simulador, não faz nada. */

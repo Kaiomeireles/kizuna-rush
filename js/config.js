@@ -7,6 +7,8 @@ export const RUN = {
   maxGems: 450,
   spawnRadiusPadding: 80, // distância além da borda da tela onde os yokais surgem
   ultimateCharge: 60, // abates para encher a barra do especial
+  critChance: 0.05, // chance de cada golpe no yokai ser crítico
+  critMultiplier: 2, // dano do golpe crítico
 };
 
 // ---------- Heróis ----------

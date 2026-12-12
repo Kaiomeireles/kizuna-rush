@@ -25,7 +25,7 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 
 - [x] Som: efeitos curtos de acerto, coleta e subida de nível (Web Audio, sem arquivos)
 - [x] Botão de som ligado/desligado salvo no aparelho
-- [ ] Números de dano crítico em amarelo (chance de crítico de 5%)
+- [x] Números de dano crítico em amarelo (chance de crítico de 5%)
 - [ ] Animação de entrada nas cartas de subida de nível
 - [x] Barra de vida acima do herói
 - [ ] Contador de FPS opcional (tecla F)

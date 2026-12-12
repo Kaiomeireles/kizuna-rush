@@ -12,6 +12,7 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - Ranking do mundo (semana e de sempre) no Supabase, com validação no banco e volta para o ranking do aparelho sem internet. Fica desligado até configurar `js/online-config.js`; veja [docs/RANKING_ONLINE.md](docs/RANKING_ONLINE.md).
 - Testes das fórmulas de XP, Dojo, pontuação e semana do ranking (`npm test`), que também conferem se o jogo e o banco do ranking usam as mesmas regras.
 - Barra de vida acima do herói, com um rastro claro que mostra quanto o último golpe tirou.
+- Golpe crítico: 5% de chance de dano dobrado, com o número maior e em amarelo.
 
 ### Corrigido
 - A semana do ranking agora é contada em UTC, igual ao banco. Antes, no domingo depois das 21h (horário de Brasília), a aba "Semana" do ranking do mundo procurava a semana anterior.

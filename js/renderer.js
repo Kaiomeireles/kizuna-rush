@@ -436,10 +436,19 @@ export class Renderer {
 
   drawTexts(game) {
     const { ctx } = this;
-    ctx.font = '700 14px system-ui, sans-serif';
     ctx.textAlign = 'center';
     for (const text of game.texts) {
-      ctx.fillStyle = hexToRgba(text.color, Math.min(1, text.life / text.maxLife + 0.2));
+      const alpha = Math.min(1, text.life / text.maxLife + 0.2);
+      if (text.big) {
+        // Crítico: maior e com contorno escuro para aparecer no meio da confusão.
+        ctx.font = '900 19px system-ui, sans-serif';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = `rgba(20, 10, 0, ${0.8 * alpha})`;
+        ctx.strokeText(text.text, text.x, text.y);
+      } else {
+        ctx.font = '700 14px system-ui, sans-serif';
+      }
+      ctx.fillStyle = hexToRgba(text.color, alpha);
       ctx.fillText(text.text, text.x, text.y);
     }
   }
