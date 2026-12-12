@@ -7,6 +7,7 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 ## [Não lançado]
 
 ### Adicionado
+- Base para as arenas feitas no Blender: obstáculos só de enfeite (`solid: false`) ou só de colisão (`draw: false`), margem de muro por mapa, clima por mapa (`ambient`: chuva, névoa ou vagalumes) e `tools/blender/mundo.py`, com as ferramentas de chão, poças de luz e brilho que os mapas dividem.
 - Lore do jogo inteiro em [docs/LORE.md](docs/LORE.md): a fenda, a Academia Kizuna, os heróis, as armas, as virtudes, os yokais, os lugares e a trama maior.
 - Enciclopédia em abas (Evoluções, Armas, Yokais, Mapas e O mundo) com a história de cada coisa, em `js/lore.js`.
 - Arte 3D das armas, renderizada no Blender (`tools/blender/armas.py`): 11 ícones (6 armas e 5 evoluções) e 6 sprites vistos de cima para o que voa na tela. Veja [docs/ARTE_ARMAS.md](docs/ARTE_ARMAS.md).

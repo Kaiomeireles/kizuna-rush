@@ -22,7 +22,7 @@ import { TAU, compact, dist2, lerp, pick, rand, shuffle } from './utils.js';
 import { updateWeapon } from './weapons.js';
 
 const PLAYER_RADIUS = 15;
-const ARENA_MARGIN = 36; // distância mínima do muro da arena
+const ARENA_MARGIN = 36; // distância mínima do muro da arena (cada arena pode definir a sua em `margin`)
 const BASE_MAGNET = 90;
 // Dano por contato vem em golpes. Depois de cada golpe o herói fica
 // protegido por um instante, então uma multidão não derrete a vida em
@@ -232,11 +232,13 @@ export class Game {
   keepInArena(entity, radius = entity.radius ?? 0) {
     const { arena } = this;
     if (!arena) return;
-    const limitX = arena.width / 2 - ARENA_MARGIN - radius;
-    const limitY = arena.height / 2 - ARENA_MARGIN - radius;
+    const margin = arena.margin ?? ARENA_MARGIN;
+    const limitX = arena.width / 2 - margin - radius;
+    const limitY = arena.height / 2 - margin - radius;
     entity.x = Math.max(-limitX, Math.min(limitX, entity.x));
     entity.y = Math.max(-limitY, Math.min(limitY, entity.y));
     for (const obstacle of arena.obstacles) {
+      if (obstacle.solid === false) continue; // só enfeite: não bloqueia
       const dx = entity.x - obstacle.x;
       const dy = entity.y - obstacle.y;
       const min = obstacle.r + radius;
