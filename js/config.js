@@ -41,7 +41,7 @@ export const YOKAI_SPRITES = {
   path: 'assets/sprites/yokai',
   animation: { frames: 6, fps: 10 },
   groundOffset: 0.5, // quanto os pés ficam abaixo do centro, em frações do raio
-  scale: { hitodama: 5.0, kappa: 5.0, karakasa: 5.0, oni: 4.6, gashadokuro: 4.0 },
+  scale: { hitodama: 6.4, kappa: 5.8, karakasa: 6.2, oni: 5.0, gashadokuro: 4.3 },
 };
 
 // ---------- Heróis ----------
