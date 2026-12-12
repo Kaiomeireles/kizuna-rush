@@ -50,7 +50,7 @@ export const PROPS = {
   path: 'assets/sprites/props',
   frameSize: 192,
   baseAt: 0.84, // altura da base da peça dentro do quadro, de 0 (topo) a 1 (base)
-  size: { torii: 150, ishidoro: 96, momiji: 190, estatua: 96, chochin: 64 },
+  size: { torii: 118, ishidoro: 82, momiji: 128, estatua: 77, chochin: 77 }, // 32 px por unidade do Blender
 };
 
 // ---------- Heróis ----------
