@@ -41,7 +41,8 @@ export class SpriteLibrary {
       sheet.image.onerror = () => {
         console.warn(`Sprite não encontrado: ${SPRITES.path}/${key}.png`);
       };
-      sheet.image.src = `${SPRITES.path}/${key}.png`;
+      // relativo a este arquivo, para funcionar também em /tools/sprites.html
+      sheet.image.src = new URL(`../${SPRITES.path}/${key}.png`, import.meta.url).href;
       this.sheets.set(key, sheet);
     }
   }

@@ -10,6 +10,7 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - Suporte a sprites dos heróis: 8 direções, animação de parado e de correr, clarão branco ao tomar dano. Herói sem arte continua com o círculo.
 - Visualizador de sprites (`tools/sprites.html`) que confere o tamanho dos arquivos e mostra as animações.
 - Guia [docs/ARTE_PERSONAGENS.md](docs/ARTE_PERSONAGENS.md): do modelo 3D ao sprite no jogo.
+- Sprites originais da Akari, do Daichi e da Yumi (parado e correr, 8 direções), modelados, animados e renderizados por script no Blender (`tools/blender/herois.py`).
 
 ## [0.1.3] Demo Kodama 木霊 - 2026-12-12
 

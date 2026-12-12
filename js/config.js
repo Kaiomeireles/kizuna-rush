@@ -31,7 +31,7 @@ export const SPRITES = {
     idle: { frames: 4, fps: 6 },
     run: { frames: 6, fps: 12 },
   },
-  heroes: [], // ids com arte pronta, por exemplo ['akari']
+  heroes: ['akari', 'daichi', 'yumi'], // ids com arte pronta
 };
 
 // ---------- Heróis ----------

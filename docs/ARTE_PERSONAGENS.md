@@ -30,6 +30,16 @@ Os números vivem em `SPRITES` no [config.js](../js/config.js). Se quiser mais q
 
 A ordem das direções é no sentido horário visto de cima, igual à tela do jogo: leste é para a direita, sul é para baixo.
 
+## Gerar pelo script
+
+Os três primeiros heróis foram feitos por [tools/blender/herois.py](../tools/blender/herois.py), que modela, anima e renderiza tudo sem abrir o Blender. Para refazer ou ajustar (cores, proporções, acessórios, câmera no topo do arquivo):
+
+```bash
+blender -b -P tools/blender/herois.py -- all /tmp/quadros
+```
+
+Depois monte com o `magick montage` da etapa 5. A câmera usa inclinação de 60° a partir da vertical.
+
 ## Como fazer cada personagem
 
 ### 1. Modelar
