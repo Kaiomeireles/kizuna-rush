@@ -7,6 +7,7 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 ## [Não lançado]
 
 ### Adicionado
+- **Neo-Tóquio · Asakusa reformulada no Blender**: arena fechada de neon e chuva com praça-mandala, avenidas, canal com pontes, telhados e 8 obstáculos novos (torre holográfica, hovercar, yatai, máquina de venda e mais). Veja [docs/MAPA_ASAKUSA.md](docs/MAPA_ASAKUSA.md).
 - Base para as arenas feitas no Blender: obstáculos só de enfeite (`solid: false`) ou só de colisão (`draw: false`), margem de muro por mapa, clima por mapa (`ambient`: chuva, névoa ou vagalumes) e `tools/blender/mundo.py`, com as ferramentas de chão, poças de luz e brilho que os mapas dividem.
 - Lore do jogo inteiro em [docs/LORE.md](docs/LORE.md): a fenda, a Academia Kizuna, os heróis, as armas, as virtudes, os yokais, os lugares e a trama maior.
 - Enciclopédia em abas (Evoluções, Armas, Yokais, Mapas e O mundo) com a história de cada coisa, em `js/lore.js`.
