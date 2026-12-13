@@ -6,6 +6,10 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+## [0.2.1] Kappa 河童, arenas e lore - 2026-12-12
+
+Atualização da demo Kappa: os três mapas viraram arenas feitas no Blender, o mundo ganhou uma história e as armas e habilidades ganharam arte 3D.
+
 ### Adicionado
 - **Neo-Tóquio · Asakusa reformulada no Blender**: arena fechada de neon e chuva com praça-mandala, avenidas, canal com pontes, telhados e 8 obstáculos novos (torre holográfica, hovercar, yatai, máquina de venda e mais). Veja [docs/MAPA_ASAKUSA.md](docs/MAPA_ASAKUSA.md).
 - **Kyoto reformulada no Blender**: arena de santuário ao entardecer com corredor de portões torii (as pernas bloqueiam, o meio passa), jardim de cascalho, lagos de carpas, floresta de bordo e bambu, cedros sagrados e vagalumes. Veja [docs/MAPA_KYOTO.md](docs/MAPA_KYOTO.md).
@@ -119,7 +123,8 @@ Primeira demo jogável.
 - Sair da partida depois de morrer não grava mais o resultado duas vezes no ranking.
 - As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
 
-[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.0...main
+[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.1...main
+[0.2.1]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.2.0
 [0.1.3]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.3
 [0.1.2]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.2
