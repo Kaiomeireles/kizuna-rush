@@ -3,6 +3,7 @@
 import { audio } from './audio.js';
 import { HEROES, isMapUnlocked, mapById } from './config.js';
 import { Game } from './game.js';
+import { createHaptics } from './haptics.js';
 import { Input } from './input.js';
 import { leaderboard, scoreFor } from './leaderboard.js';
 import { ONLINE_CONFIG } from './online-config.js';
@@ -101,6 +102,8 @@ async function openRanking(scope = 'local') {
 
 // ---------- Partida ----------
 
+const haptics = createHaptics(globalThis.navigator);
+
 function startRun() {
   const hero = HEROES.find((h) => h.id === save.selectedHero) ?? HEROES[0];
   game = new Game(
@@ -109,7 +112,10 @@ function startRun() {
     {
       onLevelUp: handleLevelUp,
       onGameOver: handleGameOver,
-      onSound: (name, value) => audio.play(name, value),
+      onSound: (name, value) => {
+        audio.play(name, value);
+        if (name === 'hurt') haptics.hurt();
+      },
     },
     currentMap(),
   );

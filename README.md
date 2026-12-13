@@ -234,6 +234,7 @@ js/renderer.js        desenho no canvas
 js/sprites.js         carrega e desenha os sprites dos heróis, yokais e cenário
 js/ui.js              menus, HUD e telas
 js/input.js           teclado e joystick virtual
+js/haptics.js         vibração do celular ao tomar dano
 js/spatial-hash.js    grade espacial para colisões rápidas
 js/storage.js         save no localStorage
 js/leaderboard.js     ranking (interface pronta para versão online)
