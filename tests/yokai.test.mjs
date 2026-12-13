@@ -23,7 +23,7 @@ test('Kitsune e Tengu existem e entram nas ondas', () => {
   }
 });
 
-test('Kitsune some, não leva dano e reaparece perto do herói', () => {
+test('Kitsune some, reaparece longe do herói e fica intocável enquanto materializa', () => {
   const game = newGame();
   game.spawnEnemy('kitsune', { x: 300, y: 0 });
   const kitsune = game.enemies[0];
@@ -35,11 +35,29 @@ test('Kitsune some, não leva dano e reaparece perto do herói', () => {
   assert.equal(kitsune.hp, hp, 'sumida não leva dano');
   assert.equal(game.nearestEnemy(game.player, 1000), null, 'sumida não é alvo');
 
-  run(game, ENEMIES.kitsune.blink.vanish + 0.2);
-  assert.equal(kitsune.phased, false);
-  const [min, max] = ENEMIES.kitsune.blink.distance;
+  const blink = ENEMIES.kitsune.blink;
+  run(game, blink.vanish + 0.1);
+  assert.equal(kitsune.mode, 'emerge', 'materializando no ponto novo');
+  assert.equal(kitsune.phased, true, 'sem dar nem levar dano enquanto materializa');
   const d = Math.hypot(kitsune.x - game.player.x, kitsune.y - game.player.y);
-  assert.ok(d >= min * 0.5 && d <= max + 40, `reapareceu a ${Math.round(d)}px`);
+  assert.ok(d >= blink.distance[0] * 0.85, `reapareceu a ${Math.round(d)}px, longe do alcance de contato`);
+
+  run(game, blink.emerge + 0.1);
+  assert.equal(kitsune.mode, 'walk');
+  assert.equal(kitsune.phased, false);
+});
+
+test('a Kitsune nunca reaparece colada no herói, nem com ele junto ao muro', () => {
+  const game = newGame();
+  game.arena = { width: 1200, height: 900, obstacles: [], margin: 100 };
+  game.player.x = 480; // perto do muro leste
+  game.player.y = 0;
+  const blink = ENEMIES.kitsune.blink;
+  const kitsune = { radius: ENEMIES.kitsune.radius };
+  for (let i = 0; i < 300; i++) {
+    const p = game.blinkPoint(kitsune, blink);
+    assert.ok(Math.hypot(p.x - game.player.x, p.y - game.player.y) > 150, `ponto ${i} a ${Math.round(Math.hypot(p.x - game.player.x, p.y - game.player.y))}px`);
+  }
 });
 
 test('Tengu avisa parado e depois mergulha em linha reta', () => {

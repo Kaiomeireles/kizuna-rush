@@ -16,6 +16,55 @@ Valores aparecem como `antes → depois`.
 
 ---
 
+## Atualização v0.2.2 · Kitsune, balanceamento, cura e som
+
+*Em teste. Os números vieram de simulação (`npm run balanco`), com bot que escolhe cartas, e não de partidas de gente: se algo ficar forte ou fraco demais na prática, é para mexer de novo.*
+
+### 🦊 Kitsune: chega de aparecer na boca do herói
+- Reaparece mais longe: `150–230 px → 260–340 px` do herói, e nunca colada nele, nem junto ao muro.
+- **Novo:** antes de voltar a andar, fica `0,75 s` materializando, com um aro de fogo-fátuo que fecha no ponto onde ela está. Nesse tempo não dá nem leva dano e não é alvo.
+- Anda até sumir por `2,6–4,2 s → 3,2–4,8 s`.
+- Para compensar: vida `24 → 28` e velocidade `92 → 100`.
+
+> **Nota de design:** a Kitsune servia para punir quem fica parado, mas o reaparecimento a `150 px` dava dano sem chance de reagir. Agora o aviso existe e o jogador decide: fugir, ou esperar e acertar.
+
+### 🍙 Cura que cai dos yokais
+- Os yokais comuns passam a soltar um **onigiri pequeno** que cura `2` de vida. Só cai se o herói estiver machucado.
+- Chance por tipo: Hitodama `0,4%`, Kappa e Karakasa `0,8%`, Kitsune `1,2%`, Tengu `1,5%`, Oni `4%`. O onigiri grande do chefe continua curando `40`.
+
+> **Nota de design:** a primeira versão curava `3` com chances de `1,2%` a `12%` e as vitórias do bot saltaram de ~24% para ~47%. Foi cortada até virar só um empurrãozinho (~32%).
+
+### 🔊 Som e música
+- Uma **música de batalha para cada mapa**: *Chuva de Neon* (Asakusa), *Mil Portões* (Kyoto) e *Dojo* (Pátio), e um clima sonoro para cada um (chuva e trovão, vento e grilos, sininhos de vento e pássaros).
+- Sons novos para shuriken, katana, ofuda, Kusarigama e taiko, e **passos de cada herói em cada piso**. Veja [docs/SOM.md](docs/SOM.md).
+
+### 🔺 Buffs
+- **Ofuda:** dano `16/20/25/30/38 → 20/25/31/38/47`, recarga `1,5…1,05 s → 1,35…0,92 s`, área `55…88 → 58…92`.
+- **Tambor Taiko:** dano `12…32 → 16…40`, recarga `3,0…2,0 s → 2,8…1,9 s`, área `110…175 → 115…180`.
+- **Katana:** dano `24…58 → 28…64`, recarga `1,15…0,8 s → 1,05…0,76 s`, alcance `80…125 → 90…135`, arco `2,2…3,6 → 2,5…3,9`.
+- **Kitsunebi:** dano `8…19 → 9…23`, raio `75…105 → 78…108`.
+- **Trovão de Raijin:** dano `70 → 88`, recarga `1,5 s → 1,35 s`.
+- **Yumi:** vida `95 → 105`, velocidade `180 → 185`, dano `1,0 → 1,05`, recarga `1,0 → 0,96`.
+- **Akari:** vida `80 → 88`. **Daichi:** velocidade `165 → 168`.
+- **Tengu:** dano de contato `18 → 20/s`.
+
+### 🔻 Nerfs
+- **Kusarigama:** dano `14/17/21/25/32 → 13/16/19/23/28`, recarga `1,9…1,3 s → 1,95…1,4 s`.
+- **Shuriken** no nível 5: dano `24 → 22`, recarga `0,48 s → 0,5 s`.
+- **Fūma Tempestade:** dano `34 → 28`, recarga `0,42 s → 0,48 s`.
+
+### 📊 O que a simulação mostrou
+| | Antes | Depois |
+| --- | --- | --- |
+| Vitórias de Akari / Daichi / Yumi (Asakusa) | 30% / 7% / 3% | 32% / 30% / 33% |
+| Diferença entre o melhor e o pior herói | 27 pontos | 3 pontos |
+
+A tabela já inclui a cura dos yokais. Antes dela, o balanceamento dava 17% / 22% / 32% em Asakusa e 25% / 20% / 25% em Kyoto (Kyoto não foi medido de novo depois da cura).
+
+Com 40 a 60 partidas por herói a margem de erro é de uns 5 a 7 pontos, então olhe a tendência, não o número exato. Quem mais machuca continua sendo o Gashadokuro (cerca de 30% do dano) e as áreas de perigo (cerca de 20%), como deveria.
+
+---
+
 ## Atualização v0.2.1 · arenas e lore
 
 *Sem mudança de balanceamento: os yokais, as armas e os números são os mesmos da v0.2.0. A mudança é no mundo.*

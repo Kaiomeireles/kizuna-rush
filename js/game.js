@@ -6,6 +6,7 @@ import {
   EVOLUTIONS,
   FALLBACK_REWARDS,
   HAZARDS,
+  HEAL_DROP,
   MAPS,
   MAX_PASSIVE_LEVEL,
   MAX_WEAPONS,
@@ -22,6 +23,7 @@ import { TAU, compact, dist2, lerp, pick, rand, shuffle } from './utils.js';
 import { updateWeapon } from './weapons.js';
 
 const PLAYER_RADIUS = 15;
+const STEP_DISTANCE = 62; // pixels andados entre um passo e outro
 const ARENA_MARGIN = 36; // distância mínima do muro da arena (cada arena pode definir a sua em `margin`)
 const BASE_MAGNET = 90;
 // Dano por contato vem em golpes. Depois de cada golpe o herói fica
@@ -122,7 +124,16 @@ export class Game {
     player.x += player.vx * dt;
     player.y += player.vy * dt;
     this.keepInArena(player);
-    if (direction.x !== 0 || direction.y !== 0) player.facing = Math.atan2(direction.y, direction.x);
+    if (direction.x !== 0 || direction.y !== 0) {
+      player.facing = Math.atan2(direction.y, direction.x);
+      this.stepDistance = (this.stepDistance ?? 0) + Math.hypot(player.vx, player.vy) * dt;
+      if (this.stepDistance >= STEP_DISTANCE) {
+        this.stepDistance -= STEP_DISTANCE;
+        this.sound('step');
+      }
+    } else {
+      this.stepDistance = STEP_DISTANCE * 0.6; // ao recomeçar a andar, o primeiro passo vem logo
+    }
     player.hp = Math.min(player.stats.maxHp, player.hp + player.stats.regen * dt);
     player.hurtTimer = Math.max(0, player.hurtTimer - dt);
     player.invulnerable = Math.max(0, player.invulnerable - dt);
@@ -199,7 +210,7 @@ export class Game {
       alpha: 1,
       phased: false, // sumida (Kitsune): não leva nem causa dano
       timer: def.blink ? rand(...def.blink.interval) : def.dash ? rand(...def.dash.interval) : 0,
-      mode: 'walk', // Kitsune: walk | vanish. Tengu: walk | warn | dash
+      mode: 'walk', // Kitsune: walk | vanish | emerge. Tengu: walk | warn | dash
       dashAngle: 0,
       // Só chefes: contagem para o próximo ataque e fase de fúria.
       attackTimer: def.boss ? 2.5 : 0,
@@ -345,21 +356,48 @@ export class Game {
       enemy.timer = blink.vanish;
       enemy.phased = true;
       this.puff(enemy);
+      this.sound('vanish');
       return true;
     }
-    // Sumida: esmaece, e no fim aparece em outro ponto à distância sorteada.
-    enemy.alpha = Math.max(0, enemy.alpha - dt * 8);
+    if (enemy.mode === 'vanish') {
+      // Sumida: esmaece e vai para o ponto novo, longe do herói, onde fica materializando.
+      enemy.alpha = Math.max(0, enemy.alpha - dt * 8);
+      if (enemy.timer > 0) return true;
+      const point = this.blinkPoint(enemy, blink);
+      enemy.x = point.x;
+      enemy.y = point.y;
+      enemy.mode = 'emerge';
+      enemy.timer = blink.emerge;
+      enemy.alpha = 0;
+      this.puff(enemy);
+      this.sound('emerge');
+      return true;
+    }
+    // Materializando: o aro de aviso aparece, ela fica parada e intocável e só então volta a andar.
+    enemy.alpha = Math.min(1, 1 - enemy.timer / blink.emerge);
     if (enemy.timer > 0) return true;
-    const angle = rand(0, TAU);
-    const distance = rand(...blink.distance);
-    enemy.x = this.player.x + Math.cos(angle) * distance;
-    enemy.y = this.player.y + Math.sin(angle) * distance;
-    this.keepInArena(enemy);
     enemy.mode = 'walk';
     enemy.phased = false;
+    enemy.alpha = 1;
     enemy.timer = rand(...blink.interval);
     this.puff(enemy);
     return false;
+  }
+
+  /** Ponto de reaparição da Kitsune: na distância sorteada do herói e dentro da arena, nunca colado nele. */
+  blinkPoint(enemy, blink) {
+    const { player } = this;
+    let best = null;
+    for (let i = 0; i < 6; i++) {
+      const angle = rand(0, TAU);
+      const distance = rand(...blink.distance);
+      const point = { x: player.x + Math.cos(angle) * distance, y: player.y + Math.sin(angle) * distance };
+      this.keepInArena(point, enemy.radius);
+      const apart = Math.hypot(point.x - player.x, point.y - player.y);
+      if (!best || apart > best.apart) best = { ...point, apart };
+      if (apart >= blink.distance[0] * 0.85) break; // parede ou obstáculo empurrou o ponto para perto: tenta outro
+    }
+    return best;
   }
 
   /** Tengu: devolve a velocidade do mergulho quando está avisando ou mergulhando; senão null. */
@@ -583,6 +621,10 @@ export class Game {
     if (Math.random() < enemy.def.coinChance) {
       this.pickups.push({ kind: 'coin', x: enemy.x + 8, y: enemy.y, value: enemy.def.coins ?? 1 });
     }
+    const healChance = HEAL_DROP.chance[enemy.type] ?? 0;
+    if (!enemy.def.boss && this.player.hp < this.player.stats.maxHp && Math.random() < healChance) {
+      this.pickups.push({ kind: 'heal', x: enemy.x - 8, y: enemy.y + 6, value: HEAL_DROP.value });
+    }
     if (enemy.def.boss) {
       this.pickups.push({ kind: 'heal', x: enemy.x, y: enemy.y + 20, value: 40 });
       this.shake(12);
@@ -722,7 +764,7 @@ export class Game {
   }
 
   collect(item) {
-    this.sound(item.kind);
+    this.sound(item.kind === 'heal' && item.value < 20 ? 'healsmall' : item.kind);
     if (item.kind === 'xp') this.gainXp(item.value);
     if (item.kind === 'coin') {
       this.coins += item.value;

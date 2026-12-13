@@ -32,6 +32,8 @@ Para ver o resumo, abra o jogo, aperte F12 e digite `kizunaStats()` no console. 
 
 `node tools/simular.mjs 20` roda 20 partidas por herói com um bot que foge dos yokais, busca orbes e escolhe cartas ao acaso. Roda em segundos e serve para testar uma mudança antes de publicar.
 
+`npm run balanco` (`tools/balanco.mjs [partidas] [mapa]`) é a versão mais útil: o bot escolhe cartas de forma razoável (evolução, depois melhorar arma, depois o resto) e o relatório mostra vitórias por herói, de onde vem o dano que o herói leva e o rendimento de cada arma. Com 40 a 60 partidas por herói a margem de erro é de uns 5 a 7 pontos, então compare tendências e rode de novo antes de mexer em algo.
+
 ## Sinais de alerta
 
 | Sinal | Limite | O que fazer |

@@ -6,6 +6,20 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+## [0.2.2] Kappa 河童, som e balanceamento - 2026-12-12
+
+Atualização da demo Kappa: Kitsune justa, mais cura, balanceamento de armas e heróis, e som novo com uma música para cada mapa.
+
+### Alterado
+- **Kitsune** reaparece a 260–340 px do herói (antes 150–230), com um aro de aviso e 0,75 s materializando sem dar nem levar dano. Vida e velocidade um pouco maiores para compensar.
+- **Balanceamento** de armas, heróis e Tengu: buffs em Ofuda, Taiko, Katana, Kitsunebi, Trovão, Yumi, Akari e Daichi; nerfs em Kusarigama, Shuriken nível 5 e Fūma Tempestade. Veja os números no [PATCH_NOTES](PATCH_NOTES.md).
+
+### Adicionado
+- **Som novo**: motor de áudio refeito com reverb e mais instrumentos (corda, sino, flauta, bateria). Sons de arma novos (shuriken, katana, ofuda, Kusarigama, taiko), **passos de cada herói em cada piso** e sons da Kitsune. Veja [docs/SOM.md](docs/SOM.md).
+- **Uma música de batalha para cada mapa**: *Chuva de Neon* (Asakusa), *Mil Portões* (Kyoto) e *Dojo* (Pátio), mais o clima sonoro de cada um (chuva e trovão, vento e grilos, sininhos de vento e pássaros).
+- **Onigiri pequeno**: os yokais comuns soltam, de vez em quando, um onigiri que cura só `2` de vida (chance de `0,4%` no Hitodama a `4%` no Oni), e só se o herói não estiver com a vida cheia. Tem som próprio e ícone menor.
+- `npm run balanco` (`tools/balanco.mjs`): simulação com bot que escolhe cartas e mostra vitórias por herói, de onde vem o dano e o rendimento de cada arma.
+
 ## [0.2.1] Kappa 河童, arenas e lore - 2026-12-12
 
 Atualização da demo Kappa: os três mapas viraram arenas feitas no Blender, o mundo ganhou uma história e as armas e habilidades ganharam arte 3D.
@@ -123,7 +137,8 @@ Primeira demo jogável.
 - Sair da partida depois de morrer não grava mais o resultado duas vezes no ranking.
 - As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
 
-[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.1...main
+[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.2...main
+[0.2.2]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.2.0
 [0.1.3]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.3

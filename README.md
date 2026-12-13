@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://kaiomeireles.github.io/kizuna-rush/"><img alt="Jogar agora" src="https://img.shields.io/badge/jogar_agora-navegador-ff4d8d?style=for-the-badge"></a>
-  <a href="PATCH_NOTES.md"><img alt="Versão" src="https://img.shields.io/badge/demo-v0.2.1_Kappa-3ecf6e?style=for-the-badge"></a>
+  <a href="PATCH_NOTES.md"><img alt="Versão" src="https://img.shields.io/badge/demo-v0.2.2_Kappa-3ecf6e?style=for-the-badge"></a>
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-puro-7c5cff?style=for-the-badge&logo=javascript&logoColor=white">
   <img alt="Celular" src="https://img.shields.io/badge/celular-suportado-3ecf6e?style=for-the-badge">
 </p>
@@ -37,7 +37,11 @@
 
 ---
 
-## ✨ Novidades da v0.2.1
+## ✨ Novidades da v0.2.2
+
+**Som e equilíbrio:** cada mapa tem a sua música (*Chuva de Neon*, *Mil Portões* e *Dojo*) e o seu clima sonoro, os heróis têm passos próprios, os yokais soltam onigiris pequenos de cura, a Kitsune ficou justa (agora avisa antes de reaparecer) e armas e heróis foram rebalanceados.
+
+### Antes, na v0.2.1
 
 **Arenas e lore:** os três mapas (Asakusa de neon, Kyoto ao entardecer e o Pátio da Academia) viraram arenas fechadas feitas no Blender, com obstáculos de verdade. As armas e as virtudes ganharam arte 3D, e a [lore do jogo](docs/LORE.md) está na Enciclopédia, em abas.
 
@@ -173,11 +177,12 @@ Mais sobre cada mapa em [Mapas](docs/MAPAS.md).
 
 ## 📍 Onde estamos
 
-**Versão atual: v0.2.1 · Kappa 河童** (12/12/2026).
+**Versão atual: v0.2.2 · Kappa 河童** (12/12/2026).
 
 | Versão | Nome | Estado | O que traz |
 | --- | --- | --- | --- |
-| v0.2.1 | Kappa 河童 | 🟢 atual | Arenas dos 3 mapas feitas no Blender, lore completa e arte 3D das armas e habilidades |
+| v0.2.2 | Kappa 河童 | 🟢 atual | Uma música por mapa, passos por herói, cura dos yokais, Kitsune justa e balanceamento |
+| v0.2.1 | Kappa 河童 | ✅ lançada | Arenas dos 3 mapas feitas no Blender, lore completa e arte 3D das armas e habilidades |
 | v0.2.0 | Kappa 河童 | ✅ lançada | Kitsune e Tengu, arma Kusarigama, 5 evoluções, mapa de Kyoto e arte 3D |
 | v0.1.3 | Kodama 木霊 | ✅ lançada | Som e música, ranking do mundo, golpe crítico e barra de vida no herói |
 | v0.1.2 | Kodama 木霊 | ✅ lançada | Mais difícil: chefes fortes, cerco de yokais e áreas de perigo no chão |
@@ -301,6 +306,10 @@ Para ideias grandes, abra uma issue antes. Ao participar, você concorda com o [
 **Play now:** https://kaiomeireles.github.io/kizuna-rush/
 
 Kizuna Rush is a browser survival roguelite. In 2087 a rift links Neo-Tokyo to the spirit world, and students from Kizuna Academy use traditional Japanese arts to hold back an invasion of yokai. Survive for 10 minutes, level up, evolve your weapons and climb the leaderboard.
+
+### What's new in v0.2.2
+
+- A different battle track and ambience for each map, per-hero footsteps, small healing rice balls dropped by yokai, a fairer Kitsune (it now telegraphs where it reappears) and a weapon and hero balance pass.
 
 ### What's new in v0.2.1
 

@@ -389,7 +389,12 @@ export class Renderer {
         ctx.fillStyle = '#3a2400';
         ctx.fillRect(item.x - 2, item.y - 2, 4, 4);
       } else if (item.kind === 'heal') {
-        // Onigiri: triângulo de arroz com faixa de alga.
+        // Onigiri: triângulo de arroz com faixa de alga. O dos yokais comuns é menor e balança de leve.
+        const small = item.value < 20;
+        ctx.save();
+        ctx.translate(item.x, item.y + (small ? Math.sin(game.time * 5 + item.x) * 1.5 : 0));
+        if (small) ctx.scale(0.62, 0.62);
+        ctx.translate(-item.x, -item.y);
         ctx.fillStyle = '#f6f2e8';
         ctx.beginPath();
         ctx.moveTo(item.x, item.y - 11);
@@ -398,6 +403,7 @@ export class Renderer {
         ctx.fill();
         ctx.fillStyle = '#1f3b2a';
         ctx.fillRect(item.x - 5, item.y + 1, 10, 7);
+        ctx.restore();
       }
     }
   }
@@ -450,6 +456,7 @@ export class Renderer {
     ctx.textBaseline = 'middle';
     for (const enemy of game.enemies) {
       const { x, y, radius, def } = enemy;
+      if (enemy.mode === 'emerge') this.drawEmergeWarning(enemy);
       if (enemy.alpha <= 0.02) continue; // Kitsune sumida
       if (enemy.mode === 'warn') this.drawDashWarning(enemy);
       ctx.globalAlpha = enemy.alpha;
@@ -483,6 +490,24 @@ export class Renderer {
         ctx.fillRect(x - w / 2, y - radius - 16, w * Math.max(0, enemy.hp / enemy.maxHp), 6);
       }
     }
+  }
+
+  /** Aro de fogo-fátuo onde a Kitsune está materializando: fecha até ela ficar sólida. */
+  drawEmergeWarning(enemy) {
+    const { ctx } = this;
+    const blink = enemy.def.blink;
+    const t = 1 - Math.max(0, enemy.timer) / blink.emerge; // 0 → 1
+    const radius = enemy.radius * (3.2 - 1.9 * t);
+    ctx.save();
+    ctx.strokeStyle = `rgba(255, 150, 90, ${0.35 + 0.45 * t})`;
+    ctx.fillStyle = `rgba(255, 122, 89, ${0.08 + 0.12 * t})`;
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath();
+    ctx.arc(enemy.x, enemy.y, radius, 0, TAU);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
   }
 
   /** Linha vermelha mostrando por onde o Tengu vai mergulhar. */
