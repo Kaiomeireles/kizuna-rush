@@ -6,6 +6,7 @@ import {
   EVOLUTIONS,
   FALLBACK_REWARDS,
   HAZARDS,
+  HEAL_DROP,
   MAPS,
   MAX_PASSIVE_LEVEL,
   MAX_WEAPONS,
@@ -608,6 +609,10 @@ export class Game {
     if (Math.random() < enemy.def.coinChance) {
       this.pickups.push({ kind: 'coin', x: enemy.x + 8, y: enemy.y, value: enemy.def.coins ?? 1 });
     }
+    const healChance = HEAL_DROP.chance[enemy.type] ?? 0;
+    if (!enemy.def.boss && this.player.hp < this.player.stats.maxHp && Math.random() < healChance) {
+      this.pickups.push({ kind: 'heal', x: enemy.x - 8, y: enemy.y + 6, value: HEAL_DROP.value });
+    }
     if (enemy.def.boss) {
       this.pickups.push({ kind: 'heal', x: enemy.x, y: enemy.y + 20, value: 40 });
       this.shake(12);
@@ -747,7 +752,7 @@ export class Game {
   }
 
   collect(item) {
-    this.sound(item.kind);
+    this.sound(item.kind === 'heal' && item.value < 20 ? 'healsmall' : item.kind);
     if (item.kind === 'xp') this.gainXp(item.value);
     if (item.kind === 'coin') {
       this.coins += item.value;

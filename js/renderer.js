@@ -389,7 +389,12 @@ export class Renderer {
         ctx.fillStyle = '#3a2400';
         ctx.fillRect(item.x - 2, item.y - 2, 4, 4);
       } else if (item.kind === 'heal') {
-        // Onigiri: triângulo de arroz com faixa de alga.
+        // Onigiri: triângulo de arroz com faixa de alga. O dos yokais comuns é menor e balança de leve.
+        const small = item.value < 20;
+        ctx.save();
+        ctx.translate(item.x, item.y + (small ? Math.sin(game.time * 5 + item.x) * 1.5 : 0));
+        if (small) ctx.scale(0.62, 0.62);
+        ctx.translate(-item.x, -item.y);
         ctx.fillStyle = '#f6f2e8';
         ctx.beginPath();
         ctx.moveTo(item.x, item.y - 11);
@@ -398,6 +403,7 @@ export class Renderer {
         ctx.fill();
         ctx.fillStyle = '#1f3b2a';
         ctx.fillRect(item.x - 5, item.y + 1, 10, 7);
+        ctx.restore();
       }
     }
   }
