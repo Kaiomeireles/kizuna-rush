@@ -36,21 +36,45 @@
 
   <!-- Telas (menus) controladas por js/ui.js -->
   <div id="screens">
-    <section id="screen-menu" class="screen">
-      <h1 class="logo">KIZUNA RUSH<small>絆ラッシュ</small></h1>
-      <p class="tagline">Neo-Tóquio foi invadida por yokais. Escolha seu herói e sobreviva por 10 minutos.</p>
-      <div id="hero-list" class="hero-list"></div>
-      <h2 class="section-title">Mapa</h2>
-      <div id="map-list" class="map-list"></div>
-      <div class="menu-actions">
-        <button id="btn-start" class="btn primary">Jogar</button>
-        <button id="btn-dojo" class="btn">Dojo</button>
-        <button id="btn-ranking" class="btn">Ranking</button>
-        <button id="btn-codex" class="btn">Enciclopédia</button>
-        <button id="btn-sound-menu" class="btn" aria-pressed="true">Som: ligado</button>
+    <section id="screen-menu" class="screen menu-screen">
+      <div id="menu-bg" class="menu-bg"></div>
+      <div class="menu-inner">
+        <header class="menu-head">
+          <h1 class="logo">KIZUNA RUSH<small>絆ラッシュ</small></h1>
+          <nav class="menu-nav">
+            <button id="btn-dojo" class="btn">Dojo</button>
+            <button id="btn-ranking" class="btn">Ranking</button>
+            <button id="btn-codex" class="btn">Enciclopédia</button>
+            <button id="btn-sound-menu" class="btn" aria-pressed="true">Som: ligado</button>
+            <p class="wallet"><span class="coin"></span> <strong id="menu-coins">0</strong></p>
+          </nav>
+        </header>
+
+        <div class="select">
+          <div id="hero-list" class="roster" role="radiogroup" aria-label="Escolha o herói"></div>
+
+          <div class="stage" id="stage">
+            <div class="stage-ring"></div>
+            <canvas id="stage-canvas" width="480" height="480" aria-label="Herói escolhido"></canvas>
+            <div class="stage-name">
+              <span id="stage-role" class="stage-role"></span>
+              <h2 id="stage-title"></h2>
+            </div>
+          </div>
+
+          <aside class="hero-panel" id="hero-panel">
+            <p id="hero-desc" class="hero-desc"></p>
+            <div id="hero-stats" class="stat-list"></div>
+            <div id="hero-gear" class="gear"></div>
+            <button id="btn-start" class="btn primary play">Jogar</button>
+          </aside>
+        </div>
+
+        <h2 class="section-title">Mapa</h2>
+        <div id="map-list" class="map-strip"></div>
+
+        <p class="hint">Mover: WASD, setas ou arraste o dedo · Especial: Espaço · Pausa: P · Som: M · FPS: F</p>
       </div>
-      <p class="wallet">Moedas: <strong id="menu-coins">0</strong></p>
-      <p class="hint">Mover: WASD, setas ou arraste o dedo · Especial: Espaço · Pausa: P · Som: M · FPS: F</p>
     </section>
 
     <section id="screen-dojo" class="screen hidden">
