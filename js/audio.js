@@ -215,10 +215,12 @@ const MENU = { bpm: 74, play: menuTrack };
 // ---------------------------------------------------------------
 
 const AMBIENCE = {
-  // Zumbido de cidade, trovão distante e hovercars passando. Sem camada de chuva: o ruído contínuo chiava.
+  // Chuva suave (rumor grave + gotinhas soltas, sem a faixa aguda que chiava), zumbido de cidade, trovão e hovercars.
   asakusa: {
+    bed: { type: 'lowpass', from: 780, q: 0.4, volume: 0.032, sway: 0.17 },
     hum: [50, 100],
     events: [
+      { every: [0.35, 0.8], play: (a) => a.raindrops() },
       { every: [14, 30], play: (a) => a.thunder() },
       { every: [6, 13], play: (a) => a.hovercar() },
       { every: [2, 6], play: (a) => a.drip() },
@@ -510,6 +512,14 @@ export class AudioEngine {
   }
 
   /** Pingo d'água. */
+  /** Gotinhas de chuva: batidinhas curtas e graves, espalhadas ao acaso. Nada de ruído agudo contínuo (era o que chiava). */
+  raindrops() {
+    const count = 5 + Math.floor(Math.random() * 5);
+    for (let i = 0; i < count; i++) {
+      this.noise({ from: (1100 + Math.random() * 900) * this.vary(0.1), q: 1.1, duration: 0.03, volume: 0.05 + Math.random() * 0.04, delay: Math.random() * 0.6, out: this.ambienceOut });
+    }
+  }
+
   drip() {
     const f = 900 * this.vary(0.3);
     this.tone({ freq: f, to: f * 1.7, duration: 0.07, volume: 0.12, attack: 0.002, out: this.ambienceOut });

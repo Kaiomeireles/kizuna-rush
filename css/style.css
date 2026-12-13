@@ -589,12 +589,10 @@ h2 {
 /* Foto do mapa escolhido ao fundo, desfocada e escurecida. */
 .menu-bg {
   position: fixed;
-  inset: -30px;
+  inset: 0;
   background-size: cover;
   background-position: center;
-  filter: blur(14px) saturate(1.15);
-  transform: scale(1.08);
-  transition: background-image 0.3s;
+  opacity: 0.9;
 }
 
 .menu-screen::before {
@@ -678,7 +676,6 @@ h2 {
   width: min(400px, 78vw, 42vh);
   height: auto;
   aspect-ratio: 1;
-  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.45));
   animation: stage-in 0.45s ease-out;
 }
 
@@ -695,6 +692,7 @@ h2 {
   border: 2px solid color-mix(in srgb, var(--hero-color) 70%, transparent);
   box-shadow: 0 0 40px color-mix(in srgb, var(--hero-color) 60%, transparent), inset 0 0 30px color-mix(in srgb, var(--hero-color) 40%, transparent);
   animation: ring-pulse 3s ease-in-out infinite;
+  will-change: opacity;
 }
 
 .stage-name {
@@ -726,9 +724,10 @@ h2 {
   }
 }
 
+/* Pulsa só a opacidade (barato); animar box-shadow forçaria repintar o blur a cada quadro. */
 @keyframes ring-pulse {
   50% {
-    box-shadow: 0 0 56px color-mix(in srgb, var(--hero-color) 80%, transparent), inset 0 0 36px color-mix(in srgb, var(--hero-color) 55%, transparent);
+    opacity: 0.7;
   }
 }
 
@@ -739,7 +738,6 @@ h2 {
   background: linear-gradient(160deg, rgba(34, 24, 62, 0.88), rgba(14, 10, 30, 0.9));
   border: 1px solid color-mix(in srgb, var(--hero-color) 55%, transparent);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 26px color-mix(in srgb, var(--hero-color) 25%, transparent);
-  backdrop-filter: blur(6px);
 }
 
 .hero-desc {
@@ -1052,10 +1050,6 @@ h2 {
   .menu-nav .btn {
     padding: 6px 10px;
     font-size: 13px;
-  }
-  /* O Jogar fica sempre à vista no pé da tela. O blur do painel é tirado: ele prenderia o botão fixo dentro do painel. */
-  .hero-panel {
-    backdrop-filter: none;
   }
   .hero-panel .play {
     position: fixed;

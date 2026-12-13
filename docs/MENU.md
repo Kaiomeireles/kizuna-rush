@@ -13,6 +13,10 @@ O menu é HTML e CSS (`index.html`, `css/style.css`) com o motor de animação `
 ## Como adicionar
 
 - **Um herói novo:** basta entrar em `HEROES` e em `SPRITES.heroes` (com os sprites `idle.png` e `run.png`). A ficha, o retrato e o palco aparecem sozinhos.
-- **Um mapa novo:** entre em `MAPS` e gere a miniatura com `magick assets/maps/<id>.png -resize 640x480^ -gravity center -extent 640x480 -quality 80 assets/maps/mini/<id>.jpg`. Um teste avisa se faltar.
+- **Um mapa novo:** entre em `MAPS` e gere a miniatura com `magick assets/maps/<id>.png -resize 640x480^ -gravity center -extent 640x480 -quality 80 assets/maps/mini/<id>.jpg` e o fundo desfocado com `magick assets/maps/mini/<id>.jpg -resize 320x240 -blur 0x4 -modulate 90,120 -quality 72 assets/maps/fundo/<id>.jpg`. Um teste avisa se faltar.
+
+## Desempenho
+
+O menu não usa `filter: blur`, `backdrop-filter` nem animação de `box-shadow`, que o navegador refaz a cada quadro e deixam tudo lento. O fundo já vem desfocado no arquivo, o anel do herói pulsa só pela opacidade e o jogo para de desenhar o mapa atrás do menu principal, que é opaco.
 
 `tests/menu.test.mjs` confere que todo id usado pelo JavaScript existe no HTML (para um botão não morrer calado), que as miniaturas e a arte dos heróis existem e que a direção do herói segue o ponteiro.
