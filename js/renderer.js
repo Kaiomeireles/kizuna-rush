@@ -527,6 +527,27 @@ export class Renderer {
     ctx.restore();
   }
 
+  /**
+   * Sombra escura e anel pulsando nos pés do herói. Nos mapas de neon (Asakusa) o sprite
+   * some no meio das luzes; com a base escura e o anel na cor dele, o olho acha o herói na hora.
+   */
+  drawHeroMarker(x, y, radius, color, time) {
+    const { ctx } = this;
+    const feetY = y + radius * 0.75;
+
+    ctx.fillStyle = 'rgba(8, 4, 18, 0.55)';
+    ctx.beginPath();
+    ctx.ellipse(x, feetY, radius * 1.35, radius * 0.55, 0, 0, TAU);
+    ctx.fill();
+
+    const pulse = (Math.sin(time * 4) + 1) / 2;
+    ctx.strokeStyle = hexToRgba(color, 0.55 + pulse * 0.35);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, feetY, radius * (1.5 + pulse * 0.15), radius * (0.62 + pulse * 0.06), 0, 0, TAU);
+    ctx.stroke();
+  }
+
   drawPlayer(game) {
     const { ctx } = this;
     const { player, hero } = game;
@@ -540,6 +561,8 @@ export class Renderer {
     ctx.beginPath();
     ctx.arc(x, y, radius * 3, 0, TAU);
     ctx.fill();
+
+    this.drawHeroMarker(x, y, radius, hero.color, game.time);
 
     // Pisca enquanto está protegido depois de um golpe.
     const blinking = player.invulnerable > 0 && Math.floor(player.invulnerable * 20) % 2 === 0;
