@@ -9,6 +9,7 @@
     "start": "npx serve .",
     "test": "node --test \"tests/**/*.test.mjs\"",
     "simular": "node tools/simular.mjs 20",
+    "balanco": "node tools/balanco.mjs 40",
     "gifs": "node tools/gerar-gifs.mjs"
   },
   "devDependencies": {
