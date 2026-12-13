@@ -32,6 +32,7 @@ function openMenu() {
   game = null;
   renderer.map = currentMap();
   audio.startMusic('menu');
+  audio.stopAmbience();
   ui.setHudVisible(false);
   ui.renderMenu(save, selectHero, selectMap);
   ui.show('menu');
@@ -112,8 +113,11 @@ function startRun() {
     },
     currentMap(),
   );
+  const map = currentMap();
   audio.resume();
-  audio.startMusic('battle');
+  audio.setScene({ hero: hero.id, surface: map.surface ?? 'stone' });
+  audio.startMusic('battle', map.id);
+  audio.startAmbience(map.id);
   input.reset();
   ui.hideScreens();
   ui.setHudVisible(true);
@@ -130,6 +134,7 @@ function handleLevelUp(choices) {
 async function handleGameOver(result) {
   audio.resume(); // pode ter vindo de "Desistir" com o som pausado
   audio.startMusic('menu');
+  audio.stopAmbience();
   ui.setHudVisible(false);
   save.coins += result.coinsEarned;
   save.runs += 1;

@@ -11,6 +11,8 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - **Balanceamento** de armas, heróis e Tengu: buffs em Ofuda, Taiko, Katana, Kitsunebi, Trovão, Yumi, Akari e Daichi; nerfs em Kusarigama, Shuriken nível 5 e Fūma Tempestade. Veja os números no [PATCH_NOTES](PATCH_NOTES.md).
 
 ### Adicionado
+- **Som novo**: motor de áudio refeito com reverb e mais instrumentos (corda, sino, flauta, bateria). Sons de arma novos (shuriken, katana, ofuda, Kusarigama, taiko), **passos de cada herói em cada piso** e sons da Kitsune. Veja [docs/SOM.md](docs/SOM.md).
+- **Uma música de batalha para cada mapa**: *Chuva de Neon* (Asakusa), *Mil Portões* (Kyoto) e *Dojo* (Pátio), mais o clima sonoro de cada um (chuva e trovão, vento e grilos, sininhos de vento e pássaros).
 - **Onigiri pequeno**: os yokais comuns soltam, de vez em quando, um onigiri que cura só `2` de vida (chance de `0,4%` no Hitodama a `4%` no Oni), e só se o herói não estiver com a vida cheia. Tem som próprio e ícone menor.
 - `npm run balanco` (`tools/balanco.mjs`): simulação com bot que escolhe cartas e mostra vitórias por herói, de onde vem o dano e o rendimento de cada arma.
 

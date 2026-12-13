@@ -300,6 +300,7 @@ export const MAPS = [
     scenery: 'asakusa',
     arena: ASAKUSA_ARENA,
     ambient: 'rain',
+    surface: 'wet', // som dos passos
     palette: {
       skyTop: '#120c24',
       skyBottom: '#0a0716',
@@ -321,6 +322,7 @@ export const MAPS = [
     scenery: 'kyoto',
     arena: KYOTO_ARENA,
     ambient: 'fireflies',
+    surface: 'gravel',
     palette: {
       skyTop: '#1d0a0e',
       skyBottom: '#0c0407',
@@ -374,6 +376,7 @@ MAPS.push({
   test: true,
   arena: PATIO_ARENA,
   ambient: 'fireflies',
+  surface: 'stone',
 });
 
 export const mapById = (id) => MAPS.find((map) => map.id === id) ?? MAPS[0];
