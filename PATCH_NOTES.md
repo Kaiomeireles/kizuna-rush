@@ -16,6 +16,19 @@ Valores aparecem como `antes → depois`.
 
 ---
 
+## Próxima atualização · leitura da tela
+
+Nenhum número de jogo mudou: esta atualização deixa a luta mais fácil de ler.
+
+### 🔄 Ajustes
+- O herói ganhou **sombra e anel pulsando nos pés**, na cor dele. Em Asakusa o sprite sumia no neon.
+- Os **números de dano normal** ganharam contorno escuro e aparecem em cima de qualquer fundo.
+
+### ✨ Novo
+- **Vibração** curta no celular a cada golpe que o herói leva, com intervalo mínimo para não virar zumbido. Onde o aparelho não vibra (iPhone, computador), nada muda.
+
+---
+
 ## Atualização v0.2.3 · menu de seleção
 
 Nenhum número de jogo mudou: esta atualização é toda de menu.
