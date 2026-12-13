@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://kaiomeireles.github.io/kizuna-rush/"><img alt="Jogar agora" src="https://img.shields.io/badge/jogar_agora-navegador-ff4d8d?style=for-the-badge"></a>
-  <a href="PATCH_NOTES.md"><img alt="Versão" src="https://img.shields.io/badge/demo-v0.2.3_Kappa-3ecf6e?style=for-the-badge"></a>
+  <a href="PATCH_NOTES.md"><img alt="Versão" src="https://img.shields.io/badge/demo-v0.2.4_Kappa-3ecf6e?style=for-the-badge"></a>
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-puro-7c5cff?style=for-the-badge&logo=javascript&logoColor=white">
   <img alt="Celular" src="https://img.shields.io/badge/celular-suportado-3ecf6e?style=for-the-badge">
 </p>
@@ -37,7 +37,11 @@
 
 ---
 
-## ✨ Novidades da v0.2.3
+## ✨ Novidades da v0.2.4
+
+**Luta mais fácil de ler:** o herói tem sombra e um anel pulsando nos pés, na cor dele, e os números de dano ganharam contorno, então nada some no neon de Asakusa. No celular, cada golpe que o herói leva dá uma vibração curta.
+
+### Antes, na v0.2.3
 
 **Menu de verdade:** o herói escolhido aparece grande e animado, com ficha de atributos e retratos, os mapas são cartas com foto e a Enciclopédia, o Dojo e o Ranking foram refeitos.
 
@@ -181,11 +185,12 @@ Mais sobre cada mapa em [Mapas](docs/MAPAS.md).
 
 ## 📍 Onde estamos
 
-**Versão atual: v0.2.3 · Kappa 河童** (12/12/2026).
+**Versão atual: v0.2.4 · Kappa 河童** (13/12/2026).
 
 | Versão | Nome | Estado | O que traz |
 | --- | --- | --- | --- |
-| v0.2.3 | Kappa 河童 | 🟢 atual | Menu de seleção com heróis animados, mapas com foto e Enciclopédia, Dojo e Ranking refeitos |
+| v0.2.4 | Kappa 河童 | 🟢 atual | Herói com anel nos pés, números de dano com contorno e vibração no celular |
+| v0.2.3 | Kappa 河童 | ✅ lançada | Menu de seleção com heróis animados, mapas com foto e Enciclopédia, Dojo e Ranking refeitos |
 | v0.2.2 | Kappa 河童 | ✅ lançada | Uma música por mapa, cura dos yokais, Kitsune justa e balanceamento |
 | v0.2.1 | Kappa 河童 | ✅ lançada | Arenas dos 3 mapas feitas no Blender, lore completa e arte 3D das armas e habilidades |
 | v0.2.0 | Kappa 河童 | ✅ lançada | Kitsune e Tengu, arma Kusarigama, 5 evoluções, mapa de Kyoto e arte 3D |
@@ -312,6 +317,10 @@ Para ideias grandes, abra uma issue antes. Ao participar, você concorda com o [
 **Play now:** https://kaiomeireles.github.io/kizuna-rush/
 
 Kizuna Rush is a browser survival roguelite. In 2087 a rift links Neo-Tokyo to the spirit world, and students from Kizuna Academy use traditional Japanese arts to hold back an invasion of yokai. Survive for 10 minutes, level up, evolve your weapons and climb the leaderboard.
+
+### What's new in v0.2.4
+
+- Easier to read fights: the hero has a shadow and a pulsing ring at their feet, damage numbers have an outline, and phones vibrate briefly when the hero is hit.
 
 ### What's new in v0.2.3
 
