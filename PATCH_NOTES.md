@@ -16,7 +16,7 @@ Valores aparecem como `antes → depois`.
 
 ---
 
-## Atualização v0.2.2 · Kitsune e balanceamento
+## Atualização v0.2.2 · Kitsune, balanceamento, cura e som
 
 *Em teste. Os números vieram de simulação (`npm run balanco`), com bot que escolhe cartas, e não de partidas de gente: se algo ficar forte ou fraco demais na prática, é para mexer de novo.*
 
@@ -27,6 +27,16 @@ Valores aparecem como `antes → depois`.
 - Para compensar: vida `24 → 28` e velocidade `92 → 100`.
 
 > **Nota de design:** a Kitsune servia para punir quem fica parado, mas o reaparecimento a `150 px` dava dano sem chance de reagir. Agora o aviso existe e o jogador decide: fugir, ou esperar e acertar.
+
+### 🍙 Cura que cai dos yokais
+- Os yokais comuns passam a soltar um **onigiri pequeno** que cura `2` de vida. Só cai se o herói estiver machucado.
+- Chance por tipo: Hitodama `0,4%`, Kappa e Karakasa `0,8%`, Kitsune `1,2%`, Tengu `1,5%`, Oni `4%`. O onigiri grande do chefe continua curando `40`.
+
+> **Nota de design:** a primeira versão curava `3` com chances de `1,2%` a `12%` e as vitórias do bot saltaram de ~24% para ~47%. Foi cortada até virar só um empurrãozinho (~32%).
+
+### 🔊 Som e música
+- Uma **música de batalha para cada mapa**: *Chuva de Neon* (Asakusa), *Mil Portões* (Kyoto) e *Dojo* (Pátio), e um clima sonoro para cada um (chuva e trovão, vento e grilos, sininhos de vento e pássaros).
+- Sons novos para shuriken, katana, ofuda, Kusarigama e taiko, e **passos de cada herói em cada piso**. Veja [docs/SOM.md](docs/SOM.md).
 
 ### 🔺 Buffs
 - **Ofuda:** dano `16/20/25/30/38 → 20/25/31/38/47`, recarga `1,5…1,05 s → 1,35…0,92 s`, área `55…88 → 58…92`.
@@ -46,9 +56,10 @@ Valores aparecem como `antes → depois`.
 ### 📊 O que a simulação mostrou
 | | Antes | Depois |
 | --- | --- | --- |
-| Vitórias de Akari / Daichi / Yumi (Asakusa) | 30% / 7% / 3% | 17% / 22% / 32% |
-| Vitórias de Akari / Daichi / Yumi (Kyoto) | não medido | 25% / 20% / 25% |
-| Diferença entre o melhor e o pior herói | 27 pontos | 15 pontos (Asakusa), 5 (Kyoto) |
+| Vitórias de Akari / Daichi / Yumi (Asakusa) | 30% / 7% / 3% | 32% / 30% / 33% |
+| Diferença entre o melhor e o pior herói | 27 pontos | 3 pontos |
+
+A tabela já inclui a cura dos yokais. Antes dela, o balanceamento dava 17% / 22% / 32% em Asakusa e 25% / 20% / 25% em Kyoto (Kyoto não foi medido de novo depois da cura).
 
 Com 40 a 60 partidas por herói a margem de erro é de uns 5 a 7 pontos, então olhe a tendência, não o número exato. Quem mais machuca continua sendo o Gashadokuro (cerca de 30% do dano) e as áreas de perigo (cerca de 20%), como deveria.
 

@@ -6,6 +6,10 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+## [0.2.2] Kappa 河童, som e balanceamento - 2026-12-12
+
+Atualização da demo Kappa: Kitsune justa, mais cura, balanceamento de armas e heróis, e som novo com uma música para cada mapa.
+
 ### Alterado
 - **Kitsune** reaparece a 260–340 px do herói (antes 150–230), com um aro de aviso e 0,75 s materializando sem dar nem levar dano. Vida e velocidade um pouco maiores para compensar.
 - **Balanceamento** de armas, heróis e Tengu: buffs em Ofuda, Taiko, Katana, Kitsunebi, Trovão, Yumi, Akari e Daichi; nerfs em Kusarigama, Shuriken nível 5 e Fūma Tempestade. Veja os números no [PATCH_NOTES](PATCH_NOTES.md).
@@ -133,7 +137,8 @@ Primeira demo jogável.
 - Sair da partida depois de morrer não grava mais o resultado duas vezes no ranking.
 - As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
 
-[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.1...main
+[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.2...main
+[0.2.2]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.2.0
 [0.1.3]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.3
