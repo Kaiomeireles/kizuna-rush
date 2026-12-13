@@ -16,6 +16,22 @@ Valores aparecem como `antes → depois`.
 
 ---
 
+## Atualização v0.2.3 · menu de seleção
+
+Nenhum número de jogo mudou: esta atualização é toda de menu.
+
+### ✨ Novo menu
+- O herói escolhido aparece **grande e animado** num palco, olha para o mouse e muda a cor do menu inteiro. Ao lado ficam a ficha (vida, velocidade, dano, alcance, ritmo, arma inicial e especial) e os retratos dos três heróis.
+- Os **mapas viram cartas com a foto** de cada um, e o fundo acompanha o mapa escolhido.
+- **Enciclopédia, Dojo e Ranking** foram refeitos no mesmo visual: cards com cor por tipo, ícones em medalhões, barra de nível no Dojo e pódio no Ranking. No celular o botão Jogar fica fixo no pé da tela.
+
+### 🐛 Correções
+- Os heróis do menu estavam **borrados e pesados**: agora usam uma arte própria em alta resolução e o menu não desenha mais o mapa atrás de si.
+- A aba **Armas** da Enciclopédia tinha o topo cortado e todos os cards iguais.
+- O som de **chuva de Asakusa** voltou, mais suave, sem a faixa aguda que chiava. Os sons de passos foram tirados.
+
+---
+
 ## Atualização v0.2.2 · Kitsune, balanceamento, cura e som
 
 *Em teste. Os números vieram de simulação (`npm run balanco`), com bot que escolhe cartas, e não de partidas de gente: se algo ficar forte ou fraco demais na prática, é para mexer de novo.*

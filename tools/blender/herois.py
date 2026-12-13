@@ -3,6 +3,7 @@
 Uso (sem janela):
   blender -b -P tools/blender/herois.py -- akari saida/akari
   blender -b -P tools/blender/herois.py -- all saida --preview   (só 1 quadro por direção)
+  blender -b -P tools/blender/herois.py -- all saida --size=288 --only=idle   (versão grande para o menu)
 
 Gera quadros idle_dD_fF.png e run_dD_fF.png (128x128, fundo transparente).
 O modelo olha para +X e gira em volta de Z, a câmera nunca se move.
@@ -15,11 +16,20 @@ import bpy
 from mathutils import Vector
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-FRAME = 128
+def _option(name, default):
+    for arg in ARGS:
+        if arg.startswith(f'--{name}='):
+            return arg.split('=', 1)[1]
+    return default
+
+
+FRAME = int(_option('size', 128))  # lado do quadro final; o jogo usa 128, o menu usa uma versão maior
+SCALE = FRAME / 128  # tudo que é medido em pixels cresce junto
+ONLY = _option('only', '')  # '' renderiza idle e run; 'idle' só a animação parada
 SS = 2  # renderiza com o dobro e reduz depois, para bordas suaves
 FRAMES = {'idle': 4, 'run': 6}
 CAM_TILT = 60  # inclinação da câmera em graus a partir da vertical (olhando para baixo)
-PPU = 46  # pixels (quadro final) por unidade do Blender
+PPU = 46 * FRAME / 128  # pixels (quadro final) por unidade do Blender
 FEET_AT = 0.85
 
 
@@ -394,7 +404,7 @@ def setup_scene():
     # contorno escuro
     sc.render.use_freestyle = True
     sc.render.line_thickness_mode = 'ABSOLUTE'
-    sc.render.line_thickness = 1.6 * SS * 0.5
+    sc.render.line_thickness = 1.6 * SS * 0.5 * (SCALE ** 0.5)
     vl = bpy.context.view_layer
     vl.use_freestyle = True
     ls = vl.freestyle_settings.linesets.new('outline') if not vl.freestyle_settings.linesets else vl.freestyle_settings.linesets[0]
@@ -404,7 +414,7 @@ def setup_scene():
     ls.select_border = True
     ls.select_crease = False
     ls.linestyle.color = (0.06, 0.04, 0.1)
-    ls.linestyle.thickness = 1.7 * SS * 0.5
+    ls.linestyle.thickness = 1.7 * SS * 0.5 * (SCALE ** 0.5) * 0.7
     return sc
 
 
@@ -413,7 +423,7 @@ def render_hero(name, outdir, preview=False):
     sc = setup_scene()
     r = BUILDERS[name]()
     root = r['root']
-    for anim in ('idle', 'run'):
+    for anim in ([ONLY] if ONLY else ['idle', 'run']):
         for d in range(8):
             root.rotation_euler = (0, 0, math.radians(-45 * d))
             for f in range(FRAMES[anim]):

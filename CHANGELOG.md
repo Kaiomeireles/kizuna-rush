@@ -6,7 +6,14 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+## [0.2.3] Kappa 河童, menu de seleção - 2026-12-12
+
+Atualização da demo Kappa: um menu de verdade, com heróis grandes e animados, e a Enciclopédia, o Dojo e o Ranking refeitos.
+
 ### Alterado
+- **Enciclopédia, Dojo e Ranking refeitos** no mesmo visual do menu: fundo do mapa, título em destaque, cards com cor por tipo (arma, virtude, evolução, yokai), ícones em medalhões, barra de nível no Dojo e pódio no Ranking. O botão Voltar fica sempre à vista e o topo da tela não é mais cortado.
+- **Heróis do menu em alta resolução**: o palco usa uma versão de 288 px feita só para o menu (antes esticava o sprite de 128 px e ficava borrado). A entrada do herói não tem mais transparência.
+- **Menos trabalho por quadro**: o palco só redesenha quando o quadro da animação muda, e o jogo não desenha mais o mapa atrás do menu, do Dojo, da Enciclopédia e do Ranking.
 - **Menu mais leve**: o jogo não desenha mais o mapa atrás do menu principal, o fundo já vem desfocado no arquivo e o brilho do herói pulsa só pela opacidade, sem blur nem sombra refeitos a cada quadro.
 - **Chuva de Asakusa de volta**, mais suave: rumor grave e gotinhas soltas, sem a faixa aguda que chiava.
 - **Menu principal refeito** como uma tela de seleção de verdade: o herói escolhido aparece grande e animado num palco, vira para onde o mouse está e entra correndo ao ser trocado; ao lado ficam a ficha (barras de vida, velocidade, dano, alcance e ritmo, arma inicial e especial) e os retratos animados dos três heróis. O fundo e as cores acompanham o herói e o mapa.
@@ -151,7 +158,8 @@ Primeira demo jogável.
 - Sair da partida depois de morrer não grava mais o resultado duas vezes no ranking.
 - As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
 
-[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.2...main
+[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.3...main
+[0.2.3]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.2.0

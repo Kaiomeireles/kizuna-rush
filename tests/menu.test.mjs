@@ -36,6 +36,7 @@ test('todo herói tem arte animada e os atributos que a ficha mostra', async () 
   const { HEROES, SPRITES, WEAPONS } = await import('../js/config.js');
   for (const hero of HEROES) {
     assert.ok(SPRITES.heroes.includes(hero.id), `sprite de ${hero.id}`);
+    assert.ok(existsSync(new URL(`../assets/sprites/heroes/${hero.id}/menu.webp`, import.meta.url)), `folha grande do menu de ${hero.id}`);
     for (const key of ['maxHp', 'speed', 'damage', 'area', 'cooldown']) assert.ok(hero.stats[key] > 0, `${hero.id}.${key}`);
     assert.ok(WEAPONS[hero.weapon], `arma de ${hero.id}`);
     assert.ok(existsSync(new URL(`../assets/sprites/heroes/${hero.id}/idle.png`, import.meta.url)));
@@ -53,4 +54,10 @@ test('a direção do herói acompanha o ponteiro, nos 8 sentidos', async () => {
   assert.equal(directionOf(-1, -1), 5);
   assert.equal(directionOf(0, -1), 6); // norte
   assert.equal(directionOf(1, -1), 7);
+});
+
+test('urls de imagem dentro do JavaScript para variáveis do CSS são absolutas (o CSS resolve relativo a css/)', () => {
+  const source = read('ui.js');
+  const bad = [...source.matchAll(/setProperty\('--[a-z-]+',\s*`url\(assets/g)];
+  assert.equal(bad.length, 0, 'use new URL(..., document.baseURI) em custom properties com url()');
 });
