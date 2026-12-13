@@ -39,6 +39,10 @@
 
 ## ✨ Novidades da v0.2.4
 
+![Os 18 ícones do novo Dojo](docs/media/dojo.png)
+
+**Dojo completo e Ameaça:** o Dojo cresceu de 6 para **21 treinos em 5 caminhos** (96 níveis, 24.015 moedas), com Segundo Fôlego, Trocar cartas, Maestria de cada herói e Faixa Preta. Para quem já fechou o Dojo, o menu ganhou a **Ameaça (0 a 5)**: yokais mais duros em troca de mais moedas. Armas e heróis foram rebalanceados e os ícones vazios foram corrigidos. Veja [as notas](PATCH_NOTES.md) e [docs/DOJO.md](docs/DOJO.md).
+
 **Luta mais fácil de ler:** o herói tem sombra e um anel pulsando nos pés, na cor dele, e os números de dano ganharam contorno, então nada some no neon de Asakusa. No celular, cada golpe que o herói leva dá uma vibração curta.
 
 ### Antes, na v0.2.3
@@ -189,7 +193,7 @@ Mais sobre cada mapa em [Mapas](docs/MAPAS.md).
 
 | Versão | Nome | Estado | O que traz |
 | --- | --- | --- | --- |
-| v0.2.4 | Kappa 河童 | 🟢 atual | Herói com anel nos pés, números de dano com contorno e vibração no celular |
+| v0.2.4 | Kappa 河童 | 🟢 atual | Dojo com 21 treinos, Ameaça 0 a 5, balanceamento, ícones corrigidos, herói com anel nos pés e vibração no celular |
 | v0.2.3 | Kappa 河童 | ✅ lançada | Menu de seleção com heróis animados, mapas com foto e Enciclopédia, Dojo e Ranking refeitos |
 | v0.2.2 | Kappa 河童 | ✅ lançada | Uma música por mapa, cura dos yokais, Kitsune justa e balanceamento |
 | v0.2.1 | Kappa 河童 | ✅ lançada | Arenas dos 3 mapas feitas no Blender, lore completa e arte 3D das armas e habilidades |
@@ -320,6 +324,7 @@ Kizuna Rush is a browser survival roguelite. In 2087 a rift links Neo-Tokyo to t
 
 ### What's new in v0.2.4
 
+- A full Dojo: 21 permanent trainings in 5 paths (96 levels), including Second Wind (one revive), card rerolls, per-hero Mastery and the Black Belt. A new **Threat** selector (0 to 5) makes yokai tougher in exchange for more coins once you have mastered the Dojo. Weapon and hero balance pass, and empty icons fixed.
 - Easier to read fights: the hero has a shadow and a pulsing ring at their feet, damage numbers have an outline, and phones vibrate briefly when the hero is hit.
 
 ### What's new in v0.2.3

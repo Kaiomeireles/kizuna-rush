@@ -44,6 +44,17 @@ Para ver o resumo, abra o jogo, aperte F12 e digite `kizunaStats()` no console. 
 | Arma quase nunca escolhida | em menos de 10% das partidas | 🔺 buff ou 🔄 novo efeito |
 | Partida vencida antes do minuto 8 sem dano | qualquer caso | revisar a dificuldade |
 
+## Dojo e Ameaça
+
+O Dojo cheio quase não perde na simulação, então a dificuldade extra fica na **Ameaça**. Para medir:
+
+```bash
+node tools/balanco.mjs 60 asakusa tudo 3      # Dojo completo, Ameaça 3
+node tools/balanco.mjs 60 asakusa solo:vida   # só um treino, no nível máximo
+```
+
+Os números de referência da v0.2.4 estão em [DOJO.md](DOJO.md). Ao criar ou mexer num treino, meça-o sozinho (`solo:`) e compare com a base.
+
 ## Regras para mudar números
 
 1. Uma mudança por vez em cada coisa, para saber o que causou o efeito.

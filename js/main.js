@@ -1,9 +1,10 @@
 // Ponto de entrada: liga controles, regras, desenho e telas, e roda o laço.
 
 import { audio } from './audio.js';
-import { HEROES, isMapUnlocked, mapById } from './config.js';
+import { HEROES, THREAT, isMapUnlocked, mapById, metaLockedReason } from './config.js';
 import { Game } from './game.js';
 import { createHaptics } from './haptics.js';
+import { preloadArt } from './preload.js';
 import { Input } from './input.js';
 import { leaderboard, scoreFor } from './leaderboard.js';
 import { ONLINE_CONFIG } from './online-config.js';
@@ -35,14 +36,22 @@ function openMenu() {
   audio.startMusic('menu');
   audio.stopAmbience();
   ui.setHudVisible(false);
-  ui.renderMenu(save, selectHero, selectMap);
+  ui.renderMenu(save, selectHero, selectMap, selectThreat);
   ui.show('menu');
+}
+
+/** Mais ou menos Ameaça: só até um nível acima do maior em que já venceu. */
+function selectThreat(delta) {
+  const limit = Math.min(THREAT.max, (save.threatCleared ?? -1) + 1);
+  save.threat = Math.max(0, Math.min(limit, (save.threat ?? 0) + delta));
+  writeSave(save);
+  ui.renderMenu(save, selectHero, selectMap, selectThreat);
 }
 
 function selectHero(heroId) {
   save.selectedHero = heroId;
   writeSave(save);
-  ui.renderMenu(save, selectHero, selectMap);
+  ui.renderMenu(save, selectHero, selectMap, selectThreat);
 }
 
 /** Mapa escolhido, ou o primeiro se o salvo estiver trancado. */
@@ -56,7 +65,7 @@ function selectMap(mapId) {
   save.selectedMap = mapId;
   writeSave(save);
   renderer.map = currentMap();
-  ui.renderMenu(save, selectHero, selectMap);
+  ui.renderMenu(save, selectHero, selectMap, selectThreat);
 }
 
 function openDojo() {
@@ -65,11 +74,15 @@ function openDojo() {
 }
 
 function buyUpgrade(upgrade, cost) {
-  if (save.coins < cost) return;
+  const level = save.upgrades[upgrade.id] ?? 0;
+  // Confere tudo de novo: o botão pode estar desatualizado.
+  if (save.coins < cost || level >= upgrade.maxLevel || metaLockedReason(upgrade, save.upgrades)) return;
   save.coins -= cost;
-  save.upgrades[upgrade.id] = (save.upgrades[upgrade.id] ?? 0) + 1;
+  save.upgrades[upgrade.id] = level + 1;
   writeSave(save);
-  ui.renderDojo(save, buyUpgrade);
+  audio.resume();
+  audio.play('coin');
+  ui.renderDojo(save, buyUpgrade, upgrade.id);
 }
 
 let codexTab = 'evolucoes';
@@ -129,11 +142,15 @@ function startRun() {
 }
 
 function handleLevelUp(choices) {
-  ui.showLevelUp(choices, (choice) => {
-    game.applyChoice(choice);
-    // Se subiu mais de um nível de uma vez, o Game já abriu a próxima escolha.
-    if (game.state === 'playing') ui.hideScreens();
-  });
+  ui.showLevelUp(
+    choices,
+    (choice) => {
+      game.applyChoice(choice);
+      // Se subiu mais de um nível de uma vez, o Game já abriu a próxima escolha.
+      if (game.state === 'playing') ui.hideScreens();
+    },
+    { rerolls: game.rerolls, onReroll: () => game.rerollChoices() }, // Mestre das Cartas (Dojo)
+  );
 }
 
 async function handleGameOver(result) {
@@ -145,7 +162,10 @@ async function handleGameOver(result) {
   save.runs += 1;
   save.bestTime = Math.max(save.bestTime, result.time);
   save.bestTimeByMap[result.mapId] = Math.max(save.bestTimeByMap[result.mapId] ?? 0, Math.floor(result.time));
-  if (result.victory) save.wins[result.mapId] = true;
+  if (result.victory) {
+    save.wins[result.mapId] = true;
+    save.threatCleared = Math.max(save.threatCleared ?? -1, result.threat ?? 0); // abre o próximo nível de Ameaça
+  }
   for (const id of result.evolutions ?? []) save.evolutions[id] = true;
   writeSave(save);
   recordRun(result);
@@ -336,4 +356,5 @@ renderer.map = currentMap();
 applyMuted();
 applyFps();
 openMenu();
+preloadArt(); // ícones e retratos baixam já, para as cartas não aparecerem vazias
 requestAnimationFrame(frame);
