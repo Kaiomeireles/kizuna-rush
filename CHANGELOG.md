@@ -6,6 +6,13 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+### Alterado
+- **Kitsune** reaparece a 260–340 px do herói (antes 150–230), com um aro de aviso e 0,75 s materializando sem dar nem levar dano. Vida e velocidade um pouco maiores para compensar.
+- **Balanceamento** de armas, heróis e Tengu: buffs em Ofuda, Taiko, Katana, Kitsunebi, Trovão, Yumi, Akari e Daichi; nerfs em Kusarigama, Shuriken nível 5 e Fūma Tempestade. Veja os números no [PATCH_NOTES](PATCH_NOTES.md).
+
+### Adicionado
+- `npm run balanco` (`tools/balanco.mjs`): simulação com bot que escolhe cartas e mostra vitórias por herói, de onde vem o dano e o rendimento de cada arma.
+
 ## [0.2.1] Kappa 河童, arenas e lore - 2026-12-12
 
 Atualização da demo Kappa: os três mapas viraram arenas feitas no Blender, o mundo ganhou uma história e as armas e habilidades ganharam arte 3D.

@@ -199,7 +199,7 @@ export class Game {
       alpha: 1,
       phased: false, // sumida (Kitsune): não leva nem causa dano
       timer: def.blink ? rand(...def.blink.interval) : def.dash ? rand(...def.dash.interval) : 0,
-      mode: 'walk', // Kitsune: walk | vanish. Tengu: walk | warn | dash
+      mode: 'walk', // Kitsune: walk | vanish | emerge. Tengu: walk | warn | dash
       dashAngle: 0,
       // Só chefes: contagem para o próximo ataque e fase de fúria.
       attackTimer: def.boss ? 2.5 : 0,
@@ -347,19 +347,44 @@ export class Game {
       this.puff(enemy);
       return true;
     }
-    // Sumida: esmaece, e no fim aparece em outro ponto à distância sorteada.
-    enemy.alpha = Math.max(0, enemy.alpha - dt * 8);
+    if (enemy.mode === 'vanish') {
+      // Sumida: esmaece e vai para o ponto novo, longe do herói, onde fica materializando.
+      enemy.alpha = Math.max(0, enemy.alpha - dt * 8);
+      if (enemy.timer > 0) return true;
+      const point = this.blinkPoint(enemy, blink);
+      enemy.x = point.x;
+      enemy.y = point.y;
+      enemy.mode = 'emerge';
+      enemy.timer = blink.emerge;
+      enemy.alpha = 0;
+      this.puff(enemy);
+      return true;
+    }
+    // Materializando: o aro de aviso aparece, ela fica parada e intocável e só então volta a andar.
+    enemy.alpha = Math.min(1, 1 - enemy.timer / blink.emerge);
     if (enemy.timer > 0) return true;
-    const angle = rand(0, TAU);
-    const distance = rand(...blink.distance);
-    enemy.x = this.player.x + Math.cos(angle) * distance;
-    enemy.y = this.player.y + Math.sin(angle) * distance;
-    this.keepInArena(enemy);
     enemy.mode = 'walk';
     enemy.phased = false;
+    enemy.alpha = 1;
     enemy.timer = rand(...blink.interval);
     this.puff(enemy);
     return false;
+  }
+
+  /** Ponto de reaparição da Kitsune: na distância sorteada do herói e dentro da arena, nunca colado nele. */
+  blinkPoint(enemy, blink) {
+    const { player } = this;
+    let best = null;
+    for (let i = 0; i < 6; i++) {
+      const angle = rand(0, TAU);
+      const distance = rand(...blink.distance);
+      const point = { x: player.x + Math.cos(angle) * distance, y: player.y + Math.sin(angle) * distance };
+      this.keepInArena(point, enemy.radius);
+      const apart = Math.hypot(point.x - player.x, point.y - player.y);
+      if (!best || apart > best.apart) best = { ...point, apart };
+      if (apart >= blink.distance[0] * 0.85) break; // parede ou obstáculo empurrou o ponto para perto: tenta outro
+    }
+    return best;
   }
 
   /** Tengu: devolve a velocidade do mergulho quando está avisando ou mergulhando; senão null. */

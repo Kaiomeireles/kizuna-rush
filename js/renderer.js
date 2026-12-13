@@ -450,6 +450,7 @@ export class Renderer {
     ctx.textBaseline = 'middle';
     for (const enemy of game.enemies) {
       const { x, y, radius, def } = enemy;
+      if (enemy.mode === 'emerge') this.drawEmergeWarning(enemy);
       if (enemy.alpha <= 0.02) continue; // Kitsune sumida
       if (enemy.mode === 'warn') this.drawDashWarning(enemy);
       ctx.globalAlpha = enemy.alpha;
@@ -483,6 +484,24 @@ export class Renderer {
         ctx.fillRect(x - w / 2, y - radius - 16, w * Math.max(0, enemy.hp / enemy.maxHp), 6);
       }
     }
+  }
+
+  /** Aro de fogo-fátuo onde a Kitsune está materializando: fecha até ela ficar sólida. */
+  drawEmergeWarning(enemy) {
+    const { ctx } = this;
+    const blink = enemy.def.blink;
+    const t = 1 - Math.max(0, enemy.timer) / blink.emerge; // 0 → 1
+    const radius = enemy.radius * (3.2 - 1.9 * t);
+    ctx.save();
+    ctx.strokeStyle = `rgba(255, 150, 90, ${0.35 + 0.45 * t})`;
+    ctx.fillStyle = `rgba(255, 122, 89, ${0.08 + 0.12 * t})`;
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath();
+    ctx.arc(enemy.x, enemy.y, radius, 0, TAU);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
   }
 
   /** Linha vermelha mostrando por onde o Tengu vai mergulhar. */
