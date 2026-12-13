@@ -6,7 +6,7 @@
 //   blocos de som   tone, noise, pluck (corda), bell (sino), flute (flauta), pad, kick/snare/hat, drum (taiko)
 //   reverb          um eco de sala curto, que dá corpo à música e aos sinos
 //   música          uma trilha de menu e uma por mapa (Asakusa, Kyoto e Pátio), mais rápidas e cheias com a partida
-//   clima           chuva e trovão em Asakusa, vento e grilos em Kyoto, sininhos de vento e pássaros no Pátio
+//   clima           trovão e hovercars em Asakusa, vento e grilos em Kyoto, sininhos de vento e pássaros no Pátio
 //   efeitos         armas, passos de cada herói em cada piso, yokais, itens, chefes
 
 const MASTER_VOLUME = 0.7;
@@ -215,9 +215,8 @@ const MENU = { bpm: 74, play: menuTrack };
 // ---------------------------------------------------------------
 
 const AMBIENCE = {
-  // Chuva fina e constante, zumbido de cidade, trovão distante e hovercars passando.
+  // Zumbido de cidade, trovão distante e hovercars passando. Sem camada de chuva: o ruído contínuo chiava.
   asakusa: {
-    bed: { type: 'bandpass', from: 2600, q: 0.45, volume: 0.05 },
     hum: [50, 100],
     events: [
       { every: [14, 30], play: (a) => a.thunder() },
