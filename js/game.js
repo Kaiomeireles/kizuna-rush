@@ -388,8 +388,10 @@ export class Game {
   blinkPoint(enemy, blink) {
     const { player } = this;
     let best = null;
+    const base = rand(0, TAU);
     for (let i = 0; i < 6; i++) {
-      const angle = rand(0, TAU);
+      // Seis direções espalhadas pelo círculo: com o herói junto ao muro, ao menos uma aponta para o espaço livre.
+      const angle = base + (i * TAU) / 6 + rand(-0.25, 0.25);
       const distance = rand(...blink.distance);
       const point = { x: player.x + Math.cos(angle) * distance, y: player.y + Math.sin(angle) * distance };
       this.keepInArena(point, enemy.radius);
