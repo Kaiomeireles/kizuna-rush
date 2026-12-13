@@ -39,6 +39,7 @@ const COOLDOWNS = {
   whoosh: 0.2,
   kusari: 0.1,
   hurt: 0.15,
+  healsmall: 0.06,
   explode: 0.08,
 };
 
@@ -307,6 +308,9 @@ const EFFECTS = {
     a.tone({ freq: 440, to: 660, duration: 0.25, volume: 0.14, type: 'sine' });
     a.tone({ freq: 660, to: 990, duration: 0.3, volume: 0.1, type: 'sine', delay: 0.1 });
   },
+
+  // Onigiri pequeno dos yokais: um "plim" curto, para não cansar.
+  healsmall: (a) => a.tone({ freq: 760, to: 1010, duration: 0.14, volume: 0.07, type: 'sine' }),
 
   hurt: (a) => {
     a.tone({ freq: 180, to: 55, type: 'sawtooth', duration: 0.22, volume: 0.2 });

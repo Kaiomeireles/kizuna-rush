@@ -111,6 +111,13 @@ export const HEROES = [
   },
 ];
 
+// Cura que os yokais comuns soltam ao morrer: um onigiri pequeno, de vez em quando, e só enquanto o herói
+// não está com a vida cheia. É pouca vida de propósito: ajuda a aguentar, mas não substitui desviar.
+export const HEAL_DROP = {
+  value: 2, // vida de cada onigiri pequeno
+  chance: { hitodama: 0.004, kappa: 0.008, karakasa: 0.008, kitsune: 0.012, tengu: 0.015, oni: 0.04 },
+};
+
 // ---------- Yokais ----------
 // dps = dano por segundo enquanto encosta no herói.
 export const ENEMIES = {
