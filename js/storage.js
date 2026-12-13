@@ -5,6 +5,8 @@ const SAVE_KEY = 'kizuna-rush:save:v1';
 const defaultSave = () => ({
   coins: 0,
   upgrades: {}, // { vida: 2, poder: 1, ... }
+  threat: 0, // nível de Ameaça escolhido (0 a 5)
+  threatCleared: -1, // maior nível de Ameaça em que já venceu (-1 = nenhum)
   selectedHero: 'akari',
   selectedMap: 'asakusa',
   wins: {}, // { asakusa: true }: mapas em que já venceu

@@ -6,11 +6,27 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
-## [0.2.4] Kappa 河童, leitura da tela - 2026-12-13
+## [0.2.4] Kappa 河童, Dojo completo - 2026-12-13
 
-Atualização da demo Kappa: o herói e os números de dano ficam fáceis de ver no meio do neon, e o celular vibra quando o herói apanha.
+Atualização da demo Kappa: o Dojo cresce de 6 para **21 treinos**, o menu ganha a **Ameaça** para quem já está forte, armas e heróis são rebalanceados, os ícones que ficavam vazios passam a carregar na abertura, e o herói e os números de dano ficam fáceis de ver no meio do neon. As notas de balanceamento estão em [PATCH_NOTES.md](PATCH_NOTES.md) e o Dojo em [docs/DOJO.md](docs/DOJO.md).
 
 ### Adicionado
+- **Dojo completo:** 21 treinos em 5 caminhos (Corpo, Lâmina, Espírito, Fortuna e Maestria), 96 níveis e 24.015 moedas, com pré-requisitos, barra de progresso, ícones novos (amuletos *omamori* feitos no Blender, `assets/sprites/dojo/`) e cartões trancados que dizem o que falta. Treinos novos: Couraça de Bambu, Fôlego do Tigre, Concentração, Golpe Amplo, Olho de Águia, Sabedoria dos Anciãos, Eco do Kizuna, Mestre das Cartas, Segundo Fôlego, Cofre do Dojo, Trevo de Inari, Maestria de cada herói e Faixa Preta.
+- **Trocar cartas** (tecla R) na subida de nível, com o treino Mestre das Cartas, e **Segundo Fôlego**: volta uma vez ao morrer.
+- **Ameaça (0 a 5):** seletor de dificuldade no menu. Yokais com mais vida, dano e pressa em troca de mais moedas; o próximo nível abre ao vencer no atual. Os campos novos do save são `threat` e `threatCleared` (saves antigos continuam funcionando).
+- `tools/balanco.mjs` aceita o Dojo (`nenhum`, `metade`, `tudo` ou `solo:<id>`) e a Ameaça.
+- `js/preload.js`: pré-carrega ícones, retratos e fundos na abertura.
+- **Vibração no celular** ao tomar dano: um toque curto de 35 ms, no máximo um a cada 250 ms, onde o aparelho permite (Android, na maioria). Código em `js/haptics.js`, testes em `tests/vibracao.test.mjs`.
+
+### Corrigido
+- **Ícones vazios** nas cartas, no Dojo e na Enciclopédia: cada imagem só baixava quando a tela abria. Agora baixam todas na abertura, e um teste confere que cada arquivo da lista existe.
+- **Cartas de recompensa** (Onigiri e Bolsa de Moedas) agora têm ícone.
+
+### Balanceamento
+- 🔺 Akari: vida `88 → 96`. Shuriken, Katana, Tambor Taiko e Ofuda: dano um pouco maior em todos os níveis.
+- 🔻 Yumi: vida `105 → 100`, alcance `×1,25 → ×1,20`, ritmo `×0,96 → ×1,00`. Kusarigama: dano dos níveis 4 e 5 `23/28 → 22/26`. Chá Verde (Dojo): `0,3 → 0,15` de vida por segundo.
+
+### Alterado
 - **Vibração no celular** ao tomar dano: um toque curto de 35 ms, no máximo um a cada 250 ms, onde o aparelho permite (Android, na maioria). Código em `js/haptics.js`, testes em `tests/vibracao.test.mjs`.
 
 ### Alterado
@@ -170,6 +186,7 @@ Primeira demo jogável.
 - As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
 
 [Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.4...main
+[0.2.4]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.3...v0.2.4
 [0.2.4]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.1...v0.2.2

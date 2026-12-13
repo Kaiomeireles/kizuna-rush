@@ -83,7 +83,7 @@ export const HEROES = [
     glyph: '忍',
     color: '#ff4d8d',
     description: 'A mais rápida da academia. Lança shurikens no yokai mais próximo.',
-    stats: { maxHp: 88, speed: 215, damage: 1, area: 1, cooldown: 0.95 },
+    stats: { maxHp: 96, speed: 215, damage: 1, area: 1, cooldown: 0.95 },
     weapon: 'shuriken',
     ultimate: { name: 'Tempestade de Kunai', damage: 120 },
   },
@@ -105,7 +105,7 @@ export const HEROES = [
     glyph: '陰',
     color: '#7c5cff',
     description: 'Maga dos selos. Seus ofuda explodem e atingem grupos inteiros.',
-    stats: { maxHp: 105, speed: 185, damage: 1.05, area: 1.25, cooldown: 0.96 },
+    stats: { maxHp: 100, speed: 185, damage: 1.05, area: 1.2, cooldown: 1 },
     weapon: 'ofuda',
     ultimate: { name: 'Selo dos Mil Ofuda', damage: 160 },
   },
@@ -238,6 +238,17 @@ export const SCALING = {
   hp: 2, // vida chega a +200% no minuto 10
   speed: 0.22, // velocidade chega a +22%
   damage: 0.45, // dano de contato chega a +45%
+};
+
+// Nível de Ameaça: dificuldade opcional para quem já está forte (o Dojo cheio quase não perde).
+// Cada nível deixa os yokais mais fortes e numerosos e dá mais moedas. O próximo só abre depois de vencer no atual.
+export const THREAT = {
+  max: 5,
+  hp: 0.5, // vida dos yokais, por nível
+  damage: 0.25, // dano dos yokais, por nível
+  spawn: 0.08, // quanto o intervalo entre grupos encurta, por nível
+  coins: 0.25, // moedas extras, por nível
+  names: ['Calmaria', 'Inquietude', 'Agitação', 'Tormenta', 'Calamidade', 'Apocalipse'],
 };
 
 // Ritmo de surgimento dos yokais.
@@ -388,33 +399,33 @@ export const WEAPONS = {
     name: 'Shuriken',
     description: 'Atira no yokai mais próximo.',
     levels: [
-      { damage: 10, cooldown: 0.75, count: 1, pierce: 1, speed: 520 },
-      { damage: 13, cooldown: 0.7, count: 2, pierce: 1, speed: 540 },
-      { damage: 16, cooldown: 0.62, count: 2, pierce: 2, speed: 560 },
-      { damage: 19, cooldown: 0.55, count: 3, pierce: 2, speed: 580 },
-      { damage: 22, cooldown: 0.5, count: 4, pierce: 3, speed: 600 },
+      { damage: 11, cooldown: 0.75, count: 1, pierce: 1, speed: 520 },
+      { damage: 14, cooldown: 0.7, count: 2, pierce: 1, speed: 540 },
+      { damage: 17, cooldown: 0.62, count: 2, pierce: 2, speed: 560 },
+      { damage: 20, cooldown: 0.55, count: 3, pierce: 2, speed: 580 },
+      { damage: 23, cooldown: 0.5, count: 4, pierce: 3, speed: 600 },
     ],
   },
   katana: {
     name: 'Katana',
     description: 'Corte em arco no yokai mais próximo.',
     levels: [
-      { damage: 28, cooldown: 1.05, radius: 90, arc: 2.5 },
-      { damage: 35, cooldown: 0.97, radius: 100, arc: 2.7 },
-      { damage: 43, cooldown: 0.9, radius: 110, arc: 3.0 },
-      { damage: 52, cooldown: 0.84, radius: 120, arc: 3.4 },
-      { damage: 64, cooldown: 0.76, radius: 135, arc: 3.9 },
+      { damage: 30, cooldown: 1.05, radius: 90, arc: 2.5 },
+      { damage: 38, cooldown: 0.97, radius: 100, arc: 2.7 },
+      { damage: 46, cooldown: 0.9, radius: 110, arc: 3.0 },
+      { damage: 56, cooldown: 0.84, radius: 120, arc: 3.4 },
+      { damage: 69, cooldown: 0.76, radius: 135, arc: 3.9 },
     ],
   },
   ofuda: {
     name: 'Ofuda',
     description: 'Talismã que explode em área.',
     levels: [
-      { damage: 20, cooldown: 1.35, count: 1, radius: 58, range: 360 },
-      { damage: 25, cooldown: 1.25, count: 2, radius: 64, range: 380 },
-      { damage: 31, cooldown: 1.15, count: 2, radius: 74, range: 400 },
-      { damage: 38, cooldown: 1.05, count: 3, radius: 82, range: 420 },
-      { damage: 47, cooldown: 0.92, count: 4, radius: 92, range: 450 },
+      { damage: 21, cooldown: 1.35, count: 1, radius: 58, range: 360 },
+      { damage: 27, cooldown: 1.25, count: 2, radius: 64, range: 380 },
+      { damage: 33, cooldown: 1.15, count: 2, radius: 74, range: 400 },
+      { damage: 40, cooldown: 1.05, count: 3, radius: 82, range: 420 },
+      { damage: 50, cooldown: 0.92, count: 4, radius: 92, range: 450 },
     ],
   },
   kitsunebi: {
@@ -435,19 +446,19 @@ export const WEAPONS = {
       { damage: 13, cooldown: 1.95, count: 1, range: 190, speed: 520 },
       { damage: 16, cooldown: 1.8, count: 1, range: 215, speed: 540 },
       { damage: 19, cooldown: 1.7, count: 2, range: 235, speed: 560 },
-      { damage: 23, cooldown: 1.55, count: 2, range: 255, speed: 580 },
-      { damage: 28, cooldown: 1.4, count: 3, range: 280, speed: 600 },
+      { damage: 22, cooldown: 1.55, count: 2, range: 255, speed: 580 },
+      { damage: 26, cooldown: 1.4, count: 3, range: 280, speed: 600 },
     ],
   },
   taiko: {
     name: 'Tambor Taiko',
     description: 'Onda de choque que empurra os yokais.',
     levels: [
-      { damage: 16, cooldown: 2.8, radius: 115, knockback: 160 },
-      { damage: 21, cooldown: 2.6, radius: 130, knockback: 180 },
-      { damage: 26, cooldown: 2.4, radius: 145, knockback: 200 },
-      { damage: 32, cooldown: 2.15, radius: 160, knockback: 220 },
-      { damage: 40, cooldown: 1.9, radius: 180, knockback: 260 },
+      { damage: 18, cooldown: 2.8, radius: 115, knockback: 160 },
+      { damage: 23, cooldown: 2.6, radius: 130, knockback: 180 },
+      { damage: 28, cooldown: 2.4, radius: 145, knockback: 200 },
+      { damage: 35, cooldown: 2.15, radius: 160, knockback: 220 },
+      { damage: 43, cooldown: 1.9, radius: 180, knockback: 260 },
     ],
   },
 };
@@ -531,16 +542,66 @@ export const FALLBACK_REWARDS = {
 };
 
 // ---------- Dojo: melhorias permanentes compradas com moedas ----------
+// Quatro caminhos, com pré-requisitos entre as melhorias, a maestria de cada herói e a Faixa Preta no fim.
+// Cada `effect` é o que um nível dá (o Game soma `nível x effect` nos atributos).
+export const META_BRANCHES = [
+  { id: 'corpo', name: 'Corpo', description: 'Aguentar mais e se recuperar.', color: '#ff5b6e' },
+  { id: 'arma', name: 'Lâmina', description: 'Bater mais forte, mais rápido e mais longe.', color: '#ffb020' },
+  { id: 'espirito', name: 'Espírito', description: 'Evoluir mais rápido e ter mais escolhas.', color: '#8a6bff' },
+  { id: 'fortuna', name: 'Fortuna', description: 'Mais moedas e mais sorte.', color: '#3ecf6e' },
+  { id: 'mestre', name: 'Maestria', description: 'Treino pessoal de cada herói e a Faixa Preta.', color: '#5ad1ff' },
+];
+
 export const META_UPGRADES = [
-  { id: 'vida', name: 'Treino de Resistência', description: '+10 de vida máxima', maxLevel: 5, baseCost: 25 },
-  { id: 'poder', name: 'Treino de Força', description: '+5% de dano', maxLevel: 5, baseCost: 60 },
-  { id: 'rapidez', name: 'Treino de Corrida', description: '+4% de velocidade', maxLevel: 5, baseCost: 35 },
-  { id: 'ima', name: 'Meditação', description: '+15% de alcance para coletar', maxLevel: 5, baseCost: 25 },
-  { id: 'fortuna', name: 'Gato da Sorte', description: '+10% de moedas por partida', maxLevel: 5, baseCost: 70 },
-  { id: 'cura', name: 'Chá Verde', description: 'Regenera 0,3 de vida por segundo', maxLevel: 5, baseCost: 80 },
+  // Corpo
+  { id: 'vida', branch: 'corpo', name: 'Treino de Resistência', description: '+10 de vida máxima', maxLevel: 5, baseCost: 25, effect: 10 },
+  { id: 'cura', branch: 'corpo', name: 'Chá Verde', description: 'Regenera 0,15 de vida por segundo', maxLevel: 5, baseCost: 80, effect: 0.15 },
+  { id: 'armadura', branch: 'corpo', name: 'Couraça de Bambu', description: '-1% de dano recebido', maxLevel: 5, baseCost: 90, effect: 0.01, requires: [{ id: 'vida', level: 3 }] },
+  { id: 'folego', branch: 'corpo', name: 'Fôlego do Tigre', description: '+0,03 s de proteção depois de um golpe', maxLevel: 4, baseCost: 100, effect: 0.03, requires: [{ id: 'cura', level: 2 }] },
+  // Lâmina
+  { id: 'poder', branch: 'arma', name: 'Treino de Força', description: '+5% de dano', maxLevel: 5, baseCost: 60, effect: 0.05 },
+  { id: 'foco', branch: 'arma', name: 'Concentração', description: '-1,5% de recarga das armas', maxLevel: 5, baseCost: 110, effect: 0.015, requires: [{ id: 'poder', level: 2 }] },
+  { id: 'alcance', branch: 'arma', name: 'Golpe Amplo', description: '+2% de área dos golpes', maxLevel: 5, baseCost: 100, effect: 0.02, requires: [{ id: 'poder', level: 2 }] },
+  { id: 'critico', branch: 'arma', name: 'Olho de Águia', description: '+1% de chance de golpe crítico', maxLevel: 5, baseCost: 120, effect: 0.01, requires: [{ id: 'foco', level: 2 }] },
+  // Espírito
+  { id: 'rapidez', branch: 'espirito', name: 'Treino de Corrida', description: '+4% de velocidade', maxLevel: 5, baseCost: 35, effect: 0.04 },
+  { id: 'ima', branch: 'espirito', name: 'Meditação', description: '+15% de alcance para coletar', maxLevel: 5, baseCost: 25, effect: 0.15 },
+  { id: 'sabedoria', branch: 'espirito', name: 'Sabedoria dos Anciãos', description: '+4% de experiência', maxLevel: 5, baseCost: 90, effect: 0.04, requires: [{ id: 'ima', level: 2 }] },
+  { id: 'kizuna', branch: 'espirito', name: 'Eco do Kizuna', description: '+5% de carga do especial por abate', maxLevel: 5, baseCost: 100, effect: 0.05, requires: [{ id: 'sabedoria', level: 1 }] },
+  { id: 'cartas', branch: 'espirito', name: 'Mestre das Cartas', description: '+1 troca de cartas por partida', maxLevel: 3, baseCost: 150, effect: 1, requires: [{ id: 'sabedoria', level: 2 }] },
+  { id: 'fenix', branch: 'espirito', name: 'Segundo Fôlego', description: 'Volta uma vez com 40% da vida ao cair', maxLevel: 1, baseCost: 600, effect: 1, requires: [{ id: 'vida', level: 5 }, { id: 'cura', level: 3 }] },
+  // Fortuna
+  { id: 'fortuna', branch: 'fortuna', name: 'Gato da Sorte', description: '+10% de moedas por partida', maxLevel: 5, baseCost: 70, effect: 0.1 },
+  { id: 'cofre', branch: 'fortuna', name: 'Cofre do Dojo', description: 'Começa a partida com +10 moedas', maxLevel: 5, baseCost: 60, effect: 10, requires: [{ id: 'fortuna', level: 1 }] },
+  { id: 'trevo', branch: 'fortuna', name: 'Trevo de Inari', description: '+10% de chance de onigiri dos yokais', maxLevel: 5, baseCost: 90, effect: 0.1, requires: [{ id: 'fortuna', level: 2 }] },
+  // Maestria: um treino para cada herói e a Faixa Preta
+  { id: 'mestre-akari', branch: 'mestre', hero: 'akari', name: 'Maestria de Akari', description: 'Só para a Akari: +3% de dano e +4 de vida', maxLevel: 5, baseCost: 150, requires: [{ total: 8 }] },
+  { id: 'mestre-daichi', branch: 'mestre', hero: 'daichi', name: 'Maestria de Daichi', description: 'Só para o Daichi: +3% de dano e +4 de vida', maxLevel: 5, baseCost: 150, requires: [{ total: 8 }] },
+  { id: 'mestre-yumi', branch: 'mestre', hero: 'yumi', name: 'Maestria de Yumi', description: 'Só para a Yumi: +3% de dano e +4 de vida', maxLevel: 5, baseCost: 150, requires: [{ total: 8 }] },
+  { id: 'faixa', branch: 'mestre', name: 'Faixa Preta', description: '+1,5% de dano, +1,5% de velocidade e +4 de vida', maxLevel: 3, baseCost: 400, requires: [{ total: 45 }] },
 ];
 
 export const metaUpgradeCost = (upgrade, level) => Math.round(upgrade.baseCost * (1 + level * 0.8));
+
+/** Soma dos níveis das melhorias comuns (sem maestria nem Faixa Preta): conta para liberar as maestrias. */
+export const metaTotalLevels = (levels) => META_UPGRADES.filter((u) => u.branch !== 'mestre').reduce((sum, u) => sum + (levels[u.id] ?? 0), 0);
+
+/** O que falta para liberar uma melhoria, em texto. `null` quando já está liberada. `levels` é `save.upgrades`. */
+export function metaLockedReason(upgrade, levels) {
+  for (const need of upgrade.requires ?? []) {
+    if (need.total !== undefined) {
+      const total = metaTotalLevels(levels);
+      if (total < need.total) return `Treine ${need.total} níveis no total (${total}/${need.total})`;
+    } else if ((levels[need.id] ?? 0) < need.level) {
+      const target = META_UPGRADES.find((u) => u.id === need.id);
+      return `Requer ${target.name} nível ${need.level}`;
+    }
+  }
+  return null;
+}
+
+/** Quanto gastar para comprar tudo: serve para o Dojo mostrar o progresso. */
+export const metaTotalCost = () => META_UPGRADES.reduce((sum, u) => sum + Array.from({ length: u.maxLevel }, (_, level) => metaUpgradeCost(u, level)).reduce((a, b) => a + b, 0), 0);
 
 // ---------- Progressão de nível ----------
 export const xpToNextLevel = (level) => Math.floor(1 + level * 3 + Math.pow(level, 2.2));

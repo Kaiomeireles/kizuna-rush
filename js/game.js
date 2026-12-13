@@ -8,12 +8,14 @@ import {
   HAZARDS,
   HEAL_DROP,
   MAPS,
+  META_UPGRADES,
   MAX_PASSIVE_LEVEL,
   MAX_WEAPONS,
   PASSIVES,
   RUN,
   SCALING,
   SPAWN,
+  THREAT,
   WEAPONS,
   xpToNextLevel,
 } from './config.js';
@@ -51,17 +53,31 @@ export class Game {
     this.events = events;
     this.view = { width: 800, height: 600 };
 
+    // Dojo: cada melhoria dá `nível x efeito` (veja META_UPGRADES em config.js).
     const meta = (id) => upgradeLevel(save, id);
+    const effect = (id) => meta(id) * META_UPGRADES.find((u) => u.id === id).effect;
+    const mastery = meta(`mestre-${hero.id}`); // treino pessoal deste herói
+    const belt = meta('faixa'); // Faixa Preta
     const stats = {
-      maxHp: hero.stats.maxHp + meta('vida') * 10,
-      speed: hero.stats.speed * (1 + meta('rapidez') * 0.04),
-      damage: hero.stats.damage * (1 + meta('poder') * 0.05),
-      area: hero.stats.area,
-      cooldown: hero.stats.cooldown,
-      magnet: BASE_MAGNET * (1 + meta('ima') * 0.15),
-      regen: meta('cura') * 0.3,
-      coinMultiplier: 1 + meta('fortuna') * 0.1,
+      maxHp: hero.stats.maxHp + effect('vida') + mastery * 4 + belt * 4,
+      speed: hero.stats.speed * (1 + effect('rapidez') + belt * 0.015),
+      damage: hero.stats.damage * (1 + effect('poder') + mastery * 0.03 + belt * 0.015),
+      area: hero.stats.area * (1 + effect('alcance')),
+      cooldown: hero.stats.cooldown * (1 - effect('foco')),
+      magnet: BASE_MAGNET * (1 + effect('ima')),
+      regen: effect('cura'),
+      coinMultiplier: 1 + effect('fortuna'),
+      armor: effect('armadura'), // fração do dano recebido que não passa
+      iframes: HIT_INVULNERABILITY + effect('folego'),
+      critChance: RUN.critChance + effect('critico'),
+      xpMultiplier: 1 + effect('sabedoria'),
+      ultimateGain: 1 + effect('kizuna'), // carga do especial por abate
+      healLuck: 1 + effect('trevo'), // multiplica a chance de onigiri dos yokais
     };
+    this.threat = Math.max(0, Math.min(THREAT.max, save.threat ?? 0)); // nível de Ameaça
+    stats.coinMultiplier += THREAT.coins * this.threat;
+    this.revives = effect('fenix'); // vezes que o herói volta ao cair
+    this.rerolls = effect('cartas'); // trocas de cartas ao subir de nível
 
     this.player = { x: 0, y: 0, vx: 0, vy: 0, radius: PLAYER_RADIUS, facing: 0, hp: stats.maxHp, hurtTimer: 0, invulnerable: 0, stats };
     this.weapons = [{ id: hero.weapon, level: 1, timer: 0.3 }];
@@ -81,7 +97,7 @@ export class Game {
     this.level = 1;
     this.xp = 0;
     this.xpNext = xpToNextLevel(1);
-    this.coins = 0;
+    this.coins = effect('cofre');
     this.ultimateCharge = 0;
     this.pendingLevelUps = 0;
     this.spawnTimer = 0.5;
@@ -111,7 +127,10 @@ export class Game {
     this.updateEffects(dt);
     this.cleanup();
 
-    if (this.player.hp <= 0) return this.finish(false);
+    if (this.player.hp <= 0) {
+      if (this.revives > 0) this.revive();
+      else return this.finish(false);
+    }
     if (this.time >= RUN.duration) return this.finish(true);
     if (this.pendingLevelUps > 0) this.openLevelUp();
   }
@@ -157,7 +176,7 @@ export class Game {
     if (this.spawnTimer > 0 || this.enemies.length >= RUN.maxEnemies) return;
 
     // Quanto mais tempo de partida, mais rápido e em grupos maiores.
-    this.spawnTimer = Math.max(SPAWN.minInterval, SPAWN.startInterval - this.time * SPAWN.intervalDecay);
+    this.spawnTimer = Math.max(SPAWN.minInterval, SPAWN.startInterval - this.time * SPAWN.intervalDecay) * (1 - THREAT.spawn * this.threat);
     const batch = 1 + Math.floor(this.time / SPAWN.batchEvery);
     const pool = [...this.map.waves].reverse().find((wave) => this.time >= wave.from).pool;
     for (let i = 0; i < batch; i++) this.spawnEnemy(pick(pool));
@@ -181,7 +200,8 @@ export class Game {
     const def = ENEMIES[type];
     // Por padrão surge logo fora da borda da tela, em direção aleatória.
     if (x === undefined) ({ x, y } = this.edgePoint(rand(0, TAU)));
-    const hpScale = def.boss ? hpMult : 1 + this.progress * SCALING.hp;
+    const threatHp = 1 + THREAT.hp * this.threat * (def.boss ? 0.5 : 1);
+    const hpScale = (def.boss ? hpMult : 1 + this.progress * SCALING.hp) * threatHp;
     const speedScale = def.boss ? 1 : 1 + this.progress * SCALING.speed;
     const hp = def.hp * hpScale;
     this.enemies.push({
@@ -324,7 +344,7 @@ export class Game {
       // Encostou no herói: conta para o próximo golpe.
       if (!enemy.phased && distance < enemy.radius + player.radius) {
         touching++;
-        const scale = enemy.def.boss ? 1 : 1 + this.progress * SCALING.damage;
+        const scale = (enemy.def.boss ? 1 : 1 + this.progress * SCALING.damage) * (1 + THREAT.damage * this.threat);
         strongest = Math.max(strongest, enemy.def.dps * scale);
       }
     }
@@ -437,18 +457,37 @@ export class Game {
   hurtPlayer(dps, touching) {
     const crowd = 1 + CROWD_BONUS * Math.min(touching - 1, CROWD_CAP);
     this.damagePlayer(dps * HIT_DAMAGE_FACTOR * crowd);
-    this.player.invulnerable = HIT_INVULNERABILITY;
+    this.player.invulnerable = this.player.stats.iframes;
   }
 
   /** Tira vida do herói e mostra o aviso na tela. Usado por golpes e áreas de perigo. */
   damagePlayer(amount) {
     const { player } = this;
+    amount *= 1 - player.stats.armor; // Couraça de Bambu
     player.hp -= amount;
     player.hurtTimer = 0.15;
     this.floatText(player.x, player.y - 28, `-${Math.round(amount)}`, '#ff5b4a');
     this.effects.push({ kind: 'hurt', life: 0.25, maxLife: 0.25 });
     this.shake(3);
     this.sound('hurt');
+  }
+
+  /** Segundo Fôlego (Dojo): ao cair, o herói volta com 40% da vida, protegido por um instante. */
+  revive() {
+    const { player } = this;
+    this.revives--;
+    player.hp = player.stats.maxHp * 0.4;
+    player.invulnerable = 2.5;
+    this.effects.push({ kind: 'ring', x: player.x, y: player.y, radius: 260, life: 0.7, maxLife: 0.7, color: '#ffd23f' });
+    this.announce('Segundo Fôlego!', '#ffd23f');
+    this.sound('evolve');
+    this.shake(8);
+    this.forEnemiesInRadius(player.x, player.y, 180, (enemy) => {
+      if (!enemy.def.boss) {
+        enemy.knockX += (enemy.x - player.x) * 4;
+        enemy.knockY += (enemy.y - player.y) * 4;
+      }
+    });
   }
 
   // ---------------------------------------------------------------
@@ -579,7 +618,7 @@ export class Game {
 
   damageEnemy(enemy, amount, { knockback = 0, from = null } = {}) {
     if (enemy.dead || enemy.phased) return;
-    const critical = Math.random() < RUN.critChance;
+    const critical = Math.random() < this.player.stats.critChance;
     if (critical) amount *= RUN.critMultiplier;
     enemy.hp -= amount;
     enemy.hitFlash = 0.08;
@@ -597,7 +636,7 @@ export class Game {
   killEnemy(enemy) {
     enemy.dead = true;
     this.kills++;
-    this.ultimateCharge = Math.min(RUN.ultimateCharge, this.ultimateCharge + 1);
+    this.ultimateCharge = Math.min(RUN.ultimateCharge, this.ultimateCharge + this.player.stats.ultimateGain);
     this.sound(enemy.def.boss ? 'bossdown' : 'kill');
 
     // Orbes de espírito (XP). Chefes soltam uma chuva delas.
@@ -613,7 +652,7 @@ export class Game {
     if (Math.random() < enemy.def.coinChance) {
       this.pickups.push({ kind: 'coin', x: enemy.x + 8, y: enemy.y, value: enemy.def.coins ?? 1 });
     }
-    const healChance = HEAL_DROP.chance[enemy.type] ?? 0;
+    const healChance = (HEAL_DROP.chance[enemy.type] ?? 0) * this.player.stats.healLuck;
     if (!enemy.def.boss && this.player.hp < this.player.stats.maxHp && Math.random() < healChance) {
       this.pickups.push({ kind: 'heal', x: enemy.x - 8, y: enemy.y + 6, value: HEAL_DROP.value });
     }
@@ -769,7 +808,7 @@ export class Game {
   }
 
   gainXp(amount) {
-    this.xp += amount;
+    this.xp += amount * this.player.stats.xpMultiplier;
     while (this.xp >= this.xpNext) {
       this.xp -= this.xpNext;
       this.level++;
@@ -925,6 +964,13 @@ export class Game {
     return choices;
   }
 
+  /** Mestre das Cartas (Dojo): troca as três cartas por outras, sem gastar o nível. */
+  rerollChoices() {
+    if (this.rerolls <= 0 || this.state !== 'levelup') return;
+    this.rerolls--;
+    this.events.onLevelUp(this.rollChoices());
+  }
+
   applyChoice(choice) {
     if (choice.kind === 'weapon') {
       const weapon = this.weapons.find((w) => w.id === choice.id);
@@ -980,6 +1026,7 @@ export class Game {
       victory,
       heroId: this.hero.id,
       mapId: this.map.id,
+      threat: this.threat,
       time: this.time,
       kills: this.kills,
       level: this.level,

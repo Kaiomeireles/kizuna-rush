@@ -16,16 +16,64 @@ Valores aparecem como `antes → depois`.
 
 ---
 
-## Atualização v0.2.4 · leitura da tela
+## Atualização v0.2.4 · Dojo completo, Ameaça e leitura da tela
 
-Nenhum número de jogo mudou: esta atualização deixa a luta mais fácil de ler.
+> 📅 **Domingo, 13/12/2026** · *Os números vieram de simulação (`npm run balanco`), com bot que escolhe cartas, e não de partidas de gente. Se algo ficar forte ou fraco demais na prática, é para mexer de novo.*
 
-### 🔄 Ajustes
+### 🏯 O Dojo agora é um jogo dentro do jogo
+Quem já treinou tudo no Dojo antigo (6 treinos, 30 níveis) ficava sem o que comprar. Agora são **21 treinos em 5 caminhos, 96 níveis e 24.015 moedas**, com pré-requisitos entre eles. Tabela completa e custos em [docs/DOJO.md](docs/DOJO.md).
+
+- ✨ **Corpo:** Treino de Resistência, Chá Verde, **Couraça de Bambu** e **Fôlego do Tigre**.
+- ✨ **Lâmina:** Treino de Força, **Concentração**, **Golpe Amplo** e **Olho de Águia** (crítico).
+- ✨ **Espírito:** Treino de Corrida, Meditação, **Sabedoria dos Anciãos**, **Eco do Kizuna**, **Mestre das Cartas** e **Segundo Fôlego**.
+- ✨ **Fortuna:** Gato da Sorte, **Cofre do Dojo** e **Trevo de Inari**.
+- ✨ **Maestria:** um treino para cada herói e a **Faixa Preta**, no fim de tudo.
+- 🔄 Cartões **trancados dizem o que falta**, a compra toca um som e pisca, e há uma barra de progresso do Dojo todo.
+- ✨ **Mestre das Cartas:** na subida de nível aparece *Trocar cartas* (tecla **R**), que sorteia três cartas novas sem gastar o nível.
+- ✨ **Segundo Fôlego:** morreu? Volta **uma vez** com 40% da vida, proteção e uma onda que afasta os yokais.
+- 🔄 Quem já tinha treinos do Dojo antigo **mantém os níveis** (os 6 treinos antigos mantêm id, custo e efeito, com uma exceção: o Chá Verde, abaixo).
+
+### 🔥 Ameaça: dificuldade para quem já está forte
+Na simulação, o Dojo cheio ganhava quase todas as partidas. Para o fim de jogo ter graça, o menu ganhou o seletor **Ameaça (0 a 5)**: os yokais ficam com mais vida e dano e surgem mais rápido, em troca de **mais moedas**. O próximo nível só abre **depois de vencer no atual**.
+
+| Ameaça | Vida dos yokais | Dano | Moedas | Win rate (bot, Dojo cheio) |
+| --- | --- | --- | --- | --- |
+| 0 · Calmaria | normal | normal | normal | ~99% |
+| 3 · Tormenta | +150% | +75% | +75% | ~93% |
+| 5 · Apocalipse | +250% | +125% | +125% | ~68% |
+
+### ⚖️ Buffs e nerfs
+A base sem Dojo ficou **onde estava** (28 a 43% de vitória no bot). O que mudou foi o equilíbrio entre as armas que ficavam para trás e entre os heróis.
+
+#### 🔺 Buffs
+| O quê | Antes → depois | Por quê |
+| --- | --- | --- |
+| **Akari** · vida | `88 → 96` | era a mais frágil e a que mais morria cedo |
+| **Shuriken** · dano nos 5 níveis | `10/13/16/19/22 → 11/14/17/20/23` | arma com 4% de vitória na simulação |
+| **Katana** · dano nos 5 níveis | `28/35/43/52/64 → 30/38/46/56/69` | 10% de vitória; o arco curto não compensava |
+| **Tambor Taiko** · dano nos 5 níveis | `16/21/26/32/40 → 18/23/28/35/43` | 11% de vitória, empurrava mas não matava |
+| **Ofuda** · dano nos 5 níveis | `20/25/31/38/47 → 21/27/33/40/50` | 1% de vitória, a mais fraca de todas |
+
+#### 🔻 Nerfs
+| O quê | Antes → depois | Por quê |
+| --- | --- | --- |
+| **Yumi** · vida | `105 → 100` | era a que mais vencia, sobrava margem |
+| **Yumi** · alcance | `×1,25 → ×1,20` | idem |
+| **Yumi** · ritmo | `×0,96 → ×1,00` | idem |
+| **Chá Verde** (Dojo) · regeneração por nível | `0,3 → 0,15` de vida/s | com 5 níveis curava 1,5 vida/s, o suficiente para ignorar os yokais comuns |
+| **Kusarigama** · dano nos níveis 4 e 5 | `23/28 → 22/26` | a foice já estava na maioria das builds vencedoras |
+
+> **Nota de design:** os treinos do Dojo foram calibrados para que **o Dojo completo seja forte, mas não faça o jogo sozinho**: antes de fechar o número, cada treino foi medido isolado no nível máximo e os que mais pesavam (Chá Verde, Couraça, Fôlego, Crítico, Eco, Faixa Preta) foram reduzidos.
+
+### 🐛 Correções
+- **Ícones que não apareciam:** o jogo só baixava cada imagem quando a tela dela abria, então cartas, Dojo e Enciclopédia ficavam vazios até o arquivo chegar. Agora **todas as imagens dos menus baixam na abertura** e há um teste que garante que cada arquivo da lista existe.
+- **Cartas de recompensa** (Onigiri e Bolsa de Moedas) apareciam sem ícone: ganharam um.
+- Lista de ícones do Dojo, das armas e das habilidades conferida arquivo por arquivo: nenhum faltava no disco.
+
+### 🔄 Ajustes (já no código da v0.2.4)
 - O herói ganhou **sombra e anel pulsando nos pés**, na cor dele. Em Asakusa o sprite sumia no neon.
 - Os **números de dano normal** ganharam contorno escuro e aparecem em cima de qualquer fundo.
-
-### ✨ Novo
-- **Vibração** curta no celular a cada golpe que o herói leva, com intervalo mínimo para não virar zumbido. Onde o aparelho não vibra (iPhone, computador), nada muda.
+- **Vibração** curta no celular a cada golpe que o herói leva. Onde o aparelho não vibra (iPhone, computador), nada muda.
 
 ---
 

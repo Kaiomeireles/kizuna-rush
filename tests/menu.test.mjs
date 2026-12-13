@@ -61,3 +61,11 @@ test('urls de imagem dentro do JavaScript para variáveis do CSS são absolutas 
   const bad = [...source.matchAll(/setProperty\('--[a-z-]+',\s*`url\(assets/g)];
   assert.equal(bad.length, 0, 'use new URL(..., document.baseURI) em custom properties com url()');
 });
+
+test('toda imagem da lista de pré-carregamento existe no disco', async () => {
+  const { artUrls } = await import('../js/preload.js');
+  const urls = artUrls();
+  assert.ok(urls.length > 40, `${urls.length} imagens`);
+  const missing = urls.filter((url) => !existsSync(new URL(`../${url}`, import.meta.url)));
+  assert.deepEqual(missing, []);
+});

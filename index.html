@@ -66,6 +66,7 @@
             <p id="hero-desc" class="hero-desc"></p>
             <div id="hero-stats" class="stat-list"></div>
             <div id="hero-gear" class="gear"></div>
+            <div id="hero-threat" class="threat"></div>
             <button id="btn-start" class="btn primary play">Jogar</button>
           </aside>
         </div>
@@ -79,9 +80,15 @@
 
     <section id="screen-dojo" class="screen page-screen hidden">
       <h2>Dojo</h2>
-      <p class="tagline">Melhorias permanentes que valem para todas as partidas.</p>
-      <p class="wallet pill"><span class="coin"></span> <strong id="dojo-coins">0</strong></p>
-      <div id="dojo-list" class="card-list"></div>
+      <p class="tagline">Treinos permanentes, comprados com moedas, que valem para todas as partidas. Cada caminho abre o próximo.</p>
+      <div class="dojo-top">
+        <p class="wallet pill"><span class="coin"></span> <strong id="dojo-coins">0</strong></p>
+        <div class="dojo-progress" aria-label="Progresso do Dojo">
+          <span class="bar"><i id="dojo-progress-fill"></i></span>
+          <span id="dojo-progress-text" class="muted"></span>
+        </div>
+      </div>
+      <div id="dojo-list" class="dojo-board"></div>
       <button class="btn" data-back>Voltar</button>
     </section>
 
@@ -115,6 +122,7 @@
       <h2>Subiu de nível!</h2>
       <p class="tagline">Escolha uma melhoria</p>
       <div id="levelup-list" class="card-list choices"></div>
+      <button id="btn-reroll" class="btn hidden"></button>
     </section>
 
     <section id="screen-pause" class="screen overlay hidden">

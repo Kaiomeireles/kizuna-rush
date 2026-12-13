@@ -24,7 +24,7 @@ O desenho só acontece quando o quadro da animação ou a direção mudam (6 vez
 
 ## Dojo, Enciclopédia e Ranking
 
-Usam a classe `page-screen`: fundo do mapa escolhido, título em destaque e Voltar fixo. Os cards da Enciclopédia ganham cor pelo tipo (`data-kind`: arma, virtude, evolução, yokai) e o Dojo mostra uma barra de nível.
+Usam a classe `page-screen`: fundo do mapa escolhido, título em destaque e Voltar fixo. Os cards da Enciclopédia ganham cor pelo tipo (`data-kind`: arma, virtude, evolução, yokai) e o Dojo é um painel de cinco caminhos com ícones, pré-requisitos e uma barra de progresso (veja [DOJO.md](DOJO.md)). O seletor de **Ameaça** fica na ficha do herói.
 
 ## Como adicionar
 

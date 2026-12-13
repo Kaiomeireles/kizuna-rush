@@ -1,6 +1,6 @@
 // Menus, HUD e telas em HTML. O canvas cuida só do jogo em si.
 
-import { ABILITY_ART, ENEMIES, EVOLUTIONS, HEROES, MAPS, META_UPGRADES, PASSIVES, RUN, WEAPONS, WEAPON_ART, YOKAI_SPRITES, isMapUnlocked, metaUpgradeCost } from './config.js';
+import { ABILITY_ART, ENEMIES, EVOLUTIONS, HEROES, MAPS, META_BRANCHES, META_UPGRADES, PASSIVES, RUN, SPRITES, THREAT, WEAPONS, WEAPON_ART, YOKAI_SPRITES, isMapUnlocked, metaLockedReason, metaUpgradeCost } from './config.js';
 import { LORE_ENEMIES, LORE_HEROES, LORE_MAPS, LORE_PASSIVES, LORE_WEAPONS, LORE_WORLD } from './lore.js';
 import { upgradeLevel } from './storage.js';
 import { MenuStage } from './menu-stage.js';
@@ -74,7 +74,7 @@ export class UI {
 
   // ---------- Menu principal ----------
 
-  renderMenu(save, onSelectHero, onSelectMap) {
+  renderMenu(save, onSelectHero, onSelectMap, onThreat = () => {}) {
     $('menu-coins').textContent = save.coins;
     const hero = HEROES.find((h) => h.id === save.selectedHero) ?? HEROES[0];
     const chosen = MAPS.find((m) => m.id === save.selectedMap);
@@ -144,7 +144,31 @@ export class UI {
         return button;
       }),
     );
+    this.renderThreat(save, onThreat);
     this.renderMaps(save, onSelectMap);
+  }
+
+  /** Seletor de Ameaça: mais difícil e mais moedas. O próximo nível só abre depois de vencer no atual. */
+  renderThreat(save, onThreat) {
+    const level = Math.min(save.threat ?? 0, THREAT.max);
+    const limit = Math.min(THREAT.max, (save.threatCleared ?? -1) + 1);
+    const box = $('hero-threat');
+    const less = el('button', 'btn threat-step', '‹');
+    const more = el('button', 'btn threat-step', '›');
+    less.disabled = level <= 0;
+    more.disabled = level >= limit;
+    less.setAttribute('aria-label', 'Menos ameaça');
+    more.setAttribute('aria-label', 'Mais ameaça');
+    less.addEventListener('click', () => onThreat(-1));
+    more.addEventListener('click', () => onThreat(1));
+    const pips = el('span', 'pips');
+    for (let i = 0; i < THREAT.max; i++) pips.append(el('i', i < level ? 'on' : i < limit ? 'open' : ''));
+    const info = el('div', 'threat-info');
+    info.append(el('small', '', 'Ameaça'), el('strong', '', `${level} · ${THREAT.names[level]}`), pips);
+    const detail = level === 0 ? 'Jogo normal.' : `Yokais +${Math.round(THREAT.hp * level * 100)}% vida, +${Math.round(THREAT.damage * level * 100)}% dano · +${Math.round(THREAT.coins * level * 100)}% moedas.`;
+    const hint = level >= limit && level < THREAT.max ? ` Vença na Ameaça ${level} para abrir a próxima.` : '';
+    info.append(el('p', '', detail + hint));
+    box.replaceChildren(less, info, more);
   }
 
   /** Cartas dos mapas, com a foto de cada um: o mapa trancado fica apagado e mostra o que falta para liberar. */
@@ -175,33 +199,67 @@ export class UI {
 
   // ---------- Dojo ----------
 
-  renderDojo(save, onBuy) {
+  renderDojo(save, onBuy, justBought = null) {
     $('dojo-coins').textContent = save.coins;
+    const levels = save.upgrades;
+    const owned = META_UPGRADES.reduce((sum, u) => sum + (levels[u.id] ?? 0), 0);
+    const total = META_UPGRADES.reduce((sum, u) => sum + u.maxLevel, 0);
+    $('dojo-progress-fill').style.width = `${(owned / total) * 100}%`;
+    $('dojo-progress-text').textContent = `${owned}/${total} níveis`;
+
     $('dojo-list').replaceChildren(
-      ...META_UPGRADES.map((upgrade) => {
-        const level = upgradeLevel(save, upgrade.id);
-        const maxed = level >= upgrade.maxLevel;
-        const cost = metaUpgradeCost(upgrade, level);
-        const card = document.createElement('div');
-        card.className = 'card dojo';
-        card.innerHTML = `
-          <span class="level">${level}/${upgrade.maxLevel}</span>
-          <h3></h3>
-          <p></p>
-          <span class="bar"><i></i></span>`;
-        card.querySelector('h3').textContent = upgrade.name;
-        card.querySelector('p').textContent = upgrade.description;
-        card.querySelector('.bar i').style.width = `${(level / upgrade.maxLevel) * 100}%`;
-        card.classList.toggle('maxed', maxed);
-        const button = document.createElement('button');
-        button.className = 'btn';
-        button.textContent = maxed ? 'Completo' : `Treinar (${cost} moedas)`;
-        button.disabled = maxed || save.coins < cost;
-        button.addEventListener('click', () => onBuy(upgrade, cost));
-        card.append(button);
-        return card;
+      ...META_BRANCHES.map((branch) => {
+        const section = el('section', 'dojo-branch');
+        section.style.setProperty('--accent', branch.color);
+        const head = el('header');
+        const done = META_UPGRADES.filter((u) => u.branch === branch.id);
+        const doneLevels = done.reduce((sum, u) => sum + (levels[u.id] ?? 0), 0);
+        head.append(el('h3', '', branch.name), el('p', '', branch.description), el('span', 'branch-count', `${doneLevels}/${done.reduce((sum, u) => sum + u.maxLevel, 0)}`));
+        const grid = el('div', 'dojo-grid');
+        grid.append(...done.map((upgrade) => this.dojoCard(upgrade, save, onBuy, justBought)));
+        section.append(head, grid);
+        return section;
       }),
     );
+  }
+
+  /** Uma melhoria do Dojo: ícone, nome, o que dá, pontinhos de nível e o botão de treino. */
+  dojoCard(upgrade, save, onBuy, justBought) {
+    const level = upgradeLevel(save, upgrade.id);
+    const maxed = level >= upgrade.maxLevel;
+    const cost = metaUpgradeCost(upgrade, level);
+    const lockedReason = metaLockedReason(upgrade, save.upgrades);
+    const card = el('div', 'card dojo');
+    card.classList.toggle('maxed', maxed);
+    card.classList.toggle('locked', Boolean(lockedReason));
+    card.classList.toggle('bought', upgrade.id === justBought);
+
+    if (upgrade.hero) {
+      // A maestria mostra o retrato do herói (o sprite do jogo, recortado em CSS).
+      const portrait = el('span', 'dojo-icon hero-icon');
+      portrait.style.backgroundImage = `url(${SPRITES.path}/${upgrade.hero}/idle.png)`;
+      portrait.style.setProperty('--hero-color', HEROES.find((h) => h.id === upgrade.hero)?.color ?? '#fff');
+      card.append(portrait);
+    } else {
+      const icon = weaponIcon(upgrade.id, 'assets/sprites/dojo');
+      icon.classList.add('dojo-icon');
+      card.append(icon);
+    }
+
+    const body = el('div', 'dojo-body');
+    const pips = el('span', 'pips');
+    for (let i = 0; i < upgrade.maxLevel; i++) pips.append(el('i', i < level ? 'on' : ''));
+    body.append(el('h3', '', upgrade.name), el('p', 'dojo-desc', upgrade.description), pips);
+    card.append(body);
+
+    const button = el('button', 'btn');
+    if (maxed) button.textContent = 'Completo';
+    else if (lockedReason) button.textContent = `🔒 ${lockedReason}`;
+    else button.textContent = `Treinar · ${cost}`;
+    button.disabled = maxed || Boolean(lockedReason) || save.coins < cost;
+    button.addEventListener('click', () => onBuy(upgrade, cost));
+    card.append(button);
+    return card;
   }
 
   // ---------- Enciclopédia ----------
@@ -337,7 +395,7 @@ export class UI {
 
   // ---------- Subida de nível ----------
 
-  showLevelUp(choices, onPick) {
+  showLevelUp(choices, onPick, { rerolls = 0, onReroll = () => {} } = {}) {
     this.show('levelup');
     $('levelup-list').replaceChildren(
       ...choices.map((choice, index) => {
@@ -353,6 +411,7 @@ export class UI {
           <p class="hint key-hint">Tecla ${index + 1}</p>`;
         if (choice.kind === 'weapon' || choice.kind === 'evolution') card.prepend(weaponIcon(choice.id));
         else if (choice.kind === 'passive') card.prepend(weaponIcon(choice.id, ABILITY_ART.iconPath));
+        else if (choice.kind === 'reward') card.prepend(el('span', 'icon reward-icon', choice.id === 'onigiri' ? '🍙' : '💰'));
         card.addEventListener('click', () => {
           this.clearLevelUpKeys();
           onPick(choice);
@@ -360,9 +419,22 @@ export class UI {
         return card;
       }),
     );
-    // Atalho de teclado: 1, 2 ou 3.
+    // Troca de cartas do Mestre das Cartas (Dojo).
+    const reroll = $('btn-reroll');
+    reroll.classList.toggle('hidden', rerolls <= 0);
+    reroll.textContent = `Trocar cartas (${rerolls}) · R`;
+    reroll.onclick = () => {
+      this.clearLevelUpKeys();
+      onReroll();
+    };
+    // Atalho de teclado: 1, 2 ou 3 escolhem a carta; R troca as cartas.
     this.clearLevelUpKeys();
     this.levelUpKeys = (event) => {
+      if (event.key.toLowerCase() === 'r' && rerolls > 0 && !event.repeat) {
+        this.clearLevelUpKeys();
+        onReroll();
+        return;
+      }
       const choice = choices[Number(event.key) - 1];
       if (!choice || event.repeat) return;
       this.clearLevelUpKeys();
@@ -401,6 +473,7 @@ export class UI {
       ['Abates', result.kills],
       ['Nível', result.level],
       ['Moedas ganhas', result.coinsEarned],
+      ...(result.threat > 0 ? [['Ameaça', `${result.threat} · ${THREAT.names[result.threat]}`]] : []),
       ['Pontuação', score],
       ['Ranking', position ? `${position}º lugar` : 'fora do top 10'],
     ];

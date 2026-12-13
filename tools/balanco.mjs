@@ -1,5 +1,6 @@
 // Balanceamento por simulação: mede o que mata o herói e quanto cada coisa rende, sem navegador.
-// Uso: node tools/balanco.mjs [partidas por herói] [mapa]     (padrão: 30 e asakusa)
+// Uso: node tools/balanco.mjs [partidas por herói] [mapa] [dojo]     (padrão: 30, asakusa e nenhum)
+// `dojo` é nenhum, metade ou tudo: simula uma conta sem treino, com metade dos níveis do Dojo ou com ele completo.
 //
 // O bot desvia dos yokais e das áreas de perigo, busca orbes e escolhe cartas de forma razoável:
 // evolução primeiro, depois melhorar uma arma que já tem, depois arma nova ou passiva. Não joga como uma
@@ -8,12 +9,22 @@
 const memory = {};
 globalThis.localStorage = { getItem: (k) => memory[k] ?? null, setItem: (k, v) => (memory[k] = v) };
 
-const { HEROES, ENEMIES, WEAPONS, mapById } = await import('../js/config.js');
+const { HEROES, ENEMIES, META_UPGRADES, WEAPONS, mapById } = await import('../js/config.js');
 const { Game } = await import('../js/game.js');
 const { loadSave } = await import('../js/storage.js');
 
 const runs = Number(process.argv[2] ?? 30);
 const map = mapById(process.argv[3] ?? 'asakusa');
+const dojoMode = process.argv[4] ?? 'nenhum';
+const threat = Number(process.argv[5] ?? 0);
+// `solo:cura` liga só uma melhoria no nível máximo: serve para medir quanto cada uma pesa.
+const dojoLevels = () =>
+  Object.fromEntries(
+    META_UPGRADES.map((u) => [
+      u.id,
+      dojoMode.startsWith('solo:') ? (dojoMode.slice(5) === u.id ? u.maxLevel : 0) : dojoMode === 'tudo' ? u.maxLevel : dojoMode === 'metade' ? Math.floor(u.maxLevel / 2) : 0,
+    ]),
+  );
 const STEP = 1 / 60;
 
 function direction(game) {
@@ -86,7 +97,7 @@ for (const hero of HEROES) {
   for (let i = 0; i < runs; i++) {
     let pending = [];
     let result = null;
-    const game = new Game(hero, loadSave(), { onLevelUp: (c) => (pending = c), onGameOver: (r) => (result = r) }, map);
+    const game = new Game(hero, { ...loadSave(), upgrades: dojoLevels(), threat }, { onLevelUp: (c) => (pending = c), onGameOver: (r) => (result = r) }, map);
     game.view = { width: 1280, height: 720 };
     const original = game.damagePlayer.bind(game);
     game.damagePlayer = (amount) => {
