@@ -115,7 +115,6 @@ function startRun() {
   );
   const map = currentMap();
   audio.resume();
-  audio.setScene({ hero: hero.id, surface: map.surface ?? 'stone' });
   audio.startMusic('battle', map.id);
   audio.startAmbience(map.id);
   input.reset();

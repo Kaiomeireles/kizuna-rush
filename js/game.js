@@ -23,7 +23,6 @@ import { TAU, compact, dist2, lerp, pick, rand, shuffle } from './utils.js';
 import { updateWeapon } from './weapons.js';
 
 const PLAYER_RADIUS = 15;
-const STEP_DISTANCE = 62; // pixels andados entre um passo e outro
 const ARENA_MARGIN = 36; // distância mínima do muro da arena (cada arena pode definir a sua em `margin`)
 const BASE_MAGNET = 90;
 // Dano por contato vem em golpes. Depois de cada golpe o herói fica
@@ -124,16 +123,7 @@ export class Game {
     player.x += player.vx * dt;
     player.y += player.vy * dt;
     this.keepInArena(player);
-    if (direction.x !== 0 || direction.y !== 0) {
-      player.facing = Math.atan2(direction.y, direction.x);
-      this.stepDistance = (this.stepDistance ?? 0) + Math.hypot(player.vx, player.vy) * dt;
-      if (this.stepDistance >= STEP_DISTANCE) {
-        this.stepDistance -= STEP_DISTANCE;
-        this.sound('step');
-      }
-    } else {
-      this.stepDistance = STEP_DISTANCE * 0.6; // ao recomeçar a andar, o primeiro passo vem logo
-    }
+    if (direction.x !== 0 || direction.y !== 0) player.facing = Math.atan2(direction.y, direction.x);
     player.hp = Math.min(player.stats.maxHp, player.hp + player.stats.regen * dt);
     player.hurtTimer = Math.max(0, player.hurtTimer - dt);
     player.invulnerable = Math.max(0, player.invulnerable - dt);
