@@ -16,7 +16,7 @@ Valores aparecem como `antes → depois`.
 
 ---
 
-## Próxima atualização · leitura da tela
+## Atualização v0.2.4 · leitura da tela
 
 Nenhum número de jogo mudou: esta atualização deixa a luta mais fácil de ler.
 
