@@ -58,9 +58,9 @@ export class UI {
     else this.stage.stop();
   }
 
-  /** O menu principal cobre a tela toda, então o canvas do jogo não precisa ser desenhado. */
+  /** Menu, Dojo, Enciclopédia e Ranking cobrem a tela toda, então o canvas do jogo não precisa ser desenhado. */
   menuCoversGame() {
-    return !$('screen-menu').classList.contains('hidden');
+    return ['menu', 'dojo', 'codex', 'ranking'].some((name) => !$(`screen-${name}`).classList.contains('hidden'));
   }
 
   hideScreens() {
@@ -82,11 +82,18 @@ export class UI {
     const menu = $('screen-menu');
     menu.style.setProperty('--hero-color', hero.color);
     menu.style.setProperty('--map-color', map.palette.accent);
-    $('menu-bg').style.backgroundImage = `url(assets/maps/fundo/${map.id}.jpg)`; // já desfocado no arquivo: blur em CSS seria caro
+    $('menu-bg').style.backgroundImage = `url(assets/maps/fundo/${map.id}.jpg)`;
+    document.documentElement.style.setProperty('--menu-bg', `url(${new URL(`assets/maps/fundo/${map.id}.jpg`, document.baseURI).href})`); // endereço completo: dentro do CSS um caminho relativo procuraria em css/. Dojo, Enciclopédia e Ranking usam o mesmo fundo // já desfocado no arquivo: blur em CSS seria caro
 
     this.stage.clear();
-    const main = this.stage.add({ canvas: $('stage-canvas'), kind: 'hero', id: hero.id, follow: true });
-    if (this.stageHero !== hero.id) this.stage.entrance(main); // o herói novo entra correndo
+    const stageCanvas = $('stage-canvas');
+    this.stage.add({ canvas: stageCanvas, kind: 'hero', id: hero.id, follow: true });
+    if (this.stageHero !== hero.id) {
+      // Herói novo: reinicia a animação de entrada do palco.
+      stageCanvas.style.animation = 'none';
+      void stageCanvas.offsetWidth;
+      stageCanvas.style.animation = '';
+    }
     this.stageHero = hero.id;
 
     $('stage-role').textContent = hero.role;
@@ -132,7 +139,7 @@ export class UI {
         const face = el('canvas');
         face.width = face.height = 160;
         button.append(face, el('span', 'portrait-name', entry.name.split(' ')[0]), el('span', 'portrait-role', entry.role));
-        this.stage.add({ canvas: face, kind: 'hero', id: entry.id, crop: [28, 6, 72, 72], dir: 2 });
+        this.stage.add({ canvas: face, kind: 'hero', id: entry.id, crop: [0.22, 0.05, 0.56, 0.56], dir: 2 });
         button.addEventListener('click', () => onSelectHero(entry.id));
         return button;
       }),
@@ -179,8 +186,13 @@ export class UI {
         card.className = 'card dojo';
         card.innerHTML = `
           <span class="level">${level}/${upgrade.maxLevel}</span>
-          <h3>${upgrade.name}</h3>
-          <p>${upgrade.description}</p>`;
+          <h3></h3>
+          <p></p>
+          <span class="bar"><i></i></span>`;
+        card.querySelector('h3').textContent = upgrade.name;
+        card.querySelector('p').textContent = upgrade.description;
+        card.querySelector('.bar i').style.width = `${(level / upgrade.maxLevel) * 100}%`;
+        card.classList.toggle('maxed', maxed);
         const button = document.createElement('button');
         button.className = 'btn';
         button.textContent = maxed ? 'Completo' : `Treinar (${cost} moedas)`;
@@ -210,6 +222,7 @@ export class UI {
     const entry = (tag, title, recipe, text, found = true, icon = null, folder = WEAPON_ART.iconPath, art = null) => {
       const card = document.createElement('div');
       card.className = `card codex${found ? ' found' : ''}`;
+      card.dataset.kind = tag.split(' ')[0].toLowerCase(); // arma, virtude, evolução, yokai, mundo... colore a carta
       card.innerHTML = '<span class="tag"></span><h3></h3><p class="recipe"></p><p class="desc"></p>';
       card.querySelector('.tag').textContent = tag;
       card.querySelector('h3').textContent = title;
@@ -310,6 +323,7 @@ export class UI {
       ...entries.map((entry, index) => {
         const hero = HEROES.find((h) => h.id === entry.heroId);
         const item = document.createElement('li');
+        if (index < 3) item.classList.add(`podium-${index + 1}`);
         item.innerHTML = `
           <span class="pos">${index + 1}</span>
           <span><strong></strong><br /><span class="meta">${hero?.role ?? ''} · ${formatTime(entry.time)} · ${entry.kills} abates · Nv ${entry.level}${entry.victory ? ' · vitória' : ''}</span></span>

@@ -1,6 +1,6 @@
 # Menu e seleção
 
-O menu é HTML e CSS (`index.html`, `css/style.css`) com o motor de animação `js/menu-stage.js`, que desenha em canvas os **mesmos sprites do jogo** (heróis e yokais). Nenhuma arte nova foi necessária, só miniaturas dos mapas.
+O menu é HTML e CSS (`index.html`, `css/style.css`) com o motor de animação `js/menu-stage.js`, que desenha em canvas os **mesmos sprites do jogo** (heróis e yokais). Os yokais usam o sprite do jogo; os heróis têm uma folha própria em alta resolução (`menu.webp`), porque esticar o sprite de 128 px do jogo ficava borrado.
 
 ## O que tem na tela
 
@@ -9,6 +9,22 @@ O menu é HTML e CSS (`index.html`, `css/style.css`) com o motor de animação `
 - **Retratos:** à esquerda, um por herói, animados. O escolhido acende na cor dele.
 - **Mapas:** cartas com a foto de cada mapa. O fundo do menu é a foto do mapa escolhido, desfocada.
 - **Celular:** o palco vem primeiro, depois os retratos e a ficha, e o Jogar fica fixo embaixo.
+
+## Arte dos heróis do menu
+
+Cada herói tem `assets/sprites/heroes/<id>/menu.webp`: 4 quadros parados × 8 direções, 288 px por quadro. Para refazer:
+
+```bash
+blender -b -P tools/blender/herois.py -- all /tmp/hd --size=288 --only=idle
+cd /tmp/hd/akari && magick montage idle_d*_f*.png -tile 4x8 -geometry 288x288+0+0 -background none -filter Lanczos menu.png
+magick menu.png -quality 92 -define webp:alpha-quality=100 <projeto>/assets/sprites/heroes/akari/menu.webp
+```
+
+O desenho só acontece quando o quadro da animação ou a direção mudam (6 vezes por segundo, parado), então o menu quase não gasta processador.
+
+## Dojo, Enciclopédia e Ranking
+
+Usam a classe `page-screen`: fundo do mapa escolhido, título em destaque e Voltar fixo. Os cards da Enciclopédia ganham cor pelo tipo (`data-kind`: arma, virtude, evolução, yokai) e o Dojo mostra uma barra de nível.
 
 ## Como adicionar
 

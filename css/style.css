@@ -676,7 +676,7 @@ h2 {
   width: min(400px, 78vw, 42vh);
   height: auto;
   aspect-ratio: 1;
-  animation: stage-in 0.45s ease-out;
+  animation: stage-in 0.3s ease-out;
 }
 
 .stage-ring {
@@ -717,9 +717,9 @@ h2 {
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6);
 }
 
+/* A entrada só desliza (sem fade): o herói nunca fica meio transparente, mesmo num computador lento. */
 @keyframes stage-in {
   from {
-    opacity: 0;
     transform: translateX(-26px) scale(0.96);
   }
 }
@@ -997,15 +997,9 @@ h2 {
 /* Enciclopédia com arte */
 .codex-art {
   display: block;
-  width: 96px;
-  height: 96px;
-  margin: -4px 0 4px -6px;
 }
 
 .codex-map {
-  height: 92px;
-  margin: -14px -14px 8px;
-  border-radius: 12px 12px 0 0;
   background-size: cover;
   background-position: center;
 }
@@ -1067,4 +1061,203 @@ h2 {
   .stage-ring {
     animation: none;
   }
+}
+
+/* ---------- Dojo, Enciclopédia e Ranking: mesmo visual do menu ---------- */
+.page-screen {
+  justify-content: flex-start;
+  gap: 14px;
+  padding: clamp(20px, 6vh, 52px) 16px 96px;
+  /* O fundo é o do mapa escolhido, já desfocado no arquivo (sem blur em CSS, que pesa). */
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(124, 92, 255, 0.28), transparent 60%),
+    linear-gradient(180deg, rgba(8, 6, 18, 0.22), rgba(8, 6, 18, 0.74)),
+    var(--menu-bg, none) center / cover fixed,
+    #0b0816;
+}
+
+.page-screen h2 {
+  font-size: clamp(30px, 5vw, 44px);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, var(--pink), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.page-screen .tagline {
+  max-width: 600px;
+  color: #cfc8ee;
+}
+
+.pill {
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(10, 8, 24, 0.7);
+  border: 1px solid var(--panel-border);
+  color: var(--gold);
+  font-size: 18px;
+}
+
+/* O Voltar acompanha a tela, para não ficar escondido no fim de uma lista longa. */
+.page-screen > [data-back] {
+  position: fixed;
+  z-index: 4;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  right: 0;
+  width: max-content;
+  margin: 0 auto;
+  min-width: 190px;
+  background: rgba(20, 14, 40, 0.96);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+.page-screen .tabs .tab {
+  border-radius: 999px;
+  background: rgba(10, 8, 24, 0.7);
+}
+
+.page-screen .tab[aria-selected='true'] {
+  color: #1a1030;
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--gold), #ff9a3d);
+}
+
+.page-screen .card-list {
+  width: min(1000px, 100%);
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+  justify-content: stretch;
+}
+
+.page-screen .card {
+  position: relative;
+  width: auto;
+  --accent: var(--violet);
+  padding: 16px 16px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 3px solid var(--accent);
+  background: linear-gradient(165deg, rgba(42, 32, 76, 0.92), rgba(14, 10, 30, 0.94));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.page-screen .card .tag {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.page-screen .card h3 {
+  margin: 2px 0 4px;
+  font-size: 19px;
+}
+
+.page-screen .card.codex .icon,
+.codex-art {
+  width: 76px;
+  height: 76px;
+  padding: 8px;
+  margin: 0 0 10px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 30%, transparent), rgba(255, 255, 255, 0.04) 70%);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.page-screen .card.codex .recipe {
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.page-screen .card.codex .desc {
+  line-height: 1.4;
+}
+
+.card.codex[data-kind='arma'] { --accent: var(--cyan); }
+.card.codex[data-kind='virtude'] { --accent: var(--green); }
+.card.codex[data-kind='evolução'] { --accent: #ffd23f; }
+.card.codex[data-kind='yokai'] { --accent: var(--red); }
+.card.codex[data-kind='ninja'],
+.card.codex[data-kind='samurai'],
+.card.codex[data-kind='onmyōji'] { --accent: var(--hero-color, var(--pink)); }
+
+.page-screen .card.codex:not(.found) {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.page-screen .card.codex.found {
+  border-color: rgba(255, 255, 255, 0.12);
+  border-top-color: var(--accent);
+}
+
+.page-screen .codex-map {
+  height: 104px;
+  margin: -16px -16px 12px;
+  border-radius: 13px 13px 0 0;
+}
+
+/* Dojo: barra de nível e botão de treino */
+.card.dojo {
+  --accent: var(--gold);
+}
+
+.card.dojo .bar {
+  display: block;
+  margin-top: 10px;
+}
+
+.card.dojo .bar i {
+  background: linear-gradient(90deg, #ff9a3d, var(--gold));
+  box-shadow: 0 0 10px rgba(255, 176, 32, 0.6);
+}
+
+.card.dojo .btn:not(:disabled) {
+  border-color: var(--gold);
+  background: rgba(255, 176, 32, 0.14);
+}
+
+.card.dojo.maxed {
+  border-top-color: var(--green);
+}
+
+/* Ranking: linhas em vidro e pódio colorido */
+.page-screen .ranking {
+  width: min(640px, 100%);
+}
+
+.page-screen .ranking li {
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(165deg, rgba(42, 32, 76, 0.9), rgba(14, 10, 30, 0.92));
+}
+
+.page-screen .ranking .pos {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+
+.page-screen .ranking .podium-1 { border-color: #ffd23f; box-shadow: 0 0 18px rgba(255, 210, 63, 0.3); }
+.page-screen .ranking .podium-2 { border-color: #c9d2e3; }
+.page-screen .ranking .podium-3 { border-color: #d08a52; }
+.page-screen .ranking .podium-1 .pos { background: #ffd23f; color: #231a05; }
+.page-screen .ranking .podium-2 .pos { background: #c9d2e3; color: #1a1f2b; }
+.page-screen .ranking .podium-3 .pos { background: #d08a52; color: #26150a; }
+
+.page-screen .ranking .score {
+  font-size: 18px;
+  color: var(--gold);
 }
