@@ -527,71 +527,6 @@ h2 {
   }
 }
 
-/* Seleção de mapa */
-.section-title {
-  margin: 6px 0 -4px;
-  font-size: 14px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.map-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  max-width: 760px;
-}
-
-.map-card {
-  width: 220px;
-  padding: 12px 14px;
-  border-radius: var(--radius);
-  border: 2px solid var(--panel-border);
-  background: var(--panel);
-  color: var(--text);
-  text-align: left;
-  cursor: pointer;
-  font: inherit;
-  transition: transform 0.1s, border-color 0.1s;
-}
-
-.map-card:hover:not(:disabled),
-.map-card:focus-visible {
-  transform: translateY(-3px);
-  outline: none;
-}
-
-.map-card.selected {
-  border-color: var(--map-color, var(--pink));
-  box-shadow: 0 0 16px var(--map-color, var(--pink));
-}
-
-.map-card:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.map-card .city {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--map-color, var(--cyan));
-}
-
-.map-card h3 {
-  margin: 4px 0;
-  font-size: 17px;
-}
-
-.map-card p {
-  margin: 4px 0 0;
-  font-size: 12px;
-  color: var(--muted);
-}
-
 /* Carta de evolução: dourada, para não passar despercebida */
 .card.evolution {
   border-color: #ffd23f;
@@ -641,4 +576,501 @@ h2 {
   width: 28px;
   height: 28px;
   object-fit: contain;
+}
+
+/* ---------- Menu principal: seleção de herói e de mapa ---------- */
+.menu-screen {
+  justify-content: flex-start;
+  padding: 0;
+  background: #0b0816;
+  overflow-x: hidden;
+}
+
+/* Foto do mapa escolhido ao fundo, desfocada e escurecida. */
+.menu-bg {
+  position: fixed;
+  inset: -30px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(14px) saturate(1.15);
+  transform: scale(1.08);
+  transition: background-image 0.3s;
+}
+
+.menu-screen::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 45%, color-mix(in srgb, var(--hero-color, #7c5cff) 34%, transparent), transparent 55%),
+    linear-gradient(180deg, rgba(8, 6, 18, 0.55), rgba(8, 6, 18, 0.86));
+  pointer-events: none;
+}
+
+.menu-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100%);
+  margin: auto;
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+  text-align: left;
+}
+
+.menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menu-head .logo {
+  font-size: clamp(28px, 4vw, 44px);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.menu-head .logo small {
+  letter-spacing: 9px;
+}
+
+.menu-head .wallet {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(10, 8, 24, 0.7);
+  border: 1px solid var(--panel-border);
+  font-size: 18px;
+  color: var(--gold);
+}
+
+.coin {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  vertical-align: -1px;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, var(--gold) 55%, #b86a00);
+}
+
+.select {
+  display: grid;
+  grid-template-columns: auto minmax(260px, 1fr) minmax(300px, 380px);
+  gap: 18px;
+  align-items: center;
+}
+
+/* Palco: o herói grande e animado, com anel de luz embaixo. */
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+}
+
+.stage canvas {
+  position: relative;
+  z-index: 2;
+  width: min(400px, 78vw, 42vh);
+  height: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.45));
+  animation: stage-in 0.45s ease-out;
+}
+
+.stage-ring {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 62px;
+  width: min(340px, 66vw, 40vh);
+  aspect-ratio: 2.6;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--hero-color) 55%, transparent), transparent 72%);
+  border: 2px solid color-mix(in srgb, var(--hero-color) 70%, transparent);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--hero-color) 60%, transparent), inset 0 0 30px color-mix(in srgb, var(--hero-color) 40%, transparent);
+  animation: ring-pulse 3s ease-in-out infinite;
+}
+
+.stage-name {
+  position: relative;
+  z-index: 3;
+  margin-top: -8px;
+  text-align: center;
+}
+
+.stage-role {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--hero-color);
+}
+
+.stage-name h2 {
+  margin: 2px 0 0;
+  font-size: clamp(26px, 4vw, 38px);
+  font-style: italic;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: translateX(-26px) scale(0.96);
+  }
+}
+
+@keyframes ring-pulse {
+  50% {
+    box-shadow: 0 0 56px color-mix(in srgb, var(--hero-color) 80%, transparent), inset 0 0 36px color-mix(in srgb, var(--hero-color) 55%, transparent);
+  }
+}
+
+/* Ficha do herói */
+.hero-panel {
+  padding: 18px 18px 16px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(34, 24, 62, 0.88), rgba(14, 10, 30, 0.9));
+  border: 1px solid color-mix(in srgb, var(--hero-color) 55%, transparent);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 26px color-mix(in srgb, var(--hero-color) 25%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.hero-desc {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #e3dcff;
+}
+
+.stat-list {
+  display: grid;
+  gap: 9px;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: 86px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.stat b {
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+
+.stat em {
+  font-style: normal;
+  font-weight: 700;
+  text-align: right;
+}
+
+.bar {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--hero-color) 60%, #000), var(--hero-color));
+  box-shadow: 0 0 10px var(--hero-color);
+  transition: width 0.35s ease-out;
+}
+
+.gear {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.gear-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gear-item .icon {
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+
+.gear-item small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--hero-color);
+  font-weight: 800;
+}
+
+.gear-item strong {
+  font-size: 15px;
+}
+
+.gear-item p {
+  margin: 1px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Retratos animados dos heróis */
+.roster {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.portrait {
+  position: relative;
+  width: 104px;
+  padding: 0 0 7px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hero-color) 28%, #14102a), #0d0a1c);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: transform 0.12s, opacity 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+
+.portrait canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.portrait-name {
+  display: block;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.portrait-role {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--hero-color);
+  font-weight: 700;
+}
+
+.portrait:hover,
+.portrait:focus-visible {
+  opacity: 1;
+  transform: translateY(-4px);
+  outline: none;
+}
+
+.portrait.selected {
+  opacity: 1;
+  transform: translateY(-6px) scale(1.04);
+  border-color: var(--hero-color);
+  box-shadow: 0 0 22px var(--hero-color);
+}
+
+/* Cartas de mapa com foto */
+.map-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.map-card {
+  position: relative;
+  min-height: 92px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background-size: cover;
+  background-position: center;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s, filter 0.12s;
+}
+
+.map-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 20%, rgba(8, 6, 18, 0.92));
+}
+
+.map-info {
+  position: relative;
+  width: 100%;
+  padding: 10px 14px 11px;
+}
+
+.map-card .city {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--map-color);
+}
+
+.map-card h3 {
+  margin: 2px 0;
+  font-size: 18px;
+  text-shadow: 0 2px 8px #000;
+}
+
+.map-card p {
+  margin: 0;
+  font-size: 12px;
+  color: #cfc8ee;
+}
+
+.map-card:hover:not(:disabled),
+.map-card:focus-visible {
+  transform: translateY(-3px);
+  outline: none;
+}
+
+.map-card.selected {
+  border-color: var(--map-color);
+  box-shadow: 0 0 22px var(--map-color);
+}
+
+.map-card.locked {
+  filter: grayscale(0.85) brightness(0.6);
+  cursor: not-allowed;
+}
+
+.menu-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.menu-nav .btn {
+  min-width: 0;
+  padding: 8px 14px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.hero-panel .play {
+  width: 100%;
+  margin-top: 16px;
+  font-size: 24px;
+  padding: 12px 20px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-style: italic;
+  font-weight: 900;
+  box-shadow: 0 0 28px color-mix(in srgb, var(--hero-color, #ff4d8d) 70%, transparent);
+}
+
+.menu-screen .hint {
+  text-align: center;
+}
+
+/* Enciclopédia com arte */
+.codex-art {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: -4px 0 4px -6px;
+}
+
+.codex-map {
+  height: 92px;
+  margin: -14px -14px 8px;
+  border-radius: 12px 12px 0 0;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 900px) {
+  .select {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .roster {
+    flex-direction: row;
+    order: 2;
+  }
+  .stage {
+    order: 1;
+  }
+  .hero-panel {
+    order: 3;
+  }
+  .stage canvas {
+    width: min(300px, 70vw);
+  }
+  .stage-ring {
+    bottom: 54px;
+    width: min(260px, 60vw);
+  }
+  .portrait {
+    width: 96px;
+  }
+  .menu-inner {
+    padding: 12px 12px 92px;
+  }
+  .menu-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .menu-nav {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .menu-nav .btn {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  /* O Jogar fica sempre à vista no pé da tela. O blur do painel é tirado: ele prenderia o botão fixo dentro do painel. */
+  .hero-panel {
+    backdrop-filter: none;
+  }
+  .hero-panel .play {
+    position: fixed;
+    z-index: 5;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage canvas,
+  .stage-ring {
+    animation: none;
+  }
 }

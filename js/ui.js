@@ -1,8 +1,9 @@
 // Menus, HUD e telas em HTML. O canvas cuida só do jogo em si.
 
-import { ABILITY_ART, ENEMIES, EVOLUTIONS, HEROES, MAPS, META_UPGRADES, PASSIVES, RUN, WEAPONS, WEAPON_ART, isMapUnlocked, metaUpgradeCost } from './config.js';
+import { ABILITY_ART, ENEMIES, EVOLUTIONS, HEROES, MAPS, META_UPGRADES, PASSIVES, RUN, WEAPONS, WEAPON_ART, YOKAI_SPRITES, isMapUnlocked, metaUpgradeCost } from './config.js';
 import { LORE_ENEMIES, LORE_HEROES, LORE_MAPS, LORE_PASSIVES, LORE_WEAPONS, LORE_WORLD } from './lore.js';
 import { upgradeLevel } from './storage.js';
+import { MenuStage } from './menu-stage.js';
 import { formatTime } from './utils.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,17 +21,41 @@ function weaponIcon(id, folder = WEAPON_ART.iconPath) {
   return img;
 }
 
+/** Cria um elemento com classe e texto (textContent: nada vira HTML por acidente). */
+function el(tag, className, text = '') {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+/** Barras da ficha do herói: rótulo, atributo e se mais é melhor (+1) ou menos é melhor (-1, como a recarga). */
+const STAT_ROWS = [
+  { label: 'Vida', key: 'maxHp', better: 1, format: (v) => String(v) },
+  { label: 'Velocidade', key: 'speed', better: 1, format: (v) => String(v) },
+  { label: 'Dano', key: 'damage', better: 1, format: (v) => `×${v}` },
+  { label: 'Alcance', key: 'area', better: 1, format: (v) => `×${v}` },
+  { label: 'Ritmo', key: 'cooldown', better: -1, format: (v) => `×${(1 / v).toFixed(2)}` },
+];
+
+const statValue = (hero, row) => (row.better > 0 ? hero.stats[row.key] : 1 / hero.stats[row.key]);
+
 const KIND_LABEL = { weapon: 'Arma', passive: 'Passiva', reward: 'Recompensa', evolution: 'Evolução' };
 
 export class UI {
   constructor() {
     this.hudCache = {};
+    this.stage = new MenuStage();
+    this.stageHero = null;
   }
 
   // ---------- Navegação ----------
 
   show(name) {
     for (const screen of SCREENS) $(`screen-${screen}`).classList.toggle('hidden', screen !== name);
+    // O palco só anima enquanto o menu ou a enciclopédia estão na tela.
+    if (name === 'menu' || name === 'codex') this.stage.start();
+    else this.stage.stop();
   }
 
   hideScreens() {
@@ -46,52 +71,90 @@ export class UI {
 
   renderMenu(save, onSelectHero, onSelectMap) {
     $('menu-coins').textContent = save.coins;
-    const list = $('hero-list');
-    list.replaceChildren(
-      ...HEROES.map((hero) => {
-        const card = document.createElement('button');
-        card.className = 'hero-card';
-        card.classList.toggle('selected', hero.id === save.selectedHero);
-        card.style.setProperty('--hero-color', hero.color);
-        card.innerHTML = `
-          <div class="hero-avatar">${hero.glyph}</div>
-          <span class="role">${hero.role}</span>
-          <h3>${hero.name}</h3>
-          <p>${hero.description}</p>
-          <p>Especial: <strong>${hero.ultimate.name}</strong></p>`;
-        card.addEventListener('click', () => onSelectHero(hero.id));
-        return card;
+    const hero = HEROES.find((h) => h.id === save.selectedHero) ?? HEROES[0];
+    const chosen = MAPS.find((m) => m.id === save.selectedMap);
+    const map = chosen && isMapUnlocked(chosen, save.wins) ? chosen : MAPS[0];
+    const menu = $('screen-menu');
+    menu.style.setProperty('--hero-color', hero.color);
+    menu.style.setProperty('--map-color', map.palette.accent);
+    $('menu-bg').style.backgroundImage = `url(assets/maps/mini/${map.id}.jpg)`;
+
+    this.stage.clear();
+    const main = this.stage.add({ canvas: $('stage-canvas'), kind: 'hero', id: hero.id, follow: true });
+    if (this.stageHero !== hero.id) this.stage.entrance(main); // o herói novo entra correndo
+    this.stageHero = hero.id;
+
+    $('stage-role').textContent = hero.role;
+    $('stage-title').textContent = hero.name;
+    $('hero-desc').textContent = hero.description;
+
+    $('hero-stats').replaceChildren(
+      ...STAT_ROWS.map((row) => {
+        const best = Math.max(...HEROES.map((h) => statValue(h, row)));
+        const share = statValue(hero, row) / best;
+        const line = el('div', 'stat');
+        const fill = el('i');
+        fill.style.width = `${Math.round(30 + 70 * share)}%`;
+        const bar = el('span', 'bar');
+        bar.append(fill);
+        line.append(el('b', '', row.label), bar, el('em', '', row.format(hero.stats[row.key])));
+        return line;
+      }),
+    );
+
+    const weapon = WEAPONS[hero.weapon];
+    const gear = (kind, name, text, icon) => {
+      const box = el('div', 'gear-item');
+      if (icon) box.append(weaponIcon(icon));
+      const body = el('div');
+      body.append(el('small', '', kind), el('strong', '', name), el('p', '', text));
+      box.append(body);
+      return box;
+    };
+    $('hero-gear').replaceChildren(
+      gear('Arma inicial', weapon.name, weapon.description, hero.weapon),
+      gear('Especial · Kizuna', hero.ultimate.name, `Dano ${hero.ultimate.damage} em todos os yokais na tela.`),
+    );
+
+    // Retratos: cada herói aparece animado, o escolhido acende na cor dele.
+    $('hero-list').replaceChildren(
+      ...HEROES.map((entry) => {
+        const button = el('button', 'portrait');
+        button.setAttribute('role', 'radio');
+        button.setAttribute('aria-checked', String(entry.id === hero.id));
+        button.style.setProperty('--hero-color', entry.color);
+        button.classList.toggle('selected', entry.id === hero.id);
+        const face = el('canvas');
+        face.width = face.height = 160;
+        button.append(face, el('span', 'portrait-name', entry.name.split(' ')[0]), el('span', 'portrait-role', entry.role));
+        this.stage.add({ canvas: face, kind: 'hero', id: entry.id, crop: [28, 6, 72, 72], dir: 2 });
+        button.addEventListener('click', () => onSelectHero(entry.id));
+        return button;
       }),
     );
     this.renderMaps(save, onSelectMap);
   }
 
-  /** Cartas dos mapas: o mapa trancado mostra o que falta para liberar. */
+  /** Cartas dos mapas, com a foto de cada um: o mapa trancado fica apagado e mostra o que falta para liberar. */
   renderMaps(save, onSelectMap) {
     $('map-list').replaceChildren(
       ...MAPS.map((map) => {
         const unlocked = isMapUnlocked(map, save.wins);
         const best = save.bestTimeByMap?.[map.id];
-        const card = document.createElement('button');
-        card.className = 'map-card';
+        const card = el('button', 'map-card');
         card.classList.toggle('selected', unlocked && map.id === save.selectedMap);
+        card.classList.toggle('locked', !unlocked);
         card.style.setProperty('--map-color', map.palette.accent);
+        card.style.backgroundImage = `url(assets/maps/mini/${map.id}.jpg)`;
         card.disabled = !unlocked;
         const lockedBy = map.unlock ? MAPS.find((m) => m.id === map.unlock.map)?.name : '';
-        card.innerHTML = `
-          <span class="city"></span>
-          <h3></h3>
-          <p class="desc"></p>
-          <p class="state"></p>`;
-        // textContent: os textos vêm dos dados, mas assim nada vira HTML por acidente.
-        card.querySelector('.city').textContent = map.city;
-        card.querySelector('h3').textContent = map.name;
-        card.querySelector('.desc').textContent = map.description;
-        card.querySelector('.state').textContent = unlocked
-          ? best
-            ? `Melhor tempo: ${formatTime(best)}`
-            : 'Ainda sem recorde'
-          : `Vença em ${lockedBy} para liberar`;
+        const info = el('div', 'map-info');
+        info.append(
+          el('span', 'city', map.city),
+          el('h3', '', map.name),
+          el('p', 'state', unlocked ? (best ? `Melhor tempo: ${formatTime(best)}` : 'Ainda sem recorde') : `🔒 Vença em ${lockedBy}`),
+        );
+        card.append(info);
         card.addEventListener('click', () => onSelectMap(map.id));
         return card;
       }),
@@ -138,7 +201,8 @@ export class UI {
     };
     $('codex-tagline').textContent = taglines[tab];
 
-    const entry = (tag, title, recipe, text, found = true, icon = null, folder = WEAPON_ART.iconPath) => {
+    this.stage.clear();
+    const entry = (tag, title, recipe, text, found = true, icon = null, folder = WEAPON_ART.iconPath, art = null) => {
       const card = document.createElement('div');
       card.className = `card codex${found ? ' found' : ''}`;
       card.innerHTML = '<span class="tag"></span><h3></h3><p class="recipe"></p><p class="desc"></p>';
@@ -147,6 +211,7 @@ export class UI {
       card.querySelector('.recipe').textContent = recipe;
       card.querySelector('.desc').textContent = text;
       if (icon && found) card.prepend(weaponIcon(icon, folder));
+      if (art) card.prepend(art);
       return card;
     };
 
@@ -172,14 +237,37 @@ export class UI {
         ...Object.entries(PASSIVES).map(([id, passive]) => entry('Virtude', passive.name, passive.description, LORE_PASSIVES[id] ?? '', true, id, ABILITY_ART.iconPath)),
       );
     } else if (tab === 'yokais') {
-      cards = Object.entries(ENEMIES).map(([id, enemy]) => entry(`Yokai ${enemy.glyph}`, enemy.name, '', LORE_ENEMIES[id] ?? ''));
+      cards = Object.entries(ENEMIES).map(([id, enemy]) => {
+        const art = this.codexArt('yokai', id);
+        return entry(`Yokai ${enemy.glyph}`, enemy.name, '', LORE_ENEMIES[id] ?? '', true, null, undefined, art);
+      });
     } else if (tab === 'mapas') {
-      cards = MAPS.map((map) => entry(map.city, map.name, map.description, LORE_MAPS[map.id] ?? ''));
+      cards = MAPS.map((map) => {
+        const art = el('div', 'codex-map');
+        art.style.backgroundImage = `url(assets/maps/mini/${map.id}.jpg)`;
+        return entry(map.city, map.name, map.description, LORE_MAPS[map.id] ?? '', true, null, undefined, art);
+      });
     } else {
       cards = [entry('Mundo', 'Fenda sobre o rio Sumida', '', LORE_WORLD)];
-      cards.push(...HEROES.map((hero) => entry(`${hero.role} ${hero.glyph}`, hero.name, hero.description, LORE_HEROES[hero.id] ?? '')));
+      cards.push(
+        ...HEROES.map((hero) => {
+          const card = entry(`${hero.role} ${hero.glyph}`, hero.name, hero.description, LORE_HEROES[hero.id] ?? '', true, null, undefined, this.codexArt('hero', hero.id));
+          card.style.setProperty('--hero-color', hero.color);
+          return card;
+        }),
+      );
     }
     $('codex-list').replaceChildren(...cards);
+    this.stage.start();
+  }
+
+  /** Canvas animado de um personagem para as cartas da enciclopédia (só yokais com arte ganham sprite). */
+  codexArt(kind, id) {
+    if (kind === 'yokai' && !Object.hasOwn(YOKAI_SPRITES.scale, id)) return null;
+    const canvas = el('canvas', 'codex-art');
+    canvas.width = canvas.height = 192;
+    this.stage.add({ canvas, kind, id, dir: 1 });
+    return canvas;
   }
 
   // ---------- Ranking ----------
