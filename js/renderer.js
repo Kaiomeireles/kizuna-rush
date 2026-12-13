@@ -786,6 +786,7 @@ export class Renderer {
   drawTexts(game) {
     const { ctx } = this;
     ctx.textAlign = 'center';
+    ctx.lineJoin = 'round'; // evita pontas no contorno das letras
     for (const text of game.texts) {
       const alpha = Math.min(1, text.life / text.maxLife + 0.2);
       if (text.big) {
@@ -795,7 +796,11 @@ export class Renderer {
         ctx.strokeStyle = `rgba(20, 10, 0, ${0.8 * alpha})`;
         ctx.strokeText(text.text, text.x, text.y);
       } else {
+        // Contorno fino: sem ele o número branco some em cima do neon e dos efeitos claros.
         ctx.font = '700 14px system-ui, sans-serif';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = `rgba(12, 6, 24, ${0.6 * alpha})`;
+        ctx.strokeText(text.text, text.x, text.y);
       }
       ctx.fillStyle = hexToRgba(text.color, alpha);
       ctx.fillText(text.text, text.x, text.y);
