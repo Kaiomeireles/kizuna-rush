@@ -94,7 +94,7 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 ## Semana 8 · Celular de verdade
 
 - [ ] PWA: instalar na tela inicial e jogar offline
-- [ ] Vibração ao tomar dano (quando o aparelho permitir)
+- [x] Vibração ao tomar dano (quando o aparelho permitir)
 - [ ] Modo retrato otimizado
 - [ ] Opção de joystick fixo no canto
 - [ ] Ajuste automático de qualidade para manter 60 FPS
