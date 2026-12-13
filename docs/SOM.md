@@ -8,7 +8,7 @@ A trilha de batalha muda com o mapa e fica mais rápida e cheia conforme a parti
 
 | Mapa | Música | Clima |
 | --- | --- | --- |
-| Neo-Tóquio · Asakusa | **Chuva de Neon**: synthwave em lá menor, com pad, baixo pulsante, arpejo, bateria eletrônica e melodia pentatônica. 112 → 144 bpm | zumbido de cidade, trovão distante, hovercars passando (sem som de chuva contínuo: o ruído chiava) |
+| Neo-Tóquio · Asakusa | **Chuva de Neon**: synthwave em lá menor, com pad, baixo pulsante, arpejo, bateria eletrônica e melodia pentatônica. 112 → 144 bpm | chuva suave (rumor grave e gotinhas soltas, sem ruído agudo contínuo), zumbido de cidade, trovão distante, hovercars passando |
 | Kyoto · Mil Portões | **Mil Portões**: koto, flauta shakuhachi com vibrato, bordão, sino de templo e taiko lento, em escala hirajoshi. 78 → 108 bpm | vento no bambu, grilos, gotas d'água, sino do templo |
 | Pátio da Academia | **Dojo**: taiko em marcha, riff de shamisen, hyoshigi (estalo de madeira) e flauta ao fundo. 98 → 136 bpm | brisa, sininhos de vento (furin), pássaros |
 

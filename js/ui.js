@@ -58,6 +58,11 @@ export class UI {
     else this.stage.stop();
   }
 
+  /** O menu principal cobre a tela toda, então o canvas do jogo não precisa ser desenhado. */
+  menuCoversGame() {
+    return !$('screen-menu').classList.contains('hidden');
+  }
+
   hideScreens() {
     for (const screen of SCREENS) $(`screen-${screen}`).classList.add('hidden');
   }
@@ -77,7 +82,7 @@ export class UI {
     const menu = $('screen-menu');
     menu.style.setProperty('--hero-color', hero.color);
     menu.style.setProperty('--map-color', map.palette.accent);
-    $('menu-bg').style.backgroundImage = `url(assets/maps/mini/${map.id}.jpg)`;
+    $('menu-bg').style.backgroundImage = `url(assets/maps/fundo/${map.id}.jpg)`; // já desfocado no arquivo: blur em CSS seria caro
 
     this.stage.clear();
     const main = this.stage.add({ canvas: $('stage-canvas'), kind: 'hero', id: hero.id, follow: true });

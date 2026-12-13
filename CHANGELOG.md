@@ -7,6 +7,8 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 ## [Não lançado]
 
 ### Alterado
+- **Menu mais leve**: o jogo não desenha mais o mapa atrás do menu principal, o fundo já vem desfocado no arquivo e o brilho do herói pulsa só pela opacidade, sem blur nem sombra refeitos a cada quadro.
+- **Chuva de Asakusa de volta**, mais suave: rumor grave e gotinhas soltas, sem a faixa aguda que chiava.
 - **Menu principal refeito** como uma tela de seleção de verdade: o herói escolhido aparece grande e animado num palco, vira para onde o mouse está e entra correndo ao ser trocado; ao lado ficam a ficha (barras de vida, velocidade, dano, alcance e ritmo, arma inicial e especial) e os retratos animados dos três heróis. O fundo e as cores acompanham o herói e o mapa.
 - **Cartas de mapa com a foto de cada mapa**; o mapa trancado fica apagado e diz o que falta para liberar.
 - **Enciclopédia com arte**: yokais e heróis animados e a foto de cada mapa. Veja [docs/MENU.md](docs/MENU.md).

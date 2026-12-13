@@ -313,8 +313,11 @@ function frame(now) {
       renderer.render(game, input, game.state === 'playing' ? dt : 0);
       if (game.state !== 'over') ui.updateHud(game);
     } else {
-      idleTime += dt;
-      renderer.renderIdle(idleTime, dt);
+      // O menu principal é opaco: desenhar o mapa atrás dele só gastaria o quadro à toa.
+      if (!ui.menuCoversGame()) {
+        idleTime += dt;
+        renderer.renderIdle(idleTime, dt);
+      }
     }
   } catch (error) {
     // Mostra cada erro diferente uma vez só, para não encher o console a 60 por segundo.

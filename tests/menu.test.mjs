@@ -26,7 +26,10 @@ test('cada tela do ui.js existe no HTML', () => {
 
 test('todo mapa tem a miniatura usada no menu', async () => {
   const { MAPS } = await import('../js/config.js');
-  for (const map of MAPS) assert.ok(existsSync(new URL(`../assets/maps/mini/${map.id}.jpg`, import.meta.url)), `miniatura de ${map.id}`);
+  for (const map of MAPS) {
+    assert.ok(existsSync(new URL(`../assets/maps/mini/${map.id}.jpg`, import.meta.url)), `miniatura de ${map.id}`);
+    assert.ok(existsSync(new URL(`../assets/maps/fundo/${map.id}.jpg`, import.meta.url)), `fundo desfocado de ${map.id}`);
+  }
 });
 
 test('todo herói tem arte animada e os atributos que a ficha mostra', async () => {
