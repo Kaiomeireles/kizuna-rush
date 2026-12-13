@@ -39,7 +39,7 @@
 
 ## ✨ Novidades da v0.2.2
 
-**Som e equilíbrio:** cada mapa tem a sua música (*Chuva de Neon*, *Mil Portões* e *Dojo*) e o seu clima sonoro, os heróis têm passos próprios, os yokais soltam onigiris pequenos de cura, a Kitsune ficou justa (agora avisa antes de reaparecer) e armas e heróis foram rebalanceados.
+**Som e equilíbrio:** cada mapa tem a sua música (*Chuva de Neon*, *Mil Portões* e *Dojo*) e o seu clima sonoro, os yokais soltam onigiris pequenos de cura, a Kitsune ficou justa (agora avisa antes de reaparecer) e armas e heróis foram rebalanceados.
 
 ### Antes, na v0.2.1
 
@@ -181,7 +181,7 @@ Mais sobre cada mapa em [Mapas](docs/MAPAS.md).
 
 | Versão | Nome | Estado | O que traz |
 | --- | --- | --- | --- |
-| v0.2.2 | Kappa 河童 | 🟢 atual | Uma música por mapa, passos por herói, cura dos yokais, Kitsune justa e balanceamento |
+| v0.2.2 | Kappa 河童 | 🟢 atual | Uma música por mapa, cura dos yokais, Kitsune justa e balanceamento |
 | v0.2.1 | Kappa 河童 | ✅ lançada | Arenas dos 3 mapas feitas no Blender, lore completa e arte 3D das armas e habilidades |
 | v0.2.0 | Kappa 河童 | ✅ lançada | Kitsune e Tengu, arma Kusarigama, 5 evoluções, mapa de Kyoto e arte 3D |
 | v0.1.3 | Kodama 木霊 | ✅ lançada | Som e música, ranking do mundo, golpe crítico e barra de vida no herói |
@@ -309,7 +309,7 @@ Kizuna Rush is a browser survival roguelite. In 2087 a rift links Neo-Tokyo to t
 
 ### What's new in v0.2.2
 
-- A different battle track and ambience for each map, per-hero footsteps, small healing rice balls dropped by yokai, a fairer Kitsune (it now telegraphs where it reappears) and a weapon and hero balance pass.
+- A different battle track and ambience for each map, small healing rice balls dropped by yokai, a fairer Kitsune (it now telegraphs where it reappears) and a weapon and hero balance pass.
 
 ### What's new in v0.2.1
 

@@ -7,7 +7,7 @@
 //   reverb          um eco de sala curto, que dá corpo à música e aos sinos
 //   música          uma trilha de menu e uma por mapa (Asakusa, Kyoto e Pátio), mais rápidas e cheias com a partida
 //   clima           trovão e hovercars em Asakusa, vento e grilos em Kyoto, sininhos de vento e pássaros no Pátio
-//   efeitos         armas, passos de cada herói em cada piso, yokais, itens, chefes
+//   efeitos         armas, yokais, itens, chefes
 
 const MASTER_VOLUME = 0.7;
 const SFX_VOLUME = 0.9;
@@ -257,8 +257,6 @@ export class AudioEngine {
     this.step = 0;
     this.nextStepTime = 0;
     this.degree = 4;
-    this.scene = { hero: 'akari', surface: 'stone' }; // quem anda e em que chão, para os passos
-    this.stepSide = 0;
     this.ambience = null;
     this.ambienceMap = null;
   }
@@ -341,11 +339,6 @@ export class AudioEngine {
 
   resume() {
     this.ctx?.resume();
-  }
-
-  /** Quem está jogando e em que chão: muda o som dos passos. */
-  setScene({ hero, surface }) {
-    this.scene = { hero, surface };
   }
 
   /** Variação aleatória pequena (1 ± amount), para o mesmo efeito não soar sempre igual. */
@@ -690,48 +683,9 @@ export class AudioEngine {
   }
 }
 
-// ---------------------------------------------------------------
-// Passos: cada herói tem o seu som e cada piso acrescenta o dele.
-// ---------------------------------------------------------------
-
-function footstep(a) {
-  const { hero, surface } = a.scene;
-  const v = a.vary(0.12);
-  a.stepSide ^= 1;
-  const side = a.stepSide ? 1 : 0.92; // o outro pé soa um pouquinho diferente
-
-  if (hero === 'daichi') {
-    // Samurai: passo pesado, com o tilintar da armadura.
-    a.tone({ freq: 96 * v * side, to: 52, duration: 0.11, volume: 0.22, attack: 0.002 });
-    a.noise({ from: 800, to: 300, type: 'lowpass', duration: 0.07, volume: 0.16 });
-    if (Math.random() < 0.55) a.noise({ from: 3400 * v, q: 9, duration: 0.06, volume: 0.07, delay: 0.015 });
-  } else if (hero === 'yumi') {
-    // Onmyōji: geta de madeira, dois toques secos.
-    a.clack({ volume: 0.14, pitch: v * side });
-    a.clack({ volume: 0.08, pitch: v * 1.35, delay: 0.022 });
-  } else {
-    // Ninja: toque leve e rápido, quase só o ar.
-    a.noise({ from: 2600 * v, to: 1500, type: 'highpass', q: 0.6, duration: 0.04, volume: 0.16 });
-    a.tone({ freq: 1700 * v * side, to: 900, duration: 0.03, volume: 0.045, attack: 0.001 });
-  }
-
-  if (surface === 'wet') {
-    // Poça de neon: um respingo.
-    a.noise({ from: 3600 * v, to: 1400, q: 1.4, duration: 0.09, volume: 0.08, delay: 0.006 });
-  } else if (surface === 'gravel') {
-    // Cascalho: uma sequência de grãos estalando.
-    for (let i = 0; i < 4; i++) a.noise({ from: 2400 + Math.random() * 1600, q: 0.9, duration: 0.022, volume: 0.06, delay: i * 0.012 });
-  } else {
-    // Pedra: um tique limpo.
-    a.tone({ freq: 3200 * v, to: 2400, duration: 0.014, volume: 0.04, attack: 0.001 });
-  }
-}
-
 // Cada efeito recebe o motor e faz seus blocos de som.
 const EFFECTS = {
   click: (a) => a.tone({ freq: 880, to: 1320, duration: 0.07, volume: 0.12, type: 'triangle' }),
-
-  step: footstep,
 
   // Shuriken: um assobio fino de metal cortando o ar, com um brilho agudo no fim.
   shuriken: (a) => {

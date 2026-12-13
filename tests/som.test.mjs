@@ -40,20 +40,7 @@ const newEngine = () => {
 test('todo efeito de som toca sem erro', () => {
   const engine = newEngine();
   for (const name of EFFECT_NAMES) assert.doesNotThrow(() => engine.play(name), name);
-  assert.ok(EFFECT_NAMES.includes('step') && EFFECT_NAMES.includes('healsmall') && EFFECT_NAMES.includes('vanish'));
-});
-
-test('os passos existem para cada herói em cada piso', () => {
-  const engine = newEngine();
-  const surfaces = new Set(MAPS.map((m) => m.surface));
-  assert.ok(surfaces.size >= 3, 'cada mapa tem o seu piso');
-  for (const hero of HEROES) {
-    for (const surface of surfaces) {
-      engine.setScene({ hero: hero.id, surface });
-      for (let i = 0; i < 6; i++) assert.doesNotThrow(() => engine.play('step'), `${hero.id} em ${surface}`);
-      engine.lastPlayed = {};
-    }
-  }
+  assert.ok(EFFECT_NAMES.includes('healsmall') && EFFECT_NAMES.includes('vanish'));
 });
 
 test('cada mapa tem a sua música de batalha e o seu clima sonoro', () => {
@@ -92,17 +79,12 @@ test('o clima de cada mapa começa, dispara seus eventos e para', () => {
   }
 });
 
-test('o herói emite um passo a cada ~62 px andados e nenhum parado', async () => {
+test('o herói não faz som de passos ao andar', async () => {
   const { Game } = await import('../js/game.js');
   const sounds = [];
   const game = new Game(HEROES[0], { upgrades: {} }, { onLevelUp() {}, onGameOver() {}, onSound: (name) => sounds.push(name) });
   game.view = { width: 800, height: 450 };
   game.spawnTimer = 999;
-  for (let i = 0; i < 120; i++) game.update(1 / 60, { direction: { x: 0, y: 0 } });
-  assert.equal(sounds.filter((s) => s === 'step').length, 0, 'parado: sem passos');
-  const start = game.player.x;
-  for (let i = 0; i < 120; i++) game.update(1 / 60, { direction: { x: 1, y: 0 } }); // 2 s andando
-  const walked = game.player.x - start;
-  const steps = sounds.filter((s) => s === 'step').length;
-  assert.ok(Math.abs(steps - walked / 62) <= 1.5, `${steps} passos em ${Math.round(walked)} px`);
+  for (let i = 0; i < 180; i++) game.update(1 / 60, { direction: { x: 1, y: 0 } });
+  assert.ok(!sounds.includes('step'));
 });

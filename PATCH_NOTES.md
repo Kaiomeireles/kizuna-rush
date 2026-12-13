@@ -36,7 +36,7 @@ Valores aparecem como `antes → depois`.
 
 ### 🔊 Som e música
 - Uma **música de batalha para cada mapa**: *Chuva de Neon* (Asakusa), *Mil Portões* (Kyoto) e *Dojo* (Pátio), e um clima sonoro para cada um (chuva e trovão, vento e grilos, sininhos de vento e pássaros).
-- Sons novos para shuriken, katana, ofuda, Kusarigama e taiko, e **passos de cada herói em cada piso**. Veja [docs/SOM.md](docs/SOM.md).
+- Sons novos para shuriken, katana, ofuda, Kusarigama e taiko. Veja [docs/SOM.md](docs/SOM.md).
 
 ### 🔺 Buffs
 - **Ofuda:** dano `16/20/25/30/38 → 20/25/31/38/47`, recarga `1,5…1,05 s → 1,35…0,92 s`, área `55…88 → 58…92`.
