@@ -22,6 +22,7 @@ import { TAU, compact, dist2, lerp, pick, rand, shuffle } from './utils.js';
 import { updateWeapon } from './weapons.js';
 
 const PLAYER_RADIUS = 15;
+const ARENA_MARGIN = 36; // distância mínima do muro da arena (cada arena pode definir a sua em `margin`)
 const BASE_MAGNET = 90;
 // Dano por contato vem em golpes. Depois de cada golpe o herói fica
 // protegido por um instante, então uma multidão não derrete a vida em
@@ -45,6 +46,7 @@ export class Game {
   constructor(hero, save, events, map = MAPS[0]) {
     this.hero = hero;
     this.map = map;
+    this.arena = map.arena ?? null; // arena fechada com obstáculos (mapas feitos no Blender)
     this.events = events;
     this.view = { width: 800, height: 600 };
 
@@ -119,6 +121,7 @@ export class Game {
     player.vy = direction.y * player.stats.speed;
     player.x += player.vx * dt;
     player.y += player.vy * dt;
+    this.keepInArena(player);
     if (direction.x !== 0 || direction.y !== 0) player.facing = Math.atan2(direction.y, direction.x);
     player.hp = Math.min(player.stats.maxHp, player.hp + player.stats.regen * dt);
     player.hurtTimer = Math.max(0, player.hurtTimer - dt);
@@ -217,7 +220,38 @@ export class Game {
     const halfH = this.view.height / 2;
     const toEdge = Math.min(cos ? halfW / Math.abs(cos) : Infinity, sin ? halfH / Math.abs(sin) : Infinity);
     const distance = toEdge + RUN.spawnRadiusPadding;
-    return { x: this.player.x + cos * distance, y: this.player.y + sin * distance };
+    const point = { x: this.player.x + cos * distance, y: this.player.y + sin * distance };
+    this.keepInArena(point, 12);
+    return point;
+  }
+
+  /**
+   * Mantém uma criatura dentro da arena e fora dos obstáculos. Só faz algo em mapas com `arena`.
+   * `entity` precisa de x, y e (opcional) radius.
+   */
+  keepInArena(entity, radius = entity.radius ?? 0) {
+    const { arena } = this;
+    if (!arena) return;
+    const margin = arena.margin ?? ARENA_MARGIN;
+    const limitX = arena.width / 2 - margin - radius;
+    const limitY = arena.height / 2 - margin - radius;
+    entity.x = Math.max(-limitX, Math.min(limitX, entity.x));
+    entity.y = Math.max(-limitY, Math.min(limitY, entity.y));
+    for (const obstacle of arena.obstacles) {
+      if (obstacle.solid === false) continue; // só enfeite: não bloqueia
+      const dx = entity.x - obstacle.x;
+      const dy = entity.y - obstacle.y;
+      const min = obstacle.r + radius;
+      const d2 = dx * dx + dy * dy;
+      if (d2 >= min * min) continue;
+      if (d2 === 0) {
+        entity.x += min; // exatamente no centro: empurra para o lado
+        continue;
+      }
+      const d = Math.sqrt(d2);
+      entity.x = obstacle.x + (dx / d) * min;
+      entity.y = obstacle.y + (dy / d) * min;
+    }
   }
 
   rebuildGrid() {
@@ -281,6 +315,7 @@ export class Game {
       }
       enemy.x += (vx + enemy.knockX) * dt;
       enemy.y += (vy + enemy.knockY) * dt;
+      this.keepInArena(enemy);
       enemy.knockX *= 0.85;
       enemy.knockY *= 0.85;
       enemy.hitFlash = Math.max(0, enemy.hitFlash - dt);
@@ -319,6 +354,7 @@ export class Game {
     const distance = rand(...blink.distance);
     enemy.x = this.player.x + Math.cos(angle) * distance;
     enemy.y = this.player.y + Math.sin(angle) * distance;
+    this.keepInArena(enemy);
     enemy.mode = 'walk';
     enemy.phased = false;
     enemy.timer = rand(...blink.interval);

@@ -34,6 +34,10 @@ Cada mapa é uma arena infinita: o chão se repete enquanto o herói anda, e os 
 
 A arte do cenário vem de `tools/blender/cenario.py` (torii, lanterna de pedra, bordo, estátua de raposa e lanterna de papel, um PNG de 192 × 192 cada em `assets/sprites/props/`). Sem os arquivos, o renderer desenha as peças com formas simples.
 
+### Pátio da Academia (teste)
+
+Arena fechada feita no Blender, com obstáculos que bloqueiam o herói e os yokais. Detalhes em [MAPA_BLENDER.md](MAPA_BLENDER.md).
+
 ## Mapas planejados
 
 | Mapa | Cidade real | Clima | Yokais principais | Regra especial |

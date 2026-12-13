@@ -16,6 +16,25 @@ Valores aparecem como `antes → depois`.
 
 ---
 
+## Atualização v0.2.1 · arenas e lore
+
+*Sem mudança de balanceamento: os yokais, as armas e os números são os mesmos da v0.2.0. A mudança é no mundo.*
+
+### 🗺️ Mapas refeitos no Blender
+- **Asakusa**: Neo-Tóquio futurista, de noite e na chuva, com mandala de neon, canal com 3 pontes e obstáculos como hovercar, torre holográfica e barraca yatai.
+- **Kyoto**: santuário ao entardecer, com corredor de portões torii (as pernas bloqueiam, o meio passa), lagos de carpas, floresta de bordo e vagalumes.
+- **Pátio da Academia** (mapa de teste): luz de fim de tarde e braseiros em volta do dojo.
+- Agora os mapas são arenas fechadas: o herói e os yokais não passam dos muros nem dos obstáculos.
+
+### 📖 Lore e arte
+- A história do jogo inteiro, em [docs/LORE.md](docs/LORE.md) e na Enciclopédia (abas Evoluções, Armas, Yokais, Mapas e O mundo).
+- Arte 3D das armas, das virtudes e dos especiais dos heróis.
+
+### 🐞 Correções
+- O jogo não congela mais se um quadro der erro.
+
+---
+
 ## Demo v0.2.0 · "Kappa" 河童
 
 *Quarta demo. Pela primeira vez o jogo tem arte 3D nos personagens e um segundo mapa. A parte de balanceamento é o que mais precisa de olho: há yokais, uma arma e cinco evoluções novas.*

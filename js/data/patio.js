@@ -1,0 +1,35 @@
+// Gerado por tools/blender/patio.py. Não edite à mão: mude o script e rode de novo.
+// Coordenadas em pixels do jogo, com o centro da arena em (0, 0) e y para baixo.
+
+export const PATIO_ARENA = {
+  width: 2048,
+  height: 1536,
+  image: 'assets/maps/patio.png',
+  obstacles: [
+    { type: 'lago', x: -544, y: -288, r: 144 },
+    { type: 'pilar', x: 352, y: 0, r: 18 },
+    { type: 'pilar', x: 250, y: -250, r: 18 },
+    { type: 'pilar', x: 0, y: -352, r: 18 },
+    { type: 'pilar', x: -250, y: 250, r: 18 },
+    { type: 'pilar', x: 0, y: 352, r: 18 },
+    { type: 'pilar', x: 250, y: 250, r: 18 },
+    { type: 'pedra', x: 576, y: -256, r: 48 },
+    { type: 'pedra', x: -640, y: 320, r: 48 },
+    { type: 'pedra', x: 704, y: 448, r: 48 },
+    { type: 'pedra', x: -128, y: -576, r: 48 },
+    { type: 'pedra', x: 160, y: 576, r: 48 },
+    { type: 'sino', x: 480, y: 160, r: 38 },
+    { type: 'sakura', x: 768, y: -448, r: 29 },
+    { type: 'sakura', x: -768, y: -512, r: 29 },
+    { type: 'sakura', x: -704, y: 576, r: 29 },
+    { type: 'sakura', x: 384, y: -544, r: 29 },
+    { type: 'boneco', x: 160, y: -144, r: 18 },
+    { type: 'boneco', x: 224, y: -64, r: 18 },
+    { type: 'boneco', x: -192, y: 128, r: 18 },
+    { type: 'boneco', x: -128, y: 208, r: 18 },
+    { type: 'ishidoro', x: 0, y: -608, r: 19 },
+    { type: 'ishidoro', x: 0, y: 656, r: 19 },
+    { type: 'ishidoro', x: -544, y: 0, r: 19 },
+    { type: 'ishidoro', x: 832, y: 0, r: 19 },
+  ],
+};

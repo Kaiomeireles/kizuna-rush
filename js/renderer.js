@@ -7,6 +7,8 @@ import { TAU, rand } from './utils.js';
 const GRID = 96; // espaçamento das linhas da rua
 const DECOR_CELL = 420; // tamanho do bloco usado para sortear decoração
 const PETALS = 40;
+const RAIN_DROPS = 120;
+const FIREFLIES = 34;
 
 export class Renderer {
   constructor(canvas) {
@@ -18,9 +20,14 @@ export class Renderer {
     this.sprites.loadAll();
     this.sprites.loadYokai();
     this.sprites.loadProps();
+    this.sprites.loadProjectiles();
+    this.sprites.loadEffects();
     this.map = MAPS[0]; // mapa desenhado; a partida troca para o dela
+    this.arenaImages = new Map(); // fundo de cada mapa com arena, carregado quando preciso
     this.animOffsets = new WeakMap(); // cada yokai anda em um ponto diferente do ciclo
     this.petals = Array.from({ length: PETALS }, () => this.newPetal(true));
+    this.rain = Array.from({ length: RAIN_DROPS }, () => this.newDrop(true));
+    this.fireflies = Array.from({ length: FIREFLIES }, () => this.newFirefly());
     this.resize();
     window.addEventListener('resize', () => this.resize());
   }
@@ -45,10 +52,26 @@ export class Renderer {
     };
   }
 
+  newDrop(anywhere = false) {
+    return { x: rand(-100, window.innerWidth + 100), y: anywhere ? rand(0, window.innerHeight) : rand(-60, -10), len: rand(10, 24), speed: rand(700, 1100) };
+  }
+
+  newFirefly() {
+    return { x: rand(0, window.innerWidth), y: rand(0, window.innerHeight), phase: rand(0, TAU), speed: rand(6, 18), drift: rand(0, TAU) };
+  }
+
   /** Quadro do menu: só o cenário com a câmera passeando devagar. */
   renderIdle(time, dt) {
-    const camera = { x: time * 30, y: time * 12 };
+    let camera = { x: time * 30, y: time * 12 };
+    const { arena } = this.map;
+    if (arena) {
+      // Em arena fechada a câmera passeia por dentro dela, indo e voltando.
+      const rx = Math.max(0, (arena.width - this.width) / 2 - 20);
+      const ry = Math.max(0, (arena.height - this.height) / 2 - 20);
+      camera = { x: Math.sin(time * 0.07) * rx - this.width / 2, y: Math.sin(time * 0.05 + 1) * ry - this.height / 2 };
+    }
     this.drawBackground(camera);
+    this.drawAmbient(camera, dt);
     this.drawPetals(dt);
   }
 
@@ -68,23 +91,126 @@ export class Renderer {
     this.drawPickups(game);
     this.drawHazards(game);
     this.drawEffects(game, 'ground');
+    this.drawObstacles(game, 'back');
     this.drawEnemies(game);
     this.drawWeapons(game);
     this.drawPlayer(game);
+    this.drawObstacles(game, 'front');
     this.drawProjectiles(game);
     this.drawEffects(game, 'top');
     this.drawPlayerHealth(game, dt);
     this.drawTexts(game);
     ctx.restore();
 
+    this.drawAmbient(camera, dt);
     this.drawPetals(dt);
     this.drawScreenEffects(game);
     this.drawJoystick(input.joystickVisual);
   }
 
+  // ---------- Ambiente ----------
+
+  /** Clima por cima do mundo (`map.ambient`): chuva de neon, névoa de montanha ou vagalumes. */
+  drawAmbient(camera, dt) {
+    const kind = this.map.ambient;
+    const { ctx, width, height } = this;
+    if (kind === 'rain') {
+      ctx.strokeStyle = 'rgba(170, 220, 255, 0.28)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (const drop of this.rain) {
+        drop.y += drop.speed * dt;
+        drop.x -= drop.speed * 0.18 * dt;
+        if (drop.y > height + 20 || drop.x < -120) Object.assign(drop, this.newDrop(false), { x: rand(0, width + 140) });
+        ctx.moveTo(drop.x, drop.y);
+        ctx.lineTo(drop.x + drop.len * 0.18, drop.y - drop.len);
+      }
+      ctx.stroke();
+    } else if (kind === 'mist') {
+      this.drawMist(camera);
+    } else if (kind === 'fireflies') {
+      const t = performance.now() / 1000;
+      for (const fly of this.fireflies) {
+        fly.x += Math.cos(fly.drift + t * 0.4) * fly.speed * dt;
+        fly.y += Math.sin(fly.drift * 1.3 + t * 0.5) * fly.speed * dt;
+        if (fly.x < -20) fly.x = width + 20;
+        if (fly.x > width + 20) fly.x = -20;
+        if (fly.y < -20) fly.y = height + 20;
+        if (fly.y > height + 20) fly.y = -20;
+        const glow = 0.35 + 0.65 * Math.max(0, Math.sin(t * 1.6 + fly.phase));
+        const halo = ctx.createRadialGradient(fly.x, fly.y, 0, fly.x, fly.y, 11);
+        halo.addColorStop(0, `rgba(255, 240, 150, ${0.9 * glow})`);
+        halo.addColorStop(1, 'rgba(255, 240, 150, 0)');
+        ctx.fillStyle = halo;
+        ctx.fillRect(fly.x - 11, fly.y - 11, 22, 22);
+      }
+    }
+  }
+
+  // ---------- Obstáculos ----------
+
+  /**
+   * Obstáculos da arena. Os que estão atrás do herói (mais ao norte) são desenhados antes dele e os da frente
+   * depois, para ele passar por trás e pela frente de cada peça.
+   */
+  drawObstacles(game, layer) {
+    const { arena } = game;
+    if (!arena) return;
+    const { ctx } = this;
+    const view = { x: game.player.x, y: game.player.y };
+    for (const obstacle of arena.obstacles) {
+      if (obstacle.draw === false || obstacle.type === 'lago') continue; // só colisão, ou já faz parte do chão
+      const behind = obstacle.y <= view.y;
+      if ((layer === 'back') !== behind) continue;
+      if (Math.abs(obstacle.x - view.x) > this.width / 2 + 160 || Math.abs(obstacle.y - view.y) > this.height / 2 + 160) continue;
+      // sombra no chão (`sr` muda o tamanho; 0 desliga)
+      const shadow = obstacle.sr ?? obstacle.r;
+      if (shadow > 0) {
+        ctx.fillStyle = 'rgba(8, 5, 20, 0.32)';
+        ctx.beginPath();
+        ctx.ellipse(obstacle.x, obstacle.y, shadow * 1.15, shadow * 0.6, 0, 0, TAU);
+        ctx.fill();
+      }
+      if (!this.sprites.drawProp(ctx, obstacle.type, obstacle.x, obstacle.y)) {
+        ctx.fillStyle = '#8d8aa0'; // sem arte: um círculo do tamanho da colisão
+        ctx.beginPath();
+        ctx.arc(obstacle.x, obstacle.y - obstacle.r * 0.4, obstacle.r, 0, TAU);
+        ctx.fill();
+      }
+    }
+  }
+
   // ---------- Cenário ----------
 
+  /** Imagem do chão da arena (renderizada no Blender), carregada na primeira vez que o mapa aparece. */
+  arenaImage(arena) {
+    let entry = this.arenaImages.get(arena.image);
+    if (!entry) {
+      entry = { image: new Image(), ok: false };
+      entry.image.onload = () => {
+        entry.ok = true;
+      };
+      entry.image.src = new URL(`../${arena.image}`, import.meta.url).href;
+      this.arenaImages.set(arena.image, entry);
+    }
+    return entry.ok ? entry.image : null;
+  }
+
+  /** Arena fechada: o chão do Blender no lugar certo do mundo e o escuro de fora do muro. */
+  drawArenaGround(camera) {
+    const { ctx, width, height } = this;
+    const { arena, palette } = this.map;
+    const gradient = ctx.createLinearGradient(0, 0, 0, height);
+    gradient.addColorStop(0, palette.skyTop);
+    gradient.addColorStop(1, palette.skyBottom);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+    const image = this.arenaImage(arena);
+    if (image) ctx.drawImage(image, -arena.width / 2 - camera.x, -arena.height / 2 - camera.y, arena.width, arena.height);
+  }
+
   drawBackground(camera) {
+    if (this.map.arena) return this.drawArenaGround(camera);
     const { ctx, width, height } = this;
     const { palette, scenery } = this.map;
     const gradient = ctx.createLinearGradient(0, 0, 0, height);
@@ -480,6 +606,7 @@ export class Renderer {
         this.drawKusari(game, p);
         continue;
       }
+      if (this.sprites.drawProjectile(ctx, p.sprite ?? p.kind, p.x, p.y, p.spin)) continue;
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.spin);
@@ -515,6 +642,7 @@ export class Renderer {
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
     ctx.setLineDash([]);
+    if (this.sprites.drawProjectile(ctx, 'foice', p.x, p.y, p.spin)) return;
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(p.spin);
@@ -565,29 +693,44 @@ export class Renderer {
     const grow = 1 - t;
     ctx.strokeStyle = hexToRgba(e.color, t);
     if (e.style === 'daichi') {
-      // Um corte horizontal que atravessa a tela.
-      ctx.lineWidth = 30 * t;
-      ctx.beginPath();
-      ctx.moveTo(e.x - e.radius * 1.5, e.y);
-      ctx.lineTo(e.x + e.radius * 1.5, e.y);
-      ctx.stroke();
+      // Uma onda de corte que atravessa a tela.
+      const width = e.radius * 3;
+      if (!this.sprites.drawEffect(ctx, 'corte', e.x, e.y, width, width * 0.5, 0, Math.min(1, t * 1.6))) {
+        ctx.lineWidth = 30 * t;
+        ctx.beginPath();
+        ctx.moveTo(e.x - e.radius * 1.5, e.y);
+        ctx.lineTo(e.x + e.radius * 1.5, e.y);
+        ctx.stroke();
+      }
     } else if (e.style === 'akari') {
-      // Raios de kunai saindo do herói.
+      // Kunai voando para fora do herói, em todas as direções.
       ctx.lineWidth = 3;
       ctx.beginPath();
       for (let i = 0; i < 24; i++) {
         const a = (i / 24) * TAU;
-        ctx.moveTo(e.x + Math.cos(a) * e.radius * grow * 0.3, e.y + Math.sin(a) * e.radius * grow * 0.3);
-        ctx.lineTo(e.x + Math.cos(a) * e.radius * grow, e.y + Math.sin(a) * e.radius * grow);
+        const d = e.radius * grow;
+        const hasSprite = this.sprites.drawProjectile(ctx, 'kunai', e.x + Math.cos(a) * d, e.y + Math.sin(a) * d, a + Math.PI / 2, 1.1);
+        if (hasSprite) {
+          ctx.globalAlpha = 0.35 * t;
+          ctx.moveTo(e.x + Math.cos(a) * d * 0.5, e.y + Math.sin(a) * d * 0.5);
+          ctx.lineTo(e.x + Math.cos(a) * d * 0.95, e.y + Math.sin(a) * d * 0.95);
+        } else {
+          ctx.moveTo(e.x + Math.cos(a) * e.radius * grow * 0.3, e.y + Math.sin(a) * e.radius * grow * 0.3);
+          ctx.lineTo(e.x + Math.cos(a) * e.radius * grow, e.y + Math.sin(a) * e.radius * grow);
+        }
       }
       ctx.stroke();
+      ctx.globalAlpha = 1;
     } else {
-      // Círculos de selo se expandindo.
-      ctx.lineWidth = 4;
-      for (let i = 1; i <= 3; i++) {
-        ctx.beginPath();
-        ctx.arc(e.x, e.y, e.radius * grow * (i / 3), 0, TAU);
-        ctx.stroke();
+      // Selo mágico que se abre e gira, com círculos de fundo.
+      const size = e.radius * 2 * Math.max(0.15, grow);
+      if (!this.sprites.drawEffect(ctx, 'selo', e.x, e.y, size, size, grow * 1.6, Math.min(1, t * 2.2))) {
+        ctx.lineWidth = 4;
+        for (let i = 1; i <= 3; i++) {
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.radius * grow * (i / 3), 0, TAU);
+          ctx.stroke();
+        }
       }
     }
   }

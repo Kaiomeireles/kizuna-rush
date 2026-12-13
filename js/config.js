@@ -1,6 +1,10 @@
 // Todos os números de balanceamento ficam aqui, separados da lógica.
 // Para criar um inimigo, arma ou herói novo, basta adicionar uma entrada.
 
+import { ASAKUSA_ARENA } from './data/asakusa.js';
+import { KYOTO_ARENA } from './data/kyoto.js';
+import { PATIO_ARENA } from './data/patio.js';
+
 export const RUN = {
   duration: 600, // 10 minutos para vencer
   maxEnemies: 320,
@@ -50,7 +54,23 @@ export const PROPS = {
   path: 'assets/sprites/props',
   frameSize: 192,
   baseAt: 0.84, // altura da base da peça dentro do quadro, de 0 (topo) a 1 (base)
-  size: { torii: 118, ishidoro: 82, momiji: 128, estatua: 77, chochin: 77 }, // 32 px por unidade do Blender
+  size: { torii: 118, ishidoro: 82, momiji: 128, estatua: 77, chochin: 77, pilar: 99, pedra: 154, sino: 140, sakura: 140, boneco: 90, poste: 123, vending: 79, hovercar: 118, yatai: 118, holotorre: 128, painel: 140, lanterna: 118, portao: 246, toriiG: 256, cedro: 307, bambu: 146 }, // 32 px por unidade do Blender
+};
+
+// Armas renderizadas do Blender (tools/blender/armas.py): ícones para as cartas e sprites vistos de cima
+// para o que voa na tela. `size` é o lado do quadro na tela. Sem o arquivo, o jogo desenha formas simples.
+export const WEAPON_ART = {
+  iconPath: 'assets/sprites/armas',
+  projectilePath: 'assets/sprites/projeteis',
+  size: { shuriken: 28, fuma: 46, ofuda: 30, granselo: 48, foice: 42, kunai: 42 },
+};
+
+// Habilidades renderizadas do Blender (tools/blender/habilidades.py): amuletos das virtudes (passivas)
+// e os efeitos dos especiais. Sem o arquivo, o jogo desenha as formas simples de antes.
+export const ABILITY_ART = {
+  iconPath: 'assets/sprites/habilidades',
+  effectPath: 'assets/sprites/efeitos',
+  effects: ['corte', 'selo'],
 };
 
 // ---------- Heróis ----------
@@ -270,6 +290,8 @@ export const MAPS = [
     city: 'Tóquio',
     description: 'Ruas de neon, lanternas e portões torii. O mapa de introdução.',
     scenery: 'asakusa',
+    arena: ASAKUSA_ARENA,
+    ambient: 'rain',
     palette: {
       skyTop: '#120c24',
       skyBottom: '#0a0716',
@@ -289,6 +311,8 @@ export const MAPS = [
     city: 'Kyoto',
     description: 'Corredores de portões vermelhos na montanha. Aqui as Kitsune e os Tengu mandam.',
     scenery: 'kyoto',
+    arena: KYOTO_ARENA,
+    ambient: 'fireflies',
     palette: {
       skyTop: '#1d0a0e',
       skyBottom: '#0c0407',
@@ -319,6 +343,30 @@ export const MAPS = [
     unlock: { type: 'vitoria', map: 'asakusa' },
   },
 ];
+
+/** Mapa de teste feito no Blender (tools/blender/patio.py): arena fechada com obstáculos. */
+MAPS.push({
+  id: 'patio',
+  name: 'Pátio da Academia',
+  city: 'Tóquio · teste',
+  description: 'Arena fechada feita no Blender, com pilares, pedras, sino, sakuras e um lago no caminho.',
+  scenery: 'patio',
+  palette: {
+    skyTop: '#1b1730',
+    skyBottom: '#100c20',
+    grid: 'rgba(124, 92, 255, 0.10)',
+    petal: 'rgba(255, 170, 200, 0.8)',
+    accent: '#c58bff',
+  },
+  victoryText: 'Vitória! O pátio da Academia está a salvo',
+  waves: WAVES,
+  bosses: BOSSES,
+  events: EVENTS,
+  unlock: null,
+  test: true,
+  arena: PATIO_ARENA,
+  ambient: 'fireflies',
+});
 
 export const mapById = (id) => MAPS.find((map) => map.id === id) ?? MAPS[0];
 

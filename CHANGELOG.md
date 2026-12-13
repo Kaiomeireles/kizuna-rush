@@ -6,6 +6,26 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+## [0.2.1] Kappa 河童, arenas e lore - 2026-12-12
+
+Atualização da demo Kappa: os três mapas viraram arenas feitas no Blender, o mundo ganhou uma história e as armas e habilidades ganharam arte 3D.
+
+### Adicionado
+- **Neo-Tóquio · Asakusa reformulada no Blender**: arena fechada de neon e chuva com praça-mandala, avenidas, canal com pontes, telhados e 8 obstáculos novos (torre holográfica, hovercar, yatai, máquina de venda e mais). Veja [docs/MAPA_ASAKUSA.md](docs/MAPA_ASAKUSA.md).
+- **Kyoto reformulada no Blender**: arena de santuário ao entardecer com corredor de portões torii (as pernas bloqueiam, o meio passa), jardim de cascalho, lagos de carpas, floresta de bordo e bambu, cedros sagrados e vagalumes. Veja [docs/MAPA_KYOTO.md](docs/MAPA_KYOTO.md).
+- **Pátio da Academia com visual novo**: pedra mais escura, dojo com anel de madeira, filete dourado e oito braseiros acesos, luz de fim de tarde nas lanternas e no sino, tapetes de pétalas sob as sakuras, brilho e vagalumes.
+- Base para as arenas feitas no Blender: obstáculos só de enfeite (`solid: false`) ou só de colisão (`draw: false`), margem de muro por mapa, clima por mapa (`ambient`: chuva, névoa ou vagalumes) e `tools/blender/mundo.py`, com as ferramentas de chão, poças de luz e brilho que os mapas dividem.
+- Lore do jogo inteiro em [docs/LORE.md](docs/LORE.md): a fenda, a Academia Kizuna, os heróis, as armas, as virtudes, os yokais, os lugares e a trama maior.
+- Enciclopédia em abas (Evoluções, Armas, Yokais, Mapas e O mundo) com a história de cada coisa, em `js/lore.js`.
+- Arte 3D das armas, renderizada no Blender (`tools/blender/armas.py`): 11 ícones (6 armas e 5 evoluções) e 6 sprites vistos de cima para o que voa na tela. Veja [docs/ARTE_ARMAS.md](docs/ARTE_ARMAS.md).
+- Cartas de subida de nível, pausa e Enciclopédia mostram o ícone da arma.
+- Arte 3D das habilidades (`tools/blender/habilidades.py`): seis amuletos omamori para as virtudes e os efeitos dos especiais: kunai voando (Akari), onda de corte (Daichi) e selo mágico (Yumi). Veja [docs/ARTE_HABILIDADES.md](docs/ARTE_HABILIDADES.md).
+- Mapa de teste **Pátio da Academia**, feito no Blender (`tools/blender/patio.py`): arena fechada de 2048 × 1536 px com pilares, pedras, sino, sakuras, bonecos de treino, lanternas e um lago. O herói e os yokais não atravessam os obstáculos. Veja [docs/MAPA_BLENDER.md](docs/MAPA_BLENDER.md).
+- Mapas de teste (`test: true`) não enviam partidas ao ranking do mundo.
+
+### Corrigido
+- O jogo não congela mais se um quadro der erro: o laço agenda o próximo quadro antes de tudo e mostra o erro no console uma vez. Uma arma sem comportamento conhecido (por exemplo, por arquivo antigo no cache do navegador) é ignorada em vez de derrubar o jogo.
+
 ## [0.2.0] Demo Kappa 河童 - 2026-12-12
 
 Quarta demo: novos yokais, arma nova, evoluções de arma e o primeiro mapa novo, com arte 3D nos personagens e no cenário. Detalhes nas [notas de atualização](PATCH_NOTES.md).
@@ -103,7 +123,8 @@ Primeira demo jogável.
 - Sair da partida depois de morrer não grava mais o resultado duas vezes no ranking.
 - As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
 
-[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.0...main
+[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.1...main
+[0.2.1]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.2.0
 [0.1.3]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.3
 [0.1.2]: https://github.com/Kaiomeireles/kizuna-rush/releases/tag/v0.1.2
