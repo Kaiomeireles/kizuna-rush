@@ -6,6 +6,9 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+### Corrigido
+- Tirei o som de chuva contínuo de Asakusa, que chiava. O mapa mantém o zumbido da cidade, o trovão e os hovercars.
+
 ## [0.2.2] Kappa 河童, som e balanceamento - 2026-12-12
 
 Atualização da demo Kappa: Kitsune justa, mais cura, balanceamento de armas e heróis, e som novo com uma música para cada mapa.
