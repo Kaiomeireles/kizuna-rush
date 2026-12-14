@@ -255,7 +255,11 @@ export class UI {
     const button = el('button', 'btn');
     if (maxed) button.textContent = 'Completo';
     else if (lockedReason) button.textContent = `🔒 ${lockedReason}`;
-    else button.textContent = `Treinar · ${cost}`;
+    else {
+      button.textContent = `Treinar · ${cost}`;
+      // Sem moedas suficientes: diz quanto falta, para o jogador saber se está perto.
+      if (save.coins < cost) button.append(el('small', 'dojo-missing', `faltam ${cost - save.coins}`));
+    }
     button.disabled = maxed || Boolean(lockedReason) || save.coins < cost;
     button.addEventListener('click', () => onBuy(upgrade, cost));
     card.append(button);
