@@ -16,6 +16,18 @@ Valores aparecem como `antes → depois`.
 
 ---
 
+## Próxima atualização · horda de almas
+
+Nenhum número de arma, herói ou yokai mudou. Na simulação (`npm run balanco`, 30 partidas por herói em Asakusa) as vitórias ficaram em `38% → 40%` no total, dentro da variação normal do bot.
+
+### ✨ Novo
+- **Horda de almas aos 7:00** (Asakusa e Pátio): 40 Hitodama vêm todas de um lado só, em fileiras, chegando em ondas. É a hora de correr para o lado oposto ou segurar a linha com armas de área.
+
+### 🔄 Ajustes
+- **Dojo** mostra quantas moedas faltam para cada treino que ainda não dá para comprar.
+
+---
+
 ## Atualização v0.2.4 · Dojo completo, Ameaça e leitura da tela
 
 > 📅 **Domingo, 13/12/2026** · *Os números vieram de simulação (`npm run balanco`), com bot que escolhe cartas, e não de partidas de gente. Se algo ficar forte ou fraco demais na prática, é para mexer de novo.*

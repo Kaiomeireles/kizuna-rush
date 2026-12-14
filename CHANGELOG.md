@@ -6,6 +6,15 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+### Adicionado
+- **Horda de almas (7:00)** em Asakusa e no Pátio: 40 Hitodama chegam todas do mesmo lado, em fileiras, em vez de fechar um círculo. O lado sai entre os que têm espaço livre na arena. Eventos com `kind: 'horde'` usam esse formato; testes em `tests/horda.test.mjs`.
+
+### Alterado
+- **Dojo**: quando faltam moedas para um treino, o botão mostra quantas (`faltam N`) ao lado do preço.
+
+### Corrigido
+- A seção 0.2.4 deste changelog listava a vibração duas vezes.
+
 ## [0.2.4] Kappa 河童, Dojo completo - 2026-12-13
 
 Atualização da demo Kappa: o Dojo cresce de 6 para **21 treinos**, o menu ganha a **Ameaça** para quem já está forte, armas e heróis são rebalanceados, os ícones que ficavam vazios passam a carregar na abertura, e o herói e os números de dano ficam fáceis de ver no meio do neon. As notas de balanceamento estão em [PATCH_NOTES.md](PATCH_NOTES.md) e o Dojo em [docs/DOJO.md](docs/DOJO.md).
