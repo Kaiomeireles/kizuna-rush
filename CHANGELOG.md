@@ -27,9 +27,6 @@ Atualização da demo Kappa: o Dojo cresce de 6 para **21 treinos**, o menu ganh
 - 🔻 Yumi: vida `105 → 100`, alcance `×1,25 → ×1,20`, ritmo `×0,96 → ×1,00`. Kusarigama: dano dos níveis 4 e 5 `23/28 → 22/26`. Chá Verde (Dojo): `0,3 → 0,15` de vida por segundo.
 
 ### Alterado
-- **Vibração no celular** ao tomar dano: um toque curto de 35 ms, no máximo um a cada 250 ms, onde o aparelho permite (Android, na maioria). Código em `js/haptics.js`, testes em `tests/vibracao.test.mjs`.
-
-### Alterado
 - **Herói fácil de achar**: sombra escura e um anel pulsando na cor do herói nos pés dele. Nos mapas de neon o sprite se perdia no meio das luzes.
 - **Números de dano legíveis**: o número branco do dano normal ganhou contorno escuro, como o do crítico já tinha.
 
