@@ -258,7 +258,12 @@ export class UI {
     else {
       button.textContent = `Treinar · ${cost}`;
       // Sem moedas suficientes: diz quanto falta, para o jogador saber se está perto.
-      if (save.coins < cost) button.append(el('small', 'dojo-missing', `faltam ${cost - save.coins}`));
+      if (save.coins < cost) {
+        const missing = cost - save.coins;
+        button.append(el('small', 'dojo-missing', `faltam ${missing}`));
+        // Leitor de tela: sem isso lê "25faltam 21", tudo grudado.
+        button.setAttribute('aria-label', `Treinar por ${cost} moedas, faltam ${missing}`);
+      }
     }
     button.disabled = maxed || Boolean(lockedReason) || save.coins < cost;
     button.addEventListener('click', () => onBuy(upgrade, cost));
