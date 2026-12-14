@@ -1420,6 +1420,13 @@ h2 {
   background: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
+.card.dojo .dojo-missing {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 .card.dojo.locked {
   opacity: 0.6;
 }
