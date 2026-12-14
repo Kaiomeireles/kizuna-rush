@@ -168,7 +168,8 @@ export class Game {
 
     const event = this.map.events[this.eventIndex];
     if (event && this.time >= event.at) {
-      this.spawnRing(event);
+      if (event.kind === 'horde') this.spawnHorde(event);
+      else this.spawnRing(event);
       this.eventIndex++;
     }
 
@@ -194,6 +195,45 @@ export class Game {
     }
     this.announce(label, '#ffb020');
     this.sound('horn');
+  }
+
+  /**
+   * Uma horda vem toda de um lado só, em fileiras, como uma onda. O lado escolhido é um dos que
+   * têm espaço livre na arena, para a horda não nascer espremida contra o muro.
+   */
+  spawnHorde({ enemy, count, label }) {
+    const center = this.openSide();
+    const spread = 0.38; // metade da abertura do leque, em radianos
+    const rows = 4;
+    for (let i = 0; i < count; i++) {
+      const row = i % rows;
+      const angle = center + rand(-spread, spread);
+      const point = this.edgePoint(angle);
+      // Fileiras de trás nascem mais longe, então a horda chega em ondas e não toda de uma vez.
+      point.x += Math.cos(angle) * row * 46;
+      point.y += Math.sin(angle) * row * 46;
+      this.keepInArena(point, 12);
+      this.spawnEnemy(enemy, point);
+    }
+    this.announce(label, '#ffb020');
+    this.sound('horn');
+  }
+
+  /** Direção (em radianos) de um lado com espaço: o ponto da borda que menos precisa ser empurrado. */
+  openSide() {
+    const options = [];
+    for (let i = 0; i < 8; i++) {
+      const angle = (i / 8) * TAU + rand(-0.2, 0.2);
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      const reach = Math.max(this.view.width, this.view.height) / 2 + RUN.spawnRadiusPadding + 140;
+      const point = { x: this.player.x + cos * reach, y: this.player.y + sin * reach };
+      const wanted = { ...point };
+      this.keepInArena(point, 12);
+      options.push({ angle, pushed: Math.hypot(point.x - wanted.x, point.y - wanted.y) });
+    }
+    const least = Math.min(...options.map((o) => o.pushed));
+    return pick(options.filter((o) => o.pushed <= least + 1)).angle;
   }
 
   spawnEnemy(type, { x, y, hpMult = 1 } = {}) {

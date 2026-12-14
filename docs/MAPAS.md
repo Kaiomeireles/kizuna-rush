@@ -18,6 +18,7 @@ Cada mapa é uma arena infinita: o chão se repete enquanto o herói anda, e os 
 | Decoração | lanternas chōchin vermelhas e portões torii |
 | Yokais | Hitodama, Kappa, Karakasa, Oni |
 | Chefe | Gashadokuro (5:00 e 9:00) |
+| Eventos | cercos de almas (2:10), guarda-chuvas (4:10) e Kappa (6:10), horda de almas vinda de um lado só (7:00) e cerco de Oni (8:00) |
 | Regra especial | nenhuma (mapa de introdução) |
 
 ### Caminho dos Mil Torii · Kyoto
@@ -65,5 +66,7 @@ Cada mapa é uma entrada de `MAPS` no [config.js](../js/config.js). A partida re
   unlock: { type: 'vitoria', map: 'asakusa' }, // null = já liberado
 }
 ```
+
+Um evento é um cerco (os yokais fecham um círculo em volta do herói, com uma brecha) a menos que tenha `kind: 'horde'`: aí todos vêm de um lado só, em fileiras, escolhido entre os lados com espaço livre na arena.
 
 O save guarda `selectedMap`, `wins` (mapas vencidos) e `bestTimeByMap` (melhor tempo por mapa).

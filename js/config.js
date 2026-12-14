@@ -281,6 +281,7 @@ export const EVENTS = [
   { at: 130, enemy: 'hitodama', count: 34, label: 'Cerco de almas!' },
   { at: 250, enemy: 'karakasa', count: 26, label: 'Cerco de guarda-chuvas!' },
   { at: 370, enemy: 'kappa', count: 30, label: 'Cerco dos Kappa!' },
+  { at: 420, kind: 'horde', enemy: 'hitodama', count: 40, label: 'Horda de almas!' }, // vem toda de um lado só
   { at: 480, enemy: 'oni', count: 18, label: 'Cerco de Oni!' },
 ];
 
