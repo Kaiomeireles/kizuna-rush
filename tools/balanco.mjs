@@ -94,6 +94,7 @@ for (const hero of HEROES) {
   const times = [];
   let wins = 0;
   let kills = 0;
+  let coins = 0;
   for (let i = 0; i < runs; i++) {
     let pending = [];
     let result = null;
@@ -112,6 +113,7 @@ for (const hero of HEROES) {
     }
     times.push(result.time);
     kills += result.kills;
+    coins += result.coinsEarned;
     if (result.victory) wins++;
     for (const w of result.weapons ?? []) {
       const entry = (byWeapon[w.id] ??= { runs: 0, time: 0, wins: 0 });
@@ -121,13 +123,13 @@ for (const hero of HEROES) {
     }
   }
   times.sort((a, b) => a - b);
-  rows.push({ hero: hero.id, wins: wins / runs, avg: times.reduce((a, b) => a + b, 0) / runs, median: times[Math.floor(runs / 2)], kills: kills / runs });
+  rows.push({ hero: hero.id, wins: wins / runs, avg: times.reduce((a, b) => a + b, 0) / runs, median: times[Math.floor(runs / 2)], kills: kills / runs, coins: coins / runs });
 }
 
 const pad = (v, n) => String(v).padStart(n);
 console.log(`Mapa ${map.id} · ${runs} partidas por herói\n`);
 console.log('Heróis');
-for (const r of rows) console.log(`  ${r.hero.padEnd(8)} vitórias ${pad((r.wins * 100).toFixed(0), 3)}%   tempo médio ${pad(Math.round(r.avg), 4)}s   mediana ${pad(Math.round(r.median), 4)}s   abates ${pad(Math.round(r.kills), 5)}`);
+for (const r of rows) console.log(`  ${r.hero.padEnd(8)} vitórias ${pad((r.wins * 100).toFixed(0), 3)}%   tempo médio ${pad(Math.round(r.avg), 4)}s   mediana ${pad(Math.round(r.median), 4)}s   abates ${pad(Math.round(r.kills), 5)}   moedas ${pad(Math.round(r.coins), 4)}`);
 const total = Object.values(damageBy).reduce((a, b) => a + b, 0) || 1;
 console.log('\nDe onde vem o dano que o herói leva');
 for (const [who, v] of Object.entries(damageBy).sort((a, b) => b[1] - a[1])) console.log(`  ${who.padEnd(16)} ${pad(((v / total) * 100).toFixed(0), 3)}%`);

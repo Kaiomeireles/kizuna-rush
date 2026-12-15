@@ -6,8 +6,20 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+## [0.3.0] Tengu 天狗, trajes e emotes - 2026-12-15
+
+Atualização da demo Tengu: **33 trajes** para os três heróis numa loja nova, **emotes**, **ranking mundial por mapa e Ameaça** e um **Dojo reformulado**. O modo cooperativo online ficou para a próxima. As notas estão em [PATCH_NOTES.md](PATCH_NOTES.md).
+
 ### Adicionado
+- **Skins:** 33 trajes japoneses, 11 por herói, em cinco raridades (comum, incomum, rara, épica e lendária), de 1.000 a 60.000 moedas. Só mudam a aparência. Montadas no Blender a partir de módulos (`tools/blender/skins_mods.py`, `skins_data.py`) e geradas por `tools/gerar-skins.py`. Épicas e lendárias usam quadro 1,5x maior para caber asas, caudas e halos. Regras em `js/skins.js`; documentação em [docs/SKINS_E_EMOTES.md](docs/SKINS_E_EMOTES.md).
+- **Guarda-roupa:** loja estilo DBD no menu (herói à esquerda, traje em destaque no centro, lista com cor de raridade à direita).
+- **Emotes:** Z X C V (ou o botão ☺): acenar, comemorar, reverência e desafio, com pose do Blender e ícone (coração, estrela, sakura, chama) sobre a cabeça.
+- **Faixas do Dojo:** do branco ao preto, pelo progresso dos treinos.
+- **Ranking mundial por mapa e Ameaça:** filtros na tela do ranking e posição calculada entre quem jogou o mesmo mapa e a mesma Ameaça. Apelido com palavrão vira "Anônimo" (`js/nomes.js` e no banco), e aparece "Top 10 da semana!" ao entrar nele.
 - **Ranking mundial ligado:** o jogo agora envia as partidas ao Supabase (projeto `kizunarush`) e mostra a aba "Esta semana". Antes só funcionava o ranking do aparelho. Plano da v0.3 em [docs/V0_3_ONLINE.md](docs/V0_3_ONLINE.md).
+
+### Alterado
+- **Dojo:** o custo de cada nível agora cresce 60% (antes era linear), com preços redondos: de 24.000 para 28.000 moedas no total.
 
 ## [0.2.5] Kappa 河童, baú dourado - 2026-12-15
 
@@ -19,6 +31,7 @@ Atualização da demo Kappa: chefes derrotados soltam um **baú dourado** com re
 - **Horda de almas (7:00)** em Asakusa e no Pátio: 40 Hitodama chegam todas do mesmo lado, em fileiras, em vez de fechar um círculo. O lado sai entre os que têm espaço livre na arena. Eventos com `kind: 'horde'` usam esse formato; testes em `tests/horda.test.mjs`.
 
 ### Alterado
+- **Dojo:** o custo de cada nível agora cresce 60% (antes era linear), com preços redondos: 24.000 → 28.000 moedas no total.
 - **Baú dourado em arte 3D**, modelado no Blender (`tools/blender/bau.py`): caixa laqueada, tampa em meia-lua, ouro e trava. Arquivos `assets/sprites/itens/bau.png` (no chão) e `bau-aberto.png`; sem a imagem o jogo usa o desenho simples de antes. `js/sprites.js` ganhou `loadChest` e `drawChest`.
 - **Dojo**: quando faltam moedas para um treino, o botão mostra quantas (`faltam N`) ao lado do preço.
 
@@ -203,7 +216,8 @@ Primeira demo jogável.
 - Sair da partida depois de morrer não grava mais o resultado duas vezes no ranking.
 - As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
 
-[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.5...main
+[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.3.0...main
+[0.3.0]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.5...v0.3.0
 [0.2.5]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.2...v0.2.3

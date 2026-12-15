@@ -4,6 +4,7 @@
 import {
   CHEST,
   CHEST_REWARDS,
+  EMOTES,
   ENEMIES,
   EVOLUTIONS,
   FALLBACK_REWARDS,
@@ -17,6 +18,7 @@ import {
   RUN,
   SCALING,
   SPAWN,
+  SPRITES,
   THREAT,
   WEAPONS,
   xpToNextLevel,
@@ -50,6 +52,8 @@ export class Game {
    */
   constructor(hero, save, events, map = MAPS[0]) {
     this.hero = hero;
+    this.spriteId = hero.id; // pasta da arte (muda quando o herói veste uma skin)
+    this.emote = null; // { id, t } enquanto o herói faz um emote
     this.map = map;
     this.arena = map.arena ?? null; // arena fechada com obstáculos (mapas feitos no Blender)
     this.events = events;
@@ -122,6 +126,7 @@ export class Game {
     this.time += dt;
 
     this.updatePlayer(dt, input.direction);
+    this.updateEmote(dt);
     this.updateSpawns(dt);
     this.rebuildGrid();
     this.updateEnemies(dt);
@@ -139,6 +144,20 @@ export class Game {
     if (this.time >= RUN.duration) return this.finish(true);
     if (this.chestsToOpen > 0) this.openChest();
     else if (this.pendingLevelUps > 0) this.openLevelUp();
+  }
+
+  /** Começa um emote (só em jogo). Andar cancela. */
+  playEmote(id) {
+    if (this.state !== 'playing' || !EMOTES.list.some((e) => e.id === id)) return false;
+    this.emote = { id, t: 0 };
+    return true;
+  }
+
+  updateEmote(dt) {
+    if (!this.emote) return;
+    this.emote.t += dt;
+    const moving = Math.hypot(this.player.vx, this.player.vy) > SPRITES.runSpeed;
+    if (moving || this.emote.t >= EMOTES.duration) this.emote = null;
   }
 
   updatePlayer(dt, direction) {

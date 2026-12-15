@@ -182,3 +182,17 @@ test('vencer abre o próximo nível de Ameaça e o resultado informa o nível jo
   game.finish(true);
   assert.equal(result.threat, 2);
 });
+
+test('a faixa do Dojo sobe com o progresso, do branco ao preto', async () => {
+  const { dojoBelt, DOJO_BELTS } = await import('../js/config.js');
+  assert.equal(dojoBelt(0).name, 'Faixa Branca');
+  assert.equal(dojoBelt(0.5).name, 'Faixa Verde');
+  assert.equal(dojoBelt(0.6).name, 'Faixa Azul');
+  assert.equal(dojoBelt(1).name, 'Faixa Preta');
+  assert.deepEqual(DOJO_BELTS.map((b) => b.from), [...DOJO_BELTS.map((b) => b.from)].sort((a, b) => a - b));
+});
+
+test('o custo dos níveis cresce 60% por nível e não tem preço torto', () => {
+  const upgrade = { baseCost: 100 };
+  assert.deepEqual([0, 1, 2, 3, 4].map((l) => metaUpgradeCost(upgrade, l)), [100, 160, 260, 410, 660]);
+});

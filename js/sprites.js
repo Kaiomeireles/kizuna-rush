@@ -2,7 +2,7 @@
 // Se a arte de um herói não existe ou falha ao carregar, `has` devolve false
 // e o renderer usa o desenho de círculo de sempre.
 
-import { ABILITY_ART, CHEST, PROPS, SPRITES, WEAPON_ART, YOKAI_SPRITES } from './config.js';
+import { ABILITY_ART, CHEST, EMOTES, PROPS, SPRITES, WEAPON_ART, YOKAI_SPRITES } from './config.js';
 
 const TAU = Math.PI * 2;
 
@@ -51,6 +51,48 @@ export class SpriteLibrary {
       sheet.image.src = new URL(`../${SPRITES.path}/${key}.png`, import.meta.url).href;
       this.sheets.set(key, sheet);
     }
+  }
+
+  /** Carrega a folha de emotes do herói (ou da skin) e os ícones dos balões. Sem arquivo, o herói só mostra o ícone. */
+  loadEmotes(spriteId) {
+    const sheetKey = `${spriteId}/emotes`;
+    if (!this.sheets.has(sheetKey)) {
+      const sheet = { image: new Image(), ok: false };
+      sheet.image.onload = () => {
+        sheet.ok = true;
+      };
+      sheet.image.src = new URL(`../${SPRITES.path}/${spriteId}/emotes.png`, import.meta.url).href;
+      this.sheets.set(sheetKey, sheet);
+    }
+    for (const { icon } of EMOTES.list) {
+      const key = `emote/${icon}`;
+      if (this.sheets.has(key)) continue;
+      const sheet = { image: new Image(), ok: false };
+      sheet.image.onload = () => {
+        sheet.ok = true;
+      };
+      sheet.image.src = new URL(`../${EMOTES.path}/${icon}.png`, import.meta.url).href;
+      this.sheets.set(key, sheet);
+    }
+  }
+
+  /** Desenha o quadro do emote (de frente), com os pés no mesmo lugar do herói. Devolve false se a arte ainda não chegou. */
+  drawEmote(ctx, spriteId, { x, y, row, progress }) {
+    const sheet = this.sheets.get(`${spriteId}/emotes`);
+    if (!sheet?.ok) return false;
+    const size = sheet.image.naturalWidth / EMOTES.frames;
+    const col = Math.min(EMOTES.frames - 1, Math.floor(progress * EMOTES.frames));
+    const out = (SPRITES.drawSize * size) / SPRITES.frameSize;
+    ctx.drawImage(sheet.image, col * size, row * size, size, size, x - out / 2, y + SPRITES.groundOffset - out * SPRITES.feetAt, out, out);
+    return true;
+  }
+
+  /** Ícone do balão, centrado em (x, y). */
+  drawEmoteIcon(ctx, icon, x, y, size) {
+    const sheet = this.sheets.get(`emote/${icon}`);
+    if (!sheet?.ok) return false;
+    ctx.drawImage(sheet.image, x - size / 2, y - size / 2, size, size);
+    return true;
   }
 
   /** Carrega a arte de todos os heróis marcados como prontos. */
@@ -189,7 +231,7 @@ export class SpriteLibrary {
     const dx = x - out / 2;
     const dy = y + radius * YOKAI_SPRITES.groundOffset - out * SPRITES.feetAt;
     ctx.drawImage(sheet.image, col * size, row * size, size, size, dx, dy, out, out);
-    if (flash > 0) this.drawFlash(ctx, sheet.image, col * size, row * size, dx, dy, out, flash);
+    if (flash > 0) this.drawFlash(ctx, sheet.image, col * size, row * size, dx, dy, out, flash, size);
   }
 
   /**
@@ -199,10 +241,11 @@ export class SpriteLibrary {
   draw(ctx, heroId, { x, y, angle, time, speed, flash = 0 }) {
     const name = animationFor(speed);
     const sheet = this.sheets.get(`${heroId}/${name}`);
-    const size = SPRITES.frameSize;
+    // Skins épicas e lendárias vêm em quadro maior (o herói segue do mesmo tamanho): o lado sai da largura do arquivo.
+    const size = sheet.image.naturalWidth / SPRITES.animations[name].frames;
     const col = frameIndex(time, SPRITES.animations[name]);
     const row = directionIndex(angle);
-    const out = SPRITES.drawSize;
+    const out = (SPRITES.drawSize * size) / SPRITES.frameSize;
     const dx = x - out / 2;
     const dy = y + SPRITES.groundOffset - out * SPRITES.feetAt;
 
@@ -211,10 +254,9 @@ export class SpriteLibrary {
   }
 
   /** Cópia branca do quadro por cima, só onde o quadro tem pixels. */
-  drawFlash(ctx, image, sx, sy, dx, dy, out, amount) {
-    const size = SPRITES.frameSize;
-    if (!this.flash) {
-      this.flash = document.createElement('canvas');
+  drawFlash(ctx, image, sx, sy, dx, dy, out, amount, size = SPRITES.frameSize) {
+    if (!this.flash) this.flash = document.createElement('canvas');
+    if (this.flash.width !== size) {
       this.flash.width = size;
       this.flash.height = size;
     }

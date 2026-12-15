@@ -24,13 +24,25 @@ def _option(name, default):
 
 
 FRAME = int(_option('size', 128))  # lado do quadro final; o jogo usa 128, o menu usa uma versão maior
-SCALE = FRAME / 128  # tudo que é medido em pixels cresce junto
+ZOOM = float(_option('zoom', 1))  # >1: quadro maior com o herói do mesmo tamanho, para skins com asas, caudas e halos
+SCALE = FRAME / 128 / ZOOM  # tudo que é medido em pixels cresce junto
+SKIN_ID = _option('skin', '')  # '' é o uniforme original; senão o id de uma skin de skins_data.py
 ONLY = _option('only', '')  # '' renderiza idle e run; 'idle' só a animação parada
 SS = 2  # renderiza com o dobro e reduz depois, para bordas suaves
-FRAMES = {'idle': 4, 'run': 6}
+EMOTES = ['aceno', 'comemorar', 'reverencia', 'desafio']  # ordem das linhas em emotes.png
+FRAMES = {'idle': 4, 'run': 6, **{name: 6 for name in EMOTES}}
 CAM_TILT = 60  # inclinação da câmera em graus a partir da vertical (olhando para baixo)
-PPU = 46 * FRAME / 128  # pixels (quadro final) por unidade do Blender
+PPU = 46 * FRAME / 128 / ZOOM  # pixels (quadro final) por unidade do Blender
 FEET_AT = 0.85
+
+
+def pal(key, default):
+    """Cor da skin atual para `key`; sem skin (ou sem a chave) vale a cor original do herói."""
+    if not SKIN_ID:
+        return default
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import skins_data
+    return skins_data.SKINS.get(SKIN_ID, {}).get('palette', {}).get(key, default)
 
 
 def lin(hexcolor):
@@ -159,16 +171,17 @@ def base(spec):
         foot.scale = (0.17, 0.11, 0.09)
         foot.location = (0.07, 0, -0.27 - 0.01)
         legs.append((l1, l2))
-    return dict(root=root, pelvis=pelvis, torso=torso, head=head, arms=arms, legs=legs, extra=[])
+    return dict(root=root, pelvis=pelvis, torso=torso, head=head, arms=arms, legs=legs, extra=[], shoulder=S.get('shoulder', 0.33), anim_fns=[])
 
 
 def build_akari():
-    PINK = '#ff4d8d'
-    sp = dict(top=PINK, belt='#2b2438', sleeve='#2b2438', forearm='#2b2438', shoulder_c=PINK,
-              pants='#2b2438', boots='#1c1824')
+    PINK = pal('main', '#ff4d8d')
+    DK = pal('dark', '#2b2438')
+    sp = dict(top=PINK, belt=DK, sleeve=DK, forearm=DK, shoulder_c=PINK,
+              pants=DK, boots=pal('boots', '#1c1824'))
     r = base(sp)
     head, torso = r['head'], r['torso']
-    hair = mat('#33284f', 0.28)
+    hair = mat(pal('hair', '#33284f'), 0.28)
     # cabelo: calota, franja e rabo de cavalo
     part('sphere', head, (-0.05, 0, 0.1), (0.44, 0.45, 0.4), hair)
     for i, y in enumerate((-0.27, -0.14, 0.0, 0.14, 0.27)):
@@ -188,20 +201,23 @@ def build_akari():
     # kunai na coxa e bolsa
     k = joint('kunai', r['pelvis'], (-0.05, 0.27, -0.02))
     part('cone', k, (0, 0, 0.0), (0.04, 0.02, 0.17), mat('#c9ced8', 0.2), rot=(math.pi, 0, 0), smooth=False)
-    part('cyl', k, (0, 0, 0.17), (0.03, 0.03, 0.07), mat('#2b2438'))
+    part('cyl', k, (0, 0, 0.17), (0.03, 0.03, 0.07), mat(DK))
     part('cube', r['torso'], (-0.27, 0, 0.12), (0.07, 0.17, 0.09), mat('#3a3150'), smooth=False)
     r.update(name='akari', tail=tail, scarf=scarf, style='ninja')
     return r
 
 
 def build_daichi():
-    AMB = '#ffb020'
-    sp = dict(top='#f4f0ea', belt='#23202e', sleeve=AMB, forearm=AMB, shoulder_c='#e89a10', pants='#2b3566',
-              boots='#171420', chest_x=0.27, chest_y=0.36, shoulder=0.38, thigh_r=0.14, shin_r=0.12,
-              belt_base='#2b3566')
+    AMB = pal('main', '#ffb020')
+    TOP = pal('top', '#f4f0ea')
+    PANTS = pal('pants', '#2b3566')
+    ARMOR = pal('armor', '#23202e')
+    sp = dict(top=TOP, belt=pal('belt', '#23202e'), sleeve=AMB, forearm=AMB, shoulder_c=pal('under', '#e89a10'), pants=PANTS,
+              boots=pal('boots', '#171420'), chest_x=0.27, chest_y=0.36, shoulder=0.38, thigh_r=0.14, shin_r=0.12,
+              belt_base=PANTS)
     r = base(sp)
     head, torso, pelvis = r['head'], r['torso'], r['pelvis']
-    hair = mat('#2a2238', 0.28)
+    hair = mat(pal('hair', '#2a2238'), 0.28)
     part('sphere', head, (-0.05, 0, 0.1), (0.44, 0.45, 0.4), hair)
     for y in (-0.26, -0.13, 0.0, 0.13, 0.26):
         part('sphere', head, (0.3 - abs(y) * 0.3, y, 0.29 - abs(y) * 0.1), (0.15, 0.13, 0.15), hair, rot=(0, 0.45, 0))
@@ -211,15 +227,15 @@ def build_daichi():
     part('sphere', head, (-0.12, 0, 0.5), (0.13, 0.13, 0.14), hair)
     part('cyl', head, (-0.12, 0, 0.4), (0.07, 0.07, 0.07), mat('#e8e8f2', 0.4))
     # testeira branca
-    part('cyl', head, (0.0, 0, 0.22), (0.425, 0.435, 0.05), mat('#f4f0ea', 0.5))
+    part('cyl', head, (0.0, 0, 0.22), (0.425, 0.435, 0.05), mat(TOP, 0.5))
     # sobrancelhas firmes
     for s in (-1, 1):
         part('cube', head, (0.37, s * 0.15, 0.1), (0.015, 0.07, 0.02), hair, rot=(s * 0.25, 0, 0), smooth=False)
     # haori: abas amarelas sobre o peito e manga larga
     part('sphere', torso, (0, 0, 0.3), (0.29, 0.39, 0.3), mat(AMB, 0.55))
-    part('cube', torso, (0.27, 0, 0.36), (0.02, 0.1, 0.24), mat('#f4f0ea'), smooth=False)
+    part('cube', torso, (0.27, 0, 0.36), (0.02, 0.1, 0.24), mat(TOP), smooth=False)
     # saia/hakama
-    part('frustum', pelvis, (0, 0, -0.18), (0.33, 0.36, 0.2), mat('#2b3566', 0.6), rot=(math.pi, 0, 0))
+    part('frustum', pelvis, (0, 0, -0.18), (0.33, 0.36, 0.2), mat(PANTS, 0.6), rot=(math.pi, 0, 0))
     # katana na cintura (esquerda), com bainha
     sw = joint('sword', pelvis, (0.0, 0.3, 0.08))
     sw.rotation_euler = (0, 1.25, 0)
@@ -229,20 +245,21 @@ def build_daichi():
     part('sphere', sw, (0, 0, 0.35), (0.04, 0.04, 0.04), mat('#d9b44a', 0.3))
     # protetores de ombro
     for s in (-1, 1):
-        part('sphere', torso, (0, s * 0.4, 0.5), (0.15, 0.17, 0.09), mat('#23202e', 0.4))
+        part('sphere', torso, (0, s * 0.4, 0.5), (0.15, 0.17, 0.09), mat(ARMOR, 0.4))
     r.update(name='daichi', tail=[], scarf=[], style='samurai')
     return r
 
 
 def build_yumi():
-    VIO = '#7c5cff'
-    sp = dict(top='#f1eefc', belt='#e84a6f', sleeve='#f1eefc', forearm='#f1eefc', shoulder_c=VIO,
-              pants='#f1eefc', boots='#cfc8ee', chest_x=0.24, shoulder=0.32, thigh_r=0.1, shin_r=0.09,
+    VIO = pal('main', '#7c5cff')
+    LT = pal('light', '#f1eefc')
+    sp = dict(top=LT, belt=pal('belt', '#e84a6f'), sleeve=LT, forearm=LT, shoulder_c=VIO,
+              pants=LT, boots=pal('boots', '#cfc8ee'), chest_x=0.24, shoulder=0.32, thigh_r=0.1, shin_r=0.09,
               belt_base=VIO)
     r = base(sp)
     head, torso, pelvis = r['head'], r['torso'], r['pelvis']
-    hair = mat('#4a3a92', 0.28)
-    hair2 = mat('#5a49ad', 0.28)
+    hair = mat(pal('hair', '#4a3a92'), 0.28)
+    hair2 = mat(pal('hair2', '#5a49ad'), 0.28)
     # cabelo longo
     part('sphere', head, (-0.06, 0, 0.1), (0.46, 0.47, 0.42), hair)
     for y in (-0.26, -0.13, 0.0, 0.13, 0.26):
@@ -252,18 +269,18 @@ def build_yumi():
     back = chain(head, 5, 0.2, (0, 0.2, 0.1), hair2, (-0.38, 0, 0.0), 'hairb')
     r['tail'] = back
     # chapéu de onmyoji (eboshi)
-    part('cyl', head, (-0.02, 0, 0.42), (0.2, 0.2, 0.12), mat('#15121c', 0.4))
-    part('cube', head, (-0.1, 0, 0.62), (0.1, 0.11, 0.12), mat('#15121c', 0.4), rot=(0, 0.25, 0), smooth=False)
+    part('cyl', head, (-0.02, 0, 0.42), (0.2, 0.2, 0.12), mat(pal('hat', '#15121c'), 0.4))
+    part('cube', head, (-0.1, 0, 0.62), (0.1, 0.11, 0.12), mat(pal('hat', '#15121c'), 0.4), rot=(0, 0.25, 0), smooth=False)
     part('cyl', head, (-0.02, 0, 0.31), (0.23, 0.23, 0.025), mat(VIO, 0.4))
     # roupa: peito branco, saia violeta ampla, faixa rosa
-    part('sphere', torso, (0, 0, 0.3), (0.27, 0.34, 0.3), mat('#f1eefc', 0.6))
+    part('sphere', torso, (0, 0, 0.3), (0.27, 0.34, 0.3), mat(LT, 0.6))
     part('sphere', torso, (0.2, 0, 0.42), (0.1, 0.1, 0.25), mat(VIO), rot=(0, 0.3, 0))
     skirt = joint('skirt', pelvis, (0, 0, 0.08))
     part('frustum', skirt, (0, 0, -0.26), (0.46, 0.46, 0.3), mat(VIO, 0.55), rot=(math.pi, 0, 0))
     part('cyl', skirt, (0, 0, -0.5), (0.47, 0.47, 0.03), mat('#e8e0ff', 0.5))
     # mangas largas (pontas pendentes)
     for s, (a1, a2) in zip((1, -1), r['arms']):
-        part('sphere', a2, (0, 0, -0.1), (0.17, 0.15, 0.22), mat('#f1eefc', 0.6))
+        part('sphere', a2, (0, 0, -0.1), (0.17, 0.15, 0.22), mat(LT, 0.6))
         part('sphere', a2, (0, 0, -0.27), (0.16, 0.14, 0.05), mat(VIO, 0.5))
     # ofudas: papéis de selo que giram em volta dela
     orbit = joint('orbit', pelvis, (0, 0, 0.62))
@@ -283,6 +300,60 @@ BUILDERS = {'akari': build_akari, 'daichi': build_daichi, 'yumi': build_yumi}
 
 # ------------------------------------------------------------------- animação
 
+def emote_pose(r, anim, f):
+    """Poses dos emotes, para o herói de frente: acenar, comemorar, reverência e desafio."""
+    t = f / FRAMES[anim]
+    p = 2 * math.pi * t
+    pel, tor, head = r['pelvis'], r['torso'], r['head']
+    (aL1, aL2), (aR1, aR2) = r['arms']
+    (lL1, lL2), (lR1, lR2) = r['legs']
+    pel.location = Vector((0, 0, 0.62))
+    for i, (l1, l2) in enumerate(((lL1, lL2), (lR1, lR2))):
+        l1.rotation_euler = (0, 0.05 * (1 if i else -1), 0)
+        l2.rotation_euler = (0, 0.1 if i else 0.0, 0)
+    aL1.rotation_euler = (0.16, 0.05, 0)
+    aL2.rotation_euler = (0, -0.25, 0)
+    aR1.rotation_euler = (-0.16, 0.05, 0)
+    aR2.rotation_euler = (0, -0.25, 0)
+    head.rotation_euler = (0, 0, 0)
+    if anim == 'aceno':  # braço direito no alto, antebraço balançando
+        aR1.rotation_euler = (-2.5, 0, 0)
+        aR2.rotation_euler = (0.55 * math.sin(2 * p), -0.35, 0)
+        head.rotation_euler = (0.1 * math.sin(p), 0.0, 0.12)
+        tor.rotation_euler = (0.06 * math.sin(p), 0, 0)
+    elif anim == 'comemorar':  # pulo com os dois braços para cima
+        up = math.sin(math.pi * t)
+        pel.location.z = 0.62 + 0.24 * up
+        aL1.rotation_euler = (2.55 + 0.15 * math.sin(2 * p), 0, 0)
+        aR1.rotation_euler = (-2.55 - 0.15 * math.sin(2 * p), 0, 0)
+        aL2.rotation_euler = (0, -0.1, 0)
+        aR2.rotation_euler = (0, -0.1, 0)
+        for l1, l2 in ((lL1, lL2), (lR1, lR2)):
+            l1.rotation_euler = (0, -0.5 * (1 - up) , 0)
+            l2.rotation_euler = (0, 0.9 * (1 - up) + 0.3 * up, 0)
+        head.rotation_euler = (0, -0.25 * up, 0)
+    elif anim == 'reverencia':  # inclina o tronco e volta
+        bow = math.sin(math.pi * t)
+        tor.rotation_euler = (0, 0.95 * bow, 0)
+        head.rotation_euler = (0, 0.25 * bow, 0)
+        aL1.rotation_euler = (0.1, -0.35 * bow, 0)
+        aR1.rotation_euler = (-0.1, -0.35 * bow, 0)
+        aL2.rotation_euler = (0, -1.0 * bow - 0.25, 0)
+        aR2.rotation_euler = (0, -1.0 * bow - 0.25, 0)
+        pel.location.z = 0.62 - 0.04 * bow
+    elif anim == 'desafio':  # punhos fechados à frente, peito aberto e cabeça erguida
+        pulse = 0.5 + 0.5 * math.sin(2 * p)
+        aL1.rotation_euler = (0.5, -0.7, 0)
+        aR1.rotation_euler = (-0.5, -0.7, 0)
+        aL2.rotation_euler = (0, -1.9 - 0.15 * pulse, 0)
+        aR2.rotation_euler = (0, -1.9 - 0.15 * pulse, 0)
+        lL1.rotation_euler = (0.2, 0, 0)
+        lR1.rotation_euler = (-0.2, 0, 0)
+        pel.location.z = 0.62 - 0.05
+        tor.rotation_euler = (0, -0.12, 0.08 * math.sin(p))
+        head.rotation_euler = (0, -0.2, 0.1 * math.sin(p))
+
+
 def pose(r, anim, f):
     n = FRAMES[anim]
     t = f / n
@@ -293,7 +364,9 @@ def pose(r, anim, f):
         j.rotation_euler = (0, 0, 0)
     pel.location = Vector((0, 0, 0.62))
     lean = 0.0
-    if anim == 'idle':
+    if anim in EMOTES:
+        emote_pose(r, anim, f)
+    elif anim == 'idle':
         pel.location.z = 0.62 + 0.012 * math.sin(p)
         tor.scale = (1, 1, 1 + 0.015 * math.sin(p))
         head.rotation_euler = (0, 0.03 * math.sin(p + 0.8), 0.05 * math.sin(p))
@@ -355,6 +428,24 @@ def pose(r, anim, f):
             tj.rotation_euler = (0, 0, i * 2 * math.pi / 3)
             pv.location.z = 0.1 + 0.05 * math.sin(p + i * 2.1)
             pv.rotation_euler = (0, 0.2, 0.1 * math.sin(p + i))
+    for fn in r.get('anim_fns', []):  # módulos das skins (capa, caudas, asas) se mexem aqui
+        fn(anim, p)
+
+
+
+# ------------------------------------------------------------------ skins
+
+def add_extras(r, hero, skin):
+    """Aplica os módulos da skin (armadura, capa, máscara, caudas, asas...) de skins_mods.py."""
+    if not skin:
+        return
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import skins_data
+    import skins_mods
+    skins_mods.install(sys.modules[__name__])
+    spec = skins_data.SKINS[skin]
+    for name, kwargs in spec.get('mods', []):
+        skins_mods.MODS[name](r, spec, **kwargs)
 
 
 # ---------------------------------------------------------------- cena e render
@@ -422,7 +513,17 @@ def render_hero(name, outdir, preview=False):
     os.makedirs(outdir, exist_ok=True)
     sc = setup_scene()
     r = BUILDERS[name]()
+    add_extras(r, name, SKIN_ID)
     root = r['root']
+    if ONLY == 'emotes':  # só de frente (direção 2, sul): o jogo desenha o emote sempre assim
+        for anim in EMOTES:
+            root.rotation_euler = (0, 0, math.radians(-90))
+            for f in range(FRAMES[anim]):
+                pose(r, anim, f)
+                bpy.context.view_layer.update()
+                sc.render.filepath = os.path.join(outdir, f'{anim}_f{f}.png')
+                bpy.ops.render.render(write_still=True)
+        return
     for anim in ([ONLY] if ONLY else ['idle', 'run']):
         for d in range(8):
             root.rotation_euler = (0, 0, math.radians(-45 * d))
