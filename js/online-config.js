@@ -10,6 +10,6 @@
 // "service_role".
 
 export const ONLINE_CONFIG = {
-  url: '', // exemplo: 'https://abcdefghijkl.supabase.co'
-  key: '', // exemplo: 'sb_publishable_...'
+  url: 'https://eakguytyrrfsddbmksgf.supabase.co',
+  key: 'sb_publishable_M13Mbh3sTG0rv-ei7zO66w_Vs5Cyyyr', // chave publishable: pública de propósito
 };

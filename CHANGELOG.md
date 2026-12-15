@@ -6,6 +6,9 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+### Adicionado
+- **Ranking mundial ligado:** o jogo agora envia as partidas ao Supabase (projeto `kizunarush`) e mostra a aba "Esta semana". Antes só funcionava o ranking do aparelho. Plano da v0.3 em [docs/V0_3_ONLINE.md](docs/V0_3_ONLINE.md).
+
 ## [0.2.5] Kappa 河童, baú dourado - 2026-12-15
 
 Atualização da demo Kappa: chefes derrotados soltam um **baú dourado** com recompensas raras, Asakusa ganha a **horda de almas** aos 7:00 e a tela de ranking mostra as **estatísticas totais** de quem joga. As notas estão em [PATCH_NOTES.md](PATCH_NOTES.md).

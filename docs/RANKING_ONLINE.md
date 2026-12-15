@@ -4,6 +4,8 @@ O ranking do mundo guarda as partidas de todo mundo num banco gratuito do [Supab
 
 Sem configuração, nada disso aparece e o jogo usa só o ranking do aparelho.
 
+**Estado atual (15/12/2026):** ligado. O projeto Supabase se chama `kizunarush` (região `ca-central-1`), o `schema.sql` já foi rodado e a URL e a chave publishable estão em `js/online-config.js`. Foi testado: leitura pública, envio pela função `submit_score`, recusa de escrita direta e de leitura do identificador do aparelho. As linhas de teste foram apagadas.
+
 ## Por que Supabase
 
 | Opção | Por que sim ou não |
