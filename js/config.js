@@ -544,6 +544,8 @@ export const FALLBACK_REWARDS = {
 
 // Baú dourado: cai quando um chefe é derrotado. Ao abrir, o herói escolhe 1 entre 3 recompensas raras.
 export const CHEST = {
+  art: 'assets/sprites/itens/bau.png', // arte 3D do Blender (tools/blender/bau.py); sem ela o jogo desenha o baú simples
+  artSize: 56, // lado do quadro na tela
   radius: 16, // tamanho para pegar o baú (ele não é puxado pelo ímã)
   coins: 40,
   forgeLevels: 2,

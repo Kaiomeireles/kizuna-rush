@@ -22,6 +22,7 @@ export class Renderer {
     this.sprites.loadProps();
     this.sprites.loadProjectiles();
     this.sprites.loadEffects();
+    this.sprites.loadChest();
     this.map = MAPS[0]; // mapa desenhado; a partida troca para o dela
     this.arenaImages = new Map(); // fundo de cada mapa com arena, carregado quando preciso
     this.animOffsets = new WeakMap(); // cada yokai anda em um ponto diferente do ciclo
@@ -428,6 +429,10 @@ export class Renderer {
     ctx.ellipse(x, y + 13, 16, 5, 0, 0, TAU);
     ctx.fill();
     ctx.translate(x, y + hop);
+    if (this.sprites.drawChest(ctx, 0, 8)) {
+      ctx.restore();
+      return;
+    }
     ctx.fillStyle = '#8a1c24'; // corpo laqueado
     ctx.fillRect(-15, -4, 30, 16);
     ctx.fillStyle = '#a8262f'; // tampa

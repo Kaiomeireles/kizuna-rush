@@ -2,7 +2,7 @@
 // Se a arte de um herói não existe ou falha ao carregar, `has` devolve false
 // e o renderer usa o desenho de círculo de sempre.
 
-import { ABILITY_ART, PROPS, SPRITES, WEAPON_ART, YOKAI_SPRITES } from './config.js';
+import { ABILITY_ART, CHEST, PROPS, SPRITES, WEAPON_ART, YOKAI_SPRITES } from './config.js';
 
 const TAU = Math.PI * 2;
 
@@ -152,6 +152,26 @@ export class SpriteLibrary {
     ctx.rotate(angle);
     ctx.drawImage(sheet.image, -width / 2, -height / 2, width, height);
     ctx.restore();
+    return true;
+  }
+
+  /** Começa a carregar a arte do baú dourado. */
+  loadChest() {
+    if (this.sheets.has('item/bau')) return;
+    const sheet = { image: new Image(), ok: false };
+    sheet.image.onload = () => {
+      sheet.ok = true;
+    };
+    sheet.image.src = new URL(`../${CHEST.art}`, import.meta.url).href;
+    this.sheets.set('item/bau', sheet);
+  }
+
+  /** Desenha o baú com os pés em (x, y). Devolve false se a arte ainda não existe. */
+  drawChest(ctx, x, y) {
+    const sheet = this.sheets.get('item/bau');
+    if (!sheet?.ok) return false;
+    const out = CHEST.artSize;
+    ctx.drawImage(sheet.image, x - out / 2, y - out * 0.62, out, out);
     return true;
   }
 
