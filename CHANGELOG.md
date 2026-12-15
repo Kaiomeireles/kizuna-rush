@@ -7,6 +7,8 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 ## [Não lançado]
 
 ### Adicionado
+- **Baú dourado:** cada chefe derrotado solta um baú que fica parado no chão (o ímã não puxa). Ao pegar, o herói escolhe 1 entre 3 recompensas raras: Forja Sagrada (+2 níveis na arma mais fraca), Banquete (vida cheia), Tesouro do Chefe (+40 moedas) ou Laço Pleno (especial cheio). O baú não gasta nível. Valores em `CHEST` e `CHEST_REWARDS` (`js/config.js`); testes em `tests/bau.test.mjs`.
+- **Estatísticas totais** no alto da tela de ranking: partidas, vitórias, abates, chefes derrotados e tempo jogado. O save ganhou o campo `totals`; quem já jogava recebe os totais montados do histórico do aparelho. Testes em `tests/estatisticas.test.mjs`.
 - **Horda de almas (7:00)** em Asakusa e no Pátio: 40 Hitodama chegam todas do mesmo lado, em fileiras, em vez de fechar um círculo. O lado sai entre os que têm espaço livre na arena. Eventos com `kind: 'horde'` usam esse formato; testes em `tests/horda.test.mjs`.
 
 ### Alterado
@@ -14,6 +16,8 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ### Corrigido
 - A seção 0.2.4 deste changelog listava a vibração duas vezes.
+- Dois testes falhavam de vez em quando por sorte (Trevo de Inari e as ondas de Kyoto). Agora dão sempre o mesmo resultado.
+- Leitor de tela: o botão de treino do Dojo lê "Treinar por 25 moedas, faltam 21" em vez de juntar os números.
 
 ## [0.2.4] Kappa 河童, Dojo completo - 2026-12-13
 

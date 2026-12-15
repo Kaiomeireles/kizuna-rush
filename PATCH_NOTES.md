@@ -16,11 +16,20 @@ Valores aparecem como `antes → depois`.
 
 ---
 
-## Próxima atualização · horda de almas
+## Próxima atualização · baú dourado e horda de almas
 
-Nenhum número de arma, herói ou yokai mudou. Na simulação (`npm run balanco`, 30 partidas por herói em Asakusa) as vitórias ficaram em `38% → 40%` no total, dentro da variação normal do bot.
+Nenhum número de arma, herói ou yokai mudou. Na simulação (`npm run balanco`, 30 partidas por herói em Asakusa) as vitórias ficaram em `38% → 40%` no total com a horda, dentro da variação normal do bot. O baú foi medido à parte (veja abaixo).
 
 ### ✨ Novo
+- **Baú dourado:** derrotar um chefe agora vale mais que a chuva de XP. O baú fica onde o chefe caiu e, ao abrir, oferece 3 de 4 recompensas raras:
+  - **Forja Sagrada:** a arma mais fraca sobe 2 níveis (só aparece se alguma arma ainda pode subir).
+  - **Banquete:** vida cheia.
+  - **Tesouro do Chefe:** +40 moedas.
+  - **Laço Pleno:** o especial fica pronto na hora.
+- **Estatísticas totais** na tela de ranking: partidas, vitórias, abates, chefes derrotados e tempo jogado.
+
+### 📊 O baú na simulação
+Medido do mesmo jeito, com o bot pegando o baú e escolhendo uma recompensa ao acaso: vitórias em `34% → 36%` no total (média de duas rodadas com o baú contra uma sem). A diferença é pequena e fica dentro da variação do bot. O baú deixa a luta contra o chefe mais recompensadora sem desequilibrar a partida.
 - **Horda de almas aos 7:00** (Asakusa e Pátio): 40 Hitodama vêm todas de um lado só, em fileiras, chegando em ondas. É a hora de correr para o lado oposto ou segurar a linha com armas de área.
 
 ### 🔄 Ajustes
