@@ -38,6 +38,14 @@ create table if not exists public.scores (
   constraint scores_level_rate check (level <= 5 + seconds / 3)
 );
 
+-- v0.3: a partida guarda o mapa e a Ameaça, para o ranking não misturar Ameaça 0 com Ameaça 5.
+alter table public.scores add column if not exists map_id text not null default 'asakusa';
+alter table public.scores add column if not exists threat smallint not null default 0;
+alter table public.scores drop constraint if exists scores_map_check;
+alter table public.scores add constraint scores_map_check check (map_id in ('asakusa', 'kyoto', 'patio'));
+alter table public.scores drop constraint if exists scores_threat_check;
+alter table public.scores add constraint scores_threat_check check (threat between 0 and 5);
+
 create index if not exists scores_score_idx on public.scores (score desc);
 create index if not exists scores_week_score_idx on public.scores (week, score desc);
 create index if not exists scores_device_idx on public.scores (device, created_at desc);
@@ -52,12 +60,35 @@ create policy "ranking e publico para leitura"
 
 -- Leitura só das colunas do ranking; nada de escrever direto.
 revoke all on public.scores from anon, authenticated;
-grant select (id, name, hero_id, seconds, kills, level, victory, score, week, created_at)
+grant select (id, name, hero_id, seconds, kills, level, victory, score, week, created_at, map_id, threat)
   on public.scores to anon, authenticated;
 
 -- ---------------------------------------------------------------
--- Enviar uma partida. Devolve a posição no mundo e na semana.
+-- Filtro de apelido: o ranking é público. Mesma ideia de js/nomes.js, em versão curta.
 -- ---------------------------------------------------------------
+create or replace function public.unaccent_basic(p text)
+returns text
+language sql
+immutable
+as $$
+  select translate(p, 'áàâãäéèêëíìîïóòôõöúùûüçñÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇÑ', 'aaaaaeeeeiiiiooooouuuucnAAAAAEEEEIIIIOOOOOUUUUCN');
+$$;
+
+create or replace function public.nome_ok(p_name text)
+returns boolean
+language sql
+immutable
+as $$
+  select translate(lower(public.unaccent_basic(p_name)), '013457@$!', 'oieastasi') !~
+    '(caralho|cacete|merda|bosta|buceta|piroca|punheta|fodase|cuzao|arrombado|babaca|vagabundo|fuck|shit|bitch|asshole|nigger|faggot|nazi|hitler)';
+$$;
+
+-- ---------------------------------------------------------------
+-- Enviar uma partida. Devolve a posição no mundo e na semana,
+-- dentro do mesmo mapa e da mesma Ameaça.
+-- ---------------------------------------------------------------
+drop function if exists public.submit_score(text, text, text, integer, integer, integer, boolean, integer, text);
+
 create or replace function public.submit_score(
   p_device   text,
   p_name     text,
@@ -67,7 +98,9 @@ create or replace function public.submit_score(
   p_level    integer,
   p_victory  boolean,
   p_score    integer,
-  p_version  text default null
+  p_version  text default null,
+  p_map_id   text default 'asakusa',
+  p_threat   integer default 0
 )
 returns table (out_id uuid, out_rank bigint, out_week_rank bigint)
 language plpgsql
@@ -77,6 +110,7 @@ as $$
 declare
   v_week text := to_char(now() at time zone 'utc', 'IYYY-"W"IW');
   v_id   uuid;
+  v_name text;
 begin
   if char_length(coalesce(p_device, '')) not between 8 and 64 then
     raise exception 'aparelho invalido';
@@ -89,15 +123,17 @@ begin
     raise exception 'partidas seguidas demais';
   end if;
 
-  insert into public.scores (device, name, hero_id, seconds, kills, level, victory, score, week, version)
-  values (p_device, btrim(p_name), p_hero_id, p_seconds, p_kills, p_level, p_victory, p_score, v_week, left(p_version, 16))
+  v_name := case when public.nome_ok(btrim(p_name)) then btrim(p_name) else 'Anônimo' end;
+
+  insert into public.scores (device, name, hero_id, seconds, kills, level, victory, score, week, version, map_id, threat)
+  values (p_device, v_name, p_hero_id, p_seconds, p_kills, p_level, p_victory, p_score, v_week, left(p_version, 16), p_map_id, p_threat)
   returning scores.id into v_id;
 
   return query
     select
       v_id,
-      (select count(*) + 1 from public.scores s where s.score > p_score),
-      (select count(*) + 1 from public.scores s where s.week = v_week and s.score > p_score);
+      (select count(*) + 1 from public.scores s where s.map_id = p_map_id and s.threat = p_threat and s.score > p_score),
+      (select count(*) + 1 from public.scores s where s.map_id = p_map_id and s.threat = p_threat and s.week = v_week and s.score > p_score);
 end;
 $$;
 
@@ -117,14 +153,14 @@ set search_path = public
 as $$
 begin
   update public.scores
-     set name = btrim(p_name)
+     set name = case when public.nome_ok(btrim(p_name)) then btrim(p_name) else 'Anônimo' end
    where id = p_id
      and device = p_device
      and created_at > now() - interval '15 minutes';
 end;
 $$;
 
-revoke all on function public.submit_score(text, text, text, integer, integer, integer, boolean, integer, text) from public;
+revoke all on function public.submit_score(text, text, text, integer, integer, integer, boolean, integer, text, text, integer) from public;
 revoke all on function public.rename_score(uuid, text, text) from public;
-grant execute on function public.submit_score(text, text, text, integer, integer, integer, boolean, integer, text) to anon, authenticated;
+grant execute on function public.submit_score(text, text, text, integer, integer, integer, boolean, integer, text, text, integer) to anon, authenticated;
 grant execute on function public.rename_score(uuid, text, text) to anon, authenticated;
