@@ -133,6 +133,10 @@ test('o Mestre das Cartas troca as cartas sem gastar o nível, e só enquanto ho
 });
 
 test('o Trevo de Inari aumenta a chance de onigiri', () => {
+  // Sorteio fixo em 0,05: o oni comum (4%) não solta onigiri, com o Trevo no 5 (6%) solta sempre.
+  // Assim o teste não depende da sorte (antes falhava de vez em quando).
+  const random = Math.random;
+  Math.random = () => 0.05;
   const count = (upgrades) => {
     const game = newGame(upgrades);
     game.player.hp = 1;
@@ -146,7 +150,13 @@ test('o Trevo de Inari aumenta a chance de onigiri', () => {
     }
     return drops;
   };
-  assert.ok(count({ trevo: 5 }) > count({}) * 1.3);
+  try {
+    assert.equal(newGame({ trevo: 5 }).player.stats.healLuck, 1.5);
+    assert.equal(count({}), 0);
+    assert.equal(count({ trevo: 5 }), 4000);
+  } finally {
+    Math.random = random;
+  }
 });
 
 test('a Ameaça deixa os yokais mais fortes e dá mais moedas, e o nível 0 não muda nada', async () => {
