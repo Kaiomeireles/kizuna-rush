@@ -370,6 +370,13 @@ export class UI {
       : 'Seus melhores resultados neste aparelho. O ranking do mundo todo vem em breve.';
   }
 
+  /** Filtros de mapa e Ameaça: só fazem sentido no ranking do mundo. */
+  setRankingFilters(scope, filter) {
+    $('ranking-filters').classList.toggle('hidden', scope === 'local');
+    $('rank-map').value = filter.mapId;
+    $('rank-threat').value = filter.threat;
+  }
+
   /** Estatísticas totais do jogador, no alto da tela de ranking. */
   renderTotals(save) {
     const totals = save.totals ?? { kills: 0, seconds: 0, wins: 0, bosses: 0 };
@@ -406,7 +413,7 @@ export class UI {
         if (index < 3) item.classList.add(`podium-${index + 1}`);
         item.innerHTML = `
           <span class="pos">${index + 1}</span>
-          <span><strong></strong><br /><span class="meta">${hero?.role ?? ''} · ${formatTime(entry.time)} · ${entry.kills} abates · Nv ${entry.level}${entry.victory ? ' · vitória' : ''}</span></span>
+          <span><strong></strong><br /><span class="meta">${hero?.role ?? ''}${entry.threat ? ` · Ameaça ${entry.threat}` : ''} · ${formatTime(entry.time)} · ${entry.kills} abates · Nv ${entry.level}${entry.victory ? ' · vitória' : ''}</span></span>
           <span class="score">${entry.score}</span>`;
         // textContent evita que um nome digitado vire HTML.
         item.querySelector('strong').textContent = entry.name || 'Anônimo';

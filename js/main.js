@@ -9,6 +9,7 @@ import { Input } from './input.js';
 import { leaderboard, scoreFor } from './leaderboard.js';
 import { ONLINE_CONFIG } from './online-config.js';
 import { OnlineLeaderboard } from './online.js';
+import { apelidoLimpo } from './nomes.js';
 import { Renderer } from './renderer.js';
 import { recordRun, totalsFromRuns } from './stats.js';
 import { addRunToTotals, loadSave, writeSave } from './storage.js';
@@ -93,9 +94,14 @@ function openCodex() {
   ui.show('codex');
 }
 
+let currentRankingScope = 'local';
+let rankingFilter = { mapId: '', threat: '' }; // filtros da aba do mundo
+
 async function openRanking(scope = 'local') {
   const request = ++rankingRequest;
+  currentRankingScope = scope;
   ui.setRankingTabs(scope, online.enabled);
+  ui.setRankingFilters(scope, rankingFilter);
   ui.renderTotals(save);
   ui.show('ranking');
 
@@ -106,7 +112,7 @@ async function openRanking(scope = 'local') {
   }
   ui.renderRanking([], 'Carregando o ranking do mundo…');
   try {
-    const entries = await online.top({ scope });
+    const entries = await online.top({ scope, ...rankingFilter });
     if (request === rankingRequest) ui.renderRanking(entries);
   } catch {
     if (request !== rankingRequest) return;
@@ -184,6 +190,8 @@ async function handleGameOver(result) {
     victory: result.victory,
     score,
     date: lastRunDate,
+    mapId: result.mapId,
+    threat: result.threat ?? 0,
   };
   const position = await leaderboard.submit(entry);
   lastOnlineId = null;
@@ -197,7 +205,8 @@ async function sendToWorld(entry) {
   try {
     const { id, rank, weekRank } = await online.submit(entry);
     lastOnlineId = id;
-    ui.setWorldRank(`${rank}º do mundo · ${weekRank}º da semana`);
+    const top10 = weekRank <= 10 ? ' · 🎉 Top 10 da semana!' : '';
+    ui.setWorldRank(`${rank}º do mundo · ${weekRank}º da semana${top10}`);
     // O jogador pode ter digitado outro nome enquanto a partida era enviada.
     const typed = save.playerName || 'Anônimo';
     if (typed !== entry.name) online.rename(id, typed).catch(() => {});
@@ -256,6 +265,10 @@ $('codex-tabs').addEventListener('click', (event) => {
   codexTab = tab;
   ui.renderCodex(save, tab);
 });
+$('ranking-filters').addEventListener('change', () => {
+  rankingFilter = { mapId: $('rank-map').value, threat: $('rank-threat').value };
+  openRanking(currentRankingScope);
+});
 $('ranking-tabs').addEventListener('click', (event) => {
   const scope = event.target.closest('[data-scope]')?.dataset.scope;
   if (scope) openRanking(scope);
@@ -269,7 +282,8 @@ document.getElementById('btn-ult').addEventListener('click', () => game?.useUlti
 document.querySelectorAll('[data-back]').forEach((button) => button.addEventListener('click', openMenu));
 
 document.getElementById('player-name').addEventListener('change', (event) => {
-  save.playerName = event.target.value.trim().slice(0, 16);
+  save.playerName = apelidoLimpo(event.target.value);
+  event.target.value = save.playerName;
   writeSave(save);
   if (lastRunDate) leaderboard.rename(lastRunDate, save.playerName || 'Anônimo');
   if (lastOnlineId) online.rename(lastOnlineId, save.playerName || 'Anônimo').catch(() => {});

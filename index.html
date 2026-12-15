@@ -115,6 +115,27 @@
         <button class="btn tab" role="tab" data-scope="week">Mundo · semana</button>
         <button class="btn tab" role="tab" data-scope="all">Mundo · sempre</button>
       </div>
+      <div id="ranking-filters" class="filters hidden">
+        <label>Mapa
+          <select id="rank-map">
+            <option value="">Todos</option>
+            <option value="asakusa">Neo-Tóquio · Asakusa</option>
+            <option value="kyoto">Kyoto</option>
+            <option value="patio">Pátio da Academia</option>
+          </select>
+        </label>
+        <label>Ameaça
+          <select id="rank-threat">
+            <option value="">Todas</option>
+            <option value="0">0 · Calmaria</option>
+            <option value="1">1 · Inquietude</option>
+            <option value="2">2 · Agitação</option>
+            <option value="3">3 · Tormenta</option>
+            <option value="4">4 · Calamidade</option>
+            <option value="5">5 · Apocalipse</option>
+          </select>
+        </label>
+      </div>
       <ol id="ranking-list" class="ranking"></ol>
       <button class="btn" data-back>Voltar</button>
     </section>

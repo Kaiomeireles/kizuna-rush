@@ -9,7 +9,7 @@ import { weekId } from './leaderboard.js';
 
 const TIMEOUT_MS = 6000;
 const DEVICE_KEY = 'kizuna-rush:device:v1';
-const COLUMNS = 'id,name,hero_id,seconds,kills,level,victory,score,created_at';
+const COLUMNS = 'id,name,hero_id,seconds,kills,level,victory,score,created_at,map_id,threat';
 
 /** Identificador anônimo do aparelho, usado só para limitar abuso e permitir trocar o nome. */
 export function deviceId() {
@@ -36,6 +36,8 @@ export const fromRow = (row) => ({
   victory: row.victory,
   score: row.score,
   date: row.created_at,
+  mapId: row.map_id ?? 'asakusa',
+  threat: row.threat ?? 0,
 });
 
 export class OnlineLeaderboard {
@@ -75,10 +77,15 @@ export class OnlineLeaderboard {
     }
   }
 
-  /** Melhores partidas. scope: 'week' (semana atual) ou 'all' (de sempre). */
-  async top({ scope = 'all', limit = 20 } = {}) {
+  /**
+   * Melhores partidas. scope: 'week' (semana atual) ou 'all' (de sempre).
+   * mapId e threat (opcionais) filtram: a Ameaça 5 não deve competir com a 0.
+   */
+  async top({ scope = 'all', limit = 20, mapId = '', threat = '' } = {}) {
     const week = scope === 'week' ? `&week=eq.${encodeURIComponent(weekId())}` : '';
-    const rows = await this.request(`scores?select=${COLUMNS}&order=score.desc&limit=${limit}${week}`);
+    const map = mapId ? `&map_id=eq.${encodeURIComponent(mapId)}` : '';
+    const level = threat !== '' && threat !== null && threat !== undefined ? `&threat=eq.${Number(threat)}` : '';
+    const rows = await this.request(`scores?select=${COLUMNS}&order=score.desc&limit=${limit}${week}${map}${level}`);
     return rows.map(fromRow);
   }
 
@@ -96,6 +103,8 @@ export class OnlineLeaderboard {
         p_victory: entry.victory,
         p_score: entry.score,
         p_version: version ?? null,
+        p_map_id: entry.mapId ?? 'asakusa',
+        p_threat: entry.threat ?? 0,
       },
     });
     const row = rows?.[0];
