@@ -12,7 +12,7 @@ O que já existe no repositório:
 
 O que falta para a v0.3:
 
-1. Criar o projeto no Supabase, rodar o `schema.sql` e colar a URL e a chave **publishable** no `online-config.js` ([passo a passo](RANKING_ONLINE.md)).
+1. ✅ **Feito em 15/12/2026:** projeto `kizunarush` criado, `schema.sql` rodado e URL e chave **publishable** no `online-config.js` ([passo a passo](RANKING_ONLINE.md)).
 2. Ranking separado por **mapa** e por **Ameaça** (hoje a pontuação mistura Ameaça 0 e Ameaça 5). Colunas novas `map_id` e `threat`, e a pontuação do Dojo cheio na Ameaça 5 não deve competir com a do jogador novo na Ameaça 0.
 3. Apelido salvo e filtro de palavras ofensivas.
 4. Aviso "você entrou no top 10 da semana".
