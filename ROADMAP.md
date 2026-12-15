@@ -61,15 +61,19 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 - [x] Mensagem quando o jogador entra no top 10 da semana
 - [x] Fallback para ranking local quando estiver sem internet
 
-## v0.3 · Online
+## v0.3 · Trajes, emotes e ranking (lançada) e o online (a seguir)
 
-Plano completo em [docs/V0_3_ONLINE.md](docs/V0_3_ONLINE.md).
+Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Ameaça. O que falta do online (plano em em [docs/V0_3_ONLINE.md](docs/V0_3_ONLINE.md)):
 
+- [x] 33 skins em 5 raridades e loja de trajes (Blender)
+- [x] Emotes Z X C V com pose e ícone
+- [x] Dojo com custo crescente e faixas
 - [x] Ligar o Supabase (schema, URL e chave) e a aba "Esta semana" (projeto `kizunarush`, 15/12/2026)
 - [x] Ranking separado por mapa e por Ameaça (filtros na tela de ranking)
 - [ ] Modo Travessia: 2 a 4 jogadores escoltam a Lanterna do Kizuna do Portão A ao Portão B
 - [ ] `Game` com vários jogadores, câmera do grupo e reviver o amigo
-- [ ] Lobby por código de sala e rede (Supabase Realtime)
+- [ ] Lobby por código de sala e rede (Supabase Realtime; a conexão de teste já funcionou)
+- [ ] Chat global na partida (com filtro, limite de mensagens e silenciar)
 
 ## Semana 5 · Novos heróis
 

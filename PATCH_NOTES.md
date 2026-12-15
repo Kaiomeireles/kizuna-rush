@@ -16,6 +16,43 @@ Valores aparecem como `antes → depois`.
 
 ---
 
+## Atualização v0.3.0 · Trajes, emotes e um Dojo novo
+
+> 📅 **Terça, 15/12/2026** · *Os números de moedas vieram de simulação (`npm run balanco`), com bot, e não de partidas de gente.*
+
+Nenhum número de arma, herói ou yokai mudou. Esta atualização é de **aparência, expressão e economia**.
+
+### 👘 Guarda-roupa: 33 trajes
+Cada herói tem **11 trajes japoneses** além do uniforme original, em cinco raridades. Só mudam a aparência: ninguém fica mais forte por pagar mais. Quanto mais rara, mais o personagem muda.
+
+| Raridade | Preço | O que muda |
+| --- | --- | --- |
+| Comum | 1.000 | só as cores da roupa |
+| Incomum | 3.000 | cores e bordado: brasão, faixa cruzada, gola e punhos |
+| Rara | 8.000 | um acessório: máscara de oni ou kitsune, chifres, orelhas, chapéu, flores |
+| Épica | 20.000 | **outra roupa**: armadura, elmo, capa, fitas, laço gigante, mãos que brilham |
+| Lendária | 60.000 | **outro personagem**: nove caudas, asas de luz ou de raio, halos, círculo de selo no chão, aura de fogo |
+
+As lendárias: **Kyūbi** e **Raijin** (Akari), **Shōgun** e **Shura** (Daichi), **Tenjō** e **Amaterasu** (Yumi). Capas, caudas e asas balançam parados e voam para trás correndo. A loja fica em **Menu → Guarda-roupa**, no estilo de loja de personagens: heróis na esquerda, o traje em tamanho grande no centro (ele olha para o mouse) e a lista com a cor de cada raridade. Tudo foi modelado e renderizado no Blender. Detalhes em [docs/SKINS_E_EMOTES.md](docs/SKINS_E_EMOTES.md).
+
+### 😄 Emotes
+Quatro emotes, com **Z X C V** ou o botão ☺ no celular: **acenar**, **comemorar**, **reverência** e **desafio**. O herói faz a pose (arte do Blender, com o traje que está vestindo) e um ícone sobe sobre a cabeça: coração, estrela, flor de sakura ou chama. Andar cancela.
+
+### 🥋 O Dojo mudou de ritmo
+- **Custo por nível:** antes crescia em linha reta; agora cresce **60% por nível**, com preços redondos. Os primeiros treinos de cada caminho saem rápido e o último é uma meta. O Dojo inteiro foi de `24.000 → 28.000` moedas.
+- **Faixas:** o Dojo mostra a sua faixa pelo progresso, da **Branca** à **Preta**, passando por Amarela, Laranja, Verde, Azul, Marrom e Roxa.
+- **Por que as skins custam tanto?** São a meta de longo prazo. Todas somam 555.000 moedas, contra 28.000 do Dojo. Na simulação uma partida rende de 330 a 580 moedas no começo e cerca de 2.000 com o Dojo completo, então a primeira comum sai em 2 ou 3 partidas e uma lendária pede dezenas.
+
+### 🌐 Ranking do mundo
+- Filtros por **mapa** e por **Ameaça**: a Ameaça 5 não compete mais com a Calmaria.
+- Apelido com palavrão vira "Anônimo", no jogo e no banco de dados.
+- Ao entrar no top 10 da semana aparece um aviso.
+
+### 📝 Ficou para depois
+O modo cooperativo online e o chat global seguem em planejamento ([docs/V0_3_ONLINE.md](docs/V0_3_ONLINE.md)).
+
+---
+
 ## Atualização v0.2.5 · Baú dourado e horda de almas
 
 > 📅 **Terça, 15/12/2026** · *Os números vieram de simulação (`npm run balanco`), com bot que escolhe cartas, e não de partidas de gente.*

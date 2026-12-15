@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://kaiomeireles.github.io/kizuna-rush/"><img alt="Jogar agora" src="https://img.shields.io/badge/jogar_agora-navegador-ff4d8d?style=for-the-badge"></a>
-  <a href="PATCH_NOTES.md"><img alt="Versão" src="https://img.shields.io/badge/demo-v0.2.5_Kappa-3ecf6e?style=for-the-badge"></a>
+  <a href="PATCH_NOTES.md"><img alt="Versão" src="https://img.shields.io/badge/demo-v0.3.0_Tengu-3ecf6e?style=for-the-badge"></a>
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-puro-7c5cff?style=for-the-badge&logo=javascript&logoColor=white">
   <img alt="Celular" src="https://img.shields.io/badge/celular-suportado-3ecf6e?style=for-the-badge">
 </p>
@@ -39,11 +39,11 @@
 
 ## ✨ Novidades
 
-**v0.2.5 · Baú dourado** (15/12/2026)
+**v0.3.0 · Trajes e emotes** (15/12/2026)
 
-![O baú dourado que o chefe solta](docs/media/bau.png)
+![As seis skins lendárias](docs/media/skins.png)
 
-Cada chefe derrotado solta um **baú dourado** com 3 recompensas raras à escolha, aos 7:00 chega uma **horda de almas** de um lado só, e a tela de ranking mostra as suas **estatísticas totais**. Antes dela, a v0.2.4 trouxe o **Dojo completo** (21 treinos) e a **Ameaça**.
+**33 trajes japoneses** para a Akari, o Daichi e a Yumi, de cores simples até lendários com asas, caudas e halos, numa **loja de skins** no menu. Quatro **emotes** (Z X C V), **ranking do mundo por mapa e Ameaça** e um **Dojo** com faixas do branco ao preto.
 
 Todas as versões, com números e o porquê de cada mudança, estão nas [notas de atualização](PATCH_NOTES.md) e no [CHANGELOG](CHANGELOG.md).
 
@@ -56,6 +56,7 @@ Todas as versões, com números e o porquê de cada mudança, estão nas [notas 
 | Mover | WASD ou setas | Arraste o dedo em qualquer ponto da tela |
 | Especial Kizuna | Espaço | Botão redondo no canto |
 | Escolher melhoria | 1, 2 ou 3 | Toque no cartão |
+| Emotes | Z X C V | Botão ☺ |
 | Pausar | P ou Esc | Botão II |
 | Som ligado/desligado | M | Botão ♪ |
 | Contador de FPS | F | Só no teclado |
@@ -158,7 +159,7 @@ Mais sobre cada mapa em [Mapas](docs/MAPAS.md).
 
 ## 📍 Onde estamos
 
-**Versão atual: v0.2.5 · Kappa 河童.** Próxima: **v0.3 · Online** (ranking semanal, modo cooperativo, chat e emotes) e, em 1º de janeiro, a **v1.0**.
+**Versão atual: v0.3.0 · Tengu 天狗.** Próximas: o **modo cooperativo online** (Travessia, com chat) e, em 1º de janeiro, a **v1.0**.
 
 - 📝 [Notas de atualização](PATCH_NOTES.md): buffs, nerfs e o que mudou em cada versão.
 - 📜 [CHANGELOG](CHANGELOG.md): lista técnica por versão.
@@ -252,7 +253,8 @@ Para ideias grandes, abra uma issue antes. Ao participar, você concorda com o [
 - [Modelo de dados](docs/MODELO_DE_DADOS.md)
 - [Ranking online](docs/RANKING_ONLINE.md)
 - [Dojo e Ameaça](docs/DOJO.md)
-- [Plano da v0.3 (online)](docs/V0_3_ONLINE.md)
+- [Skins e emotes](docs/SKINS_E_EMOTES.md)
+- [Plano do modo online](docs/V0_3_ONLINE.md)
 - [Balanceamento](docs/BALANCEAMENTO.md)
 - [Notas de atualização (buffs e nerfs)](PATCH_NOTES.md)
 - [CHANGELOG](CHANGELOG.md)
@@ -272,7 +274,7 @@ Kizuna Rush is a browser survival roguelite. In 2087 a rift links Neo-Tokyo to t
 
 ### What's new
 
-**v0.2.5:** every defeated boss drops a golden chest (pick 1 of 3 rare rewards), a horde of 40 soul wisps arrives from one side at 7:00, and the ranking screen shows your lifetime stats. Full history in [PATCH_NOTES.md](PATCH_NOTES.md) (Portuguese).
+**v0.3.0:** 33 Japanese-themed outfits for the three heroes in five rarities (from simple recolors to legendary ones with wings, fox tails and halos) in a new wardrobe shop, four emotes (Z X C V), a world leaderboard filtered by map and Threat, and a Dojo with judo belts. Full history in [PATCH_NOTES.md](PATCH_NOTES.md) (Portuguese).
 
 ### How to play
 
