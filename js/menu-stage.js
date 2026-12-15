@@ -102,8 +102,13 @@ export class MenuStage {
     const shown = `${frame}:${dir}`;
     if (item.shown === shown) return;
     item.shown = shown;
-    const size = sheet.size;
-    const [cx, cy, cw, ch] = (item.crop ?? [0, 0, 1, 1]).map((v) => v * size);
+    const size = img.naturalWidth / frames; // o quadro pode ser maior nas skins épicas e lendárias
+    // Quadro maior (skins épicas e lendárias, zoom z): um recorte pensado para o quadro normal vira o miolo do quadro grande.
+    const z = Math.max(1, size / sheet.size);
+    const [fx, fy, fw, fh] = item.crop ?? [0, 0, 1, 1];
+    const [cx, cy, cw, ch] = item.crop
+      ? [0.5 - 0.5 / z + fx / z, 0.85 - 0.85 / z + fy / z, fw / z, fh / z].map((v) => v * size)
+      : [0, 0, size, size];
     const ctx = item.canvas.getContext('2d');
     ctx.clearRect(0, 0, item.canvas.width, item.canvas.height);
     ctx.imageSmoothingEnabled = true;

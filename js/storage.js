@@ -13,6 +13,8 @@ const defaultSave = () => ({
   bestTimeByMap: {}, // { asakusa: 540 }: melhor tempo em segundos
   evolutions: {}, // { fuma: true }: evoluções de arma já descobertas
   playerName: '',
+  ownedSkins: {}, // { 'akari-oni': true }: skins compradas
+  skins: {}, // { akari: 'akari-oni' }: skin vestida por herói (sem entrada = uniforme original)
   runs: 0,
   totals: null, // { kills, seconds, wins, bosses }: somas de todas as partidas (null = ainda não calculado)
   bestTime: 0,
@@ -32,6 +34,8 @@ export function loadSave() {
       wins: { ...(data.wins ?? {}) },
       bestTimeByMap: { ...(data.bestTimeByMap ?? {}) },
       evolutions: { ...(data.evolutions ?? {}) },
+      ownedSkins: { ...(data.ownedSkins ?? {}) },
+      skins: { ...(data.skins ?? {}) },
     };
   } catch {
     // Navegação privada ou save corrompido: começa do zero sem travar o jogo.

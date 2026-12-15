@@ -597,7 +597,27 @@ export const META_UPGRADES = [
   { id: 'faixa', branch: 'mestre', name: 'Faixa Preta', description: '+1,5% de dano, +1,5% de velocidade e +4 de vida', maxLevel: 3, baseCost: 400, requires: [{ total: 45 }] },
 ];
 
-export const metaUpgradeCost = (upgrade, level) => Math.round(upgrade.baseCost * (1 + level * 0.8));
+// Custo de cada nível: sobe 60% a cada nível, então os primeiros treinos saem rápido e o último de cada caminho é uma meta.
+// Arredondado para não ter preço torto (de 5 em 5 até 100, de 10 em 10 até 1000, depois de 50 em 50).
+export const DOJO_COST_GROWTH = 1.6;
+export function metaUpgradeCost(upgrade, level) {
+  const raw = upgrade.baseCost * DOJO_COST_GROWTH ** level;
+  const step = raw < 100 ? 5 : raw < 1000 ? 10 : 50;
+  return level === 0 ? upgrade.baseCost : Math.round(raw / step) * step;
+}
+
+/** Faixa do Dojo, pela fração de níveis comprados (0 a 1): do cinto branco ao preto. */
+export const DOJO_BELTS = [
+  { from: 0, name: 'Faixa Branca', kanji: '白帯', color: '#f4f0ea' },
+  { from: 0.12, name: 'Faixa Amarela', kanji: '黄帯', color: '#ffd23f' },
+  { from: 0.25, name: 'Faixa Laranja', kanji: '橙帯', color: '#ff9f1c' },
+  { from: 0.4, name: 'Faixa Verde', kanji: '緑帯', color: '#5fd16a' },
+  { from: 0.55, name: 'Faixa Azul', kanji: '青帯', color: '#4f9bff' },
+  { from: 0.7, name: 'Faixa Marrom', kanji: '茶帯', color: '#a8744a' },
+  { from: 0.88, name: 'Faixa Roxa', kanji: '紫帯', color: '#b866ff' },
+  { from: 1, name: 'Faixa Preta', kanji: '黒帯', color: '#2a2a35' },
+];
+export const dojoBelt = (fraction) => [...DOJO_BELTS].reverse().find((belt) => fraction >= belt.from) ?? DOJO_BELTS[0];
 
 /** Soma dos níveis das melhorias comuns (sem maestria nem Faixa Preta): conta para liberar as maestrias. */
 export const metaTotalLevels = (levels) => META_UPGRADES.filter((u) => u.branch !== 'mestre').reduce((sum, u) => sum + (levels[u.id] ?? 0), 0);
@@ -621,3 +641,67 @@ export const metaTotalCost = () => META_UPGRADES.reduce((sum, u) => sum + Array.
 
 // ---------- Progressão de nível ----------
 export const xpToNextLevel = (level) => Math.floor(1 + level * 3 + Math.pow(level, 2.2));
+
+// Skins (roupas) dos heróis. O herói é o mesmo; muda só a aparência. Arte renderizada pelo Blender (tools/gerar-skins.py)
+// em assets/sprites/heroes/<herói>/skins/<id>/. Onze trajes por herói, em cinco raridades:
+//   comum = só cores · incomum = cores e bordado · rara = acessório · épica = outra roupa · lendária = outro personagem.
+export const SKIN_RARITIES = {
+  comum: { name: 'Comum', color: '#c9d1e3', price: 1000 },
+  incomum: { name: 'Incomum', color: '#5fd16a', price: 3000 },
+  rara: { name: 'Rara', color: '#4f9bff', price: 8000 },
+  epica: { name: 'Épica', color: '#b866ff', price: 20000 },
+  lendaria: { name: 'Lendária', color: '#ffb800', price: 60000 },
+};
+
+export const SKINS = [
+  { id: 'akari-yuki', hero: 'akari', rarity: 'comum', name: 'Yuki 雪', description: 'Traje branco de neve: o ninja que some na nevasca.' },
+  { id: 'akari-matcha', hero: 'akari', rarity: 'comum', name: 'Matcha 抹茶', description: 'Verde de chá batido, para a caça nas folhas.' },
+  { id: 'akari-kaki', hero: 'akari', rarity: 'comum', name: 'Kaki 柿', description: 'Laranja de caqui maduro, cor de outono.' },
+  { id: 'akari-asagi', hero: 'akari', rarity: 'incomum', name: 'Asagi 浅葱', description: 'Verde-água com faixa cruzada, brasão e bordado dourado.' },
+  { id: 'akari-kurenai', hero: 'akari', rarity: 'incomum', name: 'Kurenai 紅', description: 'Carmesim e creme, com brasão, cachecol e bordado.' },
+  { id: 'akari-kitsune', hero: 'akari', rarity: 'rara', name: 'Kitsune 狐', description: 'Máscara de raposa na testa e orelhas peludas.' },
+  { id: 'akari-oni', hero: 'akari', rarity: 'rara', name: 'Oni 鬼', description: 'Máscara de oni e chifres: os yokais é que têm medo.' },
+  { id: 'akari-tsukikage', hero: 'akari', rarity: 'epica', name: 'Tsukikage 月影', description: 'Sombra da lua: ombreiras, capa longa, mãos que brilham e um halo de prata.' },
+  { id: 'akari-hanabi', hero: 'akari', rarity: 'epica', name: 'Hanabi 花火', description: 'Yukata de festival com laço gigante, fitas e chamas de fogos de artifício.' },
+  { id: 'akari-kyubi', hero: 'akari', rarity: 'lendaria', name: 'Kyūbi 九尾', description: 'A raposa de nove caudas: halo duplo, fogo azul e círculo de selo no chão.' },
+  { id: 'akari-raijin', hero: 'akari', rarity: 'lendaria', name: 'Raijin 雷神', description: 'O deus do trovão: asas de raio, chifres, armadura e tempestade em volta.' },
+  { id: 'daichi-shiro', hero: 'daichi', rarity: 'comum', name: 'Shiro 白', description: 'Haori branco de cerimônia, limpo como a lâmina.' },
+  { id: 'daichi-midori', hero: 'daichi', rarity: 'comum', name: 'Midori 緑', description: 'Verde de bambu, calmo como um dojo ao amanhecer.' },
+  { id: 'daichi-murasaki', hero: 'daichi', rarity: 'comum', name: 'Murasaki 紫', description: 'Roxo nobre das vestes da corte.' },
+  { id: 'daichi-ai', hero: 'daichi', rarity: 'incomum', name: 'Ai 藍', description: 'Índigo de Edo com faixa cruzada, brasão e bordado branco.' },
+  { id: 'daichi-kinpaku', hero: 'daichi', rarity: 'incomum', name: 'Kinpaku 金箔', description: 'Creme e folha de ouro, com brasão e faixa vermelha.' },
+  { id: 'daichi-ronin', hero: 'daichi', rarity: 'rara', name: 'Rōnin 浪人', description: 'Chapéu de palha e cachecol rubro: o samurai sem senhor.' },
+  { id: 'daichi-akaoni', hero: 'daichi', rarity: 'rara', name: 'Aka-Oni 赤鬼', description: 'Máscara e chifres do oni vermelho da guerra.' },
+  { id: 'daichi-yoroi', hero: 'daichi', rarity: 'epica', name: 'Yoroi 鎧', description: 'Armadura negra e carmesim completa, com elmo de lua e capa.' },
+  { id: 'daichi-shiroyoroi', hero: 'daichi', rarity: 'epica', name: 'Shiro-Yoroi 白鎧', description: 'Armadura branca de general, elmo de chifres, capa e mãos de luz.' },
+  { id: 'daichi-shogun', hero: 'daichi', rarity: 'lendaria', name: 'Shōgun 将軍', description: 'Ouro de comandante supremo: elmo de sol, capa, halo duplo e chamas.' },
+  { id: 'daichi-shura', hero: 'daichi', rarity: 'lendaria', name: 'Shura 修羅', description: 'O general demônio: elmo de chifres, asas de fogo rubro e aura de guerra.' },
+  { id: 'yumi-yuki', hero: 'yumi', rarity: 'comum', name: 'Yuki 雪', description: 'Vestes brancas de sacerdotisa do inverno.' },
+  { id: 'yumi-momo', hero: 'yumi', rarity: 'comum', name: 'Momo 桃', description: 'Rosa de flor de pêssego.' },
+  { id: 'yumi-matcha', hero: 'yumi', rarity: 'comum', name: 'Matcha 抹茶', description: 'Verde-chá, fresca como um jardim de templo.' },
+  { id: 'yumi-tsuki', hero: 'yumi', rarity: 'incomum', name: 'Tsuki 月', description: 'Creme e dourado da lua, com brasão e faixa azul.' },
+  { id: 'yumi-umi', hero: 'yumi', rarity: 'incomum', name: 'Umi 海', description: 'Água-marinha com bordado branco, faixa e brasão.' },
+  { id: 'yumi-kitsune', hero: 'yumi', rarity: 'rara', name: 'Kitsune 狐', description: 'Orelhas e três caudas de raposa: a yokai que virou aliada.' },
+  { id: 'yumi-miko', hero: 'yumi', rarity: 'rara', name: 'Miko 巫女', description: 'Sacerdotisa de santuário em vermelho e branco, com flores no cabelo.' },
+  { id: 'yumi-tsukuyomi', hero: 'yumi', rarity: 'epica', name: 'Tsukuyomi 月読', description: 'Deus da noite: fitas de luz, halo lunar e esferas de prata em órbita.' },
+  { id: 'yumi-sakurahime', hero: 'yumi', rarity: 'epica', name: 'Sakura-hime 桜姫', description: 'Princesa das cerejeiras: laço enorme, flores, fitas e chuva de pétalas.' },
+  { id: 'yumi-tenjo', hero: 'yumi', rarity: 'lendaria', name: 'Tenjō 天女', description: 'Dama celestial: asas de luz, halo duplo, fitas e selo dourado no chão.' },
+  { id: 'yumi-amaterasu', hero: 'yumi', rarity: 'lendaria', name: 'Amaterasu 天照', description: 'A deusa do sol: disco solar, asas e caudas de fogo e um selo ardente.' },
+];
+
+export const skinById = (id) => SKINS.find((skin) => skin.id === id) ?? null;
+
+// Emotes: o herói faz uma pose (a arte vem do Blender, `emotes.png` de cada herói ou skin: 6 quadros x 4 linhas, de frente)
+// e um ícone sobe sobre a cabeça. Teclas Z X C V no computador; botões na tela do celular.
+export const EMOTES = {
+  path: 'assets/sprites/emotes',
+  duration: 1.5, // segundos de cada emote
+  frames: 6,
+  iconSize: 46, // lado do ícone na tela
+  list: [
+    { id: 'aceno', label: 'Olá', icon: 'coracao', row: 0, key: 'KeyZ' },
+    { id: 'comemorar', label: 'Comemorar', icon: 'estrela', row: 1, key: 'KeyX' },
+    { id: 'reverencia', label: 'Reverência', icon: 'sakura', row: 2, key: 'KeyC' },
+    { id: 'desafio', label: 'Desafio', icon: 'chama', row: 3, key: 'KeyV' },
+  ],
+};

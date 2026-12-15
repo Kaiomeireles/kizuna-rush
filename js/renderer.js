@@ -1,6 +1,6 @@
 // Desenha o mundo no canvas. Lê o estado do Game, mas nunca altera regras.
 
-import { MAPS, WEAPONS } from './config.js';
+import { EMOTES, MAPS, WEAPONS } from './config.js';
 import { SpriteLibrary } from './sprites.js';
 import { TAU, rand } from './utils.js';
 
@@ -610,8 +610,16 @@ export class Renderer {
     const blinking = player.invulnerable > 0 && Math.floor(player.invulnerable * 20) % 2 === 0;
     ctx.globalAlpha = blinking ? 0.45 : 1;
 
-    if (this.sprites.has(hero.id)) {
-      this.sprites.draw(ctx, hero.id, {
+    // Skin vestida: carrega a arte dela e, enquanto não chega, desenha o uniforme original.
+    const spriteId = game.spriteId && game.spriteId !== hero.id ? game.spriteId : hero.id;
+    if (spriteId !== hero.id) this.sprites.load(spriteId);
+    const drawId = this.sprites.has(spriteId) ? spriteId : hero.id;
+    const emote = game.emote ? EMOTES.list.find((e) => e.id === game.emote.id) : null;
+    if (emote) this.sprites.loadEmotes(drawId);
+    if (emote && this.sprites.drawEmote(ctx, drawId, { x, y, row: emote.row, progress: game.emote.t / EMOTES.duration })) {
+      // pose desenhada; o ícone sobe depois, junto com o resto
+    } else if (this.sprites.has(drawId)) {
+      this.sprites.draw(ctx, drawId, {
         x,
         y,
         angle: facing,
@@ -638,6 +646,19 @@ export class Renderer {
       ctx.textBaseline = 'middle';
       ctx.fillText(hero.glyph, x, y + 1);
     }
+    ctx.globalAlpha = 1;
+    if (emote) this.drawEmoteBubble(emote, game.emote.t, x, y);
+  }
+
+  /** Ícone do emote: pula para fora, sobe devagar sobre a cabeça e some no fim. */
+  drawEmoteBubble(emote, t, x, y) {
+    const { ctx } = this;
+    const k = t / EMOTES.duration;
+    const pop = Math.min(1, t / 0.18);
+    const scale = 0.4 + 0.6 * (1 - (1 - pop) ** 3) + (pop < 1 ? 0.18 * Math.sin(pop * Math.PI) : 0);
+    ctx.globalAlpha = k > 0.8 ? (1 - k) / 0.2 : 1;
+    const size = EMOTES.iconSize * scale;
+    this.sprites.drawEmoteIcon(ctx, emote.icon, x, y - 62 - k * 14, size);
     ctx.globalAlpha = 1;
   }
 

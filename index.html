@@ -22,9 +22,11 @@
         <span id="hud-coins">0 moedas</span>
         <span id="hud-fps" class="hud-fps hidden" aria-hidden="true"></span>
         <button id="btn-sound" class="icon-btn" aria-label="Ligar ou desligar o som">♪</button>
+        <button id="btn-emote" class="icon-btn" aria-label="Emotes (Z X C V)">☺</button>
         <button id="btn-pause" class="icon-btn" aria-label="Pausar">II</button>
       </div>
     </div>
+    <div id="emote-bar" class="emote-bar hidden"></div>
     <div class="hud-bottom">
       <div class="hp-bar"><div id="hp-fill"></div><span id="hud-hp">100</span></div>
       <button id="btn-ult" class="ult-btn" disabled>
@@ -43,6 +45,7 @@
           <h1 class="logo">KIZUNA RUSH<small>絆ラッシュ</small></h1>
           <nav class="menu-nav">
             <button id="btn-dojo" class="btn">Dojo</button>
+            <button id="btn-skins" class="btn">Guarda-roupa</button>
             <button id="btn-ranking" class="btn">Ranking</button>
             <button id="btn-codex" class="btn">Enciclopédia</button>
             <button id="btn-sound-menu" class="btn" aria-pressed="true">Som: ligado</button>
@@ -85,10 +88,37 @@
         <p class="wallet pill"><span class="coin"></span> <strong id="dojo-coins">0</strong></p>
         <div class="dojo-progress" aria-label="Progresso do Dojo">
           <span class="bar"><i id="dojo-progress-fill"></i></span>
+          <span id="dojo-belt" class="dojo-belt"></span>
           <span id="dojo-progress-text" class="muted"></span>
         </div>
       </div>
       <div id="dojo-list" class="dojo-board"></div>
+      <button class="btn" data-back>Voltar</button>
+    </section>
+
+    <section id="screen-skins" class="screen page-screen skins-screen hidden">
+      <header class="skins-head">
+        <h2>Guarda-roupa</h2>
+        <div class="dojo-top">
+          <p class="wallet pill"><span class="coin"></span> <strong id="skins-coins">0</strong></p>
+          <div class="dojo-progress" aria-label="Trajes que você tem">
+            <span class="bar"><i id="skins-progress-fill"></i></span>
+            <span id="skins-progress-text" class="muted"></span>
+          </div>
+        </div>
+      </header>
+      <div class="skins-layout">
+        <nav id="skins-heroes" class="skins-heroes" aria-label="Heróis"></nav>
+        <div id="skins-stage" class="skins-stage">
+          <span id="skins-rarity" class="skin-rarity"></span>
+          <canvas id="skins-preview" width="420" height="420"></canvas>
+          <h3 id="skins-name"></h3>
+          <p id="skins-desc"></p>
+          <p id="skins-tags" class="skins-tags"></p>
+          <button id="skins-action" class="btn primary"></button>
+        </div>
+        <div id="skins-list" class="skins-list"></div>
+      </div>
       <button class="btn" data-back>Voltar</button>
     </section>
 

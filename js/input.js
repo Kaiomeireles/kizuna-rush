@@ -13,6 +13,7 @@ const MOVE_KEYS = {
 };
 
 const JOYSTICK_RADIUS = 60;
+const EMOTE_KEYS = ['KeyZ', 'KeyX', 'KeyC', 'KeyV'];
 
 export class Input {
   constructor(canvas) {
@@ -20,6 +21,7 @@ export class Input {
     this.joystick = { active: false, pointerId: null, originX: 0, originY: 0, x: 0, y: 0 };
     this.onUltimate = () => {};
     this.onPause = () => {};
+    this.onEmote = () => {}; // recebe o código da tecla (KeyZ, KeyX...)
 
     window.addEventListener('keydown', (event) => this.handleKeyDown(event));
     window.addEventListener('keyup', (event) => this.pressed.delete(event.code));
@@ -38,6 +40,7 @@ export class Input {
       event.preventDefault();
       this.onUltimate();
     }
+    if (EMOTE_KEYS.includes(event.code) && !event.repeat) this.onEmote(event.code);
     if ((event.code === 'KeyP' || event.code === 'Escape') && !event.repeat) this.onPause();
     this.pressed.add(event.code);
   }

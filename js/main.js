@@ -1,7 +1,7 @@
 // Ponto de entrada: liga controles, regras, desenho e telas, e roda o laço.
 
 import { audio } from './audio.js';
-import { HEROES, THREAT, isMapUnlocked, mapById, metaLockedReason } from './config.js';
+import { EMOTES, HEROES, THREAT, isMapUnlocked, mapById, metaLockedReason } from './config.js';
 import { Game } from './game.js';
 import { createHaptics } from './haptics.js';
 import { preloadArt } from './preload.js';
@@ -11,6 +11,7 @@ import { ONLINE_CONFIG } from './online-config.js';
 import { OnlineLeaderboard } from './online.js';
 import { apelidoLimpo } from './nomes.js';
 import { Renderer } from './renderer.js';
+import { buySkin, equipSkin, equippedSkin, heroSpriteId } from './skins.js';
 import { recordRun, totalsFromRuns } from './stats.js';
 import { addRunToTotals, loadSave, writeSave } from './storage.js';
 import { UI } from './ui.js';
@@ -87,6 +88,39 @@ function buyUpgrade(upgrade, cost) {
   ui.renderDojo(save, buyUpgrade, upgrade.id);
 }
 
+// ---------- Guarda-roupa (skins) ----------
+
+const wardrobe = { hero: null, skinId: null }; // herói e traje que a loja está mostrando
+
+function openSkins(heroId = wardrobe.hero ?? save.selectedHero) {
+  if (heroId !== wardrobe.hero) {
+    wardrobe.hero = heroId;
+    wardrobe.skinId = equippedSkin(save, heroId)?.id ?? null; // abre mostrando o que o herói veste
+  }
+  ui.renderSkins(save, wardrobe, { onHero: openSkins, onSelect: selectSkin, onBuy: buyOneSkin, onEquip: equipOneSkin });
+  ui.show('skins');
+}
+
+function selectSkin(skinId) {
+  wardrobe.skinId = skinId;
+  openSkins();
+}
+
+function buyOneSkin(skinId) {
+  if (!buySkin(save, skinId).ok) return;
+  equipSkin(save, wardrobe.hero, skinId); // comprou, já veste
+  writeSave(save);
+  audio.resume();
+  audio.play('coin');
+  openSkins();
+}
+
+function equipOneSkin(skinId) {
+  equipSkin(save, wardrobe.hero, skinId);
+  writeSave(save);
+  openSkins();
+}
+
 let codexTab = 'evolucoes';
 
 function openCodex() {
@@ -140,6 +174,7 @@ function startRun() {
     },
     currentMap(),
   );
+  game.spriteId = heroSpriteId(save, hero.id); // skin vestida (ou o próprio herói)
   const map = currentMap();
   audio.resume();
   audio.startMusic('battle', map.id);
@@ -257,6 +292,7 @@ $('btn-sound').addEventListener('click', toggleMuted);
 $('btn-sound-menu').addEventListener('click', toggleMuted);
 document.getElementById('btn-start').addEventListener('click', startRun);
 document.getElementById('btn-dojo').addEventListener('click', openDojo);
+document.getElementById('btn-skins').addEventListener('click', openSkins);
 document.getElementById('btn-ranking').addEventListener('click', () => openRanking());
 document.getElementById('btn-codex').addEventListener('click', openCodex);
 $('codex-tabs').addEventListener('click', (event) => {
@@ -326,6 +362,24 @@ function countFps(seconds) {
 
 input.onUltimate = () => game?.useUltimate();
 input.onPause = togglePause;
+input.onEmote = (code) => {
+  const emote = EMOTES.list.find((e) => e.key === code);
+  if (emote) game?.playEmote(emote.id);
+};
+// Botões de emote na tela (celular)
+const emoteBar = document.getElementById('emote-bar');
+document.getElementById('btn-emote').addEventListener('click', () => emoteBar.classList.toggle('hidden'));
+for (const emote of EMOTES.list) {
+  const button = document.createElement('button');
+  button.className = 'emote-btn';
+  button.setAttribute('aria-label', emote.label);
+  button.innerHTML = `<img src="${EMOTES.path}/${emote.icon}.png" alt="" draggable="false">`;
+  button.addEventListener('click', () => {
+    game?.playEmote(emote.id);
+    emoteBar.classList.add('hidden');
+  });
+  emoteBar.append(button);
+}
 
 // Pausa sozinho se o jogador trocar de aba ou bloquear o celular.
 document.addEventListener('visibilitychange', () => {

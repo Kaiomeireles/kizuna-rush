@@ -1,14 +1,15 @@
 // Menus, HUD e telas em HTML. O canvas cuida só do jogo em si.
 
-import { ABILITY_ART, ENEMIES, EVOLUTIONS, HEROES, MAPS, META_BRANCHES, META_UPGRADES, PASSIVES, RUN, SPRITES, THREAT, WEAPONS, WEAPON_ART, YOKAI_SPRITES, isMapUnlocked, metaLockedReason, metaUpgradeCost } from './config.js';
+import { ABILITY_ART, dojoBelt, ENEMIES, EVOLUTIONS, HEROES, MAPS, META_BRANCHES, META_UPGRADES, PASSIVES, RUN, SKIN_RARITIES, SPRITES, THREAT, WEAPONS, WEAPON_ART, YOKAI_SPRITES, isMapUnlocked, metaLockedReason, metaUpgradeCost } from './config.js';
 import { LORE_ENEMIES, LORE_HEROES, LORE_MAPS, LORE_PASSIVES, LORE_WEAPONS, LORE_WORLD } from './lore.js';
+import { equippedSkin, heroSpriteId, ownsSkin, skinCount, skinPrice, skinsOfHero } from './skins.js';
 import { upgradeLevel } from './storage.js';
 import { MenuStage } from './menu-stage.js';
 import { formatPlayTime, formatTime } from './utils.js';
 
 const $ = (id) => document.getElementById(id);
 
-const SCREENS = ['menu', 'dojo', 'codex', 'ranking', 'levelup', 'pause', 'gameover'];
+const SCREENS = ['menu', 'dojo', 'skins', 'codex', 'ranking', 'levelup', 'pause', 'gameover'];
 
 /** Ícone de uma arma (renderizado no Blender). Se o arquivo não existir, o ícone some e o resto fica igual. */
 function weaponIcon(id, folder = WEAPON_ART.iconPath) {
@@ -54,13 +55,13 @@ export class UI {
   show(name) {
     for (const screen of SCREENS) $(`screen-${screen}`).classList.toggle('hidden', screen !== name);
     // O palco só anima enquanto o menu ou a enciclopédia estão na tela.
-    if (name === 'menu' || name === 'codex') this.stage.start();
+    if (name === 'menu' || name === 'codex' || name === 'skins') this.stage.start();
     else this.stage.stop();
   }
 
   /** Menu, Dojo, Enciclopédia e Ranking cobrem a tela toda, então o canvas do jogo não precisa ser desenhado. */
   menuCoversGame() {
-    return ['menu', 'dojo', 'codex', 'ranking'].some((name) => !$(`screen-${name}`).classList.contains('hidden'));
+    return ['menu', 'dojo', 'skins', 'codex', 'ranking'].some((name) => !$(`screen-${name}`).classList.contains('hidden'));
   }
 
   hideScreens() {
@@ -87,7 +88,7 @@ export class UI {
 
     this.stage.clear();
     const stageCanvas = $('stage-canvas');
-    this.stage.add({ canvas: stageCanvas, kind: 'hero', id: hero.id, follow: true });
+    this.stage.add({ canvas: stageCanvas, kind: 'hero', id: heroSpriteId(save, hero.id), follow: true });
     if (this.stageHero !== hero.id) {
       // Herói novo: reinicia a animação de entrada do palco.
       stageCanvas.style.animation = 'none';
@@ -139,13 +140,106 @@ export class UI {
         const face = el('canvas');
         face.width = face.height = 160;
         button.append(face, el('span', 'portrait-name', entry.name.split(' ')[0]), el('span', 'portrait-role', entry.role));
-        this.stage.add({ canvas: face, kind: 'hero', id: entry.id, crop: [0.22, 0.05, 0.56, 0.56], dir: 2 });
+        this.stage.add({ canvas: face, kind: 'hero', id: heroSpriteId(save, entry.id), crop: [0.22, 0.05, 0.56, 0.56], dir: 2 });
         button.addEventListener('click', () => onSelectHero(entry.id));
         return button;
       }),
     );
     this.renderThreat(save, onThreat);
     this.renderMaps(save, onSelectMap);
+  }
+
+  // ---------- Guarda-roupa ----------
+
+  /**
+   * Loja de trajes: heróis à esquerda, o traje escolhido em tamanho grande no centro e a lista de trajes à direita.
+   * Clicar num traje só mostra ele; o botão do centro compra ou veste.
+   */
+  renderSkins(save, view, { onHero, onSelect, onBuy, onEquip }) {
+    const hero = HEROES.find((h) => h.id === view.hero) ?? HEROES[0];
+    $('skins-coins').textContent = save.coins;
+    const { owned, total } = skinCount(save);
+    $('skins-progress-fill').style.width = `${(owned / total) * 100}%`;
+    $('skins-progress-text').textContent = `${owned}/${total} trajes`;
+
+    const original = { id: null, name: 'Uniforme original', rarity: null, description: hero.description };
+    const list = [original, ...skinsOfHero(hero.id)];
+    const selected = list.find((s) => s.id === view.skinId) ?? original;
+    const wearing = equippedSkin(save, hero.id);
+    const have = (skin) => skin.id === null || ownsSkin(save, skin.id);
+    const spriteOf = (skin) => (skin.id ? `${hero.id}/skins/${skin.id}` : hero.id);
+    const rarityOf = (skin) => (skin.rarity ? SKIN_RARITIES[skin.rarity] : null);
+
+    this.stage.clear();
+
+    // Heróis
+    $('skins-heroes').replaceChildren(
+      ...HEROES.map((entry) => {
+        const button = el('button', 'skins-hero');
+        button.classList.toggle('selected', entry.id === hero.id);
+        button.style.setProperty('--hero-color', entry.color);
+        const face = el('canvas');
+        face.width = face.height = 120;
+        this.stage.add({ canvas: face, kind: 'hero', id: heroSpriteId(save, entry.id), crop: [0.22, 0.05, 0.56, 0.56], dir: 2 });
+        button.append(face, el('span', '', entry.name.split(' ')[0]));
+        button.addEventListener('click', () => onHero(entry.id));
+        return button;
+      }),
+    );
+
+    // Traje em destaque
+    const rarity = rarityOf(selected);
+    const stage = $('skins-stage');
+    stage.style.setProperty('--rarity', rarity?.color ?? hero.color);
+    stage.dataset.rarity = selected.rarity ?? 'padrao';
+    $('skins-rarity').textContent = rarity?.name ?? 'Padrão';
+    $('skins-name').textContent = selected.name;
+    $('skins-desc').textContent = selected.description;
+    const tags = [];
+    if (wearing?.id === selected.id || (!wearing && selected.id === null)) tags.push('Vestindo');
+    else if (have(selected)) tags.push('Você tem');
+    $('skins-tags').textContent = tags.join(' · ');
+    this.stage.add({ canvas: $('skins-preview'), kind: 'hero', id: spriteOf(selected), follow: true });
+
+    const action = $('skins-action');
+    const clone = action.cloneNode(false);
+    action.replaceWith(clone);
+    const isOn = (wearing?.id ?? null) === selected.id;
+    if (isOn) {
+      clone.textContent = 'Vestindo';
+      clone.disabled = true;
+    } else if (have(selected)) {
+      clone.textContent = 'Vestir';
+      clone.addEventListener('click', () => onEquip(selected.id));
+    } else {
+      const price = skinPrice(selected);
+      clone.textContent = `Comprar · ${price}`;
+      clone.disabled = save.coins < price;
+      clone.title = save.coins < price ? `Faltam ${price - save.coins} moedas` : '';
+      clone.addEventListener('click', () => onBuy(selected.id));
+    }
+
+    // Lista de trajes
+    $('skins-list').replaceChildren(
+      ...list.map((skin) => {
+        const r = rarityOf(skin);
+        const tile = el('button', 'skin-tile');
+        tile.style.setProperty('--rarity', r?.color ?? hero.color);
+        tile.classList.toggle('selected', skin.id === selected.id);
+        tile.classList.toggle('locked', !have(skin));
+        tile.classList.toggle('on', (wearing?.id ?? null) === skin.id);
+        tile.dataset.rarity = skin.rarity ?? 'padrao';
+        const thumb = el('canvas');
+        thumb.width = thumb.height = 120;
+        this.stage.add({ canvas: thumb, kind: 'hero', id: spriteOf(skin), crop: [0.12, 0.02, 0.76, 0.76], dir: 1 });
+        const status = (wearing?.id ?? null) === skin.id ? '✓ vestindo' : have(skin) ? 'seu' : `${skinPrice(skin)}`;
+        const body = el('span', 'skin-tile-body');
+        body.append(el('b', '', skin.name), el('small', '', r?.name ?? 'Padrão'));
+        tile.append(thumb, body, el('em', have(skin) ? 'owned' : 'price', status));
+        tile.addEventListener('click', () => onSelect(skin.id));
+        return tile;
+      }),
+    );
   }
 
   /** Seletor de Ameaça: mais difícil e mais moedas. O próximo nível só abre depois de vencer no atual. */
@@ -205,7 +299,11 @@ export class UI {
     const owned = META_UPGRADES.reduce((sum, u) => sum + (levels[u.id] ?? 0), 0);
     const total = META_UPGRADES.reduce((sum, u) => sum + u.maxLevel, 0);
     $('dojo-progress-fill').style.width = `${(owned / total) * 100}%`;
+    const belt = dojoBelt(owned / total);
     $('dojo-progress-text').textContent = `${owned}/${total} níveis`;
+    const beltEl = $('dojo-belt');
+    beltEl.textContent = `${belt.kanji} ${belt.name}`;
+    beltEl.style.setProperty('--belt', belt.color);
 
     $('dojo-list').replaceChildren(
       ...META_BRANCHES.map((branch) => {
