@@ -10,8 +10,8 @@ import { leaderboard, scoreFor } from './leaderboard.js';
 import { ONLINE_CONFIG } from './online-config.js';
 import { OnlineLeaderboard } from './online.js';
 import { Renderer } from './renderer.js';
-import { recordRun } from './stats.js';
-import { loadSave, writeSave } from './storage.js';
+import { recordRun, totalsFromRuns } from './stats.js';
+import { addRunToTotals, loadSave, writeSave } from './storage.js';
 import { UI } from './ui.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,6 +20,7 @@ const input = new Input(canvas);
 const renderer = new Renderer(canvas);
 const ui = new UI();
 const save = loadSave();
+save.totals ??= totalsFromRuns(); // quem já jogava ganha os totais do histórico
 
 let game = null;
 const online = new OnlineLeaderboard(ONLINE_CONFIG);
@@ -95,6 +96,7 @@ function openCodex() {
 async function openRanking(scope = 'local') {
   const request = ++rankingRequest;
   ui.setRankingTabs(scope, online.enabled);
+  ui.renderTotals(save);
   ui.show('ranking');
 
   if (scope === 'local') {
@@ -160,6 +162,7 @@ async function handleGameOver(result) {
   ui.setHudVisible(false);
   save.coins += result.coinsEarned;
   save.runs += 1;
+  addRunToTotals(save, result);
   save.bestTime = Math.max(save.bestTime, result.time);
   save.bestTimeByMap[result.mapId] = Math.max(save.bestTimeByMap[result.mapId] ?? 0, Math.floor(result.time));
   if (result.victory) {

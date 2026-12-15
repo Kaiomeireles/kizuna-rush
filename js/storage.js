@@ -14,6 +14,7 @@ const defaultSave = () => ({
   evolutions: {}, // { fuma: true }: evoluções de arma já descobertas
   playerName: '',
   runs: 0,
+  totals: null, // { kills, seconds, wins, bosses }: somas de todas as partidas (null = ainda não calculado)
   bestTime: 0,
   muted: false,
   showFps: false,
@@ -44,6 +45,18 @@ export function writeSave(save) {
   } catch {
     // Sem espaço ou sem permissão: o jogo continua, só não salva.
   }
+}
+
+export const emptyTotals = () => ({ kills: 0, seconds: 0, wins: 0, bosses: 0 });
+
+/** Soma uma partida nas estatísticas totais do jogador. */
+export function addRunToTotals(save, result) {
+  const totals = (save.totals ??= emptyTotals());
+  totals.kills += result.kills ?? 0;
+  totals.seconds += Math.floor(result.time ?? 0);
+  totals.bosses += result.bosses ?? 0;
+  if (result.victory) totals.wins += 1;
+  return totals;
 }
 
 export const upgradeLevel = (save, id) => save.upgrades[id] ?? 0;

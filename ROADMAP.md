@@ -88,7 +88,7 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 - [ ] Recompensa em moedas por missão
 - [ ] Notificação de conquista durante a partida
 - [ ] Tela de conquistas
-- [ ] Estatísticas totais: abates, tempo jogado, partidas
+- [x] Estatísticas totais: abates, tempo jogado, partidas
 - [ ] Testes das regras de conquista
 
 ## Semana 8 · Celular de verdade

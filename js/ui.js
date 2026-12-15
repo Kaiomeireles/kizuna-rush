@@ -4,7 +4,7 @@ import { ABILITY_ART, ENEMIES, EVOLUTIONS, HEROES, MAPS, META_BRANCHES, META_UPG
 import { LORE_ENEMIES, LORE_HEROES, LORE_MAPS, LORE_PASSIVES, LORE_WEAPONS, LORE_WORLD } from './lore.js';
 import { upgradeLevel } from './storage.js';
 import { MenuStage } from './menu-stage.js';
-import { formatTime } from './utils.js';
+import { formatPlayTime, formatTime } from './utils.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -368,6 +368,19 @@ export class UI {
     $('ranking-tagline').textContent = onlineEnabled
       ? 'Seus melhores resultados e o ranking do mundo todo.'
       : 'Seus melhores resultados neste aparelho. O ranking do mundo todo vem em breve.';
+  }
+
+  /** Estatísticas totais do jogador, no alto da tela de ranking. */
+  renderTotals(save) {
+    const totals = save.totals ?? { kills: 0, seconds: 0, wins: 0, bosses: 0 };
+    const rows = [
+      ['Partidas', save.runs ?? 0],
+      ['Vitórias', totals.wins],
+      ['Abates', totals.kills.toLocaleString('pt-BR')],
+      ['Chefes derrotados', totals.bosses],
+      ['Tempo jogado', formatPlayTime(totals.seconds)],
+    ];
+    $('ranking-totals').replaceChildren(...rows.flatMap(([label, value]) => [el('span', '', label), el('strong', '', String(value))]));
   }
 
   /** `notice` aparece no lugar da lista (carregando, sem conexão) ou acima dela. */
