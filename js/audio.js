@@ -830,6 +830,15 @@ const EFFECTS = {
     a.drum({ volume: 0.5, pitch: 120, delay: 0.5 });
   },
 
+  // Baú dourado: trinco de madeira e um brilho que sobe.
+  chest: (a) => {
+    a.drum({ volume: 0.35, pitch: 220 });
+    [0, 2, 4, 7, 9].forEach((degree, i) => {
+      a.tone({ freq: scaleNote(659, degree), duration: 0.3, volume: 0.09, type: 'triangle', delay: 0.12 + i * 0.06 });
+    });
+    a.noise({ from: 4000, to: 9000, type: 'highpass', duration: 0.4, volume: 0.05, delay: 0.12 });
+  },
+
   bossdown: (a) => {
     a.drum({ volume: 0.55, pitch: 130 });
     a.drum({ volume: 0.55, pitch: 110, delay: 0.18 });

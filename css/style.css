@@ -539,6 +539,17 @@ h2 {
   color: #ffd23f;
 }
 
+.card.chest {
+  border-color: #ffb020;
+  box-shadow: 0 0 16px rgba(255, 176, 32, 0.5);
+  background: linear-gradient(160deg, rgba(255, 176, 32, 0.14), var(--panel) 60%);
+}
+
+.card.chest .tag,
+.card.chest .level {
+  color: #ffb020;
+}
+
 .card.codex {
   cursor: default;
 }
