@@ -542,6 +542,19 @@ export const FALLBACK_REWARDS = {
   bolsa: { name: 'Bolsa de Moedas', description: '+15 moedas' },
 };
 
+// Baú dourado: cai quando um chefe é derrotado. Ao abrir, o herói escolhe 1 entre 3 recompensas raras.
+export const CHEST = {
+  radius: 16, // tamanho para pegar o baú (ele não é puxado pelo ímã)
+  coins: 40,
+  forgeLevels: 2,
+};
+export const CHEST_REWARDS = {
+  forja: { name: 'Forja Sagrada', description: 'Sua arma mais fraca sobe 2 níveis', icon: '⚒️' },
+  banquete: { name: 'Banquete', description: 'Recupera toda a vida', icon: '🍱' },
+  tesouro: { name: 'Tesouro do Chefe', description: `+${CHEST.coins} moedas`, icon: '💰' },
+  kizuna: { name: 'Laço Pleno', description: 'Enche o golpe especial na hora', icon: '✨' },
+};
+
 // ---------- Dojo: melhorias permanentes compradas com moedas ----------
 // Quatro caminhos, com pré-requisitos entre as melhorias, a maestria de cada herói e a Faixa Preta no fim.
 // Cada `effect` é o que um nível dá (o Game soma `nível x effect` nos atributos).

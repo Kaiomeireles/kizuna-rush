@@ -40,7 +40,7 @@ const STAT_ROWS = [
 
 const statValue = (hero, row) => (row.better > 0 ? hero.stats[row.key] : 1 / hero.stats[row.key]);
 
-const KIND_LABEL = { weapon: 'Arma', passive: 'Passiva', reward: 'Recompensa', evolution: 'Evolução' };
+const KIND_LABEL = { weapon: 'Arma', passive: 'Passiva', reward: 'Recompensa', evolution: 'Evolução', chest: 'Baú dourado' };
 
 export class UI {
   constructor() {
@@ -409,9 +409,9 @@ export class UI {
     $('levelup-list').replaceChildren(
       ...choices.map((choice, index) => {
         const card = document.createElement('button');
-        card.className = choice.kind === 'evolution' ? 'card evolution' : 'card';
+        card.className = choice.kind === 'evolution' || choice.kind === 'chest' ? `card ${choice.kind}` : 'card';
         card.style.setProperty('--i', index); // atraso da animação de entrada
-        const levelText = choice.kind === 'evolution' ? 'Lendária' : choice.level ? (choice.isNew ? 'Nova' : `Nv ${choice.level}`) : '';
+        const levelText = choice.kind === 'evolution' ? 'Lendária' : choice.kind === 'chest' ? 'Rara' : choice.level ? (choice.isNew ? 'Nova' : `Nv ${choice.level}`) : '';
         card.innerHTML = `
           <span class="level">${levelText}</span>
           <span class="tag">${KIND_LABEL[choice.kind]}</span>
@@ -421,6 +421,7 @@ export class UI {
         if (choice.kind === 'weapon' || choice.kind === 'evolution') card.prepend(weaponIcon(choice.id));
         else if (choice.kind === 'passive') card.prepend(weaponIcon(choice.id, ABILITY_ART.iconPath));
         else if (choice.kind === 'reward') card.prepend(el('span', 'icon reward-icon', choice.id === 'onigiri' ? '🍙' : '💰'));
+        else if (choice.kind === 'chest') card.prepend(el('span', 'icon reward-icon', choice.icon));
         card.addEventListener('click', () => {
           this.clearLevelUpKeys();
           onPick(choice);

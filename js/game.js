@@ -2,6 +2,8 @@
 // Esta classe não desenha nada; quem desenha é o renderer.js.
 
 import {
+  CHEST,
+  CHEST_REWARDS,
   ENEMIES,
   EVOLUTIONS,
   FALLBACK_REWARDS,
@@ -100,6 +102,8 @@ export class Game {
     this.coins = effect('cofre');
     this.ultimateCharge = 0;
     this.pendingLevelUps = 0;
+    this.chestsToOpen = 0; // baús dourados pegos e ainda não abertos
+    this.choiceSource = 'level'; // de onde vêm as cartas na tela: 'level' ou 'chest'
     this.spawnTimer = 0.5;
     this.bossIndex = 0;
     this.eventIndex = 0;
@@ -132,7 +136,8 @@ export class Game {
       else return this.finish(false);
     }
     if (this.time >= RUN.duration) return this.finish(true);
-    if (this.pendingLevelUps > 0) this.openLevelUp();
+    if (this.chestsToOpen > 0) this.openChest();
+    else if (this.pendingLevelUps > 0) this.openLevelUp();
   }
 
   updatePlayer(dt, direction) {
@@ -698,6 +703,9 @@ export class Game {
     }
     if (enemy.def.boss) {
       this.pickups.push({ kind: 'heal', x: enemy.x, y: enemy.y + 20, value: 40 });
+      const chest = { kind: 'chest', x: enemy.x + 36, y: enemy.y - 12 };
+      this.keepInArena(chest, CHEST.radius);
+      this.pickups.push(chest);
       this.shake(12);
     }
 
@@ -816,7 +824,9 @@ export class Game {
     for (const item of this.pickups) {
       const d2 = dist2(item, player);
       const distance = Math.sqrt(d2) || 1;
-      if (item.pulled || d2 < magnet * magnet) {
+      if (item.kind === 'chest') {
+        // O baú fica onde caiu: o herói vai até ele.
+      } else if (item.pulled || d2 < magnet * magnet) {
         item.pulled = true;
         const speed = 380 + (item.pullTime = (item.pullTime ?? 0) + dt) * 600;
         item.x += ((player.x - item.x) / distance) * Math.min(speed * dt, distance);
@@ -827,7 +837,8 @@ export class Game {
         item.x += ((player.x - item.x) / distance) * step;
         item.y += ((player.y - item.y) / distance) * step;
       }
-      if (dist2(item, player) < (player.radius + 6) ** 2) {
+      const reach = player.radius + (item.kind === 'chest' ? CHEST.radius : 6);
+      if (dist2(item, player) < reach ** 2) {
         item.dead = true;
         this.collect(item);
       }
@@ -837,6 +848,7 @@ export class Game {
   collect(item) {
     this.sound(item.kind === 'heal' && item.value < 20 ? 'healsmall' : item.kind);
     if (item.kind === 'xp') this.gainXp(item.value);
+    if (item.kind === 'chest') this.chestsToOpen++;
     if (item.kind === 'coin') {
       this.coins += item.value;
       this.floatText(this.player.x, this.player.y - 26, `+${item.value}`, '#ffb020');
@@ -954,8 +966,31 @@ export class Game {
 
   openLevelUp() {
     this.state = 'levelup';
+    this.choiceSource = 'level';
     this.sound('levelup');
     this.events.onLevelUp(this.rollChoices());
+  }
+
+  /** Abre o baú dourado do chefe: 3 recompensas raras, o herói fica com 1. */
+  openChest() {
+    this.chestsToOpen--;
+    this.state = 'levelup';
+    this.choiceSource = 'chest';
+    this.announce('Baú dourado!', '#ffd23f');
+    this.events.onLevelUp(this.rollChestChoices());
+  }
+
+  /** Arma que a Forja Sagrada melhora: a de menor nível que ainda pode subir. */
+  forgeTarget() {
+    const growing = this.weapons.filter((w) => !WEAPONS[w.id].evolved && w.level < WEAPONS[w.id].levels.length);
+    return growing.sort((a, b) => a.level - b.level)[0] ?? null;
+  }
+
+  rollChestChoices() {
+    const ids = Object.keys(CHEST_REWARDS).filter((id) => id !== 'forja' || this.forgeTarget());
+    return shuffle(ids)
+      .slice(0, 3)
+      .map((id) => ({ kind: 'chest', id, ...CHEST_REWARDS[id] }));
   }
 
   /** Evoluções liberadas agora: arma no nível máximo e a passiva certa já escolhida. */
@@ -1008,7 +1043,7 @@ export class Game {
   rerollChoices() {
     if (this.rerolls <= 0 || this.state !== 'levelup') return;
     this.rerolls--;
-    this.events.onLevelUp(this.rollChoices());
+    this.events.onLevelUp(this.choiceSource === 'chest' ? this.rollChestChoices() : this.rollChoices());
   }
 
   applyChoice(choice) {
@@ -1036,6 +1071,7 @@ export class Game {
       if (choice.id === 'onigiri') this.player.hp = Math.min(this.player.stats.maxHp, this.player.hp + 30);
       if (choice.id === 'bolsa') this.coins += 15;
     }
+    if (choice.kind === 'chest') return this.applyChestReward(choice);
 
     this.pendingLevelUps--;
     if (this.pendingLevelUps > 0) {
@@ -1043,6 +1079,23 @@ export class Game {
     } else {
       this.state = 'playing';
     }
+  }
+
+  applyChestReward(choice) {
+    const { player } = this;
+    if (choice.id === 'forja') {
+      const weapon = this.forgeTarget();
+      if (weapon) weapon.level = Math.min(WEAPONS[weapon.id].levels.length, weapon.level + CHEST.forgeLevels);
+    }
+    if (choice.id === 'banquete') player.hp = player.stats.maxHp;
+    if (choice.id === 'tesouro') this.coins += CHEST.coins;
+    if (choice.id === 'kizuna') this.ultimateCharge = RUN.ultimateCharge;
+    this.effects.push({ kind: 'ring', x: player.x, y: player.y, radius: 160, life: 0.5, maxLife: 0.5, color: '#ffd23f' });
+
+    // O baú não gasta nível: se havia nível ou outro baú esperando, as cartas seguem na tela.
+    if (this.chestsToOpen > 0) this.openChest();
+    else if (this.pendingLevelUps > 0) this.openLevelUp();
+    else this.state = 'playing';
   }
 
   // ---------------------------------------------------------------

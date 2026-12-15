@@ -404,8 +404,45 @@ export class Renderer {
         ctx.fillStyle = '#1f3b2a';
         ctx.fillRect(item.x - 5, item.y + 1, 10, 7);
         ctx.restore();
+      } else if (item.kind === 'chest') {
+        this.drawChest(item.x, item.y, game.time);
       }
     }
+  }
+
+  /** Baú dourado do chefe: caixa laqueada com faixas de ouro, brilho pulsando e um leve pulo. */
+  drawChest(x, y, time) {
+    const { ctx } = this;
+    const pulse = 0.5 + 0.5 * Math.sin(time * 4);
+    const hop = Math.abs(Math.sin(time * 3)) * -4;
+    ctx.save();
+    const glow = ctx.createRadialGradient(x, y, 4, x, y, 42);
+    glow.addColorStop(0, `rgba(255, 210, 63, ${0.35 + 0.25 * pulse})`);
+    glow.addColorStop(1, 'rgba(255, 210, 63, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(x, y, 42, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 13, 16, 5, 0, 0, TAU);
+    ctx.fill();
+    ctx.translate(x, y + hop);
+    ctx.fillStyle = '#8a1c24'; // corpo laqueado
+    ctx.fillRect(-15, -4, 30, 16);
+    ctx.fillStyle = '#a8262f'; // tampa
+    ctx.beginPath();
+    ctx.moveTo(-15, -4);
+    ctx.lineTo(-13, -13);
+    ctx.lineTo(13, -13);
+    ctx.lineTo(15, -4);
+    ctx.fill();
+    ctx.fillStyle = '#ffd23f'; // faixas e fecho de ouro
+    ctx.fillRect(-15, -5, 30, 3);
+    ctx.fillRect(-11, -13, 3, 25);
+    ctx.fillRect(8, -13, 3, 25);
+    ctx.fillRect(-3, -6, 6, 7);
+    ctx.restore();
   }
 
   /** Áreas de perigo: círculo vermelho que enche até explodir, depois poça roxa. */
