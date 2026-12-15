@@ -16,6 +16,7 @@ Atualização da demo Kappa: chefes derrotados soltam um **baú dourado** com re
 - **Horda de almas (7:00)** em Asakusa e no Pátio: 40 Hitodama chegam todas do mesmo lado, em fileiras, em vez de fechar um círculo. O lado sai entre os que têm espaço livre na arena. Eventos com `kind: 'horde'` usam esse formato; testes em `tests/horda.test.mjs`.
 
 ### Alterado
+- **Baú dourado em arte 3D**, modelado no Blender (`tools/blender/bau.py`): caixa laqueada, tampa em meia-lua, ouro e trava. Arquivos `assets/sprites/itens/bau.png` (no chão) e `bau-aberto.png`; sem a imagem o jogo usa o desenho simples de antes. `js/sprites.js` ganhou `loadChest` e `drawChest`.
 - **Dojo**: quando faltam moedas para um treino, o botão mostra quantas (`faltam N`) ao lado do preço.
 
 ### Corrigido

@@ -29,10 +29,13 @@ Nenhum número de arma, herói ou yokai mudou. Na simulação (`npm run balanco`
   - **Tesouro do Chefe:** +40 moedas.
   - **Laço Pleno:** o especial fica pronto na hora.
 - **Estatísticas totais** na tela de ranking: partidas, vitórias, abates, chefes derrotados e tempo jogado.
+- **Horda de almas aos 7:00** (Asakusa e Pátio): 40 Hitodama vêm todas de um lado só, em fileiras, chegando em ondas. É a hora de correr para o lado oposto ou segurar a linha com armas de área.
+
+### 🎨 O baú agora é arte 3D
+O baú era desenhado com retângulos. Foi modelado no Blender (`tools/blender/bau.py`) no mesmo estilo dos heróis e das armas: caixa laqueada em vermelho, tampa em meia-lua, faixas e cantos de ouro, trava no centro e argolas nas laterais. Em jogo ele continua pulando e brilhando; sem o arquivo, o jogo desenha o baú simples de antes. Há também uma versão **aberta**, com moedas e faíscas, em `assets/sprites/itens/bau-aberto.png`.
 
 ### 📊 O baú na simulação
 Medido do mesmo jeito, com o bot pegando o baú e escolhendo uma recompensa ao acaso: vitórias em `34% → 36%` no total (média de duas rodadas com o baú contra uma sem). A diferença é pequena e fica dentro da variação do bot. O baú deixa a luta contra o chefe mais recompensadora sem desequilibrar a partida.
-- **Horda de almas aos 7:00** (Asakusa e Pátio): 40 Hitodama vêm todas de um lado só, em fileiras, chegando em ondas. É a hora de correr para o lado oposto ou segurar a linha com armas de área.
 
 ### 🔄 Ajustes
 - **Dojo** mostra quantas moedas faltam para cada treino que ainda não dá para comprar.
