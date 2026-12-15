@@ -53,9 +53,16 @@ test('a partida em Kyoto sorteia só yokais das ondas de Kyoto e informa o mapa 
   let result = null;
   const game = new Game(HEROES[0], { upgrades: {} }, { onLevelUp() {}, onGameOver: (r) => (result = r) }, kyoto);
   const allowed = new Set([...kyoto.waves.slice(0, 2).flatMap((w) => w.pool)]);
+  // Anota todo yokai que nasce: os que já estão na tela podem ter sido derrotados pela arma.
+  const spawned = [];
+  const spawnEnemy = game.spawnEnemy.bind(game);
+  game.spawnEnemy = (type, options) => {
+    spawned.push(type);
+    return spawnEnemy(type, options);
+  };
   for (let t = 0; t < 20; t += 1 / 60) game.update(1 / 60, { direction: { x: 0, y: 0 } });
-  assert.ok(game.enemies.length > 0);
-  for (const enemy of game.enemies) assert.ok(allowed.has(enemy.type), enemy.type);
+  assert.ok(spawned.length > 0);
+  for (const type of spawned) assert.ok(allowed.has(type), type);
   game.finish(false);
   assert.equal(result.mapId, 'kyoto');
 });
