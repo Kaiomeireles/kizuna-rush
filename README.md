@@ -37,7 +37,15 @@
 
 ---
 
-## ✨ Novidades da v0.2.4
+## ✨ Novidades da v0.2.5
+
+![O baú dourado que o chefe solta](docs/media/bau.png)
+
+**Baú dourado:** cada chefe derrotado solta um baú. Abra e escolha 1 entre 3 recompensas raras: +2 níveis na arma mais fraca, vida cheia, +40 moedas ou o especial pronto na hora.
+
+**Horda de almas e estatísticas:** aos 7:00 em Asakusa, 40 almas chegam todas do mesmo lado. E a tela de ranking agora mostra quantas partidas, vitórias, abates e chefes você já somou, e o tempo jogado.
+
+### Antes, na v0.2.4
 
 ![Os 18 ícones do novo Dojo](docs/media/dojo.png)
 
@@ -189,11 +197,12 @@ Mais sobre cada mapa em [Mapas](docs/MAPAS.md).
 
 ## 📍 Onde estamos
 
-**Versão atual: v0.2.4 · Kappa 河童** (13/12/2026).
+**Versão atual: v0.2.5 · Kappa 河童** (15/12/2026).
 
 | Versão | Nome | Estado | O que traz |
 | --- | --- | --- | --- |
-| v0.2.4 | Kappa 河童 | 🟢 atual | Dojo com 21 treinos, Ameaça 0 a 5, balanceamento, ícones corrigidos, herói com anel nos pés e vibração no celular |
+| v0.2.5 | Kappa 河童 | 🟢 atual | Baú dourado dos chefes, horda de almas aos 7:00 e estatísticas totais no ranking |
+| v0.2.4 | Kappa 河童 | ✅ lançada | Dojo com 21 treinos, Ameaça 0 a 5, balanceamento, ícones corrigidos, herói com anel nos pés e vibração no celular |
 | v0.2.3 | Kappa 河童 | ✅ lançada | Menu de seleção com heróis animados, mapas com foto e Enciclopédia, Dojo e Ranking refeitos |
 | v0.2.2 | Kappa 河童 | ✅ lançada | Uma música por mapa, cura dos yokais, Kitsune justa e balanceamento |
 | v0.2.1 | Kappa 河童 | ✅ lançada | Arenas dos 3 mapas feitas no Blender, lore completa e arte 3D das armas e habilidades |
@@ -321,6 +330,10 @@ Para ideias grandes, abra uma issue antes. Ao participar, você concorda com o [
 **Play now:** https://kaiomeireles.github.io/kizuna-rush/
 
 Kizuna Rush is a browser survival roguelite. In 2087 a rift links Neo-Tokyo to the spirit world, and students from Kizuna Academy use traditional Japanese arts to hold back an invasion of yokai. Survive for 10 minutes, level up, evolve your weapons and climb the leaderboard.
+
+### What's new in v0.2.5
+
+- Every defeated boss drops a golden chest: pick 1 of 3 rare rewards (two weapon levels, full health, 40 coins or an instant special). At 7:00 in Asakusa a horde of 40 soul wisps arrives from one side, and the ranking screen now shows your lifetime stats.
 
 ### What's new in v0.2.4
 

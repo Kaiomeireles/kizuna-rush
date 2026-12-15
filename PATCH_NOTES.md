@@ -16,7 +16,9 @@ Valores aparecem como `antes → depois`.
 
 ---
 
-## Próxima atualização · baú dourado e horda de almas
+## Atualização v0.2.5 · Baú dourado e horda de almas
+
+> 📅 **Terça, 15/12/2026** · *Os números vieram de simulação (`npm run balanco`), com bot que escolhe cartas, e não de partidas de gente.*
 
 Nenhum número de arma, herói ou yokai mudou. Na simulação (`npm run balanco`, 30 partidas por herói em Asakusa) as vitórias ficaram em `38% → 40%` no total com a horda, dentro da variação normal do bot. O baú foi medido à parte (veja abaixo).
 
