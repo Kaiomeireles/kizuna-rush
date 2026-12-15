@@ -30,6 +30,13 @@ export const angleDiff = (a, b) => {
   return d;
 };
 
+/** Tempo jogado no total: "42 min" ou "3h 05min". */
+export const formatPlayTime = (seconds) => {
+  const minutes = Math.floor(Math.max(0, seconds) / 60);
+  if (minutes < 60) return `${minutes} min`;
+  return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, '0')}min`;
+};
+
 export const formatTime = (seconds) => {
   const s = Math.max(0, Math.floor(seconds));
   const mm = String(Math.floor(s / 60)).padStart(2, '0');

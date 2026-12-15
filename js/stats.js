@@ -36,6 +36,20 @@ export function recordRun(result) {
 }
 
 /**
+ * Estatísticas totais montadas a partir do histórico de partidas.
+ * Usado uma vez, para quem já jogava antes de o jogo somar os totais no save.
+ * O histórico não guarda chefes derrotados, então eles começam em zero.
+ */
+export function totalsFromRuns(runs = loadRuns()) {
+  return {
+    kills: runs.reduce((sum, run) => sum + (run.kills ?? 0), 0),
+    seconds: runs.reduce((sum, run) => sum + (run.time ?? 0), 0),
+    wins: runs.filter((run) => run.victory).length,
+    bosses: 0,
+  };
+}
+
+/**
  * Resumo para balanceamento: para cada herói, arma e passiva,
  * em quantas partidas apareceu, taxa de vitória e tempo médio.
  */

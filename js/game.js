@@ -96,6 +96,7 @@ export class Game {
 
     this.time = 0;
     this.kills = 0;
+    this.bossesDefeated = 0;
     this.level = 1;
     this.xp = 0;
     this.xpNext = xpToNextLevel(1);
@@ -681,6 +682,7 @@ export class Game {
   killEnemy(enemy) {
     enemy.dead = true;
     this.kills++;
+    if (enemy.def.boss) this.bossesDefeated++;
     this.ultimateCharge = Math.min(RUN.ultimateCharge, this.ultimateCharge + this.player.stats.ultimateGain);
     this.sound(enemy.def.boss ? 'bossdown' : 'kill');
 
@@ -1122,6 +1124,7 @@ export class Game {
       threat: this.threat,
       time: this.time,
       kills: this.kills,
+      bosses: this.bossesDefeated,
       level: this.level,
       coinsEarned,
       // Build final, usada nas estatísticas de balanceamento.

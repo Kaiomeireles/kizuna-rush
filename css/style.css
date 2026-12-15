@@ -497,6 +497,13 @@ h2 {
   color: var(--gold);
 }
 
+.stats.totals {
+  width: min(560px, 100%);
+  margin: 0 auto 12px;
+  grid-template-columns: repeat(2, auto);
+  justify-content: space-between;
+}
+
 .name-field {
   display: flex;
   flex-direction: column;
