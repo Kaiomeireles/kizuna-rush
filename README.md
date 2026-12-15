@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://kaiomeireles.github.io/kizuna-rush/"><img alt="Jogar agora" src="https://img.shields.io/badge/jogar_agora-navegador-ff4d8d?style=for-the-badge"></a>
-  <a href="PATCH_NOTES.md"><img alt="Versão" src="https://img.shields.io/badge/demo-v0.2.4_Kappa-3ecf6e?style=for-the-badge"></a>
+  <a href="PATCH_NOTES.md"><img alt="Versão" src="https://img.shields.io/badge/demo-v0.2.5_Kappa-3ecf6e?style=for-the-badge"></a>
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-puro-7c5cff?style=for-the-badge&logo=javascript&logoColor=white">
   <img alt="Celular" src="https://img.shields.io/badge/celular-suportado-3ecf6e?style=for-the-badge">
 </p>
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="#-novidades-da-v020">Novidades</a> ·
+  <a href="#-novidades">Novidades</a> ·
   <a href="#-como-jogar">Como jogar</a> ·
   <a href="#-heróis">Heróis</a> ·
   <a href="#-yokais">Yokais</a> ·
@@ -37,54 +37,15 @@
 
 ---
 
-## ✨ Novidades da v0.2.5
+## ✨ Novidades
+
+**v0.2.5 · Baú dourado** (15/12/2026)
 
 ![O baú dourado que o chefe solta](docs/media/bau.png)
 
-**Baú dourado:** cada chefe derrotado solta um baú. Abra e escolha 1 entre 3 recompensas raras: +2 níveis na arma mais fraca, vida cheia, +40 moedas ou o especial pronto na hora.
+Cada chefe derrotado solta um **baú dourado** com 3 recompensas raras à escolha, aos 7:00 chega uma **horda de almas** de um lado só, e a tela de ranking mostra as suas **estatísticas totais**. Antes dela, a v0.2.4 trouxe o **Dojo completo** (21 treinos) e a **Ameaça**.
 
-**Horda de almas e estatísticas:** aos 7:00 em Asakusa, 40 almas chegam todas do mesmo lado. E a tela de ranking agora mostra quantas partidas, vitórias, abates e chefes você já somou, e o tempo jogado.
-
-### Antes, na v0.2.4
-
-![Os 18 ícones do novo Dojo](docs/media/dojo.png)
-
-**Dojo completo e Ameaça:** o Dojo cresceu de 6 para **21 treinos em 5 caminhos** (96 níveis, 24.015 moedas), com Segundo Fôlego, Trocar cartas, Maestria de cada herói e Faixa Preta. Para quem já fechou o Dojo, o menu ganhou a **Ameaça (0 a 5)**: yokais mais duros em troca de mais moedas. Armas e heróis foram rebalanceados e os ícones vazios foram corrigidos. Veja [as notas](PATCH_NOTES.md) e [docs/DOJO.md](docs/DOJO.md).
-
-**Luta mais fácil de ler:** o herói tem sombra e um anel pulsando nos pés, na cor dele, e os números de dano ganharam contorno, então nada some no neon de Asakusa. No celular, cada golpe que o herói leva dá uma vibração curta.
-
-### Antes, na v0.2.3
-
-**Menu de verdade:** o herói escolhido aparece grande e animado, com ficha de atributos e retratos, os mapas são cartas com foto e a Enciclopédia, o Dojo e o Ranking foram refeitos.
-
-### Antes, na v0.2.2
-
-**Som e equilíbrio:** cada mapa tem a sua música (*Chuva de Neon*, *Mil Portões* e *Dojo*) e o seu clima sonoro, os yokais soltam onigiris pequenos de cura, a Kitsune ficou justa (agora avisa antes de reaparecer) e armas e heróis foram rebalanceados.
-
-### Antes, na v0.2.1
-
-**Arenas e lore:** os três mapas (Asakusa de neon, Kyoto ao entardecer e o Pátio da Academia) viraram arenas fechadas feitas no Blender, com obstáculos de verdade. As armas e as virtudes ganharam arte 3D, e a [lore do jogo](docs/LORE.md) está na Enciclopédia, em abas.
-
-### Antes, na v0.2.0
-
-**Demo Kappa 河童:** a versão que deu cara ao jogo. Todos os heróis e yokais agora são modelos 3D feitos à mão no Blender, e chegaram armas, evoluções e o segundo mapa.
-
-<table>
-  <tr>
-    <td align="center" width="50%"><img src="docs/media/kusarigama.gif" alt="Kusarigama em ação" width="100%"><br><b>Kusarigama</b><br><sub>Uma foice presa a uma corrente: sai, corta e volta cortando de novo.</sub></td>
-    <td align="center" width="50%"><img src="docs/media/evolucao.gif" alt="Shuriken evoluindo para Fūma Tempestade" width="100%"><br><b>Evoluções de arma</b><br><sub>Arma no nível 5 mais a passiva certa vira uma arma lendária.</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/media/mapa-kyoto.gif" alt="Mapa de Kyoto" width="100%"><br><b>Caminho dos Mil Torii</b><br><sub>Um mapa novo em Kyoto, liberado ao vencer em Asakusa.</sub></td>
-    <td align="center"><img src="docs/media/mapa-asakusa.gif" alt="Mapa de Asakusa" width="100%"><br><b>Escolha de mapa</b><br><sub>Vitórias e melhor tempo guardados por mapa.</sub></td>
-  </tr>
-</table>
-
-- 🦊 **Kitsune** some e reaparece perto de você. 👺 **Tengu** avisa com uma linha vermelha e mergulha.
-- 📖 **Enciclopédia** no menu com as receitas de evolução e as que você já descobriu.
-- 🎨 **Arte 3D** de Akari, Daichi, Yumi e dos sete yokais, mais o cenário de Kyoto.
-
-Tudo que mudou, com números, está nas [notas de atualização](PATCH_NOTES.md).
+Todas as versões, com números e o porquê de cada mudança, estão nas [notas de atualização](PATCH_NOTES.md) e no [CHANGELOG](CHANGELOG.md).
 
 ---
 
@@ -197,37 +158,11 @@ Mais sobre cada mapa em [Mapas](docs/MAPAS.md).
 
 ## 📍 Onde estamos
 
-**Versão atual: v0.2.5 · Kappa 河童** (15/12/2026).
+**Versão atual: v0.2.5 · Kappa 河童.** Próxima: **v0.3 · Online** (ranking semanal, modo cooperativo, chat e emotes) e, em 1º de janeiro, a **v1.0**.
 
-| Versão | Nome | Estado | O que traz |
-| --- | --- | --- | --- |
-| v0.2.5 | Kappa 河童 | 🟢 atual | Baú dourado dos chefes, horda de almas aos 7:00 e estatísticas totais no ranking |
-| v0.2.4 | Kappa 河童 | ✅ lançada | Dojo com 21 treinos, Ameaça 0 a 5, balanceamento, ícones corrigidos, herói com anel nos pés e vibração no celular |
-| v0.2.3 | Kappa 河童 | ✅ lançada | Menu de seleção com heróis animados, mapas com foto e Enciclopédia, Dojo e Ranking refeitos |
-| v0.2.2 | Kappa 河童 | ✅ lançada | Uma música por mapa, cura dos yokais, Kitsune justa e balanceamento |
-| v0.2.1 | Kappa 河童 | ✅ lançada | Arenas dos 3 mapas feitas no Blender, lore completa e arte 3D das armas e habilidades |
-| v0.2.0 | Kappa 河童 | ✅ lançada | Kitsune e Tengu, arma Kusarigama, 5 evoluções, mapa de Kyoto e arte 3D |
-| v0.1.3 | Kodama 木霊 | ✅ lançada | Som e música, ranking do mundo, golpe crítico e barra de vida no herói |
-| v0.1.2 | Kodama 木霊 | ✅ lançada | Mais difícil: chefes fortes, cerco de yokais e áreas de perigo no chão |
-| v0.1.1 | Kodama 木霊 | ✅ lançada | Começo mais rápido, aviso de dano e Dojo mais barato |
-| v0.1.0 | Kodama 木霊 | ✅ lançada | 3 heróis, 5 armas, 5 yokais, Dojo e ranking local |
-| v0.3.0 | Tengu 天狗 | 📅 planejada | Ranking online semanal |
-| v1.0.0 | Lançamento | 📅 planejada | Mapas novos, mais heróis e conquistas |
-
-**Próximos passos** (marcados no [Roadmap](ROADMAP.md)):
-
-- [ ] Regra especial de Kyoto: corredores entre os torii
-- [ ] Chefe Jorōgumo, que prende o herói com teias
-- [ ] Passiva Armadura de Bambu e baú dourado ao vencer um chefe
-- [ ] Novos heróis: Kenji (arqueiro) e Hina (miko)
-- [ ] Conquistas e missões diárias
-- [ ] PWA: instalar na tela inicial e jogar offline
-
-**Última atualização, em resumo:** Kitsune e Tengu deixam a partida cerca de 14% mais curta para o bot de teste (262 s → 225 s de sobrevivência média). Está de olho nas [notas de atualização](PATCH_NOTES.md).
-
-- 📝 [Notas de atualização](PATCH_NOTES.md): buffs, nerfs e o que está de olho no balanceamento.
-- 📜 [CHANGELOG](CHANGELOG.md): tudo que mudou em cada versão.
-- 🧭 [Roadmap](ROADMAP.md): o plano semana a semana.
+- 📝 [Notas de atualização](PATCH_NOTES.md): buffs, nerfs e o que mudou em cada versão.
+- 📜 [CHANGELOG](CHANGELOG.md): lista técnica por versão.
+- 🧭 [Roadmap](ROADMAP.md): o que vem a seguir, semana a semana.
 
 ---
 
@@ -255,7 +190,9 @@ js/input.js           teclado e joystick virtual
 js/haptics.js         vibração do celular ao tomar dano
 js/spatial-hash.js    grade espacial para colisões rápidas
 js/storage.js         save no localStorage
-js/leaderboard.js     ranking (interface pronta para versão online)
+js/leaderboard.js     ranking do aparelho
+js/online.js          ranking mundial (Supabase)
+js/preload.js         baixa as imagens dos menus na abertura
 js/stats.js           estatísticas de cada partida para o balanceamento
 js/main.js            liga tudo e roda o laço do jogo
 assets/sprites/       sprites 3D pré-renderizados (heróis, yokais e cenário)
@@ -314,6 +251,8 @@ Para ideias grandes, abra uma issue antes. Ao participar, você concorda com o [
 - [Progressão](docs/PROGRESSAO.md)
 - [Modelo de dados](docs/MODELO_DE_DADOS.md)
 - [Ranking online](docs/RANKING_ONLINE.md)
+- [Dojo e Ameaça](docs/DOJO.md)
+- [Plano da v0.3 (online)](docs/V0_3_ONLINE.md)
 - [Balanceamento](docs/BALANCEAMENTO.md)
 - [Notas de atualização (buffs e nerfs)](PATCH_NOTES.md)
 - [CHANGELOG](CHANGELOG.md)
@@ -331,34 +270,9 @@ Para ideias grandes, abra uma issue antes. Ao participar, você concorda com o [
 
 Kizuna Rush is a browser survival roguelite. In 2087 a rift links Neo-Tokyo to the spirit world, and students from Kizuna Academy use traditional Japanese arts to hold back an invasion of yokai. Survive for 10 minutes, level up, evolve your weapons and climb the leaderboard.
 
-### What's new in v0.2.5
+### What's new
 
-- Every defeated boss drops a golden chest: pick 1 of 3 rare rewards (two weapon levels, full health, 40 coins or an instant special). At 7:00 in Asakusa a horde of 40 soul wisps arrives from one side, and the ranking screen now shows your lifetime stats.
-
-### What's new in v0.2.4
-
-- A full Dojo: 21 permanent trainings in 5 paths (96 levels), including Second Wind (one revive), card rerolls, per-hero Mastery and the Black Belt. A new **Threat** selector (0 to 5) makes yokai tougher in exchange for more coins once you have mastered the Dojo. Weapon and hero balance pass, and empty icons fixed.
-- Easier to read fights: the hero has a shadow and a pulsing ring at their feet, damage numbers have an outline, and phones vibrate briefly when the hero is hit.
-
-### What's new in v0.2.3
-
-- A proper selection menu: the chosen hero stands on a stage, animated and looking at your cursor, with a stat sheet and portraits; maps are photo cards, and the Codex, Dojo and Ranking were redesigned.
-
-### What's new in v0.2.2
-
-- A different battle track and ambience for each map, small healing rice balls dropped by yokai, a fairer Kitsune (it now telegraphs where it reappears) and a weapon and hero balance pass.
-
-### What's new in v0.2.1
-
-- All three maps (neon Asakusa, Kyoto at dusk and the Academy Courtyard) are now closed arenas modeled in Blender, with real obstacles.
-- 3D art for weapons and passive virtues, and a full lore for the game, browsable in the Codex.
-
-### What's new in v0.2.0 "Kappa"
-
-- Hand-modeled 3D art for all three heroes, all seven yokai and the new map's scenery, rendered in Blender.
-- Two new yokai: **Kitsune** (vanishes and reappears near you) and **Tengu** (telegraphs a straight-line dive).
-- A new weapon, the **Kusarigama**, and five **weapon evolutions** that unlock at level 5 with the right passive.
-- A second map, **Path of a Thousand Torii** (Kyoto), unlocked by winning in Asakusa.
+**v0.2.5:** every defeated boss drops a golden chest (pick 1 of 3 rare rewards), a horde of 40 soul wisps arrives from one side at 7:00, and the ranking screen shows your lifetime stats. Full history in [PATCH_NOTES.md](PATCH_NOTES.md) (Portuguese).
 
 ### How to play
 
