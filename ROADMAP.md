@@ -61,6 +61,16 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 - [ ] Mensagem quando o jogador entra no top 10 da semana
 - [x] Fallback para ranking local quando estiver sem internet
 
+## v0.3 · Online
+
+Plano completo em [docs/V0_3_ONLINE.md](docs/V0_3_ONLINE.md).
+
+- [ ] Ligar o Supabase (schema, URL e chave) e a aba "Esta semana"
+- [ ] Ranking separado por mapa e por Ameaça
+- [ ] Modo Travessia: 2 a 4 jogadores escoltam a Lanterna do Kizuna do Portão A ao Portão B
+- [ ] `Game` com vários jogadores, câmera do grupo e reviver o amigo
+- [ ] Lobby por código de sala e rede (Supabase Realtime)
+
 ## Semana 5 · Novos heróis
 
 - [ ] Kenji Arimura, arqueiro de kyūdō
