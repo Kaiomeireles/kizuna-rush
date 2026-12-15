@@ -6,6 +6,10 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+## [0.2.5] Kappa 河童, baú dourado - 2026-12-15
+
+Atualização da demo Kappa: chefes derrotados soltam um **baú dourado** com recompensas raras, Asakusa ganha a **horda de almas** aos 7:00 e a tela de ranking mostra as **estatísticas totais** de quem joga. As notas estão em [PATCH_NOTES.md](PATCH_NOTES.md).
+
 ### Adicionado
 - **Baú dourado:** cada chefe derrotado solta um baú que fica parado no chão (o ímã não puxa). Ao pegar, o herói escolhe 1 entre 3 recompensas raras: Forja Sagrada (+2 níveis na arma mais fraca), Banquete (vida cheia), Tesouro do Chefe (+40 moedas) ou Laço Pleno (especial cheio). O baú não gasta nível. Valores em `CHEST` e `CHEST_REWARDS` (`js/config.js`); testes em `tests/bau.test.mjs`.
 - **Estatísticas totais** no alto da tela de ranking: partidas, vitórias, abates, chefes derrotados e tempo jogado. O save ganhou o campo `totals`; quem já jogava recebe os totais montados do histórico do aparelho. Testes em `tests/estatisticas.test.mjs`.
@@ -195,8 +199,8 @@ Primeira demo jogável.
 - Sair da partida depois de morrer não grava mais o resultado duas vezes no ranking.
 - As teclas 1, 2 e 3 na tela de nível só aceitam essas teclas.
 
-[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.4...main
-[0.2.4]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.3...v0.2.4
+[Não lançado]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.5...main
+[0.2.5]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/Kaiomeireles/kizuna-rush/compare/v0.2.1...v0.2.2
