@@ -53,7 +53,7 @@ Todas as versões, com números e o porquê de cada mudança, estão nas [notas 
 
 | Ação | Computador | Celular |
 | --- | --- | --- |
-| Mover | WASD ou setas | Arraste o dedo em qualquer ponto da tela |
+| Mover | WASD ou setas | Arraste o dedo em qualquer ponto da tela, ou ligue no menu o joystick fixo no canto |
 | Especial Kizuna | Espaço | Botão redondo no canto |
 | Escolher melhoria | 1, 2 ou 3 | Toque no cartão |
 | Emotes | Z X C V | Botão ☺ |

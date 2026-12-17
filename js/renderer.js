@@ -911,12 +911,13 @@ export class Renderer {
   drawJoystick(joystick) {
     if (!joystick) return;
     const { ctx } = this;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+    const alpha = joystick.idle ? 0.5 : 1; // o joystick fixo parado fica mais apagado
+    ctx.strokeStyle = `rgba(255, 255, 255, ${0.25 * alpha})`;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(joystick.originX, joystick.originY, joystick.radius, 0, TAU);
     ctx.stroke();
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.fillStyle = `rgba(255, 255, 255, ${0.35 * alpha})`;
     ctx.beginPath();
     ctx.arc(joystick.knobX, joystick.knobY, 22, 0, TAU);
     ctx.fill();

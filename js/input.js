@@ -1,5 +1,6 @@
 // Controles: teclado no computador e um joystick virtual no celular.
-// O joystick aparece onde o dedo toca e segue o arraste.
+// O joystick aparece onde o dedo toca e segue o arraste. Com o joystick fixo
+// (opção do menu), ele fica parado no canto de baixo à esquerda.
 
 const MOVE_KEYS = {
   KeyW: [0, -1],
@@ -13,12 +14,15 @@ const MOVE_KEYS = {
 };
 
 const JOYSTICK_RADIUS = 60;
+const FIXED_MARGIN_X = 36; // distância do joystick fixo até a borda esquerda
+const FIXED_MARGIN_Y = 64; // e até a borda de baixo (acima da barra de vida)
 const EMOTE_KEYS = ['KeyZ', 'KeyX', 'KeyC', 'KeyV'];
 
 export class Input {
   constructor(canvas) {
     this.pressed = new Set();
     this.joystick = { active: false, pointerId: null, originX: 0, originY: 0, x: 0, y: 0 };
+    this.fixed = false; // joystick fixo no canto, em vez de aparecer onde o dedo toca
     this.onUltimate = () => {};
     this.onPause = () => {};
     this.onEmote = () => {}; // recebe o código da tecla (KeyZ, KeyX...)
@@ -45,13 +49,21 @@ export class Input {
     this.pressed.add(event.code);
   }
 
+  /** Centro do joystick fixo, no canto de baixo à esquerda da tela. */
+  fixedOrigin() {
+    return { x: JOYSTICK_RADIUS + FIXED_MARGIN_X, y: window.innerHeight - JOYSTICK_RADIUS - FIXED_MARGIN_Y };
+  }
+
   handlePointerDown(event) {
     if (this.joystick.active) return;
+    // Fixo: só a metade esquerda da tela comanda o joystick; o centro fica sempre no canto.
+    if (this.fixed && event.clientX > window.innerWidth / 2) return;
+    const origin = this.fixed ? this.fixedOrigin() : { x: event.clientX, y: event.clientY };
     Object.assign(this.joystick, {
       active: true,
       pointerId: event.pointerId,
-      originX: event.clientX,
-      originY: event.clientY,
+      originX: origin.x,
+      originY: origin.y,
       x: event.clientX,
       y: event.clientY,
     });
@@ -102,6 +114,11 @@ export class Input {
 
   /** Dados para desenhar o joystick na tela (ou null se não estiver em uso). */
   get joystickVisual() {
+    if (!this.joystick.active && this.fixed) {
+      // Parado no canto, mais apagado, para o jogador saber onde ele está.
+      const { x, y } = this.fixedOrigin();
+      return { originX: x, originY: y, knobX: x, knobY: y, radius: JOYSTICK_RADIUS, idle: true };
+    }
     if (!this.joystick.active) return null;
     const { originX, originY, x, y } = this.joystick;
     const dx = x - originX;
