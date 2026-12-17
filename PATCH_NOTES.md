@@ -16,6 +16,20 @@ Valores aparecem como `antes → depois`.
 
 ---
 
+## Próxima atualização · celular e fim de partida
+
+Nenhum número de arma, herói ou yokai mudou.
+
+### ✨ Novo
+- **Resumo da build** no fim da partida: dá para ver de relance com que armas e passivas o herói terminou.
+- **Joystick fixo no canto** para quem joga no celular e prefere o controle sempre no mesmo lugar. Liga no menu.
+- **Instalar na tela inicial:** o jogo agora tem ícone próprio e abre em tela cheia quando adicionado à tela inicial do celular.
+
+### 🐛 Correções
+- O guia "Como jogar" dava horários errados para os chefes. São quatro Gashadokuro: 3:30, 5:30, 7:30 e 9:10.
+
+---
+
 ## Atualização v0.3.0 · Trajes, emotes e um Dojo novo
 
 > 📅 **Terça, 15/12/2026** · *Os números de moedas vieram de simulação (`npm run balanco`), com bot, e não de partidas de gente.*
