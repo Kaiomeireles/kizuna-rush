@@ -1,0 +1,17 @@
+{
+  "name": "Kizuna Rush 絆ラッシュ",
+  "short_name": "Kizuna Rush",
+  "description": "Roguelite de sobrevivência no navegador. Estudantes da Academia Kizuna defendem Neo-Tóquio de uma invasão de yokais.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#0d0a1a",
+  "theme_color": "#0d0a1a",
+  "categories": ["games"],
+  "icons": [
+    { "src": "assets/icons/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
