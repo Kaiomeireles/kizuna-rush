@@ -1,0 +1,21 @@
+# Roda os testes a cada push na main e em cada pull request.
+# Os testes não precisam de dependências (só Node), então não há npm install.
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
