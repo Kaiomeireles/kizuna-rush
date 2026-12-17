@@ -139,6 +139,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 ## Semana 11 · Qualidade de código
 
 - [ ] Testes unitários com Vitest para game.js e weapons.js
+- [x] Testes rodando no GitHub Actions a cada push e pull request
 - [ ] ESLint e Prettier com verificação no GitHub Actions
 - [ ] Deploy automático no GitHub Pages pelo Actions
 - [ ] Documentação de arquitetura com diagrama
