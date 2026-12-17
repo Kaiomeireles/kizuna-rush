@@ -607,7 +607,32 @@ export class UI {
     ];
     if (showWorld) rows.push(['Ranking mundial', '<span id="stat-world">enviando…</span>']);
     $('gameover-stats').innerHTML = rows.map(([label, value]) => `<span>${label}</span><strong>${value}</strong>`).join('');
+    this.renderBuildStrip(result.weapons ?? [], result.passives ?? {});
     $('player-name').value = playerName;
+  }
+
+  /** Resumo da build no fim da partida: ícone de cada arma e passiva com o nível num selo. */
+  renderBuildStrip(weapons, passives) {
+    const chip = (src, name, badge, legendary = false) => {
+      const item = el('span', legendary ? 'build-chip legendary' : 'build-chip');
+      item.title = `${name} · ${badge}`;
+      item.setAttribute('aria-label', `${name}, ${badge}`);
+      const img = el('img');
+      img.alt = '';
+      img.src = src;
+      img.addEventListener('error', () => img.replaceWith(el('span', 'build-chip-name', name.slice(0, 2))));
+      item.append(img, el('small', '', badge));
+      return item;
+    };
+    const items = [
+      ...weapons.map(({ id, level }) => {
+        const data = WEAPONS[id];
+        return chip(`${WEAPON_ART.iconPath}/${id}.png`, data?.name ?? id, data?.evolved ? '★' : `${level}`, Boolean(data?.evolved));
+      }),
+      ...Object.entries(passives).map(([id, level]) => chip(`${ABILITY_ART.iconPath}/${id}.png`, PASSIVES[id]?.name ?? id, `${level}`)),
+    ];
+    $('gameover-build').replaceChildren(...items);
+    $('gameover-build').classList.toggle('hidden', items.length === 0);
   }
 
   /** Mostra a posição no ranking mundial quando a resposta chega. */
