@@ -132,7 +132,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 - [x] Sprites dos yokais (Hitodama, Kappa, Karakasa, Oni e Gashadokuro)
 - [ ] Animação de andar e de tomar dano
 - [ ] Partículas de pétalas reagindo aos golpes
-- [ ] Tela de vitória com resumo da build
+- [x] Tela de vitória com resumo da build
 - [ ] Opção de daltonismo (formas além das cores)
 - [ ] Revisão de acessibilidade dos menus
 
