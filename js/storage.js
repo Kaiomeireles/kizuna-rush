@@ -19,6 +19,7 @@ const defaultSave = () => ({
   totals: null, // { kills, seconds, wins, bosses }: somas de todas as partidas (null = ainda não calculado)
   bestTime: 0,
   muted: false,
+  fixedJoystick: false, // joystick fixo no canto (celular)
   showFps: false,
 });
 

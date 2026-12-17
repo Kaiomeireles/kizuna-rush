@@ -42,6 +42,11 @@ body {
   display: none !important;
 }
 
+/* Botões que só fazem sentido em tela de toque (o main.js põe a classe .touch no body). */
+body:not(.touch) .touch-only {
+  display: none;
+}
+
 /* ---------- HUD ---------- */
 #hud {
   position: fixed;

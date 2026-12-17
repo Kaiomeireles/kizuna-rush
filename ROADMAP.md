@@ -110,7 +110,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 - [ ] PWA: instalar na tela inicial e jogar offline
 - [x] Vibração ao tomar dano (quando o aparelho permitir)
 - [ ] Modo retrato otimizado
-- [ ] Opção de joystick fixo no canto
+- [x] Opção de joystick fixo no canto
 - [ ] Ajuste automático de qualidade para manter 60 FPS
 - [ ] Ícone e tela de abertura
 - [ ] Teste em aparelhos Android e iOS

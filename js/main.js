@@ -271,6 +271,23 @@ function applyMuted() {
   $('btn-sound-menu').setAttribute('aria-pressed', String(!save.muted));
 }
 
+// ---------- Joystick fixo (só em tela de toque) ----------
+
+const isTouch = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+document.body.classList.toggle('touch', isTouch);
+
+function applyJoystick() {
+  input.fixed = isTouch && save.fixedJoystick;
+  $('btn-joystick').textContent = save.fixedJoystick ? 'Joystick: fixo' : 'Joystick: livre';
+  $('btn-joystick').setAttribute('aria-pressed', String(save.fixedJoystick));
+}
+
+function toggleJoystick() {
+  save.fixedJoystick = !save.fixedJoystick;
+  writeSave(save);
+  applyJoystick();
+}
+
 function toggleMuted() {
   document.activeElement?.blur(); // para a barra de espaço não apertar o botão de novo
   save.muted = !save.muted;
@@ -290,6 +307,7 @@ document.addEventListener('click', (event) => {
 
 $('btn-sound').addEventListener('click', toggleMuted);
 $('btn-sound-menu').addEventListener('click', toggleMuted);
+$('btn-joystick').addEventListener('click', toggleJoystick);
 document.getElementById('btn-start').addEventListener('click', startRun);
 document.getElementById('btn-dojo').addEventListener('click', openDojo);
 document.getElementById('btn-skins').addEventListener('click', openSkins);
@@ -426,6 +444,7 @@ function frame(now) {
 renderer.map = currentMap();
 applyMuted();
 applyFps();
+applyJoystick();
 openMenu();
 preloadArt(); // ícones e retratos baixam já, para as cartas não aparecerem vazias
 requestAnimationFrame(frame);
