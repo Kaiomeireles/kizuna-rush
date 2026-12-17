@@ -6,6 +6,14 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 
 ## [Não lançado]
 
+### Adicionado
+- **Resumo da build** na tela de fim de partida: ícones das armas e passivas com o nível num selo; arma evoluída com borda dourada e estrela.
+- **Joystick fixo no canto** (celular): botão "Joystick: livre/fixo" no menu, só em tela de toque. Fixo, ele fica no canto de baixo à esquerda e só a metade esquerda da tela comanda ele. O save ganhou `fixedJoystick`. Testes em `tests/joystick.test.mjs`.
+- **Ícone do app e manifesto** (`manifest.webmanifest`, `assets/icons/`): "Adicionar à tela inicial" instala o jogo com ícone, nome e tela cheia. Testes em `tests/manifesto.test.mjs`.
+
+### Corrigido
+- README e `docs/MAPAS.md` diziam que os chefes vinham aos 5 e aos 9 minutos; são quatro, aos 3:30, 5:30, 7:30 e 9:10.
+
 ## [0.3.0] Tengu 天狗, trajes e emotes - 2026-12-15
 
 Atualização da demo Tengu: **33 trajes** para os três heróis numa loja nova, **emotes**, **ranking mundial por mapa e Ameaça** e um **Dojo reformulado**. O modo cooperativo online ficou para a próxima. As notas estão em [PATCH_NOTES.md](PATCH_NOTES.md).
