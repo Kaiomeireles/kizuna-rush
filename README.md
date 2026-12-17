@@ -66,13 +66,13 @@ Todas as versões, com números e o porquê de cada mudança, estão nas [notas 
 3. **Pegue os orbes de espírito.** Cada nível oferece 3 melhorias: arma nova, nível de arma ou passiva.
 4. **Evolua.** Arma no nível 5 e a passiva certa abrem uma carta dourada.
 5. **Use o especial** quando a barra encher. Ele limpa a tela nos momentos de aperto.
-6. **Derrote os chefes** aos 5 e aos 9 minutos e aguente até os 10.
+6. **Derrote os chefes.** O Gashadokuro aparece quatro vezes (3:30, 5:30, 7:30 e 9:10), cada vez mais forte, e cada um solta um baú dourado. Aguente até os 10 minutos.
 7. **Treine no Dojo.** As moedas da partida compram melhorias permanentes para a próxima.
 
 <table>
   <tr>
     <td align="center" width="50%"><img src="docs/media/especial.gif" alt="Especial de Daichi, Corte do Horizonte" width="100%"><br><sub>Especial Kizuna: o Corte do Horizonte de Daichi</sub></td>
-    <td align="center" width="50%"><img src="docs/media/chefe.gif" alt="Akari contra a horda de oni aos 5 minutos" width="100%"><br><sub>Aos 5 minutos a horda de oni chega com o Gashadokuro</sub></td>
+    <td align="center" width="50%"><img src="docs/media/chefe.gif" alt="Akari contra a horda de oni e o Gashadokuro" width="100%"><br><sub>Akari contra a horda de oni e o Gashadokuro</sub></td>
   </tr>
 </table>
 

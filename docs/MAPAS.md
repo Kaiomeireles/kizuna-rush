@@ -17,7 +17,7 @@ Cada mapa é uma arena infinita: o chão se repete enquanto o herói anda, e os 
 | Paleta | roxo noite `#0d0a1a`, neon rosa e dourado |
 | Decoração | lanternas chōchin vermelhas e portões torii |
 | Yokais | Hitodama, Kappa, Karakasa, Oni |
-| Chefe | Gashadokuro (5:00 e 9:00) |
+| Chefe | Gashadokuro (3:30, 5:30, 7:30 e 9:10, cada vez mais forte) |
 | Eventos | cercos de almas (2:10), guarda-chuvas (4:10) e Kappa (6:10), horda de almas vinda de um lado só (7:00) e cerco de Oni (8:00) |
 | Regra especial | nenhuma (mapa de introdução) |
 
@@ -28,7 +28,7 @@ Cada mapa é uma arena infinita: o chão se repete enquanto o herói anda, e os 
 | Paleta | vinho escuro `#1d0a0e`, vermelho torii e folhas laranja |
 | Decoração | fileiras de cinco torii (corredores), lanternas de pedra, bordos, estátuas de raposa e lanternas de papel |
 | Yokais | Hitodama, Kitsune, Tengu, Karakasa, Oni, Kappa |
-| Chefe | Gashadokuro (a Jorōgumo ainda vai chegar) |
+| Chefe | Gashadokuro (3:30, 5:30, 7:30 e 9:10; a Jorōgumo ainda vai chegar) |
 | Eventos | Cerco das Kitsune (2:00), Revoada de Tengu (4:00), cerco de almas (5:40), cerco de Oni (7:50) |
 | Como liberar | vencer uma partida em Asakusa |
 | Regra especial | ainda não: os corredores entre os torii são só cenário por enquanto |
