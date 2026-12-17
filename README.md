@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://kaiomeireles.github.io/kizuna-rush/"><img alt="Jogar agora" src="https://img.shields.io/badge/jogar_agora-navegador-ff4d8d?style=for-the-badge"></a>
   <a href="PATCH_NOTES.md"><img alt="Versão" src="https://img.shields.io/badge/demo-v0.3.0_Tengu-3ecf6e?style=for-the-badge"></a>
+  <a href="https://github.com/Kaiomeireles/kizuna-rush/actions/workflows/testes.yml"><img alt="Testes" src="https://img.shields.io/github/actions/workflow/status/Kaiomeireles/kizuna-rush/testes.yml?branch=main&label=testes&style=for-the-badge"></a>
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-puro-7c5cff?style=for-the-badge&logo=javascript&logoColor=white">
   <img alt="Celular" src="https://img.shields.io/badge/celular-suportado-3ecf6e?style=for-the-badge">
 </p>
