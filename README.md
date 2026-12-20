@@ -142,7 +142,7 @@ Todos vêm do folclore japonês tradicional. Nada é tirado de anime ou jogo exi
 | Taiko | Batida de tambor que empurra tudo para longe | Vigor | **Trovão de Raijin** |
 | Kusarigama | Foice na corrente que sai, volta e corta nas duas passadas | em breve | |
 
-Cada arma vai até o nível 5, e o herói carrega até 4. Passivas: Força, Foco, Vigor, Vento, Ímã e Amplitude. Detalhes em [Progressão](docs/PROGRESSAO.md).
+Cada arma vai até o nível 5, e o herói carrega até 4. Passivas: Força, Foco, Vigor, Vento, Ímã, Amplitude e Armadura de Bambu. Detalhes em [Progressão](docs/PROGRESSAO.md).
 
 ---
 

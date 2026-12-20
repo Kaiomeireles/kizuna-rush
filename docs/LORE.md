@@ -68,6 +68,7 @@ Cada passiva é um amuleto que a Academia entrega ao herói que o merece.
 | **Passo do Vento** | Ir leve para onde o perigo ainda não chegou. |
 | **Ímã Espiritual** | Os espíritos amigos chegam mais perto de quem os trata bem. |
 | **Amplitude** | A proteção de um herói cobre mais gente do que ele imagina. |
+| **Armadura de Bambu** | O bambu verga com o vento e não quebra. |
 
 ## Os yokais
 
