@@ -1880,3 +1880,81 @@ h2 {
   background: color-mix(in srgb, var(--belt) 14%, transparent);
   text-shadow: 0 0 8px color-mix(in srgb, var(--belt) 40%, transparent);
 }
+
+/* Missões diárias: selo no botão do menu e lista com barra de progresso. */
+.badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 176, 32, 0.18);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.badge.complete {
+  background: rgba(62, 207, 110, 0.2);
+  color: var(--green);
+}
+
+.missions {
+  width: min(560px, 100%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.mission {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+}
+
+.mission.done {
+  border-color: rgba(62, 207, 110, 0.55);
+}
+
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.mission-reward {
+  flex: none;
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.mission.done .mission-reward {
+  color: var(--green);
+}
+
+.mission-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.mission-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--pink), var(--gold));
+}
+
+.mission.done .mission-bar span {
+  background: var(--green);
+}
+
+.mission small {
+  color: var(--muted);
+}

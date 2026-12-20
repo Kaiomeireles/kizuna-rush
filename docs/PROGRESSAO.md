@@ -83,12 +83,31 @@ O Dojo tem **21 treinos em 5 caminhos** (Corpo, Lâmina, Espírito, Fortuna e Ma
 
 Custo de cada nível: `custoBase × (1 + 0,8 × nívelAtual)`.
 
-## 3. Ranking
+## 3. Missões diárias
+
+Três missões por dia, no botão **Missões** do menu. São sorteadas pela data, então todo mundo tem as mesmas, e renovam à meia-noite do aparelho. As moedas entram na hora em que a missão fecha. Partidas no Pátio da Academia não contam.
+
+| Missão | Como conta | Moedas |
+| --- | --- | --- |
+| Derrote 400 yokais | soma do dia | 30 |
+| Derrote 250 yokais numa partida | melhor partida | 35 |
+| Sobreviva 5 minutos numa partida | melhor partida | 35 |
+| Jogue 15 minutos no total | soma do dia | 30 |
+| Jogue 3 partidas | soma do dia | 20 |
+| Chegue ao nível 15 numa partida | melhor partida | 30 |
+| Derrote um Gashadokuro | soma do dia | 40 |
+| Evolua uma arma | soma do dia | 40 |
+| Ganhe 120 moedas em partidas | soma do dia | 25 |
+| Vença uma partida | soma do dia | 60 |
+
+As regras ficam em `js/missoes.js`.
+
+## 4. Ranking
 
 - Hoje: 10 melhores partidas salvas no aparelho.
 - Planejado: placar online **semanal**, que zera toda segunda-feira. Cada partida já guarda o identificador da semana (ex.: `2026-W50`) para facilitar a migração.
 
-## 4. Metas de equilíbrio
+## 5. Metas de equilíbrio
 
 | Métrica | Meta |
 | --- | --- |

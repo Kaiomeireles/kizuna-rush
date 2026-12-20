@@ -51,6 +51,7 @@
           <h1 class="logo">KIZUNA RUSH<small>絆ラッシュ</small></h1>
           <nav class="menu-nav">
             <button id="btn-dojo" class="btn">Dojo</button>
+            <button id="btn-missions" class="btn">Missões <span id="missions-badge" class="badge">0/3</span></button>
             <button id="btn-skins" class="btn">Guarda-roupa</button>
             <button id="btn-ranking" class="btn">Ranking</button>
             <button id="btn-codex" class="btn">Enciclopédia</button>
@@ -140,6 +141,13 @@
         <button class="btn tab" role="tab" data-tab="mundo">O mundo</button>
       </div>
       <div id="codex-list" class="card-list"></div>
+      <button class="btn" data-back>Voltar</button>
+    </section>
+
+    <section id="screen-missions" class="screen page-screen hidden">
+      <h2>Missões de hoje</h2>
+      <p id="missions-tagline" class="tagline"></p>
+      <ol id="missions-list" class="missions"></ol>
       <button class="btn" data-back>Voltar</button>
     </section>
 
