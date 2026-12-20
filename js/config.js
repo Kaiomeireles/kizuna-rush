@@ -473,6 +473,7 @@ export const EVOLUTIONS = [
   { weapon: 'ofuda', passive: 'amplitude', into: 'granselo' },
   { weapon: 'kitsunebi', passive: 'foco', into: 'novechamas' },
   { weapon: 'taiko', passive: 'vigor', into: 'trovao' },
+  { weapon: 'kusarigama', passive: 'bambu', into: 'ryujin' },
 ];
 
 Object.assign(WEAPONS, {
@@ -512,6 +513,14 @@ Object.assign(WEAPONS, {
     kind: 'taiko',
     color: '#9ad0ff',
     levels: [{ damage: 88, cooldown: 1.35, radius: 260, knockback: 340 }],
+  },
+  ryujin: {
+    name: 'Corrente de Ryūjin',
+    description: 'Cinco foices de jade numa corrente de ouro, que vão longe e voltam cortando.',
+    evolved: true,
+    kind: 'kusarigama',
+    color: '#7dffc4',
+    levels: [{ damage: 52, cooldown: 1.05, count: 5, range: 340, speed: 700, blade: 22 }],
   },
 });
 

@@ -54,7 +54,7 @@ Na Academia, ninguém inventa arma. Todas vêm do **Kura**, e todas têm mais de
 | **Ofuda** | Papel de amoreira, tinta de cinábrio. Um selo só segura um yokai por um instante. | **Grande Selo**, com a Amplitude: o selo cresce até cobrir quem estiver por perto. |
 | **Kitsunebi** | Chama de raposa, emprestada por uma kitsune que perdeu uma aposta com Yumi. | **Nove Chamas**, com o Foco: como a raposa de nove caudas, a chama se divide. |
 | **Taiko** | Tambor de festival. O som chama os espíritos; tocado ao contrário, empurra. | **Trovão de Raijin**, com o Vigor: o tambor do deus do trovão responde. |
-| **Kusarigama** | Foice com corrente: a arma dos que não podem se aproximar nem fugir. Vinda do Kura, sem dono por décadas. | Ainda dormindo. |
+| **Kusarigama** | Foice com corrente: a arma dos que não podem se aproximar nem fugir. Vinda do Kura, sem dono por décadas. | **Corrente de Ryūjin**, com a Armadura de Bambu: quem aguenta firme acorda a corrente, e o deus-dragão do mar empresta suas escamas de jade. |
 
 ## As virtudes (passivas)
 

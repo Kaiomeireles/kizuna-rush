@@ -140,7 +140,7 @@ Todos vêm do folclore japonês tradicional. Nada é tirado de anime ou jogo exi
 | Ofuda | Selos de papel que explodem em área | Amplitude | **Grande Selo** |
 | Kitsunebi | Chamas de raposa que giram em volta do herói | Foco | **Nove Chamas** |
 | Taiko | Batida de tambor que empurra tudo para longe | Vigor | **Trovão de Raijin** |
-| Kusarigama | Foice na corrente que sai, volta e corta nas duas passadas | em breve | |
+| Kusarigama | Foice na corrente que sai, volta e corta nas duas passadas | Armadura de Bambu | **Corrente de Ryūjin** |
 
 Cada arma vai até o nível 5, e o herói carrega até 4. Passivas: Força, Foco, Vigor, Vento, Ímã, Amplitude e Armadura de Bambu. Detalhes em [Progressão](docs/PROGRESSAO.md).
 

@@ -745,8 +745,8 @@ export class Renderer {
   drawKusari(game, p) {
     const { ctx } = this;
     const { player } = game;
-    ctx.strokeStyle = 'rgba(214, 220, 235, 0.8)';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = p.color ?? 'rgba(214, 220, 235, 0.8)'; // a Corrente de Ryūjin brilha em jade
+    ctx.lineWidth = p.color ? 3 : 2;
     ctx.setLineDash([5, 4]);
     ctx.beginPath();
     ctx.moveTo(player.x, player.y);
