@@ -16,9 +16,20 @@ Valores aparecem como `antes → depois`.
 
 ---
 
-## Próxima atualização · celular e fim de partida
+## Próxima atualização · celular, missões e a Kusarigama acorda
 
-Nenhum número de arma, herói ou yokai mudou.
+Nenhum número das armas, heróis ou yokais que já existiam mudou. Entraram uma passiva e uma evolução novas.
+
+### 🎋 Armadura de Bambu (passiva nova)
+Cada nível corta **6% do dano que ainda passa**, até o nível 5 (cerca de 27% no máximo). Soma com a Couraça de Bambu do Dojo sem nunca chegar a 100%.
+
+### 🐉 Corrente de Ryūjin (evolução nova)
+A Kusarigama era a única arma sem evolução. Agora, no nível 5 e com a Armadura de Bambu, ela vira a **Corrente de Ryūjin**: cinco foices de jade maiores, 52 de dano, alcance 340 e recarga de 1,05 s.
+
+Na simulação de 20/12 (90 partidas em Asakusa, com bot), quem terminou com a Corrente de Ryūjin venceu **85%** das vezes, no meio das outras evoluções (de 80% a 95%). A vitória geral ficou em 32%, perto dos 34% de antes. *Números de bot, não de gente: servem para comparar.*
+
+### 📅 Missões diárias
+Três missões por dia no botão **Missões** do menu, iguais para todo mundo, que renovam à meia-noite. Cada uma paga de **20 a 60 moedas** na hora em que fecha. Partidas no Pátio da Academia não contam.
 
 ### ✨ Novo
 - **Resumo da build** no fim da partida: dá para ver de relance com que armas e passivas o herói terminou.
