@@ -17,6 +17,7 @@ const defaultSave = () => ({
   skins: {}, // { akari: 'akari-oni' }: skin vestida por herói (sem entrada = uniforme original)
   runs: 0,
   totals: null, // { kills, seconds, wins, bosses }: somas de todas as partidas (null = ainda não calculado)
+  missions: null, // { day, ids, progress, done }: missões diárias de hoje (js/missoes.js)
   bestTime: 0,
   muted: false,
   fixedJoystick: false, // joystick fixo no canto (celular)
