@@ -98,8 +98,8 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 ## Semana 7 · Conquistas e missões
 
 - [ ] Sistema de conquistas com 20 objetivos
-- [ ] Missões diárias (3 por dia, renovam à meia-noite)
-- [ ] Recompensa em moedas por missão
+- [x] Missões diárias (3 por dia, renovam à meia-noite)
+- [x] Recompensa em moedas por missão
 - [ ] Notificação de conquista durante a partida
 - [ ] Tela de conquistas
 - [x] Estatísticas totais: abates, tempo jogado, partidas

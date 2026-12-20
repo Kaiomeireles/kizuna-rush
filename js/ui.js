@@ -6,10 +6,11 @@ import { equippedSkin, heroSpriteId, ownsSkin, skinCount, skinPrice, skinsOfHero
 import { upgradeLevel } from './storage.js';
 import { MenuStage } from './menu-stage.js';
 import { formatPlayTime, formatTime } from './utils.js';
+import { missionRows, secondsToReset } from './missoes.js';
 
 const $ = (id) => document.getElementById(id);
 
-const SCREENS = ['menu', 'dojo', 'skins', 'codex', 'ranking', 'levelup', 'pause', 'gameover'];
+const SCREENS = ['menu', 'dojo', 'skins', 'codex', 'missions', 'ranking', 'levelup', 'pause', 'gameover'];
 
 /** Ícone de uma arma (renderizado no Blender). Se o arquivo não existir, o ícone some e o resto fica igual. */
 function weaponIcon(id, folder = WEAPON_ART.iconPath) {
@@ -61,7 +62,7 @@ export class UI {
 
   /** Menu, Dojo, Enciclopédia e Ranking cobrem a tela toda, então o canvas do jogo não precisa ser desenhado. */
   menuCoversGame() {
-    return ['menu', 'dojo', 'skins', 'codex', 'ranking'].some((name) => !$(`screen-${name}`).classList.contains('hidden'));
+    return ['menu', 'dojo', 'skins', 'codex', 'missions', 'ranking'].some((name) => !$(`screen-${name}`).classList.contains('hidden'));
   }
 
   hideScreens() {
@@ -77,6 +78,10 @@ export class UI {
 
   renderMenu(save, onSelectHero, onSelectMap, onThreat = () => {}) {
     $('menu-coins').textContent = save.coins;
+    const missions = missionRows(save);
+    const missionsDone = missions.filter((mission) => mission.done).length;
+    $('missions-badge').textContent = `${missionsDone}/${missions.length}`;
+    $('missions-badge').classList.toggle('complete', missionsDone === missions.length);
     const hero = HEROES.find((h) => h.id === save.selectedHero) ?? HEROES[0];
     const chosen = MAPS.find((m) => m.id === save.selectedMap);
     const map = chosen && isMapUnlocked(chosen, save.wins) ? chosen : MAPS[0];
@@ -475,6 +480,33 @@ export class UI {
     $('rank-threat').value = filter.threat;
   }
 
+  /** Missões diárias: uma linha por missão, com barra de progresso e a recompensa. */
+  renderMissions(save, now = new Date()) {
+    const left = secondsToReset(now);
+    const hours = Math.floor(left / 3600);
+    const minutes = Math.floor((left % 3600) / 60);
+    $('missions-tagline').textContent = `Renovam em ${hours} h ${String(minutes).padStart(2, '0')} min, à meia-noite. As moedas entram na hora em que a missão fecha. Partidas no Pátio da Academia não contam.`;
+    const amount = (mission, value) => (mission.metric === 'time' ? formatPlayTime(value) : value.toLocaleString('pt-BR'));
+    $('missions-list').replaceChildren(
+      ...missionRows(save, now).map((mission) => {
+        const item = el('li', mission.done ? 'mission done' : 'mission');
+        const head = el('div', 'mission-head');
+        head.append(el('strong', '', mission.text), el('span', 'mission-reward', mission.done ? '✓ feita' : `+${mission.reward}`));
+        const bar = el('div', 'mission-bar');
+        bar.setAttribute('role', 'progressbar');
+        bar.setAttribute('aria-valuemin', '0');
+        bar.setAttribute('aria-valuemax', String(mission.goal));
+        bar.setAttribute('aria-valuenow', String(mission.value));
+        bar.setAttribute('aria-label', mission.text);
+        const fill = el('span');
+        fill.style.width = `${Math.round(mission.ratio * 100)}%`;
+        bar.append(fill);
+        item.append(head, bar, el('small', '', `${amount(mission, mission.value)} de ${amount(mission, mission.goal)}`));
+        return item;
+      }),
+    );
+  }
+
   /** Estatísticas totais do jogador, no alto da tela de ranking. */
   renderTotals(save) {
     const totals = save.totals ?? { kills: 0, seconds: 0, wins: 0, bosses: 0 };
@@ -604,6 +636,7 @@ export class UI {
       ...(result.threat > 0 ? [['Ameaça', `${result.threat} · ${THREAT.names[result.threat]}`]] : []),
       ['Pontuação', score],
       ['Ranking', position ? `${position}º lugar` : 'fora do top 10'],
+      ...(result.missionsDone ?? []).map((mission) => [`Missão: ${mission.text}`, `+${mission.reward} moedas`]),
     ];
     if (showWorld) rows.push(['Ranking mundial', '<span id="stat-world">enviando…</span>']);
     $('gameover-stats').innerHTML = rows.map(([label, value]) => `<span>${label}</span><strong>${value}</strong>`).join('');
