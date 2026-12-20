@@ -42,6 +42,7 @@ export const LORE_PASSIVES = {
   vento: 'Ir leve para onde o perigo ainda não chegou.',
   ima: 'Os espíritos amigos chegam mais perto de quem os trata bem.',
   amplitude: 'A proteção de um herói cobre mais gente do que ele imagina.',
+  bambu: 'O bambu verga com o vento e não quebra.',
 };
 
 export const LORE_HEROES = {

@@ -36,7 +36,7 @@ Legenda: `[x]` pronto · `[ ]` a fazer
 - [x] Yokai Kitsune: some e reaparece perto do herói
 - [x] Yokai Tengu: mergulha em linha reta
 - [x] Arma nova: Kusarigama (corrente que gira e volta)
-- [ ] Passiva nova: Armadura de Bambu (reduz dano recebido)
+- [x] Passiva nova: Armadura de Bambu (reduz dano recebido)
 - [x] Baú dourado ao derrotar chefe (escolhe 1 entre 3 recompensas raras)
 - [x] Evento aos 7:00: horda de Hitodama vindo de um lado só
 - [ ] Ajuste de balanceamento com base nas partidas da semana

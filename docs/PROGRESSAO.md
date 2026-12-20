@@ -64,6 +64,7 @@ A Kusarigama ainda não tem evolução.
 | Passo do Vento | +8% de velocidade |
 | Ímã Espiritual | +30% de alcance para coletar |
 | Amplitude | +10% de área |
+| Armadura de Bambu | -6% de dano recebido (soma com a Couraça de Bambu do Dojo) |
 
 ### Especial Kizuna
 

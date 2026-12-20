@@ -19,6 +19,7 @@ Cada passiva é um amuleto de tecido com uma marca brilhante, em cores diferente
 | Passo do Vento | turquesa | espiral |
 | Ímã Espiritual | rosa | magatama (conta curva) |
 | Amplitude | violeta | ondas que se abrem |
+| Armadura de Bambu | verde-bambu | três colmos de bambu com uma folha |
 
 ## Efeitos dos especiais
 

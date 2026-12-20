@@ -532,6 +532,8 @@ export const PASSIVES = {
   vento: { name: 'Passo do Vento', description: '+8% de velocidade', apply: (s) => (s.speed *= 1.08) },
   ima: { name: 'Ímã Espiritual', description: '+30% de alcance para coletar', apply: (s) => (s.magnet *= 1.3) },
   amplitude: { name: 'Amplitude', description: '+10% de área dos golpes', apply: (s) => (s.area *= 1.1) },
+  // Soma com a Couraça de Bambu do Dojo sem passar de 100%: cada nível corta 6% do dano que ainda passa.
+  bambu: { name: 'Armadura de Bambu', description: '-6% de dano recebido', apply: (s) => (s.armor = 1 - (1 - s.armor) * 0.94) },
 };
 
 export const MAX_PASSIVE_LEVEL = 5;
