@@ -14,6 +14,7 @@ import { Renderer } from './renderer.js';
 import { buySkin, equipSkin, equippedSkin, heroSpriteId } from './skins.js';
 import { recordRun, totalsFromRuns } from './stats.js';
 import { addRunToTotals, loadSave, writeSave } from './storage.js';
+import { applyRunToMissions } from './missoes.js';
 import { UI } from './ui.js';
 
 const $ = (id) => document.getElementById(id);
@@ -211,6 +212,8 @@ async function handleGameOver(result) {
     save.threatCleared = Math.max(save.threatCleared ?? -1, result.threat ?? 0); // abre o próximo nível de Ameaça
   }
   for (const id of result.evolutions ?? []) save.evolutions[id] = true;
+  // Missões diárias: o Pátio da Academia é mapa de teste e não conta.
+  result.missionsDone = mapById(result.mapId).test ? [] : applyRunToMissions(save, result);
   writeSave(save);
   recordRun(result);
 
