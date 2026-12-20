@@ -51,8 +51,7 @@ Uma arma no **nível 5** com a **passiva certa** (nível 1 já basta) abre uma *
 | Ofuda | Amplitude | Grande Selo | 6 talismãs, 58 de dano, explosão de raio 115 |
 | Kitsunebi | Foco | Nove Chamas | 9 chamas mais rápidas, 28 de dano |
 | Tambor Taiko | Vigor | Trovão de Raijin | raio 260, 70 de dano, empurrão 340, recarga 1,5 s |
-
-A Kusarigama ainda não tem evolução.
+| Kusarigama | Armadura de Bambu | Corrente de Ryūjin | 5 foices de jade, 52 de dano, alcance 340, recarga 1,05 s |
 
 ### Passivas
 

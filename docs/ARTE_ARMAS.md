@@ -9,7 +9,7 @@ Todas as armas e evoluções são modeladas e renderizadas no Blender por script
 | Ícone | `assets/sprites/armas/<id>.png` | 128 × 128 | 3/4 (câmera a 35° da vertical) | cartas de subida de nível, pausa e Enciclopédia |
 | Projétil | `assets/sprites/projeteis/<id>.png` | 64 × 64 | de cima | o que voa na tela |
 
-Ícones: `shuriken`, `katana`, `ofuda`, `kitsunebi`, `taiko`, `kusarigama` e as evoluções `fuma`, `aurora`, `granselo`, `novechamas`, `trovao`.
+Ícones: `shuriken`, `katana`, `ofuda`, `kitsunebi`, `taiko`, `kusarigama` e as evoluções `fuma`, `aurora`, `granselo`, `novechamas`, `trovao`, `ryujin`. O ícone da `ryujin` sai da Kusarigama com `tools/icones/ryujin.py`.
 Projéteis: `shuriken`, `fuma`, `ofuda`, `granselo`, `foice` e `kunai` (usado pelo especial da Akari).
 
 ## Renderizar de novo

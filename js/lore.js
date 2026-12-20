@@ -15,6 +15,7 @@ export const LORE_WEAPONS = {
   fuma: 'Quando o vento acorda o espírito da shuriken, ele passa a lançá-las por conta própria.',
   aurora: 'A katana acorda e deixa de escolher lado: o corte rodeia o herói inteiro, como o nascer do sol.',
   granselo: 'O selo cresce até cobrir todos que estiverem por perto, amigos protegidos e inimigos contidos.',
+  ryujin: 'Quem aguenta firme como o bambu acorda a corrente: o deus-dragão do mar empresta suas escamas de jade.',
   novechamas: 'Como a raposa de nove caudas, a chama se divide e gira mais rápido.',
   trovao: 'O tambor do deus Raijin responde ao taiko. Cada batida vira trovão.',
 };
