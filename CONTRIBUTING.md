@@ -72,6 +72,7 @@ docs: descreve as evoluções de arma no PROGRESSAO.md
 
 - JavaScript puro em módulos ES, sem framework.
 - Números de balanceamento ficam em `js/config.js`, nunca espalhados na lógica.
+- Quer criar uma arma? O passo a passo está em [docs/CRIAR_ARMA.md](docs/CRIAR_ARMA.md).
 - Nomes de variáveis em inglês; textos do jogo, comentários e documentação em português.
 - Antes do merge: `npm test` passando, o jogo aberto no navegador, pelo menos uma partida curta e o console sem erros.
 

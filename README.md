@@ -251,6 +251,7 @@ Para ideias grandes, abra uma issue antes. Ao participar, você concorda com o [
 - [Arte dos personagens (do 3D ao sprite)](docs/ARTE_PERSONAGENS.md)
 - [Mapas](docs/MAPAS.md)
 - [Progressão](docs/PROGRESSAO.md)
+- [Como criar uma arma nova](docs/CRIAR_ARMA.md)
 - [Modelo de dados](docs/MODELO_DE_DADOS.md)
 - [Ranking online](docs/RANKING_ONLINE.md)
 - [Dojo e Ameaça](docs/DOJO.md)
