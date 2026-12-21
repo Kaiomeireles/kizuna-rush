@@ -15,6 +15,7 @@ import { buySkin, equipSkin, equippedSkin, heroSpriteId } from './skins.js';
 import { recordRun, totalsFromRuns } from './stats.js';
 import { addRunToTotals, loadSave, writeSave } from './storage.js';
 import { applyRunToMissions } from './missoes.js';
+import { checkAchievements, runFromResult } from './conquistas.js';
 import { UI } from './ui.js';
 
 const $ = (id) => document.getElementById(id);
@@ -210,10 +211,13 @@ async function handleGameOver(result) {
   if (result.victory) {
     save.wins[result.mapId] = true;
     save.threatCleared = Math.max(save.threatCleared ?? -1, result.threat ?? 0); // abre o próximo nível de Ameaça
+    if (!mapById(result.mapId).test) save.heroWins[result.heroId] = true;
   }
   for (const id of result.evolutions ?? []) save.evolutions[id] = true;
   // Missões diárias: o Pátio da Academia é mapa de teste e não conta.
   result.missionsDone = mapById(result.mapId).test ? [] : applyRunToMissions(save, result);
+  // Conquistas: o Pátio da Academia é mapa de teste e também não conta.
+  result.achievementsDone = mapById(result.mapId).test ? [] : checkAchievements(save, runFromResult(result));
   writeSave(save);
   recordRun(result);
 

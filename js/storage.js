@@ -18,6 +18,8 @@ const defaultSave = () => ({
   runs: 0,
   totals: null, // { kills, seconds, wins, bosses }: somas de todas as partidas (null = ainda não calculado)
   missions: null, // { day, ids, progress, done }: missões diárias de hoje (js/missoes.js)
+  achievements: {}, // { 'mil-almas': '2026-12-21T15:00:00.000Z' }: conquistas e quando saíram (js/conquistas.js)
+  heroWins: {}, // { akari: true }: heróis que já venceram uma partida
   bestTime: 0,
   muted: false,
   fixedJoystick: false, // joystick fixo no canto (celular)
@@ -38,6 +40,8 @@ export function loadSave() {
       evolutions: { ...(data.evolutions ?? {}) },
       ownedSkins: { ...(data.ownedSkins ?? {}) },
       skins: { ...(data.skins ?? {}) },
+      achievements: { ...(data.achievements ?? {}) },
+      heroWins: { ...(data.heroWins ?? {}) },
     };
   } catch {
     // Navegação privada ou save corrompido: começa do zero sem travar o jogo.
