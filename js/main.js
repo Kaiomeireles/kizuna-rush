@@ -321,6 +321,7 @@ document.getElementById('btn-skins').addEventListener('click', openSkins);
 document.getElementById('btn-ranking').addEventListener('click', () => openRanking());
 document.getElementById('btn-missions').addEventListener('click', () => {
   ui.renderMissions(save);
+  ui.renderAchievements(save);
   writeSave(save); // guarda as missões sorteadas para hoje
   ui.show('missions');
 });
