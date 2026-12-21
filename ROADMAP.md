@@ -100,7 +100,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 - [x] Sistema de conquistas com 20 objetivos
 - [x] Missões diárias (3 por dia, renovam à meia-noite)
 - [x] Recompensa em moedas por missão
-- [ ] Notificação de conquista durante a partida
+- [x] Notificação de conquista durante a partida
 - [x] Tela de conquistas
 - [x] Estatísticas totais: abates, tempo jogado, partidas
 - [x] Testes das regras de conquista

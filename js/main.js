@@ -15,7 +15,7 @@ import { buySkin, equipSkin, equippedSkin, heroSpriteId } from './skins.js';
 import { recordRun, totalsFromRuns } from './stats.js';
 import { addRunToTotals, loadSave, writeSave } from './storage.js';
 import { applyRunToMissions } from './missoes.js';
-import { checkAchievements, runFromResult } from './conquistas.js';
+import { checkAchievements, runFromResult, runSnapshot } from './conquistas.js';
 import { UI } from './ui.js';
 
 const $ = (id) => document.getElementById(id);
@@ -27,6 +27,9 @@ const save = loadSave();
 save.totals ??= totalsFromRuns(); // quem já jogava ganha os totais do histórico
 
 let game = null;
+// Conquistas que saíram durante a partida em andamento (o aviso aparece na hora).
+let liveAchievements = [];
+let achievementClock = 0;
 const online = new OnlineLeaderboard(ONLINE_CONFIG);
 
 let lastRunDate = null; // usado para renomear a partida no ranking
@@ -177,6 +180,8 @@ function startRun() {
     currentMap(),
   );
   game.spriteId = heroSpriteId(save, hero.id); // skin vestida (ou o próprio herói)
+  liveAchievements = [];
+  achievementClock = 0;
   const map = currentMap();
   audio.resume();
   audio.startMusic('battle', map.id);
@@ -217,7 +222,9 @@ async function handleGameOver(result) {
   // Missões diárias: o Pátio da Academia é mapa de teste e não conta.
   result.missionsDone = mapById(result.mapId).test ? [] : applyRunToMissions(save, result);
   // Conquistas: o Pátio da Academia é mapa de teste e também não conta.
-  result.achievementsDone = mapById(result.mapId).test ? [] : checkAchievements(save, runFromResult(result));
+  // As que já saíram durante a partida entram na lista sem pagar de novo.
+  result.achievementsDone = [...liveAchievements, ...(mapById(result.mapId).test ? [] : checkAchievements(save, runFromResult(result)))];
+  liveAchievements = [];
   writeSave(save);
   recordRun(result);
 
@@ -424,6 +431,19 @@ let idleTime = 0;
 
 let lastError = '';
 
+/** Confere as conquistas duas vezes por segundo durante a partida e avisa as que saírem. */
+function checkLiveAchievements(dt) {
+  if (game.state !== 'playing' || game.map.test) return;
+  achievementClock += dt;
+  if (achievementClock < 0.5) return;
+  achievementClock = 0;
+  const unlocked = checkAchievements(save, runSnapshot(game), { live: true });
+  if (unlocked.length === 0) return;
+  liveAchievements.push(...unlocked);
+  writeSave(save);
+  for (const achievement of unlocked) ui.showAchievementToast(achievement);
+}
+
 function frame(now) {
   // Agenda o próximo quadro antes de tudo: se algo der erro, o jogo não congela de vez.
   requestAnimationFrame(frame);
@@ -440,6 +460,7 @@ function frame(now) {
       audio.setIntensity(game.progress);
       renderer.render(game, input, game.state === 'playing' ? dt : 0);
       if (game.state !== 'over') ui.updateHud(game);
+      checkLiveAchievements(dt);
     } else {
       // O menu principal é opaco: desenhar o mapa atrás dele só gastaria o quadro à toa.
       if (!ui.menuCoversGame()) {
