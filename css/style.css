@@ -1042,12 +1042,12 @@ h2 {
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 6px; /* com o botão Missões, os botões e a carteira ainda cabem numa linha só */
 }
 
 .menu-nav .btn {
   min-width: 0;
-  padding: 8px 14px;
+  padding: 8px 12px;
   font-size: 14px;
   white-space: nowrap;
 }
