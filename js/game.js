@@ -101,6 +101,9 @@ export class Game {
     this.time = 0;
     this.kills = 0;
     this.bossesDefeated = 0;
+    this.chestsOpened = 0; // baús dourados abertos (conquistas)
+    this.specialsUsed = 0; // vezes que o especial Kizuna foi usado (conquistas)
+    this.damageTaken = 0; // vida perdida na partida (conquistas)
     this.level = 1;
     this.xp = 0;
     this.xpNext = xpToNextLevel(1);
@@ -530,6 +533,7 @@ export class Game {
     const { player } = this;
     amount *= 1 - player.stats.armor; // Couraça de Bambu
     player.hp -= amount;
+    this.damageTaken += amount;
     player.hurtTimer = 0.15;
     this.floatText(player.x, player.y - 28, `-${Math.round(amount)}`, '#ff5b4a');
     this.effects.push({ kind: 'hurt', life: 0.25, maxLife: 0.25 });
@@ -590,6 +594,7 @@ export class Game {
       } else if (hazard.state === 'pool') {
         if (inside) {
           player.hp -= hazard.poolDps * dt;
+          this.damageTaken += hazard.poolDps * dt;
           player.hurtTimer = 0.15;
         }
         if (hazard.age >= hazard.pool) hazard.dead = true;
@@ -960,6 +965,7 @@ export class Game {
   useUltimate() {
     if (this.state !== 'playing' || !this.ultimateReady) return;
     this.ultimateCharge = 0;
+    this.specialsUsed++;
     const { ultimate } = this.hero;
     const damage = ultimate.damage * this.player.stats.damage * (1 + this.time / RUN.duration);
     const reach = Math.hypot(this.view.width, this.view.height) / 2;
@@ -995,6 +1001,7 @@ export class Game {
   /** Abre o baú dourado do chefe: 3 recompensas raras, o herói fica com 1. */
   openChest() {
     this.chestsToOpen--;
+    this.chestsOpened++;
     this.state = 'levelup';
     this.choiceSource = 'chest';
     this.announce('Baú dourado!', '#ffd23f');
@@ -1144,6 +1151,9 @@ export class Game {
       time: this.time,
       kills: this.kills,
       bosses: this.bossesDefeated,
+      chestsOpened: this.chestsOpened,
+      specialsUsed: this.specialsUsed,
+      damageTaken: Math.round(this.damageTaken),
       level: this.level,
       coinsEarned,
       // Build final, usada nas estatísticas de balanceamento.
