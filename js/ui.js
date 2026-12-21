@@ -7,6 +7,7 @@ import { upgradeLevel } from './storage.js';
 import { MenuStage } from './menu-stage.js';
 import { formatPlayTime, formatTime } from './utils.js';
 import { missionRows, secondsToReset } from './missoes.js';
+import { ACHIEVEMENTS, achievementRows } from './conquistas.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -507,6 +508,23 @@ export class UI {
     );
   }
 
+  /** Conquistas: as feitas primeiro, com a data; as que faltam ficam apagadas, com a recompensa. */
+  renderAchievements(save) {
+    const rows = achievementRows(save);
+    const done = rows.filter((row) => row.date).length;
+    $('achievements-tagline').textContent = `${done} de ${ACHIEVEMENTS.length} feitas. Cada uma paga moedas uma vez e fica para sempre.`;
+    $('achievements-list').replaceChildren(
+      ...rows.map((row) => {
+        const item = el('li', row.date ? 'achievement done' : 'achievement');
+        const head = el('div', 'mission-head');
+        head.append(el('strong', '', row.name), el('span', 'mission-reward', row.date ? '✓' : `+${row.reward}`));
+        const when = row.date ? `Feita em ${new Date(row.date).toLocaleDateString('pt-BR')}` : `${row.reward} moedas`;
+        item.append(head, el('span', 'achievement-text', row.text), el('small', '', when));
+        return item;
+      }),
+    );
+  }
+
   /** Estatísticas totais do jogador, no alto da tela de ranking. */
   renderTotals(save) {
     const totals = save.totals ?? { kills: 0, seconds: 0, wins: 0, bosses: 0 };
@@ -637,6 +655,7 @@ export class UI {
       ['Pontuação', score],
       ['Ranking', position ? `${position}º lugar` : 'fora do top 10'],
       ...(result.missionsDone ?? []).map((mission) => [`Missão: ${mission.text}`, `+${mission.reward} moedas`]),
+      ...(result.achievementsDone ?? []).map((achievement) => [`Conquista: ${achievement.name}`, `+${achievement.reward} moedas`]),
     ];
     if (showWorld) rows.push(['Ranking mundial', '<span id="stat-world">enviando…</span>']);
     $('gameover-stats').innerHTML = rows.map(([label, value]) => `<span>${label}</span><strong>${value}</strong>`).join('');
