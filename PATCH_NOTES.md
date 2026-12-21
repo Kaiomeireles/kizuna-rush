@@ -16,7 +16,7 @@ Valores aparecem como `antes → depois`.
 
 ---
 
-## Próxima atualização · celular, missões e a Kusarigama acorda
+## Próxima atualização · celular, missões, conquistas e a Kusarigama acorda
 
 Nenhum número das armas, heróis ou yokais que já existiam mudou. Entraram uma passiva e uma evolução novas.
 
@@ -31,12 +31,16 @@ Na simulação de 20/12 (90 partidas em Asakusa, com bot), quem terminou com a C
 ### 📅 Missões diárias
 Três missões por dia no botão **Missões** do menu, iguais para todo mundo, que renovam à meia-noite. Cada uma paga de **20 a 60 moedas** na hora em que fecha. Partidas no Pátio da Academia não contam.
 
+### 🏆 Conquistas
+Vinte objetivos que ficam para sempre, embaixo das missões: de "derrote 100 yokais numa partida" até "vença com os três heróis". Cada um paga **de 25 a 300 moedas** uma vez só. Os que valem dentro da partida aparecem num aviso no alto da tela na hora em que saem.
+
 ### ✨ Novo
 - **Resumo da build** no fim da partida: dá para ver de relance com que armas e passivas o herói terminou.
 - **Joystick fixo no canto** para quem joga no celular e prefere o controle sempre no mesmo lugar. Liga no menu.
 - **Instalar na tela inicial:** o jogo agora tem ícone próprio e abre em tela cheia quando adicionado à tela inicial do celular.
 
 ### 🐛 Correções
+- O contador de moedas do menu não cai mais para uma segunda linha no computador.
 - O guia "Como jogar" dava horários errados para os chefes. São quatro Gashadokuro: 3:30, 5:30, 7:30 e 9:10.
 
 ---

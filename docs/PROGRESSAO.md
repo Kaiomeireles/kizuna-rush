@@ -102,6 +102,35 @@ Três missões por dia, no botão **Missões** do menu. São sorteadas pela data
 
 As regras ficam em `js/missoes.js`.
 
+### Conquistas
+
+Vinte objetivos que ficam para sempre, listados embaixo das missões. Cada um paga moedas uma vez só (2.495 no total). Os da partida são conferidos enquanto se joga, com um aviso no alto da tela; os da vida inteira somam todas as partidas. O Pátio da Academia também não conta aqui.
+
+| Conquista | Objetivo | Onde conta | Moedas |
+| --- | --- | --- | --- |
+| Primeiros Cem | Derrote 100 yokais numa partida | na partida | 25 |
+| Ceifador | Derrote 1.000 yokais numa partida | na partida | 60 |
+| Mar de Almas | Derrote 3.000 yokais numa partida | na partida | 150 |
+| Meio Caminho | Sobreviva 5 minutos numa partida | na partida | 40 |
+| Amanhecer | Vença uma partida | na partida | 100 |
+| Aluno Exemplar | Chegue ao nível 20 numa partida | na partida | 60 |
+| Quebra-Ossos | Derrote um Gashadokuro | na partida | 50 |
+| Quatro Vezes Ossos | Derrote os quatro Gashadokuro numa partida | na partida | 200 |
+| Lenda Desperta | Evolua uma arma | na partida | 50 |
+| Duas Lendas | Evolua duas armas na mesma partida | na partida | 120 |
+| Tesouro Dourado | Abra um baú dourado | na partida | 40 |
+| Laço Forte | Use o especial Kizuna 10 vezes numa partida | na partida | 80 |
+| Intocável | Chegue aos 3 minutos sem levar dano | na partida | 120 |
+| Dez Mil Almas | Derrote 10.000 yokais no total | vida inteira | 100 |
+| Maratona | Jogue 1 hora no total | vida inteira | 100 |
+| Veterano da Academia | Jogue 50 partidas | vida inteira | 150 |
+| Trio do Kizuna | Vença com os três heróis | vida inteira | 250 |
+| Mil Torii | Vença no Caminho dos Mil Torii, em Kyoto | vida inteira | 200 |
+| Olho da Tormenta | Vença na Ameaça 3 ou acima | vida inteira | 300 |
+| Arsenal Lendário | Descubra todas as evoluções de arma | vida inteira | 300 |
+
+As regras ficam em `js/conquistas.js`.
+
 ## 4. Ranking
 
 - Hoje: 10 melhores partidas salvas no aparelho.
