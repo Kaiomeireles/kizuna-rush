@@ -13,9 +13,11 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - **Passiva Armadura de Bambu:** -6% do dano que ainda passa, por nível (até 5). Soma com a Couraça de Bambu do Dojo sem chegar a 100%. Ícone gerado por `tools/icones/bambu.py`.
 - **Evolução da Kusarigama, Corrente de Ryūjin:** Kusarigama no nível 5 com a Armadura de Bambu. Cinco foices de jade maiores (raio 22), 52 de dano, alcance 340, recarga 1,05 s e corrente que brilha. Ícone gerado por `tools/icones/ryujin.py`. Testes em `tests/bambu.test.mjs`.
 - **Missões diárias** (`js/missoes.js`): três por dia, sorteadas pela data e iguais para todos, renovam à meia-noite do aparelho e pagam moedas na hora. Botão Missões no menu com selo de progresso, tela própria e aviso no fim da partida. O save ganhou `missions`. Partidas no Pátio da Academia não contam. Testes em `tests/missoes.test.mjs`.
+- **Conquistas** (`js/conquistas.js`): 20 objetivos permanentes, de 25 a 300 moedas cada, pagos uma vez. Ficam listados embaixo das missões, as feitas primeiro e com a data. As da partida aparecem num aviso no alto da tela na hora em que saem. A partida passou a contar baús abertos, especiais usados e dano levado; o save ganhou `achievements` e `heroWins`. Partidas no Pátio da Academia não contam. Testes em `tests/conquistas.test.mjs`.
 - **Guia "como criar uma arma nova"** em [docs/CRIAR_ARMA.md](docs/CRIAR_ARMA.md).
 
 ### Corrigido
+- Com o botão Missões, o contador de moedas do menu caía para uma segunda linha em telas de computador; o espaço entre os botões ficou menor.
 - README e `docs/MAPAS.md` diziam que os chefes vinham aos 5 e aos 9 minutos; são quatro, aos 3:30, 5:30, 7:30 e 9:10.
 
 ## [0.3.0] Tengu 天狗, trajes e emotes - 2026-12-15
