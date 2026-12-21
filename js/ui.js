@@ -70,6 +70,15 @@ export class UI {
     for (const screen of SCREENS) $(`screen-${screen}`).classList.add('hidden');
   }
 
+  /** Aviso de conquista no alto da tela, por uns 3 segundos. Vários seguidos ficam empilhados. */
+  showAchievementToast(achievement) {
+    const toast = el('div', 'achievement-toast');
+    toast.append(el('strong', '', `🏆 ${achievement.name}`), el('span', '', `+${achievement.reward} moedas`));
+    $('achievement-toasts').append(toast);
+    setTimeout(() => toast.classList.add('leaving'), 2800);
+    setTimeout(() => toast.remove(), 3300);
+  }
+
   setHudVisible(visible) {
     $('hud').classList.toggle('hidden', !visible);
     this.hudCache = {};

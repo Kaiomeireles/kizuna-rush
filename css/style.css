@@ -1959,6 +1959,56 @@ h2 {
   color: var(--muted);
 }
 
+.achievement-toasts {
+  position: fixed;
+  top: max(64px, calc(env(safe-area-inset-top) + 54px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.achievement-toast {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(20, 14, 30, 0.88);
+  border: 1px solid rgba(255, 196, 72, 0.7);
+  color: var(--gold);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  animation: toast-in 0.25s ease-out;
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.achievement-toast span {
+  color: var(--text, #fff);
+  font-size: 0.9em;
+}
+
+.achievement-toast.leaving {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-toast {
+    animation: none;
+    transition: none;
+  }
+}
+
 .achievements-title {
   margin-top: 12px;
 }
