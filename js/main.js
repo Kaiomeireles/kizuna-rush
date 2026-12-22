@@ -13,7 +13,7 @@ import { apelidoLimpo } from './nomes.js';
 import { Renderer } from './renderer.js';
 import { buySkin, equipSkin, equippedSkin, heroSpriteId } from './skins.js';
 import { recordRun, totalsFromRuns } from './stats.js';
-import { addRunToTotals, loadSave, writeSave } from './storage.js';
+import { addRunToHeroStats, addRunToTotals, loadSave, writeSave } from './storage.js';
 import { applyRunToMissions } from './missoes.js';
 import { checkAchievements, runFromResult, runSnapshot } from './conquistas.js';
 import { UI } from './ui.js';
@@ -211,6 +211,7 @@ async function handleGameOver(result) {
   save.coins += result.coinsEarned;
   save.runs += 1;
   addRunToTotals(save, result);
+  addRunToHeroStats(save, result);
   save.bestTime = Math.max(save.bestTime, result.time);
   save.bestTimeByMap[result.mapId] = Math.max(save.bestTimeByMap[result.mapId] ?? 0, Math.floor(result.time));
   if (result.victory) {

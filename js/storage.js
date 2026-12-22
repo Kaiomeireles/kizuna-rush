@@ -20,6 +20,7 @@ const defaultSave = () => ({
   missions: null, // { day, ids, progress, done }: missões diárias de hoje (js/missoes.js)
   achievements: {}, // { 'mil-almas': '2026-12-21T15:00:00.000Z' }: conquistas e quando saíram (js/conquistas.js)
   heroWins: {}, // { akari: true }: heróis que já venceram uma partida
+  heroStats: {}, // { akari: { runs, kills, seconds, wins, bestTime, bestLevel } }: números de cada herói
   bestTime: 0,
   muted: false,
   fixedJoystick: false, // joystick fixo no canto (celular)
@@ -42,6 +43,7 @@ export function loadSave() {
       skins: { ...(data.skins ?? {}) },
       achievements: { ...(data.achievements ?? {}) },
       heroWins: { ...(data.heroWins ?? {}) },
+      heroStats: Object.fromEntries(Object.entries(data.heroStats ?? {}).map(([id, stats]) => [id, { ...emptyHeroStats(), ...stats }])),
     };
   } catch {
     // Navegação privada ou save corrompido: começa do zero sem travar o jogo.
@@ -67,6 +69,20 @@ export function addRunToTotals(save, result) {
   totals.bosses += result.bosses ?? 0;
   if (result.victory) totals.wins += 1;
   return totals;
+}
+
+export const emptyHeroStats = () => ({ runs: 0, kills: 0, seconds: 0, wins: 0, bestTime: 0, bestLevel: 0 });
+
+/** Soma uma partida nos números do herói que jogou (a ficha do herói na enciclopédia). */
+export function addRunToHeroStats(save, result) {
+  const stats = ((save.heroStats ??= {})[result.heroId] ??= emptyHeroStats());
+  stats.runs += 1;
+  stats.kills += result.kills ?? 0;
+  stats.seconds += Math.floor(result.time ?? 0);
+  if (result.victory) stats.wins += 1;
+  stats.bestTime = Math.max(stats.bestTime, Math.floor(result.time ?? 0));
+  stats.bestLevel = Math.max(stats.bestLevel, result.level ?? 0);
+  return stats;
 }
 
 export const upgradeLevel = (save, id) => save.upgrades[id] ?? 0;
