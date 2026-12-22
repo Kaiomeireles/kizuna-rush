@@ -784,6 +784,52 @@ h2 {
   color: var(--hero-color);
 }
 
+.sheet-link {
+  margin-top: 4px;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: var(--hero-color, var(--cyan));
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.sheet-link:hover,
+.sheet-link:focus-visible {
+  color: var(--text);
+}
+
+.hero-numbers {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 4px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--panel-border);
+  font-size: 13px;
+}
+
+.hero-numbers dt {
+  color: var(--muted);
+}
+
+.hero-numbers dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.card.codex.focus {
+  border-color: var(--hero-color);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--hero-color) 45%, transparent);
+}
+
 .stage-name h2 {
   margin: 2px 0 0;
   font-size: clamp(26px, 4vw, 38px);

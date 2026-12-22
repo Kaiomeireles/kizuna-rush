@@ -25,6 +25,25 @@ function weaponIcon(id, folder = WEAPON_ART.iconPath) {
 }
 
 /** Cria um elemento com classe e texto (textContent: nada vira HTML por acidente). */
+/** Números de um herói para a ficha dele (partidas, vitórias, abates, tempo jogado, recordes). */
+function heroNumbers(stats) {
+  const list = el('dl', 'hero-numbers');
+  if (!stats?.runs) {
+    list.append(el('dt', '', 'Partidas'), el('dd', '', 'nenhuma ainda'));
+    return list;
+  }
+  const rows = [
+    ['Partidas', stats.runs.toLocaleString('pt-BR')],
+    ['Vitórias', stats.wins.toLocaleString('pt-BR')],
+    ['Abates', stats.kills.toLocaleString('pt-BR')],
+    ['Tempo jogado', formatPlayTime(stats.seconds)],
+    ['Melhor tempo', formatTime(stats.bestTime)],
+    ['Maior nível', String(stats.bestLevel)],
+  ];
+  for (const [label, value] of rows) list.append(el('dt', '', label), el('dd', '', value));
+  return list;
+}
+
 function el(tag, className, text = '') {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -387,13 +406,14 @@ export class UI {
   // ---------- Enciclopédia ----------
 
   /** Enciclopédia em abas. Evoluções ficam escondidas (???) até serem descobertas numa partida. */
-  renderCodex(save, tab = 'evolucoes') {
+  renderCodex(save, tab = 'evolucoes', { focusHero = null } = {}) {
     for (const button of $('codex-tabs').children) button.setAttribute('aria-selected', String(button.dataset.tab === tab));
     const taglines = {
       evolucoes: 'Leve uma arma ao nível máximo e escolha a passiva certa. A carta dourada aparece ao subir de nível.',
       armas: 'Todas as armas vêm do Kura, o arsenal da Academia Kizuna.',
       yokais: 'Regra dois da Academia: todo yokai foi alguma coisa antes.',
       mapas: 'Lugares onde o véu entre os mundos está fino.',
+      herois: 'A turma da Academia Kizuna: a história de cada um e os números das suas partidas.',
       mundo: 'Como tudo começou.',
     };
     $('codex-tagline').textContent = taglines[tab];
@@ -445,18 +465,21 @@ export class UI {
         art.style.backgroundImage = `url(assets/maps/mini/${map.id}.jpg)`;
         return entry(map.city, map.name, map.description, LORE_MAPS[map.id] ?? '', true, null, undefined, art);
       });
+    } else if (tab === 'herois') {
+      cards = HEROES.map((hero) => {
+        const card = entry(`${hero.role} ${hero.glyph}`, hero.name, hero.description, LORE_HEROES[hero.id] ?? '', true, null, undefined, this.codexArt('hero', hero.id));
+        card.style.setProperty('--hero-color', hero.color);
+        card.dataset.hero = hero.id;
+        card.append(heroNumbers(save.heroStats?.[hero.id]));
+        if (hero.id === focusHero) card.classList.add('focus');
+        return card;
+      });
     } else {
       cards = [entry('Mundo', 'Fenda sobre o rio Sumida', '', LORE_WORLD)];
-      cards.push(
-        ...HEROES.map((hero) => {
-          const card = entry(`${hero.role} ${hero.glyph}`, hero.name, hero.description, LORE_HEROES[hero.id] ?? '', true, null, undefined, this.codexArt('hero', hero.id));
-          card.style.setProperty('--hero-color', hero.color);
-          return card;
-        }),
-      );
     }
     $('codex-list').replaceChildren(...cards);
     this.stage.start();
+    if (focusHero) $('codex-list').querySelector(`[data-hero="${focusHero}"]`)?.scrollIntoView({ block: 'center' });
   }
 
   /** Canvas animado de um personagem para as cartas da enciclopédia (só yokais com arte ganham sprite). */

@@ -82,7 +82,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 - [ ] Sistema de desbloqueio de heróis por conquistas
 - [ ] Especial único do Kenji: Chuva de Flechas
 - [ ] Especial único da Hina: Sino Sagrado
-- [ ] Tela de herói com história e estatísticas
+- [x] Tela de herói com história e estatísticas
 - [ ] Balanceamento dos cinco heróis
 
 ## Semana 6 · Mapa 2: Caminho dos Mil Torii (Kyoto)
