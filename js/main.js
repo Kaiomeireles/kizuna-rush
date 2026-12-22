@@ -133,6 +133,13 @@ function openCodex() {
   ui.show('codex');
 }
 
+/** "Ficha do herói" no menu: abre a enciclopédia na aba Heróis, já no herói escolhido. */
+function openHeroSheet() {
+  codexTab = 'herois';
+  ui.show('codex');
+  ui.renderCodex(save, codexTab, { focusHero: save.selectedHero });
+}
+
 let currentRankingScope = 'local';
 let rankingFilter = { mapId: '', threat: '' }; // filtros da aba do mundo
 
@@ -334,6 +341,7 @@ document.getElementById('btn-missions').addEventListener('click', () => {
   ui.show('missions');
 });
 document.getElementById('btn-codex').addEventListener('click', openCodex);
+document.getElementById('btn-hero-sheet').addEventListener('click', openHeroSheet);
 $('codex-tabs').addEventListener('click', (event) => {
   const tab = event.target.closest('[data-tab]')?.dataset.tab;
   if (!tab) return;
