@@ -107,7 +107,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 
 ## Semana 8 · Celular de verdade
 
-- [ ] PWA: instalar na tela inicial e jogar offline
+- [x] PWA: instalar na tela inicial e jogar offline
 - [x] Vibração ao tomar dano (quando o aparelho permitir)
 - [ ] Modo retrato otimizado
 - [x] Opção de joystick fixo no canto
