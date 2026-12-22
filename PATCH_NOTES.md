@@ -37,6 +37,8 @@ Vinte objetivos que ficam para sempre, embaixo das missões: de "derrote 100 yok
 ### ✨ Novo
 - **Resumo da build** no fim da partida: dá para ver de relance com que armas e passivas o herói terminou.
 - **Joystick fixo no canto** para quem joga no celular e prefere o controle sempre no mesmo lugar. Liga no menu.
+- **Jogar sem internet:** depois de abrir o jogo uma vez, ele abre e roda mesmo offline. O ranking mundial espera a internet voltar; até lá a partida fica no ranking do aparelho.
+- **Ficha do herói:** no menu, embaixo do nome do herói, tem a ficha com a história dele e os números das suas partidas. Os números começam a contar nesta atualização.
 - **Instalar na tela inicial:** o jogo agora tem ícone próprio e abre em tela cheia quando adicionado à tela inicial do celular.
 
 ### 🐛 Correções
