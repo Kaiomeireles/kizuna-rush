@@ -481,4 +481,11 @@ applyFps();
 applyJoystick();
 openMenu();
 preloadArt(); // ícones e retratos baixam já, para as cartas não aparecerem vazias
+registerOffline();
+
+/** Liga o service worker (sw.js): depois da primeira visita, o jogo abre sem internet. */
+function registerOffline() {
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}), { once: true });
+}
 requestAnimationFrame(frame);
