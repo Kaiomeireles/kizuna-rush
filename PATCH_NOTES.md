@@ -34,7 +34,12 @@ Três missões por dia no botão **Missões** do menu, iguais para todo mundo, q
 ### 🏆 Conquistas
 Vinte objetivos que ficam para sempre, embaixo das missões: de "derrote 100 yokais numa partida" até "vença com os três heróis". Cada um paga **de 25 a 300 moedas** uma vez só. Os que valem dentro da partida aparecem num aviso no alto da tela na hora em que saem.
 
+### ⛩️ Kyoto: corredores dos torii
+O Caminho dos Mil Torii ganhou sua regra especial. Dentro dos corredores de portões vermelhos o herói corre **20% mais rápido** e os yokais andam **30% mais devagar** (os chefes não). O chão do corredor brilha em laranja: é o lugar para fugir de um cerco ou puxar a horda para uma fila.
+
 ### ✨ Novo
+- **Cores para daltonismo:** botão **Cores** no menu. Cura e vida cheia ficam azuis, dano e perigo ficam laranja.
+- **Pétalas que reagem:** abates e críticos espalham as pétalas que caem pela tela.
 - **Resumo da build** no fim da partida: dá para ver de relance com que armas e passivas o herói terminou.
 - **Joystick fixo no canto** para quem joga no celular e prefere o controle sempre no mesmo lugar. Liga no menu.
 - **Jogar sem internet:** depois de abrir o jogo uma vez, ele abre e roda mesmo offline. O ranking mundial espera a internet voltar; até lá a partida fica no ranking do aparelho.
