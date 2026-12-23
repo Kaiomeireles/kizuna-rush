@@ -1,6 +1,7 @@
 // Regras de uma partida: herói, yokais, armas, coleta, níveis e fim de jogo.
 // Esta classe não desenha nada; quem desenha é o renderer.js.
 
+import { colors } from './cores.js';
 import {
   CHEST,
   CHEST_REWARDS,
@@ -551,7 +552,7 @@ export class Game {
     player.hp -= amount;
     this.damageTaken += amount;
     player.hurtTimer = 0.15;
-    this.floatText(player.x, player.y - 28, `-${Math.round(amount)}`, '#ff5b4a');
+    this.floatText(player.x, player.y - 28, `-${Math.round(amount)}`, colors.damage);
     this.effects.push({ kind: 'hurt', life: 0.25, maxLife: 0.25 });
     this.shake(3);
     this.sound('hurt');
@@ -897,7 +898,7 @@ export class Game {
     }
     if (item.kind === 'heal') {
       this.player.hp = Math.min(this.player.stats.maxHp, this.player.hp + item.value);
-      this.floatText(this.player.x, this.player.y - 26, `+${item.value}`, '#3ecf6e');
+      this.floatText(this.player.x, this.player.y - 26, `+${item.value}`, colors.heal);
     }
   }
 

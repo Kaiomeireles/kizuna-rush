@@ -1,5 +1,6 @@
 // Ponto de entrada: liga controles, regras, desenho e telas, e roda o laço.
 
+import { COLOR_MODES, nextColorMode, setColorMode } from './cores.js';
 import { audio } from './audio.js';
 import { EMOTES, HEROES, THREAT, isMapUnlocked, mapById, metaLockedReason } from './config.js';
 import { Game } from './game.js';
@@ -293,6 +294,21 @@ function applyMuted() {
   $('btn-sound-menu').setAttribute('aria-pressed', String(!save.muted));
 }
 
+// ---------- Cores (modo para daltonismo) ----------
+
+function applyColorMode() {
+  const mode = setColorMode(save.colorMode);
+  document.body.classList.toggle('colorblind', mode === 'daltonismo');
+  $('btn-colors').textContent = `Cores: ${COLOR_MODES[mode].label}`;
+  $('btn-colors').setAttribute('aria-pressed', String(mode === 'daltonismo'));
+}
+
+function toggleColorMode() {
+  save.colorMode = nextColorMode(save.colorMode);
+  writeSave(save);
+  applyColorMode();
+}
+
 // ---------- Joystick fixo (só em tela de toque) ----------
 
 const isTouch = window.matchMedia?.('(pointer: coarse)').matches ?? false;
@@ -330,6 +346,7 @@ document.addEventListener('click', (event) => {
 $('btn-sound').addEventListener('click', toggleMuted);
 $('btn-sound-menu').addEventListener('click', toggleMuted);
 $('btn-joystick').addEventListener('click', toggleJoystick);
+$('btn-colors').addEventListener('click', toggleColorMode);
 document.getElementById('btn-start').addEventListener('click', startRun);
 document.getElementById('btn-dojo').addEventListener('click', openDojo);
 document.getElementById('btn-skins').addEventListener('click', openSkins);
@@ -488,6 +505,7 @@ renderer.map = currentMap();
 applyMuted();
 applyFps();
 applyJoystick();
+applyColorMode();
 openMenu();
 preloadArt(); // ícones e retratos baixam já, para as cartas não aparecerem vazias
 registerOffline();

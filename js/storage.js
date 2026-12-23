@@ -24,6 +24,7 @@ const defaultSave = () => ({
   bestTime: 0,
   muted: false,
   fixedJoystick: false, // joystick fixo no canto (celular)
+  colorMode: 'padrao', // 'padrao' ou 'daltonismo' (js/cores.js)
   showFps: false,
 });
 

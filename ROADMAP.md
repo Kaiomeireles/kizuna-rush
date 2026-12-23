@@ -133,7 +133,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 - [ ] Animação de andar e de tomar dano
 - [ ] Partículas de pétalas reagindo aos golpes
 - [x] Tela de vitória com resumo da build
-- [ ] Opção de daltonismo (formas além das cores)
+- [x] Opção de daltonismo (formas além das cores)
 - [ ] Revisão de acessibilidade dos menus
 
 ## Semana 11 · Qualidade de código

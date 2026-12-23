@@ -1,5 +1,6 @@
 // Desenha o mundo no canvas. Lê o estado do Game, mas nunca altera regras.
 
+import { colors } from './cores.js';
 import { EMOTES, MAPS, WEAPONS } from './config.js';
 import { SpriteLibrary } from './sprites.js';
 import { TAU, rand } from './utils.js';
@@ -466,20 +467,21 @@ export class Renderer {
 
   drawHazards(game) {
     const { ctx } = this;
+    const [hr, hg, hb] = colors.hazard;
     for (const h of game.hazards) {
       if (h.state === 'warning') {
         const t = Math.min(1, h.age / h.delay);
         const blink = 0.5 + 0.5 * Math.sin(h.age * 18);
-        ctx.fillStyle = `rgba(255, 40, 60, ${0.10 + 0.12 * t})`;
+        ctx.fillStyle = `rgba(${hr}, ${hg}, ${hb}, ${0.10 + 0.12 * t})`;
         ctx.beginPath();
         ctx.arc(h.x, h.y, h.radius, 0, TAU);
         ctx.fill();
         // O miolo cresce até encostar na borda: quando fechar, explode.
-        ctx.fillStyle = `rgba(255, 70, 70, ${0.18 + 0.25 * t})`;
+        ctx.fillStyle = `rgba(${hr}, ${hg}, ${hb}, ${0.18 + 0.25 * t})`;
         ctx.beginPath();
         ctx.arc(h.x, h.y, h.radius * t, 0, TAU);
         ctx.fill();
-        ctx.strokeStyle = `rgba(255, 90, 90, ${0.55 + 0.4 * blink * t})`;
+        ctx.strokeStyle = `rgba(${hr}, ${hg}, ${hb}, ${0.55 + 0.4 * blink * t})`;
         ctx.lineWidth = 3;
         ctx.setLineDash([10, 8]);
         ctx.beginPath();
@@ -695,7 +697,7 @@ export class Renderer {
     const h = 5;
     const x = player.x - w / 2;
     const y = player.y - player.radius - 15;
-    const color = ratio > 0.6 ? '#5be37d' : ratio > 0.3 ? '#ffd23f' : '#ff5b4a';
+    const color = ratio > 0.6 ? colors.hpHigh : ratio > 0.3 ? colors.hpMid : colors.hpLow;
 
     ctx.fillStyle = 'rgba(8, 5, 18, 0.75)';
     ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
