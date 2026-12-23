@@ -809,6 +809,33 @@ h2 {
   color: var(--text);
 }
 
+/* Rodapé do menu: atalhos e o botão de cores (fora do topo, que já não tem espaço numa linha só). */
+.menu-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+}
+
+.option-link {
+  padding: 4px 10px;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.option-link:hover,
+.option-link:focus-visible,
+.option-link[aria-pressed='true'] {
+  border-color: var(--cyan);
+}
+
 .hero-numbers {
   display: grid;
   grid-template-columns: auto auto;
