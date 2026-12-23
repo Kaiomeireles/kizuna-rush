@@ -332,6 +332,19 @@ export const MAPS = [
     description: 'Corredores de portões vermelhos na montanha. Aqui as Kitsune e os Tengu mandam.',
     scenery: 'kyoto',
     arena: KYOTO_ARENA,
+    // Regra especial: dentro dos corredores de torii o herói corre mais e os yokais andam mais devagar.
+    rule: {
+      id: 'corredor-torii',
+      name: 'Corredores dos torii',
+      text: 'Dentro dos corredores de torii o herói corre 20% mais rápido e os yokais andam 30% mais devagar.',
+      heroSpeed: 1.2,
+      yokaiSpeed: 0.7,
+      // retângulos entre as pernas dos portões (centro e tamanho, em pixels do jogo)
+      zones: [
+        { x: 0, y: 541, w: 144, h: 400 },
+        { x: 0, y: -541, w: 144, h: 400 },
+      ],
+    },
     ambient: 'fireflies',
     palette: {
       skyTop: '#1d0a0e',

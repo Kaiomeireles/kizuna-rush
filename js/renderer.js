@@ -90,6 +90,7 @@ export class Renderer {
     ctx.save();
     ctx.translate(-camera.x, -camera.y);
     this.drawPickups(game);
+    this.drawRuleZones(game);
     this.drawHazards(game);
     this.drawEffects(game, 'ground');
     this.drawObstacles(game, 'back');
@@ -451,6 +452,18 @@ export class Renderer {
   }
 
   /** Áreas de perigo: círculo vermelho que enche até explodir, depois poça roxa. */
+  /** Chão das zonas da regra especial (Kyoto: corredores dos torii), mais forte com o herói dentro. */
+  drawRuleZones(game) {
+    const zones = game.rule?.zones;
+    if (!zones) return;
+    const { ctx } = this;
+    const inside = game.inRuleZone(game.player.x, game.player.y);
+    ctx.save();
+    ctx.fillStyle = inside ? 'rgba(255, 106, 44, 0.16)' : 'rgba(255, 106, 44, 0.07)';
+    for (const z of zones) ctx.fillRect(z.x - z.w / 2, z.y - z.h / 2, z.w, z.h);
+    ctx.restore();
+  }
+
   drawHazards(game) {
     const { ctx } = this;
     for (const h of game.hazards) {

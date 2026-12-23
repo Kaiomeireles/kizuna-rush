@@ -56,6 +56,7 @@ export class Game {
     this.emote = null; // { id, t } enquanto o herói faz um emote
     this.map = map;
     this.arena = map.arena ?? null; // arena fechada com obstáculos (mapas feitos no Blender)
+    this.rule = map.rule ?? null; // regra especial do mapa (Kyoto: corredores dos torii)
     this.events = events;
     this.view = { width: 800, height: 600 };
 
@@ -165,8 +166,15 @@ export class Game {
 
   updatePlayer(dt, direction) {
     const { player } = this;
-    player.vx = direction.x * player.stats.speed;
-    player.vy = direction.y * player.stats.speed;
+    const inZone = this.inRuleZone(player.x, player.y);
+    if (inZone && !this.ruleZoneSeen) {
+      // Primeira entrada no corredor nesta partida: um aviso rápido para o jogador entender o bônus.
+      this.ruleZoneSeen = true;
+      this.floatText(player.x, player.y - 34, this.rule.name, '#ff8a4c', { big: true });
+    }
+    const boost = inZone ? this.rule.heroSpeed : 1;
+    player.vx = direction.x * player.stats.speed * boost;
+    player.vy = direction.y * player.stats.speed * boost;
     player.x += player.vx * dt;
     player.y += player.vy * dt;
     this.keepInArena(player);
@@ -179,6 +187,13 @@ export class Game {
   // ---------------------------------------------------------------
   // Yokais
   // ---------------------------------------------------------------
+
+  /** Diz se um ponto está numa zona da regra especial do mapa (em Kyoto, dentro de um corredor de torii). */
+  inRuleZone(x, y) {
+    const zones = this.rule?.zones;
+    if (!zones) return false;
+    return zones.some((z) => Math.abs(x - z.x) <= z.w / 2 && Math.abs(y - z.y) <= z.h / 2);
+  }
 
   /** Quanto da partida já passou, de 0 a 1. */
   get progress() {
@@ -375,8 +390,9 @@ export class Game {
       }
       const dashing = enemy.def.dash ? this.updateDash(enemy, dt) : null;
       const enrageBoost = enemy.enraged ? enemy.def.attack.enrageSpeed : 1;
-      let vx = (dx / distance) * enemy.speed * enrageBoost;
-      let vy = (dy / distance) * enemy.speed * enrageBoost;
+      const ruleSlow = !enemy.def.boss && this.inRuleZone(enemy.x, enemy.y) ? this.rule.yokaiSpeed : 1;
+      let vx = (dx / distance) * enemy.speed * enrageBoost * ruleSlow;
+      let vy = (dy / distance) * enemy.speed * enrageBoost * ruleSlow;
       if (dashing) {
         // Mergulho: linha reta e rápida; no aviso, fica parado.
         vx = dashing.vx;
