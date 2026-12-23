@@ -8,6 +8,7 @@ import { TAU, rand } from './utils.js';
 const GRID = 96; // espaçamento das linhas da rua
 const DECOR_CELL = 420; // tamanho do bloco usado para sortear decoração
 const PETALS = 40;
+const PETAL_PUSH = { radius: 150, force: 260 }; // quão longe e quão forte um golpe empurra as pétalas
 const RAIN_DROPS = 120;
 const FIREFLIES = 34;
 
@@ -27,6 +28,7 @@ export class Renderer {
     this.map = MAPS[0]; // mapa desenhado; a partida troca para o dela
     this.arenaImages = new Map(); // fundo de cada mapa com arena, carregado quando preciso
     this.animOffsets = new WeakMap(); // cada yokai anda em um ponto diferente do ciclo
+    this.seenImpacts = new WeakSet(); // golpes que já empurraram as pétalas
     this.petals = Array.from({ length: PETALS }, () => this.newPetal(true));
     this.rain = Array.from({ length: RAIN_DROPS }, () => this.newDrop(true));
     this.fireflies = Array.from({ length: FIREFLIES }, () => this.newFirefly());
@@ -51,6 +53,8 @@ export class Renderer {
       speed: rand(25, 60),
       sway: rand(0, TAU),
       spin: rand(0, TAU),
+      vx: 0, // empurrão dos golpes (some aos poucos)
+      vy: 0,
     };
   }
 
@@ -106,7 +110,7 @@ export class Renderer {
     ctx.restore();
 
     this.drawAmbient(camera, dt);
-    this.drawPetals(dt);
+    this.drawPetals(dt, game, camera);
     this.drawScreenEffects(game);
     this.drawJoystick(input.joystickVisual);
   }
@@ -353,16 +357,36 @@ export class Renderer {
     ctx.fillRect(x - 38, y - 24, 76, 5); // viga de baixo (nuki)
   }
 
-  drawPetals(dt) {
+  /**
+   * Pétalas caindo por cima da tela. Abates e críticos perto delas as empurram para longe (`game.impacts`),
+   * mais forte quanto mais perto, e o empurrão some em menos de um segundo.
+   */
+  drawPetals(dt, game, camera) {
     const { ctx } = this;
+    const fresh = (game?.impacts ?? []).filter((impact) => !this.seenImpacts.has(impact));
+    for (const impact of fresh) this.seenImpacts.add(impact);
+    const drag = Math.exp(-3 * dt);
     ctx.fillStyle = this.map.palette.petal;
     for (let i = 0; i < this.petals.length; i++) {
       const p = this.petals[i];
+      for (const impact of fresh) {
+        const dx = p.x - (impact.x - camera.x);
+        const dy = p.y - (impact.y - camera.y);
+        const reach = PETAL_PUSH.radius * Math.min(1.6, impact.power);
+        const d = Math.hypot(dx, dy);
+        if (d >= reach || d === 0) continue;
+        const push = PETAL_PUSH.force * impact.power * (1 - d / reach);
+        p.vx += (dx / d) * push;
+        p.vy += (dy / d) * push;
+        p.spin += impact.power * 2;
+      }
+      p.vx *= drag;
+      p.vy *= drag;
       p.sway += dt * 1.5;
       p.spin += dt * 2;
-      p.y += p.speed * dt;
-      p.x += Math.sin(p.sway) * 20 * dt - 10 * dt;
-      if (p.y > this.height + 10 || p.x < -20) this.petals[i] = this.newPetal();
+      p.y += (p.speed + p.vy) * dt;
+      p.x += Math.sin(p.sway) * 20 * dt - 10 * dt + p.vx * dt;
+      if (p.y > this.height + 10 || p.y < -60 || p.x < -20 || p.x > this.width + 60) this.petals[i] = this.newPetal();
       ctx.beginPath();
       ctx.ellipse(p.x, p.y, p.size, p.size * 0.55, p.spin, 0, TAU);
       ctx.fill();
