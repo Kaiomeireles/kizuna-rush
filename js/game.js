@@ -119,6 +119,7 @@ export class Game {
     this.eventIndex = 0;
     this.hazardTimer = HAZARDS.startAt;
     this.shakeAmount = 0;
+    this.impacts = []; // golpes fortes recentes { x, y, power, life }: as pétalas do cenário se afastam deles
     this.state = 'playing'; // playing | levelup | paused | over
   }
 
@@ -714,6 +715,7 @@ export class Game {
       enemy.knockX += Math.cos(angle) * knockback;
       enemy.knockY += Math.sin(angle) * knockback;
     }
+    if (critical) this.addImpact(enemy.x, enemy.y, 0.6);
     if (critical) this.floatText(enemy.x, enemy.y - enemy.radius - 4, `${Math.round(amount)}!`, '#ffd23f', { big: true });
     else this.floatText(enemy.x, enemy.y - enemy.radius, Math.round(amount), '#ffffff');
     this.sound('hit');
@@ -723,6 +725,7 @@ export class Game {
   killEnemy(enemy) {
     enemy.dead = true;
     this.kills++;
+    this.addImpact(enemy.x, enemy.y, enemy.def.boss ? 3 : 1);
     if (enemy.def.boss) this.bossesDefeated++;
     this.ultimateCharge = Math.min(RUN.ultimateCharge, this.ultimateCharge + this.player.stats.ultimateGain);
     this.sound(enemy.def.boss ? 'bossdown' : 'kill');
@@ -927,6 +930,14 @@ export class Game {
       if (text.life <= 0) text.dead = true;
     }
     this.shakeAmount = Math.max(0, this.shakeAmount - dt * 30);
+    for (const impact of this.impacts) impact.life -= dt;
+    if (this.impacts.length && this.impacts[0].life <= 0) this.impacts = this.impacts.filter((i) => i.life > 0);
+  }
+
+  /** Anota um golpe forte (abate ou crítico) para o desenho espalhar as pétalas em volta. Só enfeite. */
+  addImpact(x, y, power) {
+    if (this.impacts.length >= 24) this.impacts.shift();
+    this.impacts.push({ x, y, power, life: 0.3 });
   }
 
   cleanup() {
