@@ -7,7 +7,7 @@
 //
 // Arquivo novo em js/? Coloque em SHELL (o teste tests/offline.test.mjs avisa se esquecer).
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `kizuna-rush-${VERSION}`;
 
 const SHELL = [
@@ -23,6 +23,7 @@ const SHELL = [
   'js/audio.js',
   'js/config.js',
   'js/conquistas.js',
+  'js/cores.js',
   'js/data/asakusa.js',
   'js/data/kyoto.js',
   'js/data/patio.js',
