@@ -311,6 +311,7 @@ export class UI {
         card.style.setProperty('--map-color', map.palette.accent);
         card.style.backgroundImage = `url(assets/maps/mini/${map.id}.jpg)`;
         card.disabled = !unlocked;
+        if (map.rule) card.title = `Regra especial: ${map.rule.text}`;
         const lockedBy = map.unlock ? MAPS.find((m) => m.id === map.unlock.map)?.name : '';
         const info = el('div', 'map-info');
         info.append(
@@ -463,7 +464,8 @@ export class UI {
       cards = MAPS.map((map) => {
         const art = el('div', 'codex-map');
         art.style.backgroundImage = `url(assets/maps/mini/${map.id}.jpg)`;
-        return entry(map.city, map.name, map.description, LORE_MAPS[map.id] ?? '', true, null, undefined, art);
+        const about = map.rule ? `${map.description} Regra especial: ${map.rule.text}` : map.description;
+        return entry(map.city, map.name, about, LORE_MAPS[map.id] ?? '', true, null, undefined, art);
       });
     } else if (tab === 'herois') {
       cards = HEROES.map((hero) => {

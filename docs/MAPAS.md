@@ -31,7 +31,7 @@ Cada mapa é uma arena infinita: o chão se repete enquanto o herói anda, e os 
 | Chefe | Gashadokuro (3:30, 5:30, 7:30 e 9:10; a Jorōgumo ainda vai chegar) |
 | Eventos | Cerco das Kitsune (2:00), Revoada de Tengu (4:00), cerco de almas (5:40), cerco de Oni (7:50) |
 | Como liberar | vencer uma partida em Asakusa |
-| Regra especial | ainda não: os corredores entre os torii são só cenário por enquanto |
+| Regra especial | corredores dos torii: dentro deles o herói corre 20% mais rápido e os yokais (fora os chefes) andam 30% mais devagar. O chão do corredor brilha em laranja e acende mais com o herói dentro |
 
 A arte do cenário vem de `tools/blender/cenario.py` (torii, lanterna de pedra, bordo, estátua de raposa e lanterna de papel, um PNG de 192 × 192 cada em `assets/sprites/props/`). Sem os arquivos, o renderer desenha as peças com formas simples.
 
