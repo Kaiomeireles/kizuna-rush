@@ -17,6 +17,7 @@ import { recordRun, totalsFromRuns } from './stats.js';
 import { addRunToHeroStats, addRunToTotals, loadSave, writeSave } from './storage.js';
 import { applyRunToMissions } from './missoes.js';
 import { checkAchievements, runFromResult, runSnapshot } from './conquistas.js';
+import { QualityGovernor } from './qualidade.js';
 import { UI } from './ui.js';
 
 const $ = (id) => document.getElementById(id);
@@ -418,7 +419,8 @@ function countFps(seconds) {
   if (fps.elapsed < 0.5) return;
   const value = Math.round(fps.frames / fps.elapsed);
   const label = $('hud-fps');
-  label.textContent = `${value} FPS`;
+  const level = qualityGovernor.current.id;
+  label.textContent = level === 'alta' ? `${value} FPS` : `${value} FPS · qualidade ${level === 'media' ? 'média' : level}`;
   label.classList.toggle('low', value < 45);
   fps.frames = 0;
   fps.elapsed = 0;
@@ -470,6 +472,8 @@ function checkLiveAchievements(dt) {
   for (const achievement of unlocked) ui.showAchievementToast(achievement);
 }
 
+const qualityGovernor = new QualityGovernor(); // baixa a resolução e as partículas se o aparelho pesar
+
 function frame(now) {
   // Agenda o próximo quadro antes de tudo: se algo der erro, o jogo não congela de vez.
   requestAnimationFrame(frame);
@@ -477,6 +481,8 @@ function frame(now) {
   const dt = Math.min(0.05, realDt); // limita o passo se a aba travar
   last = now;
   countFps(realDt);
+  const quality = qualityGovernor.sample(realDt);
+  if (quality) renderer.setQuality(quality);
 
   try {
     if (game) {

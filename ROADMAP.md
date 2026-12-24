@@ -111,7 +111,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 - [x] Vibração ao tomar dano (quando o aparelho permitir)
 - [ ] Modo retrato otimizado
 - [x] Opção de joystick fixo no canto
-- [ ] Ajuste automático de qualidade para manter 60 FPS
+- [x] Ajuste automático de qualidade para manter 60 FPS
 - [x] Ícone e tela de abertura (ícone do app e manifesto para instalar na tela inicial)
 - [ ] Teste em aparelhos Android e iOS
 
