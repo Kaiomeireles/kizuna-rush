@@ -1,6 +1,7 @@
 // Desenha o mundo no canvas. Lê o estado do Game, mas nunca altera regras.
 
 import { colors } from './cores.js';
+import { QUALITY_LEVELS } from './qualidade.js';
 import { EMOTES, MAPS, WEAPONS } from './config.js';
 import { SpriteLibrary } from './sprites.js';
 import { TAU, rand } from './utils.js';
@@ -32,12 +33,24 @@ export class Renderer {
     this.petals = Array.from({ length: PETALS }, () => this.newPetal(true));
     this.rain = Array.from({ length: RAIN_DROPS }, () => this.newDrop(true));
     this.fireflies = Array.from({ length: FIREFLIES }, () => this.newFirefly());
+    this.quality = QUALITY_LEVELS[0]; // o main.js baixa quando o aparelho não aguenta 60 quadros
     this.resize();
     window.addEventListener('resize', () => this.resize());
   }
 
+  /** Troca o nível de qualidade (resolução e quantidade de partículas de fundo). */
+  setQuality(level) {
+    this.quality = level;
+    this.resize();
+  }
+
+  /** Quantas partículas de uma lista desenhar no nível atual. */
+  particleCount(list) {
+    return Math.ceil(list.length * this.quality.particles);
+  }
+
   resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, this.quality.dpr);
     this.width = window.innerWidth;
     this.height = window.innerHeight;
     this.canvas.width = Math.floor(this.width * dpr);
@@ -126,7 +139,8 @@ export class Renderer {
       ctx.strokeStyle = 'rgba(170, 220, 255, 0.28)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
-      for (const drop of this.rain) {
+      for (let i = 0, n = this.particleCount(this.rain); i < n; i++) {
+        const drop = this.rain[i];
         drop.y += drop.speed * dt;
         drop.x -= drop.speed * 0.18 * dt;
         if (drop.y > height + 20 || drop.x < -120) Object.assign(drop, this.newDrop(false), { x: rand(0, width + 140) });
@@ -138,7 +152,8 @@ export class Renderer {
       this.drawMist(camera);
     } else if (kind === 'fireflies') {
       const t = performance.now() / 1000;
-      for (const fly of this.fireflies) {
+      for (let i = 0, n = this.particleCount(this.fireflies); i < n; i++) {
+        const fly = this.fireflies[i];
         fly.x += Math.cos(fly.drift + t * 0.4) * fly.speed * dt;
         fly.y += Math.sin(fly.drift * 1.3 + t * 0.5) * fly.speed * dt;
         if (fly.x < -20) fly.x = width + 20;
@@ -368,7 +383,7 @@ export class Renderer {
     for (const impact of fresh) this.seenImpacts.add(impact);
     const drag = Math.exp(-3 * dt);
     ctx.fillStyle = this.map.palette.petal;
-    for (let i = 0; i < this.petals.length; i++) {
+    for (let i = 0, n = this.particleCount(this.petals); i < n; i++) {
       const p = this.petals[i];
       for (const impact of fresh) {
         const dx = p.x - (impact.x - camera.x);
