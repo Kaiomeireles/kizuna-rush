@@ -92,3 +92,11 @@ test('o terceiro ataque chama yokais e solta teia sob o herói', () => {
   assert.equal(game.enemies.length - before, attack.summon);
   assert.ok(game.hazards.some((h) => h.web > 0 && h.x === 0 && h.y === 0));
 });
+
+test('Kyoto alterna Gashadokuro e Jorōgumo, e a aranha fica mais forte no fim', () => {
+  const kyoto = mapById('kyoto');
+  const spiders = kyoto.bosses.filter((b) => b.type === 'jorogumo');
+  assert.equal(spiders.length, 2);
+  assert.ok(kyoto.bosses.some((b) => b.type === 'gashadokuro'));
+  assert.ok(spiders[1].hpMult > spiders[0].hpMult);
+});

@@ -91,7 +91,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 - [x] Tela de seleção de mapa
 - [x] Cenário de Kyoto: torii em sequência e paleta vermelha
 - [x] Regra especial: corredores entre os torii
-- [ ] Chefe Jorōgumo, que prende o herói com teias
+- [x] Chefe Jorōgumo, que prende o herói com teias
 - [x] Desbloqueio do mapa ao vencer em Asakusa
 - [x] Recorde separado por mapa
 
