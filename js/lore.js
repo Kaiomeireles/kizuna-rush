@@ -27,6 +27,7 @@ export const LORE_ENEMIES = {
   kitsune: 'Mensageira do santuário de Inari. Sem o santuário, perdeu também o motivo de ser fiel.',
   tengu: 'Guardião das montanhas de Kyoto. Orgulhoso, ataca de frente e sempre avisa antes.',
   oni: 'O ogro que as lendas culpam por tudo. Não conhece o próprio tamanho e carrega moedas por hábito antigo.',
+  jorogumo: 'A aranha que vira moça bonita na beira das cachoeiras. Tece teia entre os torii e espera quem passa sem olhar para o alto.',
   gashadokuro: 'Feito dos ossos de quem morreu de fome sem ninguém. É o sentinela do Yomi: a fenda o chama, e ele vem.',
 };
 

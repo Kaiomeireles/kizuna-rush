@@ -45,7 +45,10 @@ export const YOKAI_SPRITES = {
   path: 'assets/sprites/yokai',
   animation: { frames: 6, fps: 10 },
   groundOffset: 0.5, // quanto os pés ficam abaixo do centro, em frações do raio
-  scale: { hitodama: 6.4, kappa: 5.8, karakasa: 6.2, oni: 5.0, gashadokuro: 4.3, kitsune: 5.8, tengu: 5.4 },
+  scale: { hitodama: 6.4, kappa: 5.8, karakasa: 6.2, oni: 5.0, gashadokuro: 4.3, jorogumo: 4.6, kitsune: 5.8, tengu: 5.4 },
+  // Yokais com o modelo pronto em tools/blender/yokai.py mas sem o PNG renderizado ainda: o jogo não tenta
+  // baixar a arte e desenha a forma simples. Tire daqui quando o move.png existir.
+  pending: ['jorogumo'],
 };
 
 // Peças de cenário renderizadas do Blender (tools/blender/cenario.py): um PNG de uma vista por peça.
@@ -229,6 +232,39 @@ export const ENEMIES = {
       poolDuration: 3.5, // a marca vira poça de maldição depois da explosão
       poolDps: 12,
       summon: 5, // hitodama chamados a cada terceiro ataque
+    },
+  },
+  jorogumo: {
+    name: 'Jorōgumo',
+    glyph: '蜘',
+    color: '#c23a6b',
+    hp: 7000,
+    speed: 74,
+    dps: 40,
+    radius: 44,
+    xp: 60,
+    coinChance: 1,
+    coins: 25,
+    boss: true,
+    // A aranha não explode o chão: prende. Teias deixam o herói lento e a rede o segura no lugar.
+    attack: {
+      kind: 'teia',
+      interval: 4.4,
+      enragedInterval: 2.9,
+      enrageAt: 0.5,
+      enrageSpeed: 1.25,
+      webCount: 4, // teias lançadas em leque na direção do herói
+      webRadius: 84,
+      webDelay: 1.1,
+      webDamage: 10,
+      webDuration: 5, // segundos que a teia fica no chão
+      webSlow: 0.45, // velocidade do herói dentro da teia (45%)
+      netRadius: 72, // rede que cai em cima do herói
+      netDelay: 1.25,
+      netDamage: 16,
+      rootTime: 1.1, // segundos preso quando a rede pega
+      summon: 4, // kitsune chamadas a cada terceiro ataque
+      summonType: 'kitsune',
     },
   },
 };

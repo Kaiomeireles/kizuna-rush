@@ -87,7 +87,7 @@ export class Game {
     this.revives = effect('fenix'); // vezes que o herói volta ao cair
     this.rerolls = effect('cartas'); // trocas de cartas ao subir de nível
 
-    this.player = { x: 0, y: 0, vx: 0, vy: 0, radius: PLAYER_RADIUS, facing: 0, hp: stats.maxHp, hurtTimer: 0, invulnerable: 0, stats };
+    this.player = { x: 0, y: 0, vx: 0, vy: 0, radius: PLAYER_RADIUS, facing: 0, hp: stats.maxHp, hurtTimer: 0, invulnerable: 0, rooted: 0, stats };
     this.weapons = [{ id: hero.weapon, level: 1, timer: 0.3 }];
     this.passives = {};
     this.evolutions = []; // ids das armas evoluídas nesta partida
@@ -174,7 +174,10 @@ export class Game {
       this.ruleZoneSeen = true;
       this.floatText(player.x, player.y - 34, this.rule.name, '#ff8a4c', { big: true });
     }
-    const boost = inZone ? this.rule.heroSpeed : 1;
+    // Rede da Jorōgumo: preso, não anda. Teia no chão: anda devagar.
+    player.rooted = Math.max(0, player.rooted - dt);
+    const held = player.rooted > 0 ? 0 : this.webSlowAt(player);
+    const boost = (inZone ? this.rule.heroSpeed : 1) * held;
     player.vx = direction.x * player.stats.speed * boost;
     player.vy = direction.y * player.stats.speed * boost;
     player.x += player.vx * dt;
@@ -585,9 +588,19 @@ export class Game {
    * Marca uma área no chão. Primeiro avisa (delay), depois explode causando
    * dano uma vez e, se pool > 0, vira uma poça que machuca por contato.
    */
-  addHazard({ x, y, radius, delay, damage, pool = 0, poolDps = 0 }) {
-    this.hazards.push({ x, y, radius, delay, damage, pool, poolDps, age: 0, state: 'warning', dead: false });
+  addHazard({ x, y, radius, delay, damage, pool = 0, poolDps = 0, web = 0, slow = 1, root = 0 }) {
+    this.hazards.push({ x, y, radius, delay, damage, pool, poolDps, web, slow, root, age: 0, state: 'warning', dead: false });
     this.sound('warn');
+  }
+
+  /** Quanto o herói anda dentro das teias do chão (1 = normal). Várias teias não somam: vale a mais forte. */
+  webSlowAt(point) {
+    let slow = 1;
+    for (const h of this.hazards) {
+      if (h.state !== 'web' || h.dead) continue;
+      if (dist2(h, point) < (h.radius + this.player.radius * 0.5) ** 2) slow = Math.min(slow, h.slow);
+    }
+    return slow;
   }
 
   updateHazards(dt) {
@@ -600,10 +613,18 @@ export class Game {
 
       if (hazard.state === 'warning' && hazard.age >= hazard.delay) {
         if (inside) this.damagePlayer(hazard.damage);
-        this.effects.push({ kind: 'explosion', x: hazard.x, y: hazard.y, radius: hazard.radius, life: 0.35, maxLife: 0.35, color: '#ff4d4d' });
-        this.shake(5);
+        if (inside && hazard.root > 0) {
+          player.rooted = Math.max(player.rooted, hazard.root);
+          this.floatText(player.x, player.y - 34, 'Preso na teia!', '#f4f0ff', { big: true });
+        }
+        const webby = hazard.web > 0 || hazard.root > 0;
+        this.effects.push({ kind: 'explosion', x: hazard.x, y: hazard.y, radius: hazard.radius, life: 0.35, maxLife: 0.35, color: webby ? '#f4f0ff' : '#ff4d4d' });
+        this.shake(webby ? 2 : 5);
         this.sound('burst');
-        if (hazard.pool > 0) {
+        if (hazard.web > 0) {
+          hazard.state = 'web';
+          hazard.age = 0;
+        } else if (hazard.pool > 0) {
           hazard.state = 'pool';
           hazard.age = 0;
         } else {
@@ -616,6 +637,8 @@ export class Game {
           player.hurtTimer = 0.15;
         }
         if (hazard.age >= hazard.pool) hazard.dead = true;
+      } else if (hazard.state === 'web' && hazard.age >= hazard.web) {
+        hazard.dead = true;
       }
     }
   }
@@ -662,6 +685,10 @@ export class Game {
     if (boss.attackTimer > 0) return;
     boss.attackTimer = boss.enraged ? attack.enragedInterval : attack.interval;
     const step = boss.attackCount++ % 3;
+    if (attack.kind === 'teia') {
+      this.spiderAttack(boss, step);
+      return;
+    }
     const { player } = this;
     const delay = attack.slamDelay * (boss.enraged ? 0.85 : 1);
     const hazard = (x, y, pool = 0) =>
@@ -701,6 +728,44 @@ export class Game {
         });
       }
       hazard(player.x, player.y, attack.poolDuration);
+    }
+  }
+
+  /**
+   * Jorōgumo: 0 = leque de teias entre ela e o herói (deixam lento), 1 = rede em cima do herói (prende),
+   * 2 = chama yokais e solta uma teia sob o herói. Tudo avisa no chão antes.
+   */
+  spiderAttack(boss, step) {
+    const attack = boss.def.attack;
+    const { player } = this;
+    const quick = boss.enraged ? 0.85 : 1;
+    const web = (x, y) =>
+      this.addHazard({ x, y, radius: attack.webRadius, delay: attack.webDelay * quick, damage: attack.webDamage, web: attack.webDuration, slow: attack.webSlow });
+
+    if (step === 0) {
+      const angle = Math.atan2(player.y - boss.y, player.x - boss.x);
+      const reach = Math.max(attack.webRadius * 1.5, Math.min(420, Math.hypot(player.x - boss.x, player.y - boss.y)));
+      for (let i = 0; i < attack.webCount; i++) {
+        const spread = (i / (attack.webCount - 1) - 0.5) * 1.1; // leque de ~60 graus
+        const d = reach * (0.55 + 0.45 * ((i + 1) % 2));
+        web(boss.x + Math.cos(angle + spread) * d, boss.y + Math.sin(angle + spread) * d);
+      }
+    } else if (step === 1) {
+      const delay = attack.netDelay * quick;
+      this.addHazard({
+        x: player.x + player.vx * delay * 0.6,
+        y: player.y + player.vy * delay * 0.6,
+        radius: attack.netRadius,
+        delay,
+        damage: attack.netDamage,
+        root: attack.rootTime,
+      });
+    } else {
+      for (let i = 0; i < attack.summon; i++) {
+        const a = (i / attack.summon) * TAU;
+        this.spawnEnemy(attack.summonType, { x: boss.x + Math.cos(a) * (boss.radius + 34), y: boss.y + Math.sin(a) * (boss.radius + 34) });
+      }
+      web(player.x, player.y);
     }
   }
 

@@ -486,7 +486,7 @@ export class UI {
 
   /** Canvas animado de um personagem para as cartas da enciclopédia (só yokais com arte ganham sprite). */
   codexArt(kind, id) {
-    if (kind === 'yokai' && !Object.hasOwn(YOKAI_SPRITES.scale, id)) return null;
+    if (kind === 'yokai' && (!Object.hasOwn(YOKAI_SPRITES.scale, id) || YOKAI_SPRITES.pending?.includes(id))) return null;
     const canvas = el('canvas', 'codex-art');
     canvas.width = canvas.height = 192;
     this.stage.add({ canvas, kind, id, dir: 1 });

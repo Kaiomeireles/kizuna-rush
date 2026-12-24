@@ -102,6 +102,7 @@ export class Renderer {
     this.drawEnemies(game);
     this.drawWeapons(game);
     this.drawPlayer(game);
+    if (game.player.rooted > 0) this.drawWeb(game.player.x, game.player.y, game.player.radius * 2.2, Math.min(1, game.player.rooted / 0.3));
     this.drawObstacles(game, 'front');
     this.drawProjectiles(game);
     this.drawEffects(game, 'top');
@@ -512,6 +513,8 @@ export class Renderer {
         ctx.arc(h.x, h.y, h.radius, 0, TAU);
         ctx.stroke();
         ctx.setLineDash([]);
+      } else if (h.state === 'web') {
+        this.drawWeb(h.x, h.y, h.radius, Math.min(1, (h.web - h.age) / 0.6));
       } else {
         const fade = Math.min(1, (h.pool - h.age) / 0.6);
         const pulse = 0.5 + 0.5 * Math.sin(h.age * 6);
@@ -529,6 +532,76 @@ export class Renderer {
         ctx.stroke();
       }
     }
+  }
+
+  /** Teia da Jorōgumo no chão: raios e anéis brancos, que somem no fim. */
+  drawWeb(x, y, radius, fade = 1) {
+    const { ctx } = this;
+    ctx.save();
+    ctx.fillStyle = `rgba(230, 225, 255, ${0.10 * fade})`;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = `rgba(244, 240, 255, ${0.55 * fade})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * TAU;
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + Math.cos(a) * radius, y + Math.sin(a) * radius);
+    }
+    for (const k of [0.35, 0.62, 0.9]) {
+      for (let i = 0; i <= 8; i++) {
+        const a = (i / 8) * TAU;
+        const px = x + Math.cos(a) * radius * k;
+        const py = y + Math.sin(a) * radius * k;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /** Jorōgumo sem arte renderizada: corpo, oito patas que andam e o kanji. */
+  drawSpider(enemy, game) {
+    const { ctx } = this;
+    const { x, y, radius, def } = enemy;
+    const step = Math.sin(game.time * 10);
+    ctx.strokeStyle = '#3a1020';
+    ctx.lineWidth = Math.max(3, radius * 0.12);
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 8; i++) {
+      const side = i < 4 ? -1 : 1;
+      const k = i % 4;
+      const a = side * (0.5 + k * 0.42) + (k % 2 ? step : -step) * 0.12 * side;
+      const kx = x + Math.cos(a - Math.PI / 2) * radius * 1.05;
+      const ky = y + Math.sin(a - Math.PI / 2) * radius * 1.05 - radius * 0.35;
+      const fx = x + Math.cos(a - Math.PI / 2) * radius * 1.7;
+      const fy = y + Math.sin(a - Math.PI / 2) * radius * 1.7 + radius * 0.25;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(kx, ky);
+      ctx.lineTo(fx, fy);
+      ctx.stroke();
+    }
+    ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : def.color;
+    ctx.beginPath();
+    ctx.ellipse(x, y + radius * 0.2, radius * 0.85, radius, 0, 0, TAU); // abdômen
+    ctx.fill();
+    ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : '#7a1d3f';
+    ctx.beginPath();
+    ctx.arc(x, y - radius * 0.7, radius * 0.5, 0, TAU); // cabeça
+    ctx.fill();
+    ctx.fillStyle = '#ffd23f';
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(x + s * radius * 0.18, y - radius * 0.78, radius * 0.08, 0, TAU);
+      ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(13, 10, 26, 0.8)';
+    ctx.font = `700 ${Math.round(radius * 0.8)}px "Hiragino Sans", "Noto Sans JP", sans-serif`;
+    ctx.fillText(def.glyph, x, y + radius * 0.3);
   }
 
   drawEnemies(game) {
@@ -551,6 +624,8 @@ export class Renderer {
           time: game.time + this.animOffsets.get(enemy),
           flash: enemy.hitFlash > 0 ? 1 : 0,
         });
+      } else if (enemy.type === 'jorogumo') {
+        this.drawSpider(enemy, game);
       } else {
         ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : def.color;
         ctx.beginPath();

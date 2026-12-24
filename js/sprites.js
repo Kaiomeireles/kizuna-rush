@@ -109,7 +109,7 @@ export class SpriteLibrary {
   loadYokai() {
     for (const id of Object.keys(YOKAI_SPRITES.scale)) {
       const key = `yokai/${id}`;
-      if (this.sheets.has(key)) continue;
+      if (this.sheets.has(key) || YOKAI_SPRITES.pending?.includes(id)) continue;
       const sheet = { image: new Image(), ok: false };
       sheet.image.onload = () => {
         sheet.ok = true;

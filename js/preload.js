@@ -17,7 +17,7 @@ export function artUrls() {
     urls.add(`${SPRITES.path}/${hero.id}/idle.png`);
   }
   for (const id of Object.keys(YOKAI_SPRITES.scale)) {
-    if (ENEMIES[id]) urls.add(`${YOKAI_SPRITES.path}/${id}/move.png`);
+    if (ENEMIES[id] && !YOKAI_SPRITES.pending?.includes(id)) urls.add(`${YOKAI_SPRITES.path}/${id}/move.png`);
   }
   urls.add(CHEST.art);
   urls.add('assets/sprites/itens/bau-aberto.png');
