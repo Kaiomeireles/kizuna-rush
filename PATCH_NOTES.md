@@ -16,9 +16,9 @@ Valores aparecem como `antes → depois`.
 
 ---
 
-## Próxima atualização · celular, missões, conquistas e a Kusarigama acorda
+## Próxima atualização · celular, missões, conquistas, a Kusarigama acorda e a Jorōgumo chega
 
-Nenhum número das armas, heróis ou yokais que já existiam mudou. Entraram uma passiva e uma evolução novas.
+Nenhum número das armas, heróis ou yokais que já existiam mudou. Entraram uma passiva, uma evolução e uma chefe novas.
 
 ### 🎋 Armadura de Bambu (passiva nova)
 Cada nível corta **6% do dano que ainda passa**, até o nível 5 (cerca de 27% no máximo). Soma com a Couraça de Bambu do Dojo sem nunca chegar a 100%.
@@ -37,7 +37,16 @@ Vinte objetivos que ficam para sempre, embaixo das missões: de "derrote 100 yok
 ### ⛩️ Kyoto: corredores dos torii
 O Caminho dos Mil Torii ganhou sua regra especial. Dentro dos corredores de portões vermelhos o herói corre **20% mais rápido** e os yokais andam **30% mais devagar** (os chefes não). O chão do corredor brilha em laranja: é o lugar para fugir de um cerco ou puxar a horda para uma fila.
 
+### 🕷️ Jorōgumo (chefe nova de Kyoto)
+A aranha dos torii divide Kyoto com o Gashadokuro: ele vem aos **3:30 e 7:30**, ela aos **5:30 e 9:10**. Ela não explode o chão, ela **prende**:
+- **Leque de teias:** quatro teias entre ela e o herói. Quem pisa anda a **45%** da velocidade enquanto a teia durar (5 s).
+- **Rede:** cai onde o herói vai estar. Quem fica embaixo leva 16 de dano e fica **preso 1,1 s**.
+- **Chamado:** quatro kitsune e uma teia debaixo do herói.
+
+Todo ataque marca o chão antes. Com metade da vida ela ataca mais rápido. Ainda sem arte própria: por enquanto aparece como uma aranha simples.
+
 ### ✨ Novo
+- **Qualidade automática:** se o aparelho não aguenta 60 quadros, o jogo baixa a resolução e as partículas de fundo até ficar leve, e volta a subir quando sobra folga. Com o contador de FPS ligado, dá para ver o nível.
 - **Cores para daltonismo:** botão **Cores** no menu. Cura e vida cheia ficam azuis, dano e perigo ficam laranja.
 - **Pétalas que reagem:** abates e críticos espalham as pétalas que caem pela tela.
 - **Resumo da build** no fim da partida: dá para ver de relance com que armas e passivas o herói terminou.
