@@ -128,6 +128,8 @@ blender -b -P tools/blender/yokai.py -- all /tmp/quadros-yokai
 
 Monte cada um com `magick montage move_d*_f*.png -tile 6x8 -geometry 128x128+0+0 -background none move.png`. O tamanho na tela é o raio do yokai vezes `YOKAI_SPRITES.scale` no [config.js](../js/config.js); ajuste lá se um yokai parecer pequeno ou grande. Sem o arquivo, o yokai continua com o círculo.
 
+A **Jorōgumo** já tem modelo (`build_jorogumo` em `tools/blender/yokai.py`) e está em `YOKAI_SPRITES.pending` no config.js, então o jogo desenha uma aranha simples no lugar. Depois de renderizar com `blender -b -P tools/blender/yokai.py -- jorogumo saida/jorogumo` e montar o `move.png`, tire `'jorogumo'` dessa lista.
+
 ## Peso dos arquivos
 
 Cada PNG deve ficar abaixo de uns **300 KB**. Passe por `oxipng` ou `pngquant` se passar disso. O jogo baixa tudo antes de usar o herói e roda no celular.

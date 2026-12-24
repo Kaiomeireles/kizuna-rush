@@ -28,7 +28,7 @@ Cada mapa é uma arena infinita: o chão se repete enquanto o herói anda, e os 
 | Paleta | vinho escuro `#1d0a0e`, vermelho torii e folhas laranja |
 | Decoração | fileiras de cinco torii (corredores), lanternas de pedra, bordos, estátuas de raposa e lanternas de papel |
 | Yokais | Hitodama, Kitsune, Tengu, Karakasa, Oni, Kappa |
-| Chefe | Gashadokuro (3:30, 5:30, 7:30 e 9:10; a Jorōgumo ainda vai chegar) |
+| Chefes | Gashadokuro (3:30 e 7:30) e Jorōgumo (5:30 e 9:10), a aranha que prende o herói com teias e redes |
 | Eventos | Cerco das Kitsune (2:00), Revoada de Tengu (4:00), cerco de almas (5:40), cerco de Oni (7:50) |
 | Como liberar | vencer uma partida em Asakusa |
 | Regra especial | corredores dos torii: dentro deles o herói corre 20% mais rápido e os yokais (fora os chefes) andam 30% mais devagar. O chão do corredor brilha em laranja e acende mais com o herói dentro |

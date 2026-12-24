@@ -397,11 +397,12 @@ export const MAPS = [
       { from: 190, pool: ['kitsune', 'tengu', 'oni', 'karakasa'] },
       { from: 370, pool: ['tengu', 'kitsune', 'oni', 'kappa'] },
     ],
+    // Kyoto alterna: o esqueleto abre e fecha, a aranha dos torii aparece no meio.
     bosses: [
       { at: 210, type: 'gashadokuro', hpMult: 0.2 },
-      { at: 330, type: 'gashadokuro', hpMult: 0.6 },
+      { at: 330, type: 'jorogumo', hpMult: 0.7 },
       { at: 450, type: 'gashadokuro', hpMult: 1 },
-      { at: 550, type: 'gashadokuro', hpMult: 1.4 },
+      { at: 550, type: 'jorogumo', hpMult: 1.5 },
     ],
     events: [
       { at: 120, enemy: 'kitsune', count: 26, label: 'Cerco das Kitsune!' },

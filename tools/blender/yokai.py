@@ -331,6 +331,57 @@ def build_gashadokuro():
     return root, pose
 
 
+
+# ------------------------------------------------------------------- Jorōgumo
+def build_jorogumo():
+    """Aranha grande com rosto de moça, cabelo preso e olhos dourados. Oito patas que andam em pares."""
+    root = joint('root', None)
+    body = joint('body', root, (0, 0, 0.65))
+    shell = mat('#c23a6b', 0.4)
+    dark = mat('#3a1020', 0.5)
+    deep = mat('#7a1d3f', 0.45)
+    gold = mat('#ffd23f', 0.3, 2.5)
+    # abdômen com listras e o cefalotórax na frente
+    part('sphere', body, (-0.5, 0, 0.15), (0.52, 0.44, 0.42), shell)
+    for k in range(3):
+        part('sphere', body, (-0.5 - k * 0.12, 0, 0.5 - k * 0.06), (0.06, 0.3 - k * 0.06, 0.04), dark)
+    part('sphere', body, (0.12, 0, 0.05), (0.32, 0.3, 0.22), deep)
+    # rosto de moça por cima, com cabelo preso e grampos
+    head = joint('head', body, (0.3, 0, 0.42))
+    part('sphere', head, (0, 0, 0), (0.2, 0.18, 0.22), mat('#f3d6c6', 0.5))
+    part('sphere', head, (-0.06, 0, 0.08), (0.2, 0.2, 0.2), mat('#14101c', 0.5))  # cabelo
+    part('sphere', head, (-0.12, 0, 0.26), (0.12, 0.12, 0.1), mat('#14101c', 0.5))  # coque
+    for s in (-1, 1):
+        part('cyl', head, (-0.12, s * 0.1, 0.3), (0.015, 0.015, 0.14), gold, rot=(s * 0.9, 0, 0))
+        part('sphere', head, (0.18, s * 0.07, 0.03), (0.03, 0.035, 0.03), gold)
+    part('sphere', head, (0.19, 0, -0.08), (0.02, 0.05, 0.015), mat('#a0123a', 0.3))  # boca
+    # patas: coxa sobe até o joelho, canela desce até o chão
+    legs = []
+    up, low = math.hypot(0.55, 0.3), math.hypot(0.35, 0.95)
+    for s in (-1, 1):
+        for k in range(4):
+            hip = joint(f'hip{s}{k}', body, (0.15 - k * 0.14, s * 0.2, 0))
+            spread = (1.5 - k) * 0.42
+            hip.rotation_euler = (0, 0, -s * spread)
+            part('cyl', hip, (0, s * 0.275, 0.15), (0.045, 0.045, up / 2), dark, rot=(-s * math.atan2(0.55, 0.3), 0, 0))
+            knee = joint(f'knee{s}{k}', hip, (0, s * 0.55, 0.3))
+            part('sphere', knee, (0, 0, 0), (0.06, 0.06, 0.06), deep)
+            part('cyl', knee, (0, s * 0.175, -0.475), (0.035, 0.035, low / 2), dark, rot=(-s * (PI - math.atan2(0.35, 0.95)), 0, 0))
+            legs.append((hip, knee, s, spread, k))
+    root.scale = (0.85, 0.85, 0.85)
+
+    def pose(f):
+        p = 2 * PI * f / FRAMES
+        body.location.z = 0.65 + 0.03 * math.cos(2 * p)
+        body.rotation_euler = (0.04 * math.sin(p), 0, 0)
+        head.rotation_euler = (0.08 * math.sin(p + 1), 0, 0.12 * math.sin(p))
+        for hip, knee, s, spread, k in legs:
+            ph = p + (PI if (k + (s > 0)) % 2 else 0)  # pares alternados, como aranha de verdade
+            hip.rotation_euler = (0, 0, -s * (spread + 0.18 * math.sin(ph)))
+            knee.rotation_euler = (s * 0.25 * max(0.0, math.cos(ph)), 0, 0)
+
+    return root, pose
+
 # ------------------------------------------------------------------- Kitsune
 
 def build_kitsune():
@@ -488,6 +539,7 @@ BUILDERS = {
     'karakasa': build_karakasa,
     'oni': build_oni,
     'gashadokuro': build_gashadokuro,
+    'jorogumo': build_jorogumo,
     'kitsune': build_kitsune,
     'tengu': build_tengu,
 }

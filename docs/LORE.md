@@ -102,7 +102,7 @@ Um lugar é bom para uma fenda quando o véu entre os mundos está fino. Os mapa
 Os próximos capítulos, em ordem:
 
 1. **Kyoto:** os guardas do caminho estão sendo comandados. Por quem?
-2. **A Jorōgumo** (chefe planejada), a tecelã que prende heróis em teias, diz que "o Mestre prometeu a todos um lugar".
+2. **A Jorōgumo** (chefe de Kyoto), a tecelã que prende heróis em teias, diz que "o Mestre prometeu a todos um lugar".
 3. **Dōtonbori**, onde os kappa expulsos dos rios sabem quem passou por ali.
 4. **Os novos heróis**, Kenji, Hina, Gonta e Nao, que chegam à Academia conforme a fenda aumenta.
 
