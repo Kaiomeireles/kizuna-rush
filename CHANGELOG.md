@@ -26,6 +26,7 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - **Guia "como criar uma arma nova"** em [docs/CRIAR_ARMA.md](docs/CRIAR_ARMA.md).
 
 ### Corrigido
+- Logo depois de uma atualização, o navegador podia juntar um arquivo de código novo com outro ainda guardado (o GitHub Pages deixa o código 10 minutos no cache). O service worker agora confere cada arquivo de código com o servidor, e o laço do jogo aguenta um renderer antigo.
 - Com o botão Missões, o contador de moedas do menu caía para uma segunda linha em telas de computador; o espaço entre os botões ficou menor.
 - README e `docs/MAPAS.md` diziam que os chefes vinham aos 5 e aos 9 minutos; são quatro, aos 3:30, 5:30, 7:30 e 9:10.
 

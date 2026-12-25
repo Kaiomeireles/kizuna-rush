@@ -7,7 +7,7 @@
 //
 // Arquivo novo em js/? Coloque em SHELL (o teste tests/offline.test.mjs avisa se esquecer).
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = `kizuna-rush-${VERSION}`;
 
 const SHELL = [
@@ -80,11 +80,16 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(isCode ? networkFirst(request) : cacheFirst(request));
 });
 
-/** Rede primeiro; sem rede, a última cópia (a página inicial serve para qualquer navegação). */
+/**
+ * Rede primeiro; sem rede, a última cópia (a página inicial serve para qualquer navegação).
+ * `no-cache` pergunta ao servidor se o arquivo mudou mesmo que o navegador tenha uma cópia recente:
+ * o GitHub Pages deixa o código 10 minutos no cache, e um main.js novo com um renderer.js velho quebrava.
+ */
 async function networkFirst(request) {
   const cache = await caches.open(CACHE);
   try {
-    const response = await fetch(request);
+    // Uma navegação não aceita opções novas; refazer pela URL mantém o pedido igual.
+    const response = await fetch(request.mode === 'navigate' ? request.url : request, { cache: 'no-cache' });
     if (response.ok) cache.put(request, response.clone());
     return response;
   } catch (error) {

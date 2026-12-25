@@ -482,12 +482,12 @@ function frame(now) {
   last = now;
   countFps(realDt);
   const quality = qualityGovernor.sample(realDt);
-  if (quality) renderer.setQuality(quality);
+  if (quality) renderer.setQuality?.(quality);
 
   try {
     if (game) {
-      game.view.width = renderer.worldWidth; // em modo retrato o mundo visível é maior que a tela
-      game.view.height = renderer.worldHeight;
+      game.view.width = renderer.worldWidth ?? renderer.width; // em modo retrato o mundo visível é maior que a tela
+      game.view.height = renderer.worldHeight ?? renderer.height;
       game.update(dt, input);
       audio.setIntensity(game.progress);
       renderer.render(game, input, game.state === 'playing' ? dt : 0);
