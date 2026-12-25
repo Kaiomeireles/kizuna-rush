@@ -45,7 +45,10 @@ A aranha dos torii divide Kyoto com o Gashadokuro: ele vem aos **3:30 e 7:30**, 
 
 Todo ataque marca o chão antes. Com metade da vida ela ataca mais rápido. Ainda sem arte própria: por enquanto aparece como uma aranha simples.
 
+Na simulação de 25/12 (60 partidas em Kyoto, com bot), a vitória ficou em **45%** com a Jorōgumo e em **43%** com quatro Gashadokuro, então ela não deixou Kyoto mais fácil nem mais difícil. *Números de bot, não de gente: servem para comparar.*
+
 ### ✨ Novo
+- **Modo retrato:** com o celular em pé, a câmera se afasta um pouco para mostrar mais dos lados. Antes, o yokai que nascia de lado chegava quase na hora.
 - **Qualidade automática:** se o aparelho não aguenta 60 quadros, o jogo baixa a resolução e as partículas de fundo até ficar leve, e volta a subir quando sobra folga. Com o contador de FPS ligado, dá para ver o nível.
 - **Cores para daltonismo:** botão **Cores** no menu. Cura e vida cheia ficam azuis, dano e perigo ficam laranja.
 - **Pétalas que reagem:** abates e críticos espalham as pétalas que caem pela tela.
