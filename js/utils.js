@@ -63,3 +63,14 @@ export const compact = (list) => {
   list.length = write;
   return list;
 };
+
+/**
+ * Modo retrato: numa tela estreita (celular em pé) a câmera se afasta para mostrar pelo menos
+ * `minWidth` pontos de mundo na largura; sem isso, um yokai que nasce de lado chega em menos de 1 s.
+ * Telas largas ficam com 1. O piso evita deixar tudo pequeno demais em aparelhos muito estreitos.
+ */
+export const VIEW = { minWidth: 640, minZoom: 0.55 };
+export function viewZoom(width) {
+  if (!(width > 0)) return 1;
+  return Math.min(1, Math.max(VIEW.minZoom, width / VIEW.minWidth));
+}

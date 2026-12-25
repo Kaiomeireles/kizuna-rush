@@ -486,8 +486,8 @@ function frame(now) {
 
   try {
     if (game) {
-      game.view.width = renderer.width;
-      game.view.height = renderer.height;
+      game.view.width = renderer.worldWidth; // em modo retrato o mundo visível é maior que a tela
+      game.view.height = renderer.worldHeight;
       game.update(dt, input);
       audio.setIntensity(game.progress);
       renderer.render(game, input, game.state === 'playing' ? dt : 0);
