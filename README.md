@@ -203,6 +203,7 @@ docs/                 design do jogo, personagens, mapas, progressão, dados e b
 tools/blender/        scripts que modelam e renderizam os personagens e o cenário
 tools/simular.mjs     simula partidas com um bot para medir o balanceamento
 tools/gerar-gifs.mjs  grava os GIFs deste README a partir do jogo de verdade
+tools/desempenho.mjs  mede o custo de cada quadro com 100, 300 e 600 yokais
 tests/                testes automatizados (npm test)
 ```
 
@@ -228,7 +229,23 @@ npm install
 npm test
 npm run gifs
 npm run simular
+npm run desempenho
 ```
+
+</details>
+
+<details>
+<summary><b>Desempenho com 300 yokais</b></summary>
+
+Medido com `npm run desempenho` em 25/12/2026: quatro armas no nível máximo e a horda sempre cheia. A lógica da partida (`game.update`) quase não pesa, graças à grade espacial. O que custa é o desenho. Em Node ele roda na CPU (Cairo), bem mais devagar que num navegador com GPU, então a coluna serve para comparar versões, não para prever FPS.
+
+| Yokais na tela | Lógica (mediana) | Lógica (pior 5%) | Desenho 1280×720 | Desenho retrato 390×844 |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 | 0,17 ms | 0,61 ms | 11,2 ms | 8,3 ms |
+| 300 | 0,38 ms | 0,70 ms | 20,3 ms | 14,9 ms |
+| 600 | 0,73 ms | 1,07 ms | 33,6 ms | 25,3 ms |
+
+Um quadro a 60 FPS tem 16,7 ms. Num navegador, quando o aparelho não aguenta, o jogo baixa a resolução e as partículas de fundo sozinho (veja `js/qualidade.js`).
 
 </details>
 

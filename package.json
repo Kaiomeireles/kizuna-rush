@@ -10,7 +10,8 @@
     "test": "node --test \"tests/**/*.test.mjs\"",
     "simular": "node tools/simular.mjs 20",
     "balanco": "node tools/balanco.mjs 40",
-    "gifs": "node tools/gerar-gifs.mjs"
+    "gifs": "node tools/gerar-gifs.mjs",
+    "desempenho": "node tools/desempenho.mjs 600"
   },
   "devDependencies": {
     "canvas": "^3.2.0",
