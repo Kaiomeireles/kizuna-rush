@@ -4,7 +4,7 @@ import { colors } from './cores.js';
 import { QUALITY_LEVELS } from './qualidade.js';
 import { EMOTES, MAPS, WEAPONS } from './config.js';
 import { SpriteLibrary } from './sprites.js';
-import { TAU, rand } from './utils.js';
+import { TAU, rand, viewZoom } from './utils.js';
 
 const GRID = 96; // espaçamento das linhas da rua
 const DECOR_CELL = 420; // tamanho do bloco usado para sortear decoração
@@ -53,6 +53,10 @@ export class Renderer {
     const dpr = Math.min(window.devicePixelRatio || 1, this.quality.dpr);
     this.width = window.innerWidth;
     this.height = window.innerHeight;
+    // Mundo visível na partida: igual à tela, ou maior em tela estreita (modo retrato).
+    this.zoom = viewZoom(this.width);
+    this.worldWidth = this.width / this.zoom;
+    this.worldHeight = this.height / this.zoom;
     this.canvas.width = Math.floor(this.width * dpr);
     this.canvas.height = Math.floor(this.height * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -95,14 +99,37 @@ export class Renderer {
   }
 
   render(game, input, dt) {
-    const { ctx } = this;
+    const { ctx, zoom } = this;
     this.map = game.map;
     const shake = game.shakeAmount;
     const camera = {
-      x: game.player.x - this.width / 2 + (shake ? rand(-shake, shake) : 0),
-      y: game.player.y - this.height / 2 + (shake ? rand(-shake, shake) : 0),
+      x: game.player.x - this.worldWidth / 2 + (shake ? rand(-shake, shake) : 0),
+      y: game.player.y - this.worldHeight / 2 + (shake ? rand(-shake, shake) : 0),
     };
 
+    // O mundo é desenhado em escala `zoom`; durante ele, width e height valem o tamanho do mundo visível.
+    const screen = { width: this.width, height: this.height };
+    this.width = this.worldWidth;
+    this.height = this.worldHeight;
+    ctx.save();
+    ctx.scale(zoom, zoom);
+    try {
+      this.drawWorld(game, camera, dt);
+    } finally {
+      ctx.restore();
+      this.width = screen.width;
+      this.height = screen.height;
+    }
+
+    this.drawAmbient(camera, dt);
+    this.drawPetals(dt, game, camera);
+    this.drawScreenEffects(game);
+    this.drawJoystick(input.joystickVisual);
+  }
+
+  /** Chão, yokais, herói e golpes, em coordenadas do mundo. */
+  drawWorld(game, camera, dt) {
+    const { ctx } = this;
     this.drawBackground(camera);
 
     ctx.save();
@@ -122,11 +149,6 @@ export class Renderer {
     this.drawPlayerHealth(game, dt);
     this.drawTexts(game);
     ctx.restore();
-
-    this.drawAmbient(camera, dt);
-    this.drawPetals(dt, game, camera);
-    this.drawScreenEffects(game);
-    this.drawJoystick(input.joystickVisual);
   }
 
   // ---------- Ambiente ----------
@@ -386,8 +408,8 @@ export class Renderer {
     for (let i = 0, n = this.particleCount(this.petals); i < n; i++) {
       const p = this.petals[i];
       for (const impact of fresh) {
-        const dx = p.x - (impact.x - camera.x);
-        const dy = p.y - (impact.y - camera.y);
+        const dx = p.x - (impact.x - camera.x) * this.zoom; // pétalas ficam na tela; o golpe, no mundo
+        const dy = p.y - (impact.y - camera.y) * this.zoom;
         const reach = PETAL_PUSH.radius * Math.min(1.6, impact.power);
         const d = Math.hypot(dx, dy);
         if (d >= reach || d === 0) continue;
