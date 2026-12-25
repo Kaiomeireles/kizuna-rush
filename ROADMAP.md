@@ -144,7 +144,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 - [ ] Deploy automático no GitHub Pages pelo Actions
 - [ ] Documentação de arquitetura com diagrama
 - [ ] Refatorar renderer em camadas
-- [ ] Medir desempenho com 300 yokais e registrar no README
+- [x] Medir desempenho com 300 yokais e registrar no README
 - [x] Guia "como criar uma arma nova"
 
 ## Semana 12 · Temporada 1
