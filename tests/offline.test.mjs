@@ -35,3 +35,7 @@ test('o jogo registra o service worker', () => {
   const main = readFileSync(new URL('js/main.js', root), 'utf8');
   assert.match(main, /serviceWorker\.register\('sw\.js'\)/);
 });
+
+test('o código sempre confere com o servidor, para não misturar arquivo novo com velho', () => {
+  assert.match(sw, /cache: 'no-cache'/);
+});
