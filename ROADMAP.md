@@ -134,7 +134,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 - [x] Partículas de pétalas reagindo aos golpes
 - [x] Tela de vitória com resumo da build
 - [x] Opção de daltonismo (formas além das cores)
-- [ ] Revisão de acessibilidade dos menus
+- [x] Revisão de acessibilidade dos menus (abas pelo teclado, diálogos com título, foco no título da tela que abre)
 
 ## Semana 11 · Qualidade de código
 

@@ -90,3 +90,16 @@ export function hurtPose(timer, duration, strength = 1) {
   const s = Math.sin(k * Math.PI) * strength;
   return { scaleX: 1 + 0.18 * s, scaleY: 1 - 0.16 * s, tilt: 0.14 * s * (k > 0.5 ? 1 : -1) };
 }
+
+/**
+ * Teclado numa fileira de abas: setas andam (dando a volta), Home e End vão para a primeira e a última.
+ * Devolve o índice da próxima aba ou -1 se a tecla não mexe nas abas.
+ */
+export function nextTabIndex(current, count, key) {
+  if (count <= 0) return -1;
+  if (key === 'ArrowRight' || key === 'ArrowDown') return (current + 1) % count;
+  if (key === 'ArrowLeft' || key === 'ArrowUp') return (current - 1 + count) % count;
+  if (key === 'Home') return 0;
+  if (key === 'End') return count - 1;
+  return -1;
+}

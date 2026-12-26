@@ -5,7 +5,7 @@ import { LORE_ENEMIES, LORE_HEROES, LORE_MAPS, LORE_PASSIVES, LORE_WEAPONS, LORE
 import { equippedSkin, heroSpriteId, ownsSkin, skinCount, skinPrice, skinsOfHero } from './skins.js';
 import { upgradeLevel } from './storage.js';
 import { MenuStage } from './menu-stage.js';
-import { formatPlayTime, formatTime } from './utils.js';
+import { formatPlayTime, formatTime, nextTabIndex } from './utils.js';
 import { missionRows, secondsToReset } from './missoes.js';
 import { ACHIEVEMENTS, achievementRows } from './conquistas.js';
 
@@ -74,10 +74,45 @@ export class UI {
   // ---------- Navegação ----------
 
   show(name) {
+    const wasHidden = $(`screen-${name}`).classList.contains('hidden');
     for (const screen of SCREENS) $(`screen-${screen}`).classList.toggle('hidden', screen !== name);
+    if (wasHidden && this.shownOnce) this.focusTitle(name);
+    this.shownOnce = true;
     // O palco só anima enquanto o menu ou a enciclopédia estão na tela.
     if (name === 'menu' || name === 'codex' || name === 'skins') this.stage.start();
     else this.stage.stop();
+  }
+
+  /**
+   * Leva o foco ao título da tela que abriu: quem usa leitor de tela ouve onde está, e o Tab
+   * começa dali. Nunca num botão, para um Espaço segurado (especial) não escolher uma carta sozinho.
+   */
+  focusTitle(name) {
+    const title = $(`screen-${name}`).querySelector('h1, h2');
+    if (!title) return;
+    title.setAttribute('tabindex', '-1');
+    title.focus({ preventScroll: true });
+  }
+
+  /** Setas, Home e End trocam de aba dentro de uma fileira com role="tablist". */
+  bindTabKeys(list) {
+    list.addEventListener('keydown', (event) => {
+      const tabs = [...list.querySelectorAll('[role="tab"]')].filter((tab) => !tab.classList.contains('hidden'));
+      const next = nextTabIndex(tabs.indexOf(document.activeElement), tabs.length, event.key);
+      if (next < 0) return;
+      event.preventDefault();
+      tabs[next].focus();
+      tabs[next].click();
+    });
+  }
+
+  /** Só a aba escolhida entra no Tab; as outras se alcançam pelas setas. */
+  markTabs(list, isSelected) {
+    for (const tab of list.children) {
+      const selected = isSelected(tab);
+      tab.setAttribute('aria-selected', String(selected));
+      tab.setAttribute('tabindex', selected ? '0' : '-1');
+    }
   }
 
   /** Menu, Dojo, Enciclopédia e Ranking cobrem a tela toda, então o canvas do jogo não precisa ser desenhado. */
@@ -408,7 +443,7 @@ export class UI {
 
   /** Enciclopédia em abas. Evoluções ficam escondidas (???) até serem descobertas numa partida. */
   renderCodex(save, tab = 'evolucoes', { focusHero = null } = {}) {
-    for (const button of $('codex-tabs').children) button.setAttribute('aria-selected', String(button.dataset.tab === tab));
+    this.markTabs($('codex-tabs'), (button) => button.dataset.tab === tab);
     const taglines = {
       evolucoes: 'Leve uma arma ao nível máximo e escolha a passiva certa. A carta dourada aparece ao subir de nível.',
       armas: 'Todas as armas vêm do Kura, o arsenal da Academia Kizuna.',
@@ -497,11 +532,8 @@ export class UI {
 
   /** Marca a aba escolhida e esconde as abas do mundo quando o ranking online está desligado. */
   setRankingTabs(scope, onlineEnabled) {
-    for (const tab of $('ranking-tabs').children) {
-      const isWorld = tab.dataset.scope !== 'local';
-      tab.classList.toggle('hidden', isWorld && !onlineEnabled);
-      tab.setAttribute('aria-selected', String(tab.dataset.scope === scope));
-    }
+    for (const tab of $('ranking-tabs').children) tab.classList.toggle('hidden', tab.dataset.scope !== 'local' && !onlineEnabled);
+    this.markTabs($('ranking-tabs'), (tab) => tab.dataset.scope === scope);
     $('ranking-tabs').classList.toggle('hidden', !onlineEnabled);
     $('ranking-tagline').textContent = onlineEnabled
       ? 'Seus melhores resultados e o ranking do mundo todo.'

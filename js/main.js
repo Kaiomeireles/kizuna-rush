@@ -360,6 +360,8 @@ document.getElementById('btn-missions').addEventListener('click', () => {
 });
 document.getElementById('btn-codex').addEventListener('click', openCodex);
 document.getElementById('btn-hero-sheet').addEventListener('click', openHeroSheet);
+ui.bindTabKeys($('codex-tabs'));
+ui.bindTabKeys($('ranking-tabs'));
 $('codex-tabs').addEventListener('click', (event) => {
   const tab = event.target.closest('[data-tab]')?.dataset.tab;
   if (!tab) return;
