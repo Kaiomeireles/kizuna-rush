@@ -18,7 +18,7 @@ Valores aparecem como `antes → depois`.
 
 ## Próxima atualização · celular, missões, conquistas, a Kusarigama acorda e a Jorōgumo chega
 
-Nenhum número das armas, heróis ou yokais que já existiam mudou. Entraram uma passiva, uma evolução e uma chefe novas.
+Entraram uma passiva, uma evolução e uma chefe novas. Dos números que já existiam, só um mudou: a vida do último Gashadokuro de Asakusa (veja abaixo).
 
 ### 🎋 Armadura de Bambu (passiva nova)
 Cada nível corta **6% do dano que ainda passa**, até o nível 5 (cerca de 27% no máximo). Soma com a Couraça de Bambu do Dojo sem nunca chegar a 100%.
@@ -47,7 +47,16 @@ Todo ataque marca o chão antes. Com metade da vida ela ataca mais rápido. Aind
 
 Na simulação de 25/12 (60 partidas em Kyoto, com bot), a vitória ficou em **45%** com a Jorōgumo e em **43%** com quatro Gashadokuro, então ela não deixou Kyoto mais fácil nem mais difícil. *Números de bot, não de gente: servem para comparar.*
 
+### 💀 Asakusa: último Gashadokuro mais fraco
+| Mudança | Valor | Por quê |
+|---|---|---|
+| **Gashadokuro dos 9:10** em Asakusa · vida | `1,4x → 1,2x` | ele era 33% de todo o dano levado no mapa, e Asakusa, o mapa de entrada, vencia menos que Kyoto |
+
+Na simulação de 26/12 (40 partidas por herói em Asakusa, com bot), a vitória passou de **30%** para **38%** (Akari 38%, Daichi 43%, Yumi 33%). Kyoto, medido no mesmo dia, ficou em **48%** e não mudou. *Números de bot, não de gente: servem para comparar.*
+
 ### ✨ Novo
+- **Golpe que se sente:** além de piscar, o herói e os yokais achatam e inclinam por um instante quando apanham. Quem pede menos movimento no sistema não vê esse balanço.
+- **Menus pelo teclado:** as abas da Enciclopédia e do Ranking trocam com as setas, e quem usa leitor de tela ouve o nome de cada tela que abre.
 - **Modo retrato:** com o celular em pé, a câmera se afasta um pouco para mostrar mais dos lados. Antes, o yokai que nascia de lado chegava quase na hora.
 - **Qualidade automática:** se o aparelho não aguenta 60 quadros, o jogo baixa a resolução e as partículas de fundo até ficar leve, e volta a subir quando sobra folga. Com o contador de FPS ligado, dá para ver o nível.
 - **Cores para daltonismo:** botão **Cores** no menu. Cura e vida cheia ficam azuis, dano e perigo ficam laranja.

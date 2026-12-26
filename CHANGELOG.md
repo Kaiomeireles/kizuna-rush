@@ -24,6 +24,12 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - **Modo retrato:** com o celular em pé (tela com menos de 640 de largura), a câmera se afasta para mostrar pelo menos 640 pontos de mundo na largura, com zoom mínimo de 0,55. Os yokais nascem fora dessa visão maior; HUD, joystick e pétalas ficam no tamanho da tela. Função `viewZoom` em `js/utils.js`. Testes em `tests/retrato.test.mjs`.
 - **Medição de desempenho** (`npm run desempenho`, `tools/desempenho.mjs`): custo da lógica e do desenho de um quadro com 100, 300 e 600 yokais, em paisagem e em retrato. Resultado no README.
 - **Guia "como criar uma arma nova"** em [docs/CRIAR_ARMA.md](docs/CRIAR_ARMA.md).
+- **Reação ao golpe** (`hurtPose` em `js/utils.js`): quem apanha achata, alarga e inclina por um instante, além de piscar. Yokais balançam menos que o herói e chefes menos ainda; com `prefers-reduced-motion` não há pose. Os tempos do golpe viraram `HURT_TIME` e `HIT_FLASH`. Testes em `tests/animacao.test.mjs`.
+- **Acessibilidade dos menus:** abas da Enciclopédia e do Ranking com setas, Home e End (só a aba escolhida entra no Tab); subir de nível, pausa e fim de jogo são `role="dialog"` com `aria-modal` e título; ao abrir uma tela o foco vai para o título dela. Testes em `tests/acessibilidade.test.mjs`.
+- **Lint no CI:** `eslint.config.mjs` no repositório, `npm run lint` e um passo no workflow de testes.
+
+### Alterado
+- **Balanceamento:** o Gashadokuro dos 9:10 em Asakusa tem 1,2x de vida em vez de 1,4x. Detalhes nas [notas de atualização](PATCH_NOTES.md).
 
 ### Corrigido
 - Logo depois de uma atualização, o navegador podia juntar um arquivo de código novo com outro ainda guardado (o GitHub Pages deixa o código 10 minutos no cache). O service worker agora confere cada arquivo de código com o servidor, e o laço do jogo aguenta um renderer antigo.
