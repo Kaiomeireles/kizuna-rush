@@ -130,7 +130,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 - [x] Suporte a sprites dos heróis no jogo (8 direções, parado e correr) e guia de arte
 - [x] Sprites originais, renderizados dos modelos 3D, para os três primeiros heróis (Akari, Daichi, Yumi)
 - [x] Sprites dos yokais (Hitodama, Kappa, Karakasa, Oni e Gashadokuro)
-- [ ] Animação de andar e de tomar dano
+- [x] Animação de andar e de tomar dano (o corpo achata e inclina por um instante no golpe)
 - [x] Partículas de pétalas reagindo aos golpes
 - [x] Tela de vitória com resumo da build
 - [x] Opção de daltonismo (formas além das cores)

@@ -26,7 +26,7 @@ import {
 } from './config.js';
 import { SpatialHash } from './spatial-hash.js';
 import { upgradeLevel } from './storage.js';
-import { TAU, compact, dist2, lerp, pick, rand, shuffle } from './utils.js';
+import { HIT_FLASH, HURT_TIME, TAU, compact, dist2, lerp, pick, rand, shuffle } from './utils.js';
 import { updateWeapon } from './weapons.js';
 
 const PLAYER_RADIUS = 15;
@@ -555,7 +555,7 @@ export class Game {
     amount *= 1 - player.stats.armor; // Couraça de Bambu
     player.hp -= amount;
     this.damageTaken += amount;
-    player.hurtTimer = 0.15;
+    player.hurtTimer = HURT_TIME;
     this.floatText(player.x, player.y - 28, `-${Math.round(amount)}`, colors.damage);
     this.effects.push({ kind: 'hurt', life: 0.25, maxLife: 0.25 });
     this.shake(3);
@@ -634,7 +634,7 @@ export class Game {
         if (inside) {
           player.hp -= hazard.poolDps * dt;
           this.damageTaken += hazard.poolDps * dt;
-          player.hurtTimer = 0.15;
+          player.hurtTimer = HURT_TIME;
         }
         if (hazard.age >= hazard.pool) hazard.dead = true;
       } else if (hazard.state === 'web' && hazard.age >= hazard.web) {
@@ -774,7 +774,7 @@ export class Game {
     const critical = Math.random() < this.player.stats.critChance;
     if (critical) amount *= RUN.critMultiplier;
     enemy.hp -= amount;
-    enemy.hitFlash = 0.08;
+    enemy.hitFlash = HIT_FLASH;
     if (knockback && from && !enemy.def.boss) {
       const angle = Math.atan2(enemy.y - from.y, enemy.x - from.x);
       enemy.knockX += Math.cos(angle) * knockback;

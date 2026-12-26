@@ -4,7 +4,7 @@ import { colors } from './cores.js';
 import { QUALITY_LEVELS } from './qualidade.js';
 import { EMOTES, MAPS, WEAPONS } from './config.js';
 import { SpriteLibrary } from './sprites.js';
-import { TAU, rand, viewZoom } from './utils.js';
+import { HIT_FLASH, HURT_TIME, TAU, hurtPose, rand, viewZoom } from './utils.js';
 
 const GRID = 96; // espaçamento das linhas da rua
 const DECOR_CELL = 420; // tamanho do bloco usado para sortear decoração
@@ -19,6 +19,8 @@ export class Renderer {
     this.ctx = canvas.getContext('2d');
     this.width = 0;
     this.height = 0;
+    // Quem pede menos movimento no sistema não vê o corpo achatar ao levar golpe.
+    this.calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.sprites = new SpriteLibrary();
     this.sprites.loadAll();
     this.sprites.loadYokai();
@@ -651,6 +653,7 @@ export class Renderer {
       if (enemy.alpha <= 0.02) continue; // Kitsune sumida
       if (enemy.mode === 'warn') this.drawDashWarning(enemy);
       ctx.globalAlpha = enemy.alpha;
+      const posed = this.beginPose(x, y, hurtPose(enemy.hitFlash, HIT_FLASH, def.boss ? 0.35 : 0.7));
       if (this.sprites.hasYokai(enemy.type)) {
         if (!this.animOffsets.has(enemy)) this.animOffsets.set(enemy, rand(0, 1));
         this.sprites.drawYokai(ctx, enemy.type, {
@@ -673,6 +676,7 @@ export class Renderer {
         ctx.font = `700 ${Math.round(radius * 1.1)}px "Hiragino Sans", "Noto Sans JP", sans-serif`;
         ctx.fillText(def.glyph, x, y + 1);
       }
+      if (posed) ctx.restore();
       ctx.globalAlpha = 1;
 
       if (def.boss) {
@@ -767,6 +771,7 @@ export class Renderer {
     const drawId = this.sprites.has(spriteId) ? spriteId : hero.id;
     const emote = game.emote ? EMOTES.list.find((e) => e.id === game.emote.id) : null;
     if (emote) this.sprites.loadEmotes(drawId);
+    const posed = this.beginPose(x, y, emote ? null : hurtPose(player.hurtTimer, HURT_TIME));
     if (emote && this.sprites.drawEmote(ctx, drawId, { x, y, row: emote.row, progress: game.emote.t / EMOTES.duration })) {
       // pose desenhada; o ícone sobe depois, junto com o resto
     } else if (this.sprites.has(drawId)) {
@@ -797,8 +802,21 @@ export class Renderer {
       ctx.textBaseline = 'middle';
       ctx.fillText(hero.glyph, x, y + 1);
     }
+    if (posed) ctx.restore();
     ctx.globalAlpha = 1;
     if (emote) this.drawEmoteBubble(emote, game.emote.t, x, y);
+  }
+
+  /** Aplica a pose de golpe em volta do ponto (x, y). Devolve true se abriu um save() que precisa de restore(). */
+  beginPose(x, y, pose) {
+    if (!pose || this.calm) return false;
+    const { ctx } = this;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(pose.tilt);
+    ctx.scale(pose.scaleX, pose.scaleY);
+    ctx.translate(-x, -y);
+    return true;
   }
 
   /** Ícone do emote: pula para fora, sobe devagar sobre a cabeça e some no fim. */

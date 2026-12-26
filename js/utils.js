@@ -74,3 +74,19 @@ export function viewZoom(width) {
   if (!(width > 0)) return 1;
   return Math.min(1, Math.max(VIEW.minZoom, width / VIEW.minWidth));
 }
+
+/** Quanto tempo o herói e um yokai ficam brancos (e com a pose de golpe) depois de apanhar. */
+export const HURT_TIME = 0.15;
+export const HIT_FLASH = 0.08;
+
+/**
+ * Pose de quem levou um golpe: achata e alarga o corpo por um instante e inclina um pouco,
+ * voltando ao normal até `timer` chegar a 0. `timer` é o tempo que falta, `duration` o total.
+ * `strength` 1 para o herói, menos para yokais (e menos ainda para chefes, que são grandes).
+ */
+export function hurtPose(timer, duration, strength = 1) {
+  if (!(timer > 0) || !(duration > 0)) return null;
+  const k = Math.min(1, timer / duration); // 1 no golpe, 0 no fim
+  const s = Math.sin(k * Math.PI) * strength;
+  return { scaleX: 1 + 0.18 * s, scaleY: 1 - 0.16 * s, tilt: 0.14 * s * (k > 0.5 ? 1 : -1) };
+}
