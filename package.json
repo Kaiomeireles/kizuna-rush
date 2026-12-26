@@ -8,6 +8,7 @@
   "scripts": {
     "start": "npx serve .",
     "test": "node --test \"tests/**/*.test.mjs\"",
+    "lint": "npx --yes eslint@10 js/",
     "simular": "node tools/simular.mjs 20",
     "balanco": "node tools/balanco.mjs 40",
     "gifs": "node tools/gerar-gifs.mjs",
