@@ -309,7 +309,7 @@ export const BOSSES = [
   { at: 210, type: 'gashadokuro', hpMult: 0.2 },
   { at: 330, type: 'gashadokuro', hpMult: 0.6 },
   { at: 450, type: 'gashadokuro', hpMult: 1 },
-  { at: 550, type: 'gashadokuro', hpMult: 1.4 },
+  { at: 550, type: 'gashadokuro', hpMult: 1.2 },
 ];
 
 // Eventos: um círculo de yokais fecha em volta do herói, com uma brecha para fugir.
