@@ -2128,3 +2128,9 @@ h2 {
 .achievement small {
   color: var(--muted);
 }
+
+/* Títulos recebem foco quando a tela abre (para leitor de tela); sem contorno, porque não são clicáveis. */
+h1[tabindex='-1']:focus,
+h2[tabindex='-1']:focus {
+  outline: none;
+}

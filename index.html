@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kizuna Rush" />
   <!-- ?v= muda junto com o CSS: o GitHub Pages guarda style.css por 10 min e a página nova não pode usar o estilo velho. -->
-  <link rel="stylesheet" href="css/style.css?v=2026-12-23" />
+  <link rel="stylesheet" href="css/style.css?v=2026-12-26" />
 </head>
 <body>
   <canvas id="game" aria-label="Área do jogo"></canvas>
@@ -195,15 +195,15 @@
       <button class="btn" data-back>Voltar</button>
     </section>
 
-    <section id="screen-levelup" class="screen overlay hidden">
-      <h2>Subiu de nível!</h2>
+    <section id="screen-levelup" class="screen overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levelup-title">
+      <h2 id="levelup-title">Subiu de nível!</h2>
       <p class="tagline">Escolha uma melhoria</p>
       <div id="levelup-list" class="card-list choices"></div>
       <button id="btn-reroll" class="btn hidden"></button>
     </section>
 
-    <section id="screen-pause" class="screen overlay hidden">
-      <h2>Pausado</h2>
+    <section id="screen-pause" class="screen overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <h2 id="pause-title">Pausado</h2>
       <div id="pause-build" class="build"></div>
       <div class="menu-actions">
         <button id="btn-resume" class="btn primary">Continuar</button>
@@ -211,7 +211,7 @@
       </div>
     </section>
 
-    <section id="screen-gameover" class="screen overlay hidden">
+    <section id="screen-gameover" class="screen overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
       <h2 id="gameover-title">Fim de jogo</h2>
       <div id="gameover-stats" class="stats"></div>
       <div id="gameover-build" class="build-strip" aria-label="Sua build no fim da partida"></div>
