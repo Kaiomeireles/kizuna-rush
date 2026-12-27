@@ -271,6 +271,7 @@ Para ideias grandes, abra uma issue antes. Ao participar, você concorda com o [
 - [Mapas](docs/MAPAS.md)
 - [Progressão](docs/PROGRESSAO.md)
 - [Como criar uma arma nova](docs/CRIAR_ARMA.md)
+- [Arquitetura do código (com diagramas)](docs/ARQUITETURA.md)
 - [Modelo de dados](docs/MODELO_DE_DADOS.md)
 - [Ranking online](docs/RANKING_ONLINE.md)
 - [Dojo e Ameaça](docs/DOJO.md)

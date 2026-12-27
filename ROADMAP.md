@@ -143,7 +143,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 - [x] ESLint com verificação no GitHub Actions
 - [ ] Prettier com verificação no GitHub Actions
 - [ ] Deploy automático no GitHub Pages pelo Actions
-- [ ] Documentação de arquitetura com diagrama
+- [x] Documentação de arquitetura com diagrama ([docs/ARQUITETURA.md](docs/ARQUITETURA.md))
 - [ ] Refatorar renderer em camadas
 - [x] Medir desempenho com 300 yokais e registrar no README
 - [x] Guia "como criar uma arma nova"
