@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kizuna Rush" />
   <!-- ?v= muda junto com o CSS: o GitHub Pages guarda style.css por 10 min e a página nova não pode usar o estilo velho. -->
-  <link rel="stylesheet" href="css/style.css?v=2026-12-26" />
+  <link rel="stylesheet" href="css/style.css?v=2026-12-27" />
 </head>
 <body>
   <canvas id="game" aria-label="Área do jogo"></canvas>
@@ -91,6 +91,7 @@
         <div class="menu-foot">
           <p class="hint">Mover: WASD, setas ou arraste o dedo · Especial: Espaço · Pausa: P · Som: M · FPS: F</p>
           <button id="btn-colors" class="option-link" aria-pressed="false">Cores: padrão</button>
+          <button id="btn-news" class="option-link">Novidades <span id="news-badge" class="news-dot hidden" aria-label="tem novidade"></span></button>
         </div>
       </div>
     </section>
@@ -148,6 +149,13 @@
         <button class="btn tab" role="tab" data-tab="mundo">O mundo</button>
       </div>
       <div id="codex-list" class="card-list"></div>
+      <button class="btn" data-back>Voltar</button>
+    </section>
+
+ <section id="screen-news" class="screen page-screen hidden">
+      <h2>Novidades</h2>
+      <p class="tagline">O que mudou em cada atualização. Os números completos do balanceamento ficam nas <a id="news-link" target="_blank" rel="noopener">notas no GitHub</a>.</p>
+      <ol id="news-list" class="news"></ol>
       <button class="btn" data-back>Voltar</button>
     </section>
 

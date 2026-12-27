@@ -8,10 +8,11 @@ import { MenuStage } from './menu-stage.js';
 import { formatPlayTime, formatTime, nextTabIndex } from './utils.js';
 import { missionRows, secondsToReset } from './missoes.js';
 import { ACHIEVEMENTS, achievementRows } from './conquistas.js';
+import { NEWS, NEWS_URL, newsDate, unseenNews } from './novidades.js';
 
 const $ = (id) => document.getElementById(id);
 
-const SCREENS = ['menu', 'dojo', 'skins', 'codex', 'missions', 'ranking', 'levelup', 'pause', 'gameover'];
+const SCREENS = ['menu', 'dojo', 'skins', 'codex', 'missions', 'news', 'ranking', 'levelup', 'pause', 'gameover'];
 
 /** Ícone de uma arma (renderizado no Blender). Se o arquivo não existir, o ícone some e o resto fica igual. */
 function weaponIcon(id, folder = WEAPON_ART.iconPath) {
@@ -117,7 +118,7 @@ export class UI {
 
   /** Menu, Dojo, Enciclopédia e Ranking cobrem a tela toda, então o canvas do jogo não precisa ser desenhado. */
   menuCoversGame() {
-    return ['menu', 'dojo', 'skins', 'codex', 'missions', 'ranking'].some((name) => !$(`screen-${name}`).classList.contains('hidden'));
+    return ['menu', 'dojo', 'skins', 'codex', 'missions', 'news', 'ranking'].some((name) => !$(`screen-${name}`).classList.contains('hidden'));
   }
 
   hideScreens() {
@@ -548,6 +549,34 @@ export class UI {
   }
 
   /** Missões diárias: uma linha por missão, com barra de progresso e a recompensa. */
+  // ---------- Novidades ----------
+
+  /** Lista das atualizações, a mais nova primeiro. As que a pessoa ainda não tinha visto ganham o selo "nova". */
+  renderNews(save) {
+    $('news-link').href = NEWS_URL;
+    const seen = save.newsSeen ?? '';
+    $('news-list').replaceChildren(
+      ...NEWS.map((entry) => {
+        const item = el('li', 'news-entry');
+        const head = el('div', 'news-head');
+        head.append(el('h3', '', entry.title), el('time', 'news-date', newsDate(entry.id)));
+        head.lastChild.setAttribute('datetime', entry.id);
+        if (entry.id > seen) head.append(el('span', 'news-new', 'nova'));
+        const list = el('ul');
+        list.append(...entry.items.map((text) => el('li', '', text)));
+        item.append(head, list);
+        return item;
+      }),
+    );
+  }
+
+  /** Ponto no botão Novidades quando há atualização que a pessoa ainda não abriu. */
+  setNewsBadge(save) {
+    const count = unseenNews(save);
+    $('news-badge').classList.toggle('hidden', count === 0);
+    $('btn-news').setAttribute('aria-label', count ? `Novidades, ${count} ${count === 1 ? 'nova' : 'novas'}` : 'Novidades');
+  }
+
   renderMissions(save, now = new Date()) {
     const left = secondsToReset(now);
     const hours = Math.floor(left / 3600);

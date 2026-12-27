@@ -2134,3 +2134,72 @@ h1[tabindex='-1']:focus,
 h2[tabindex='-1']:focus {
   outline: none;
 }
+
+/* ---------- Novidades ---------- */
+
+.news-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: var(--cyan);
+  vertical-align: middle;
+}
+
+.news-dot.hidden {
+  display: none;
+}
+
+.news {
+  width: min(560px, 100%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.news-entry {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+}
+
+.news-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.news-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.news-date {
+  color: var(--muted, rgba(255, 255, 255, 0.6));
+  font-size: 13px;
+}
+
+.news-new {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.news-entry ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.page-screen .tagline a {
+  color: var(--cyan);
+}

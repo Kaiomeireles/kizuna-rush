@@ -41,6 +41,7 @@ Para ideias grandes, abra uma issue antes, assim ninguém trabalha à toa. Perso
 - Nas demos o balanceamento muda o tempo todo, de propósito: é a fase de deixar a 1.0 perfeita.
 - Depois da 1.0, os ajustes se juntam durante a semana e saem num patch só, no sábado.
 - Toda versão tem release no GitHub e entrada no [PATCH_NOTES.md](PATCH_NOTES.md), com buffs, nerfs e o motivo de cada mudança ([como decidimos](docs/BALANCEAMENTO.md)).
+- Mudança que quem joga vai notar ganha também uma linha curta em `js/novidades.js` (a página Novidades do menu), com a data do dia como `id`.
 
 ## Ritmo
 
