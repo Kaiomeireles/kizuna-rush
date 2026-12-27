@@ -222,12 +222,13 @@ npx serve .
 
 Depois abra o endereço que aparecer no terminal.
 
-Para rodar os testes e o lint, gerar de novo os GIFs do README e rodar o simulador de balanceamento:
+Para rodar os testes, o lint e a formatação (Prettier), gerar de novo os GIFs do README e rodar o simulador de balanceamento:
 
 ```bash
 npm install
 npm test
 npm run lint
+npm run format
 npm run gifs
 npm run simular
 npm run desempenho

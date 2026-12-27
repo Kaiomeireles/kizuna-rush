@@ -20,8 +20,12 @@ test('todo arquivo da lista existe', () => {
 
 test('todo código do jogo está na lista', () => {
   const js = [
-    ...readdirSync(new URL('js/', root)).filter((f) => f.endsWith('.js')).map((f) => `js/${f}`),
-    ...readdirSync(new URL('js/data/', root)).filter((f) => f.endsWith('.js')).map((f) => `js/data/${f}`),
+    ...readdirSync(new URL('js/', root))
+      .filter((f) => f.endsWith('.js'))
+      .map((f) => `js/${f}`),
+    ...readdirSync(new URL('js/data/', root))
+      .filter((f) => f.endsWith('.js'))
+      .map((f) => `js/data/${f}`),
   ];
   for (const file of js) assert.ok(shell.includes(file), `${file} falta em SHELL no sw.js`);
   for (const file of ['./', 'index.html', 'css/style.css', 'manifest.webmanifest']) assert.ok(shell.includes(file), file);

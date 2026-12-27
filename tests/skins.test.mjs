@@ -21,7 +21,10 @@ test('cada herói tem 11 skins: 3 comuns e 2 de cada outra raridade, com ids ún
 
 test('o preço sobe com a raridade', () => {
   const prices = Object.values(SKIN_RARITIES).map((r) => r.price);
-  assert.deepEqual(prices, [...prices].sort((a, b) => a - b));
+  assert.deepEqual(
+    prices,
+    [...prices].sort((a, b) => a - b),
+  );
 });
 
 test('as skins do jogo e as do Blender (skins_data.py) são as mesmas', () => {

@@ -1,7 +1,17 @@
 // Testes das missões diárias. Rode com: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MISSIONS, MISSIONS_PER_DAY, applyRunToMissions, dayKey, ensureDailyMissions, missionById, missionRows, missionsForDay, secondsToReset } from '../js/missoes.js';
+import {
+  MISSIONS,
+  MISSIONS_PER_DAY,
+  applyRunToMissions,
+  dayKey,
+  ensureDailyMissions,
+  missionById,
+  missionRows,
+  missionsForDay,
+  secondsToReset,
+} from '../js/missoes.js';
 
 const save = () => ({ coins: 0, missions: null });
 const run = (extra = {}) => ({ kills: 0, time: 0, level: 1, bosses: 0, coinsEarned: 0, victory: false, evolutions: [], ...extra });
@@ -49,7 +59,10 @@ test('missão de soma junta as partidas do dia e paga uma vez só', () => {
   const s = comMissoes(['abates', 'partidas', 'vitoria']);
   assert.deepEqual(applyRunToMissions(s, run({ kills: 250 }), hoje), []);
   const feitas = applyRunToMissions(s, run({ kills: 200 }), hoje);
-  assert.deepEqual(feitas.map((m) => m.id), ['abates']);
+  assert.deepEqual(
+    feitas.map((m) => m.id),
+    ['abates'],
+  );
   assert.equal(s.coins, missionById('abates').reward);
   applyRunToMissions(s, run({ kills: 999 }), hoje);
   assert.equal(s.coins, missionById('abates').reward + missionById('partidas').reward, 'abates não paga de novo; partidas fecha na 3ª');
@@ -77,7 +90,14 @@ test('linhas da tela mostram progresso de 0 a 1 e o que já foi feito', () => {
   const s = comMissoes(['abates', 'chefe', 'moedas']);
   applyRunToMissions(s, run({ kills: 100, bosses: 1, coinsEarned: 60 }), hoje);
   const rows = missionRows(s, hoje);
-  assert.deepEqual(rows.map((r) => [r.id, r.ratio, r.done]), [['abates', 0.25, false], ['chefe', 1, true], ['moedas', 0.5, false]]);
+  assert.deepEqual(
+    rows.map((r) => [r.id, r.ratio, r.done]),
+    [
+      ['abates', 0.25, false],
+      ['chefe', 1, true],
+      ['moedas', 0.5, false],
+    ],
+  );
 });
 
 test('save antigo sem missões ganha as de hoje', () => {

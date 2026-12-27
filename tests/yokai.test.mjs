@@ -19,7 +19,10 @@ const run = (game, seconds) => {
 test('Kitsune e Tengu existem e entram nas ondas', () => {
   for (const id of ['kitsune', 'tengu']) {
     assert.ok(ENEMIES[id], id);
-    assert.ok(WAVES.some((wave) => wave.pool.includes(id)), `${id} aparece em alguma onda`);
+    assert.ok(
+      WAVES.some((wave) => wave.pool.includes(id)),
+      `${id} aparece em alguma onda`,
+    );
   }
 });
 
@@ -56,7 +59,10 @@ test('a Kitsune nunca reaparece colada no herói, nem com ele junto ao muro', ()
   const kitsune = { radius: ENEMIES.kitsune.radius };
   for (let i = 0; i < 300; i++) {
     const p = game.blinkPoint(kitsune, blink);
-    assert.ok(Math.hypot(p.x - game.player.x, p.y - game.player.y) > 150, `ponto ${i} a ${Math.round(Math.hypot(p.x - game.player.x, p.y - game.player.y))}px`);
+    assert.ok(
+      Math.hypot(p.x - game.player.x, p.y - game.player.y) > 150,
+      `ponto ${i} a ${Math.round(Math.hypot(p.x - game.player.x, p.y - game.player.y))}px`,
+    );
   }
 });
 

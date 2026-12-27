@@ -33,7 +33,10 @@ test('ids são únicos, caminhos existem e os pré-requisitos apontam para melho
 test('toda melhoria tem ícone (ou retrato do herói, na maestria)', () => {
   for (const upgrade of META_UPGRADES) {
     if (upgrade.hero) {
-      assert.ok(HEROES.some((h) => h.id === upgrade.hero), `herói de ${upgrade.id}`);
+      assert.ok(
+        HEROES.some((h) => h.id === upgrade.hero),
+        `herói de ${upgrade.id}`,
+      );
       assert.ok(existsSync(new URL(`../assets/sprites/heroes/${upgrade.hero}/idle.png`, import.meta.url)));
     } else {
       assert.ok(existsSync(new URL(`../assets/sprites/dojo/${upgrade.id}.png`, import.meta.url)), `ícone de ${upgrade.id}`);
@@ -89,7 +92,16 @@ test('o Cofre do Dojo dá moedas iniciais e o Eco do Kizuna enche o especial mai
   const plain = newGame();
   const echo = newGame({ kizuna: 5 });
   for (const game of [plain, echo]) {
-    game.enemies.push({ type: 'hitodama', x: 500, y: 500, radius: 8, hp: 1, def: { xp: 1, coinChance: 0, coins: 0 }, knockX: 0, knockY: 0 });
+    game.enemies.push({
+      type: 'hitodama',
+      x: 500,
+      y: 500,
+      radius: 8,
+      hp: 1,
+      def: { xp: 1, coinChance: 0, coins: 0 },
+      knockX: 0,
+      knockY: 0,
+    });
     game.killEnemy(game.enemies[0]);
   }
   assert.equal(plain.ultimateCharge, 1);
@@ -172,7 +184,11 @@ test('a Ameaça deixa os yokais mais fortes e dá mais moedas, e o nível 0 não
   assert.equal(fierce.threat, 5);
   assert.ok(Math.abs(fierce.enemies[0].hp / calm.enemies[0].hp - (1 + THREAT.hp * 5)) < 1e-9);
   assert.ok(fierce.player.stats.coinMultiplier > calm.player.stats.coinMultiplier);
-  assert.equal(new Game(HEROES[0], { upgrades: {}, threat: 99 }, { onLevelUp() {}, onGameOver() {} }).threat, THREAT.max, 'o nível é limitado');
+  assert.equal(
+    new Game(HEROES[0], { upgrades: {}, threat: 99 }, { onLevelUp() {}, onGameOver() {} }).threat,
+    THREAT.max,
+    'o nível é limitado',
+  );
   assert.equal(new Game(HEROES[0], { upgrades: {} }, { onLevelUp() {}, onGameOver() {} }).threat, 0, 'save antigo sem Ameaça');
 });
 
@@ -189,10 +205,16 @@ test('a faixa do Dojo sobe com o progresso, do branco ao preto', async () => {
   assert.equal(dojoBelt(0.5).name, 'Faixa Verde');
   assert.equal(dojoBelt(0.6).name, 'Faixa Azul');
   assert.equal(dojoBelt(1).name, 'Faixa Preta');
-  assert.deepEqual(DOJO_BELTS.map((b) => b.from), [...DOJO_BELTS.map((b) => b.from)].sort((a, b) => a - b));
+  assert.deepEqual(
+    DOJO_BELTS.map((b) => b.from),
+    [...DOJO_BELTS.map((b) => b.from)].sort((a, b) => a - b),
+  );
 });
 
 test('o custo dos níveis cresce 60% por nível e não tem preço torto', () => {
   const upgrade = { baseCost: 100 };
-  assert.deepEqual([0, 1, 2, 3, 4].map((l) => metaUpgradeCost(upgrade, l)), [100, 160, 260, 410, 660]);
+  assert.deepEqual(
+    [0, 1, 2, 3, 4].map((l) => metaUpgradeCost(upgrade, l)),
+    [100, 160, 260, 410, 660],
+  );
 });

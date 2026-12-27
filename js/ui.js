@@ -1,6 +1,26 @@
 // Menus, HUD e telas em HTML. O canvas cuida só do jogo em si.
 
-import { ABILITY_ART, dojoBelt, ENEMIES, EVOLUTIONS, HEROES, MAPS, META_BRANCHES, META_UPGRADES, PASSIVES, RUN, SKIN_RARITIES, SPRITES, THREAT, WEAPONS, WEAPON_ART, YOKAI_SPRITES, isMapUnlocked, metaLockedReason, metaUpgradeCost } from './config.js';
+import {
+  ABILITY_ART,
+  dojoBelt,
+  ENEMIES,
+  EVOLUTIONS,
+  HEROES,
+  MAPS,
+  META_BRANCHES,
+  META_UPGRADES,
+  PASSIVES,
+  RUN,
+  SKIN_RARITIES,
+  SPRITES,
+  THREAT,
+  WEAPONS,
+  WEAPON_ART,
+  YOKAI_SPRITES,
+  isMapUnlocked,
+  metaLockedReason,
+  metaUpgradeCost,
+} from './config.js';
 import { LORE_ENEMIES, LORE_HEROES, LORE_MAPS, LORE_PASSIVES, LORE_WEAPONS, LORE_WORLD } from './lore.js';
 import { equippedSkin, heroSpriteId, ownsSkin, skinCount, skinPrice, skinsOfHero } from './skins.js';
 import { upgradeLevel } from './storage.js';
@@ -118,7 +138,9 @@ export class UI {
 
   /** Menu, Dojo, Enciclopédia e Ranking cobrem a tela toda, então o canvas do jogo não precisa ser desenhado. */
   menuCoversGame() {
-    return ['menu', 'dojo', 'skins', 'codex', 'missions', 'news', 'ranking'].some((name) => !$(`screen-${name}`).classList.contains('hidden'));
+    return ['menu', 'dojo', 'skins', 'codex', 'missions', 'news', 'ranking'].some(
+      (name) => !$(`screen-${name}`).classList.contains('hidden'),
+    );
   }
 
   hideScreens() {
@@ -329,7 +351,10 @@ export class UI {
     for (let i = 0; i < THREAT.max; i++) pips.append(el('i', i < level ? 'on' : i < limit ? 'open' : ''));
     const info = el('div', 'threat-info');
     info.append(el('small', '', 'Ameaça'), el('strong', '', `${level} · ${THREAT.names[level]}`), pips);
-    const detail = level === 0 ? 'Jogo normal.' : `Yokais +${Math.round(THREAT.hp * level * 100)}% vida, +${Math.round(THREAT.damage * level * 100)}% dano · +${Math.round(THREAT.coins * level * 100)}% moedas.`;
+    const detail =
+      level === 0
+        ? 'Jogo normal.'
+        : `Yokais +${Math.round(THREAT.hp * level * 100)}% vida, +${Math.round(THREAT.damage * level * 100)}% dano · +${Math.round(THREAT.coins * level * 100)}% moedas.`;
     const hint = level >= limit && level < THREAT.max ? ` Vença na Ameaça ${level} para abrir a próxima.` : '';
     info.append(el('p', '', detail + hint));
     box.replaceChildren(less, info, more);
@@ -383,7 +408,11 @@ export class UI {
         const head = el('header');
         const done = META_UPGRADES.filter((u) => u.branch === branch.id);
         const doneLevels = done.reduce((sum, u) => sum + (levels[u.id] ?? 0), 0);
-        head.append(el('h3', '', branch.name), el('p', '', branch.description), el('span', 'branch-count', `${doneLevels}/${done.reduce((sum, u) => sum + u.maxLevel, 0)}`));
+        head.append(
+          el('h3', '', branch.name),
+          el('p', '', branch.description),
+          el('span', 'branch-count', `${doneLevels}/${done.reduce((sum, u) => sum + u.maxLevel, 0)}`),
+        );
         const grid = el('div', 'dojo-grid');
         grid.append(...done.map((upgrade) => this.dojoCard(upgrade, save, onBuy, justBought)));
         section.append(head, grid);
@@ -479,7 +508,7 @@ export class UI {
           'Evolução',
           found ? result.name : '???',
           `${WEAPONS[evolution.weapon].name} no nível máximo + ${PASSIVES[evolution.passive].name}`,
-          found ? LORE_WEAPONS[evolution.into] ?? result.description : 'Ainda não descoberta.',
+          found ? (LORE_WEAPONS[evolution.into] ?? result.description) : 'Ainda não descoberta.',
           found,
           evolution.into,
         );
@@ -489,7 +518,9 @@ export class UI {
         .filter(([, weapon]) => !weapon.evolved)
         .map(([id, weapon]) => entry('Arma', weapon.name, weapon.description, LORE_WEAPONS[id] ?? '', true, id));
       cards.push(
-        ...Object.entries(PASSIVES).map(([id, passive]) => entry('Virtude', passive.name, passive.description, LORE_PASSIVES[id] ?? '', true, id, ABILITY_ART.iconPath)),
+        ...Object.entries(PASSIVES).map(([id, passive]) =>
+          entry('Virtude', passive.name, passive.description, LORE_PASSIVES[id] ?? '', true, id, ABILITY_ART.iconPath),
+        ),
       );
     } else if (tab === 'yokais') {
       cards = Object.entries(ENEMIES).map(([id, enemy]) => {
@@ -505,7 +536,16 @@ export class UI {
       });
     } else if (tab === 'herois') {
       cards = HEROES.map((hero) => {
-        const card = entry(`${hero.role} ${hero.glyph}`, hero.name, hero.description, LORE_HEROES[hero.id] ?? '', true, null, undefined, this.codexArt('hero', hero.id));
+        const card = entry(
+          `${hero.role} ${hero.glyph}`,
+          hero.name,
+          hero.description,
+          LORE_HEROES[hero.id] ?? '',
+          true,
+          null,
+          undefined,
+          this.codexArt('hero', hero.id),
+        );
         card.style.setProperty('--hero-color', hero.color);
         card.dataset.hero = hero.id;
         card.append(heroNumbers(save.heroStats?.[hero.id]));
@@ -581,7 +621,8 @@ export class UI {
     const left = secondsToReset(now);
     const hours = Math.floor(left / 3600);
     const minutes = Math.floor((left % 3600) / 60);
-    $('missions-tagline').textContent = `Renovam em ${hours} h ${String(minutes).padStart(2, '0')} min, à meia-noite. As moedas entram na hora em que a missão fecha. Partidas no Pátio da Academia não contam.`;
+    $('missions-tagline').textContent =
+      `Renovam em ${hours} h ${String(minutes).padStart(2, '0')} min, à meia-noite. As moedas entram na hora em que a missão fecha. Partidas no Pátio da Academia não contam.`;
     const amount = (mission, value) => (mission.metric === 'time' ? formatPlayTime(value) : value.toLocaleString('pt-BR'));
     $('missions-list').replaceChildren(
       ...missionRows(save, now).map((mission) => {
@@ -674,7 +715,16 @@ export class UI {
         const card = document.createElement('button');
         card.className = choice.kind === 'evolution' || choice.kind === 'chest' ? `card ${choice.kind}` : 'card';
         card.style.setProperty('--i', index); // atraso da animação de entrada
-        const levelText = choice.kind === 'evolution' ? 'Lendária' : choice.kind === 'chest' ? 'Rara' : choice.level ? (choice.isNew ? 'Nova' : `Nv ${choice.level}`) : '';
+        const levelText =
+          choice.kind === 'evolution'
+            ? 'Lendária'
+            : choice.kind === 'chest'
+              ? 'Rara'
+              : choice.level
+                ? choice.isNew
+                  ? 'Nova'
+                  : `Nv ${choice.level}`
+                : '';
         card.innerHTML = `
           <span class="level">${levelText}</span>
           <span class="tag">${KIND_LABEL[choice.kind]}</span>

@@ -87,7 +87,19 @@ export class Game {
     this.revives = effect('fenix'); // vezes que o herói volta ao cair
     this.rerolls = effect('cartas'); // trocas de cartas ao subir de nível
 
-    this.player = { x: 0, y: 0, vx: 0, vy: 0, radius: PLAYER_RADIUS, facing: 0, hp: stats.maxHp, hurtTimer: 0, invulnerable: 0, rooted: 0, stats };
+    this.player = {
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      radius: PLAYER_RADIUS,
+      facing: 0,
+      hp: stats.maxHp,
+      hurtTimer: 0,
+      invulnerable: 0,
+      rooted: 0,
+      stats,
+    };
     this.weapons = [{ id: hero.weapon, level: 1, timer: 0.3 }];
     this.passives = {};
     this.evolutions = []; // ids das armas evoluídas nesta partida
@@ -618,7 +630,15 @@ export class Game {
           this.floatText(player.x, player.y - 34, 'Preso na teia!', '#f4f0ff', { big: true });
         }
         const webby = hazard.web > 0 || hazard.root > 0;
-        this.effects.push({ kind: 'explosion', x: hazard.x, y: hazard.y, radius: hazard.radius, life: 0.35, maxLife: 0.35, color: webby ? '#f4f0ff' : '#ff4d4d' });
+        this.effects.push({
+          kind: 'explosion',
+          x: hazard.x,
+          y: hazard.y,
+          radius: hazard.radius,
+          life: 0.35,
+          maxLife: 0.35,
+          color: webby ? '#f4f0ff' : '#ff4d4d',
+        });
         this.shake(webby ? 2 : 5);
         this.sound('burst');
         if (hazard.web > 0) {
@@ -740,7 +760,15 @@ export class Game {
     const { player } = this;
     const quick = boss.enraged ? 0.85 : 1;
     const web = (x, y) =>
-      this.addHazard({ x, y, radius: attack.webRadius, delay: attack.webDelay * quick, damage: attack.webDamage, web: attack.webDuration, slow: attack.webSlow });
+      this.addHazard({
+        x,
+        y,
+        radius: attack.webRadius,
+        delay: attack.webDelay * quick,
+        damage: attack.webDamage,
+        web: attack.webDuration,
+        slow: attack.webSlow,
+      });
 
     if (step === 0) {
       const angle = Math.atan2(player.y - boss.y, player.x - boss.x);

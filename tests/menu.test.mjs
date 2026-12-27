@@ -20,7 +20,10 @@ test('todo id que o main.js e o ui.js procuram existe no index.html', () => {
 });
 
 test('cada tela do ui.js existe no HTML', () => {
-  const screens = read('ui.js').match(/const SCREENS = \[([^\]]+)\]/)[1].match(/'([a-z]+)'/g).map((s) => s.slice(1, -1));
+  const screens = read('ui.js')
+    .match(/const SCREENS = \[([^\]]+)\]/)[1]
+    .match(/'([a-z]+)'/g)
+    .map((s) => s.slice(1, -1));
   for (const name of screens) assert.ok(idsInHtml.has(`screen-${name}`), `screen-${name}`);
 });
 

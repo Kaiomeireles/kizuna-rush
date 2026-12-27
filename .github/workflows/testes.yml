@@ -1,5 +1,5 @@
-# Roda os testes e o lint a cada push na main e em cada pull request.
-# Os testes não precisam de dependências (só Node), então não há npm install; o lint baixa o ESLint pelo npx.
+# Roda os testes, o lint e a conferência de formatação a cada push na main e em cada pull request.
+# Os testes não precisam de dependências (só Node), então não há npm install; o lint e a formatação baixam o ESLint e o Prettier pelo npx.
 name: Testes
 
 on:
@@ -20,3 +20,4 @@ jobs:
           node-version: 22
       - run: npm test
       - run: npm run lint
+      - run: npm run format:check

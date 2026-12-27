@@ -67,10 +67,7 @@ export const NEWS = [
   {
     id: '2026-12-15',
     title: 'Tengu: trajes, emotes e ranking do mundo',
-    items: [
-      '33 trajes no Guarda-roupa e quatro emotes (Z X C V).',
-      'Ranking do mundo todo, separado por mapa e por Ameaça.',
-    ],
+    items: ['33 trajes no Guarda-roupa e quatro emotes (Z X C V).', 'Ranking do mundo todo, separado por mapa e por Ameaça.'],
   },
 ];
 
@@ -88,6 +85,19 @@ export function markNewsSeen(save, news = NEWS) {
 /** "26 de dezembro de 2026" a partir de "2026-12-26", sem depender do fuso do aparelho. */
 export function newsDate(id) {
   const [year, month, day] = id.split('-').map(Number);
-  const months = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const months = [
+    'janeiro',
+    'fevereiro',
+    'março',
+    'abril',
+    'maio',
+    'junho',
+    'julho',
+    'agosto',
+    'setembro',
+    'outubro',
+    'novembro',
+    'dezembro',
+  ];
   return `${day} de ${months[month - 1]} de ${year}`;
 }
