@@ -27,6 +27,9 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - **Reação ao golpe** (`hurtPose` em `js/utils.js`): quem apanha achata, alarga e inclina por um instante, além de piscar. Yokais balançam menos que o herói e chefes menos ainda; com `prefers-reduced-motion` não há pose. Os tempos do golpe viraram `HURT_TIME` e `HIT_FLASH`. Testes em `tests/animacao.test.mjs`.
 - **Acessibilidade dos menus:** abas da Enciclopédia e do Ranking com setas, Home e End (só a aba escolhida entra no Tab); subir de nível, pausa e fim de jogo são `role="dialog"` com `aria-modal` e título; ao abrir uma tela o foco vai para o título dela. Testes em `tests/acessibilidade.test.mjs`.
 - **Lint no CI:** `eslint.config.mjs` no repositório, `npm run lint` e um passo no workflow de testes.
+- **Página Novidades** (`js/novidades.js`): botão no rodapé do menu com o resumo de cada atualização, da mais nova para a mais antiga, e link para as notas completas. Um ponto no botão avisa quando há atualização que a pessoa ainda não abriu; o save ganhou `newsSeen`. Testes em `tests/novidades.test.mjs`.
+- **Prettier no CI:** `.prettierrc.json`, `npm run format` e `npm run format:check`, com um passo no workflow de testes. O código foi formatado uma vez, sem mudar nenhuma regra.
+- **Documentação da arquitetura** em [docs/ARQUITETURA.md](docs/ARQUITETURA.md), com o diagrama dos módulos e o caminho de um quadro.
 
 ### Alterado
 - **Balanceamento:** o Gashadokuro dos 9:10 em Asakusa tem 1,2x de vida em vez de 1,4x. Detalhes nas [notas de atualização](PATCH_NOTES.md).

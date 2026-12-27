@@ -55,6 +55,7 @@ Na simulação de 25/12 (60 partidas em Kyoto, com bot), a vitória ficou em **4
 Na simulação de 26/12 (40 partidas por herói em Asakusa, com bot), a vitória passou de **30%** para **38%** (Akari 38%, Daichi 43%, Yumi 33%). Kyoto, medido no mesmo dia, ficou em **48%** e não mudou. *Números de bot, não de gente: servem para comparar.*
 
 ### ✨ Novo
+- **Novidades no menu:** o botão **Novidades**, no rodapé do menu, mostra um resumo de cada atualização sem sair do jogo. Um ponto no botão avisa quando saiu algo que você ainda não viu.
 - **Golpe que se sente:** além de piscar, o herói e os yokais achatam e inclinam por um instante quando apanham. Quem pede menos movimento no sistema não vê esse balanço.
 - **Menus pelo teclado:** as abas da Enciclopédia e do Ranking trocam com as setas, e quem usa leitor de tela ouve o nome de cada tela que abre.
 - **Modo retrato:** com o celular em pé, a câmera se afasta um pouco para mostrar mais dos lados. Antes, o yokai que nascia de lado chegava quase na hora.
