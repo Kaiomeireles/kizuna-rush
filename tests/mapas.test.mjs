@@ -25,7 +25,11 @@ test('ondas começam em 0 e ficam em ordem crescente; chefes e eventos também',
   for (const map of MAPS) {
     assert.equal(map.waves[0].from, 0, map.id);
     for (const list of [map.waves.map((w) => w.from), map.bosses.map((b) => b.at), map.events.map((e) => e.at)]) {
-      assert.deepEqual(list, [...list].sort((a, b) => a - b), map.id);
+      assert.deepEqual(
+        list,
+        [...list].sort((a, b) => a - b),
+        map.id,
+      );
     }
   }
 });

@@ -41,11 +41,19 @@ test('a carta de evolução só aparece com a arma no nível 5 e a passiva certa
   const game = newGame();
   give(game, 'shuriken', 4);
   game.passives.vento = 1;
-  assert.equal(game.rollChoices().some((c) => c.kind === 'evolution'), false, 'nível 4 não evolui');
+  assert.equal(
+    game.rollChoices().some((c) => c.kind === 'evolution'),
+    false,
+    'nível 4 não evolui',
+  );
 
   game.weapons[0].level = 5;
   delete game.passives.vento;
-  assert.equal(game.rollChoices().some((c) => c.kind === 'evolution'), false, 'sem a passiva não evolui');
+  assert.equal(
+    game.rollChoices().some((c) => c.kind === 'evolution'),
+    false,
+    'sem a passiva não evolui',
+  );
 
   game.passives.vento = 1;
   const choices = game.rollChoices();

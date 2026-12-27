@@ -50,7 +50,10 @@ test('o banco aceita uma partida vencida no tempo do jogo', () => {
 
 test('o banco conhece todos os heróis do jogo', () => {
   const [, lista] = schema.match(/hero_id in \(([^)]+)\)/);
-  const noBanco = lista.match(/'([^']+)'/g).map((id) => id.slice(1, -1)).sort();
+  const noBanco = lista
+    .match(/'([^']+)'/g)
+    .map((id) => id.slice(1, -1))
+    .sort();
   assert.deepEqual(noBanco, HEROES.map((h) => h.id).sort());
 });
 

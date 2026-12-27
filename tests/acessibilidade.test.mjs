@@ -19,7 +19,11 @@ test('outras teclas não mexem nas abas', () => {
 });
 
 test('subir de nível, pausa e fim de jogo são diálogos com título', () => {
-  for (const [screen, title] of [['levelup', 'levelup-title'], ['pause', 'pause-title'], ['gameover', 'gameover-title']]) {
+  for (const [screen, title] of [
+    ['levelup', 'levelup-title'],
+    ['pause', 'pause-title'],
+    ['gameover', 'gameover-title'],
+  ]) {
     const tag = html.match(new RegExp(`<section id="screen-${screen}"[^>]*>`))[0];
     assert.match(tag, /role="dialog"/);
     assert.match(tag, /aria-modal="true"/);

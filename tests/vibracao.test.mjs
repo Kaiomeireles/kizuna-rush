@@ -34,6 +34,10 @@ test('sem suporte a vibração não faz nada e não quebra', () => {
 });
 
 test('se o navegador recusar a vibração, o jogo segue', () => {
-  const haptics = createHaptics({ vibrate: () => { throw new Error('bloqueado'); } });
+  const haptics = createHaptics({
+    vibrate: () => {
+      throw new Error('bloqueado');
+    },
+  });
   assert.equal(haptics.hurt(), false);
 });

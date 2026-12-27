@@ -3,9 +3,37 @@
 
 // Termos escritos sem acento e em minúsculas. A lista é curta de propósito: melhor poucos falsos positivos.
 const BLOQUEADOS = [
-  'porra', 'caralho', 'cacete', 'merda', 'bosta', 'puta', 'puto', 'viado', 'buceta', 'piroca', 'punheta',
-  'foder', 'fodase', 'foda-se', 'cuzao', 'arrombado', 'otario', 'babaca', 'vagabundo', 'desgraca',
-  'fuck', 'shit', 'bitch', 'asshole', 'dick', 'cunt', 'nigger', 'faggot', 'retard', 'nazi', 'hitler',
+  'porra',
+  'caralho',
+  'cacete',
+  'merda',
+  'bosta',
+  'puta',
+  'puto',
+  'viado',
+  'buceta',
+  'piroca',
+  'punheta',
+  'foder',
+  'fodase',
+  'foda-se',
+  'cuzao',
+  'arrombado',
+  'otario',
+  'babaca',
+  'vagabundo',
+  'desgraca',
+  'fuck',
+  'shit',
+  'bitch',
+  'asshole',
+  'dick',
+  'cunt',
+  'nigger',
+  'faggot',
+  'retard',
+  'nazi',
+  'hitler',
 ];
 
 const LEET = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's', '!': 'i' };
@@ -62,7 +90,10 @@ export function temPalavrao(texto) {
 
 /** Apelido pronto para o ranking: sem palavrão, sem espaços sobrando, no máximo 16 letras. */
 export function apelidoLimpo(nome) {
-  const nomeCurto = String(nome ?? '').replace(/\s+/g, ' ').trim().slice(0, 16);
+  const nomeCurto = String(nome ?? '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 16);
   if (!nomeCurto || temPalavrao(nomeCurto)) return 'Anônimo';
   return nomeCurto;
 }

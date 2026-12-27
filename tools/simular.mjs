@@ -77,7 +77,10 @@ const summary = summarize();
 const table = (group) =>
   Object.entries(group)
     .sort((a, b) => b[1].winRate - a[1].winRate)
-    .map(([id, s]) => `  ${id.padEnd(12)} ${String(s.runs).padStart(4)} partidas  ${(s.winRate * 100).toFixed(0).padStart(3)}% vitórias  ${s.averageTime}s em média`)
+    .map(
+      ([id, s]) =>
+        `  ${id.padEnd(12)} ${String(s.runs).padStart(4)} partidas  ${(s.winRate * 100).toFixed(0).padStart(3)}% vitórias  ${s.averageTime}s em média`,
+    )
     .join('\n');
 
 console.log(`${summary.totalRuns} partidas simuladas\n`);

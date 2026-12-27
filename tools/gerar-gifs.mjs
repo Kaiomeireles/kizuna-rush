@@ -270,7 +270,11 @@ record('mapa-asakusa', prepareGame('akari', 60, { prefer: ['shuriken'] }), {
 });
 record('mapa-kyoto', prepareGame('daichi', 150, { prefer: ['katana'], map: kyoto }), {
   frames: 30,
-  caption: { title: 'Caminho dos Mil Torii · Kyoto', text: 'Fileiras de torii, bordos e muitas Kitsune e Tengu.', color: kyoto.palette.accent },
+  caption: {
+    title: 'Caminho dos Mil Torii · Kyoto',
+    text: 'Fileiras de torii, bordos e muitas Kitsune e Tengu.',
+    color: kyoto.palette.accent,
+  },
 });
 
 record(

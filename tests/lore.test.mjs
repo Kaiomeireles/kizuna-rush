@@ -12,6 +12,20 @@ test('toda arma, yokai, passiva, herói e mapa tem história', () => {
   assert.deepEqual(faltando(Object.keys(WEAPONS), LORE_WEAPONS), [], 'armas');
   assert.deepEqual(faltando(Object.keys(ENEMIES), LORE_ENEMIES), [], 'yokais');
   assert.deepEqual(faltando(Object.keys(PASSIVES), LORE_PASSIVES), [], 'passivas');
-  assert.deepEqual(faltando(HEROES.map((h) => h.id), LORE_HEROES), [], 'heróis');
-  assert.deepEqual(faltando(MAPS.map((m) => m.id), LORE_MAPS), [], 'mapas');
+  assert.deepEqual(
+    faltando(
+      HEROES.map((h) => h.id),
+      LORE_HEROES,
+    ),
+    [],
+    'heróis',
+  );
+  assert.deepEqual(
+    faltando(
+      MAPS.map((m) => m.id),
+      LORE_MAPS,
+    ),
+    [],
+    'mapas',
+  );
 });

@@ -48,7 +48,8 @@ export const LORE_PASSIVES = {
 };
 
 export const LORE_HEROES = {
-  akari: 'Entregadora de Shinjuku. Aprendeu a correr pelos telhados fugindo da própria ansiedade. Seu laço é a avó, no último andar de um prédio que a fenda ameaça.',
+  akari:
+    'Entregadora de Shinjuku. Aprendeu a correr pelos telhados fugindo da própria ansiedade. Seu laço é a avó, no último andar de um prédio que a fenda ameaça.',
   daichi: 'Neto do dono do dojo de kendō que ia fechar. Fala pouco e busca os alunos pequenos na saída da escola todos os dias.',
   yumi: 'Estudante de biblioteconomia de Kyoto. Anota o nome de cada yokai que sela, porque acha que ninguém merece ser esquecido.',
 };

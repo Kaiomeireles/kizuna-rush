@@ -1,7 +1,20 @@
 // Pré-carrega as imagens dos menus e das cartas assim que o jogo abre. Sem isto, cada tela baixava
 // o ícone só na hora de aparecer, e a carta ficava vazia até o arquivo chegar (pior em conexão lenta).
 
-import { ABILITY_ART, CHEST, ENEMIES, EVOLUTIONS, HEROES, MAPS, META_UPGRADES, PASSIVES, SPRITES, WEAPONS, WEAPON_ART, YOKAI_SPRITES } from './config.js';
+import {
+  ABILITY_ART,
+  CHEST,
+  ENEMIES,
+  EVOLUTIONS,
+  HEROES,
+  MAPS,
+  META_UPGRADES,
+  PASSIVES,
+  SPRITES,
+  WEAPONS,
+  WEAPON_ART,
+  YOKAI_SPRITES,
+} from './config.js';
 
 /** Endereço de toda imagem que um menu ou carta pode mostrar. */
 export function artUrls() {

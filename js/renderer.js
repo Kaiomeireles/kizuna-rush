@@ -78,7 +78,12 @@ export class Renderer {
   }
 
   newDrop(anywhere = false) {
-    return { x: rand(-100, window.innerWidth + 100), y: anywhere ? rand(0, window.innerHeight) : rand(-60, -10), len: rand(10, 24), speed: rand(700, 1100) };
+    return {
+      x: rand(-100, window.innerWidth + 100),
+      y: anywhere ? rand(0, window.innerHeight) : rand(-60, -10),
+      len: rand(10, 24),
+      speed: rand(700, 1100),
+    };
   }
 
   newFirefly() {
@@ -353,7 +358,12 @@ export class Renderer {
     ctx.fill();
     ctx.fillStyle = '#3b2418';
     ctx.fillRect(x - 5, y - 34, 10, 38);
-    for (const [dx, dy, r, color] of [[0, -62, 34, '#c9332a'], [-22, -48, 24, '#e2552d'], [22, -50, 25, '#d94427'], [4, -78, 22, '#ee6a35']]) {
+    for (const [dx, dy, r, color] of [
+      [0, -62, 34, '#c9332a'],
+      [-22, -48, 24, '#e2552d'],
+      [22, -50, 25, '#d94427'],
+      [4, -78, 22, '#ee6a35'],
+    ]) {
       ctx.fillStyle = color;
       ctx.beginPath();
       ctx.arc(x + dx, y + dy, r, 0, TAU);
@@ -536,7 +546,7 @@ export class Renderer {
       if (h.state === 'warning') {
         const t = Math.min(1, h.age / h.delay);
         const blink = 0.5 + 0.5 * Math.sin(h.age * 18);
-        ctx.fillStyle = `rgba(${hr}, ${hg}, ${hb}, ${0.10 + 0.12 * t})`;
+        ctx.fillStyle = `rgba(${hr}, ${hg}, ${hb}, ${0.1 + 0.12 * t})`;
         ctx.beginPath();
         ctx.arc(h.x, h.y, h.radius, 0, TAU);
         ctx.fill();
@@ -577,7 +587,7 @@ export class Renderer {
   drawWeb(x, y, radius, fade = 1) {
     const { ctx } = this;
     ctx.save();
-    ctx.fillStyle = `rgba(230, 225, 255, ${0.10 * fade})`;
+    ctx.fillStyle = `rgba(230, 225, 255, ${0.1 * fade})`;
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, TAU);
     ctx.fill();
@@ -1047,7 +1057,14 @@ export class Renderer {
     // Borda vermelha quando a vida está baixa.
     const hpRatio = game.player.hp / game.player.stats.maxHp;
     if (hpRatio < 0.3) {
-      const vignette = ctx.createRadialGradient(width / 2, height / 2, Math.min(width, height) * 0.3, width / 2, height / 2, Math.max(width, height) * 0.7);
+      const vignette = ctx.createRadialGradient(
+        width / 2,
+        height / 2,
+        Math.min(width, height) * 0.3,
+        width / 2,
+        height / 2,
+        Math.max(width, height) * 0.7,
+      );
       vignette.addColorStop(0, 'rgba(255, 0, 40, 0)');
       vignette.addColorStop(1, `rgba(255, 0, 40, ${0.35 * (1 - hpRatio / 0.3)})`);
       ctx.fillStyle = vignette;

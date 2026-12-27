@@ -85,7 +85,16 @@ function neonRain(a, step, delay, len) {
     if (beat === 0) a.tone({ freq: chord.root, type: 'sawtooth', duration: len * 7, volume: 0.07, attack: 0.02, delay, out, lowpass: 380 });
   } else {
     const octave = beat % 4 === 3 ? 2 : 1;
-    a.tone({ freq: chord.root * octave, type: 'sawtooth', duration: len * 0.9, volume: 0.085, attack: 0.004, delay, out, lowpass: 420 + hot * 500 });
+    a.tone({
+      freq: chord.root * octave,
+      type: 'sawtooth',
+      duration: len * 0.9,
+      volume: 0.085,
+      attack: 0.004,
+      delay,
+      out,
+      lowpass: 420 + hot * 500,
+    });
   }
 
   // Bateria: bumbo nos tempos, caixa no 2 e no 4, chimbal nos contratempos.
@@ -104,7 +113,16 @@ function neonRain(a, step, delay, len) {
     for (let i = 0; i < 2; i++) {
       const tone = chord.tones[pattern[(step * 2 + i) % pattern.length]];
       const octave = (step * 2 + i) % 8 >= 4 ? 4 : 2;
-      a.tone({ freq: semi(chord.root * 4 * octave / 2, tone), type: 'square', duration: len * 0.55, volume: 0.022, attack: 0.003, delay: delay + (len / 2) * i, out, lowpass: 2600 });
+      a.tone({
+        freq: semi((chord.root * 4 * octave) / 2, tone),
+        type: 'square',
+        duration: len * 0.55,
+        volume: 0.022,
+        attack: 0.003,
+        delay: delay + (len / 2) * i,
+        out,
+        lowpass: 2600,
+      });
     }
   }
 
@@ -185,7 +203,8 @@ function dojoDrums(a, step, delay, len) {
   }
 
   // Fue: flauta ao fundo, de vez em quando.
-  if (step % 32 === 16 && hot > 0.45) a.flute({ freq: scaleNote(329.63, pickOne([4, 5, 6, 7])), duration: len * 8, volume: 0.05, delay, out });
+  if (step % 32 === 16 && hot > 0.45)
+    a.flute({ freq: scaleNote(329.63, pickOne([4, 5, 6, 7])), duration: len * 8, volume: 0.05, delay, out });
 }
 
 const BATTLE_MUSIC = {
@@ -309,7 +328,11 @@ export class AudioEngine {
     const wet = ctx.createGain();
     wet.gain.value = 0.5;
     this.reverb.connect(wet).connect(this.master);
-    for (const [bus, amount] of [[this.music, 0.3], [this.sfx, 0.1], [this.ambienceOut, 0.25]]) {
+    for (const [bus, amount] of [
+      [this.music, 0.3],
+      [this.sfx, 0.1],
+      [this.ambienceOut, 0.25],
+    ]) {
       const send = ctx.createGain();
       send.gain.value = amount;
       bus.connect(send).connect(this.reverb);
@@ -427,7 +450,12 @@ export class AudioEngine {
 
   /** Sino: vários parciais fora de harmonia, que somem em tempos diferentes. */
   bell({ freq, duration = 2, volume = 0.1, delay = 0, out = this.sfx }) {
-    [[1, 1], [2.76, 0.5], [5.4, 0.3], [8.93, 0.15]].forEach(([ratio, level], i) => {
+    [
+      [1, 1],
+      [2.76, 0.5],
+      [5.4, 0.3],
+      [8.93, 0.15],
+    ].forEach(([ratio, level], i) => {
       this.tone({ freq: freq * ratio, duration: duration / (1 + i * 0.7), volume: volume * level, delay, attack: 0.002, out });
     });
   }
@@ -516,7 +544,14 @@ export class AudioEngine {
   raindrops() {
     const count = 5 + Math.floor(Math.random() * 5);
     for (let i = 0; i < count; i++) {
-      this.noise({ from: (1100 + Math.random() * 900) * this.vary(0.1), q: 1.1, duration: 0.03, volume: 0.05 + Math.random() * 0.04, delay: Math.random() * 0.6, out: this.ambienceOut });
+      this.noise({
+        from: (1100 + Math.random() * 900) * this.vary(0.1),
+        q: 1.1,
+        duration: 0.03,
+        volume: 0.05 + Math.random() * 0.04,
+        delay: Math.random() * 0.6,
+        out: this.ambienceOut,
+      });
     }
   }
 
@@ -530,7 +565,8 @@ export class AudioEngine {
   cricket() {
     const f = 4300 * this.vary(0.08);
     const n = 3 + Math.floor(Math.random() * 3);
-    for (let i = 0; i < n; i++) this.tone({ freq: f, to: f * 1.02, duration: 0.03, volume: 0.04, attack: 0.004, delay: i * 0.055, out: this.ambienceOut });
+    for (let i = 0; i < n; i++)
+      this.tone({ freq: f, to: f * 1.02, duration: 0.03, volume: 0.04, attack: 0.004, delay: i * 0.055, out: this.ambienceOut });
   }
 
   /** Sininho de vento (furin): uma nota aguda de vidro. */
@@ -542,7 +578,8 @@ export class AudioEngine {
   bird() {
     const f = 2500 * this.vary(0.25);
     const n = 2 + Math.floor(Math.random() * 2);
-    for (let i = 0; i < n; i++) this.tone({ freq: f, to: f * 1.45, duration: 0.09, volume: 0.05, attack: 0.01, delay: i * 0.14, out: this.ambienceOut });
+    for (let i = 0; i < n; i++)
+      this.tone({ freq: f, to: f * 1.45, duration: 0.09, volume: 0.05, attack: 0.01, delay: i * 0.14, out: this.ambienceOut });
   }
 
   /** Começa o clima do mapa: camada contínua de ruído e eventos sorteados. */
@@ -719,7 +756,14 @@ const EFFECTS = {
   kusari: (a) => {
     const v = a.vary(0.1);
     for (let i = 0; i < 3; i++) {
-      a.noise({ from: (3800 + Math.random() * 1800) * v, to: 2400, q: 9, duration: 0.05, volume: 0.28, delay: i * 0.045 + Math.random() * 0.012 });
+      a.noise({
+        from: (3800 + Math.random() * 1800) * v,
+        to: 2400,
+        q: 9,
+        duration: 0.05,
+        volume: 0.28,
+        delay: i * 0.045 + Math.random() * 0.012,
+      });
       a.tone({ freq: (2600 + Math.random() * 900) * v, duration: 0.06, volume: 0.04, delay: i * 0.045 });
     }
     a.noise({ from: 500 * v, to: 2400 * v, q: 1, duration: 0.22, volume: 0.2, attack: 0.08 });

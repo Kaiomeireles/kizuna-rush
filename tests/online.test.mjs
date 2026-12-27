@@ -4,10 +4,12 @@ import assert from 'node:assert/strict';
 globalThis.localStorage = { getItem: () => null, setItem: () => {} };
 const { OnlineLeaderboard, fromRow } = await import('../js/online.js');
 
-const fakeFetch = (log, body = '[]') => async (url, init) => {
-  log.push({ url: String(url), init });
-  return { ok: true, status: 200, text: async () => body };
-};
+const fakeFetch =
+  (log, body = '[]') =>
+  async (url, init) => {
+    log.push({ url: String(url), init });
+    return { ok: true, status: 200, text: async () => body };
+  };
 
 test('o ranking do mundo filtra por mapa, Ameaça e semana', async () => {
   const log = [];
@@ -34,7 +36,10 @@ test('o envio leva mapa e Ameaça e devolve as posições', async () => {
   const log = [];
   const body = JSON.stringify([{ out_id: 'abc', out_rank: 3, out_week_rank: 1 }]);
   const online = new OnlineLeaderboard({ url: 'https://x.supabase.co', key: 'k' }, fakeFetch(log, body));
-  const out = await online.submit({ name: 'Kaio', heroId: 'akari', time: 100, kills: 50, level: 5, victory: false, score: 1300, mapId: 'patio', threat: 2 }, '0.3.0');
+  const out = await online.submit(
+    { name: 'Kaio', heroId: 'akari', time: 100, kills: 50, level: 5, victory: false, score: 1300, mapId: 'patio', threat: 2 },
+    '0.3.0',
+  );
   assert.deepEqual(out, { id: 'abc', rank: 3, weekRank: 1 });
   const sent = JSON.parse(log[0].init.body);
   assert.equal(sent.p_map_id, 'patio');
