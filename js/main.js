@@ -18,6 +18,7 @@ import { addRunToHeroStats, addRunToTotals, loadSave, writeSave } from './storag
 import { applyRunToMissions } from './missoes.js';
 import { checkAchievements, runFromResult, runSnapshot } from './conquistas.js';
 import { QualityGovernor } from './qualidade.js';
+import { markNewsSeen } from './novidades.js';
 import { UI } from './ui.js';
 
 const $ = (id) => document.getElementById(id);
@@ -47,6 +48,7 @@ function openMenu() {
   audio.stopAmbience();
   ui.setHudVisible(false);
   ui.renderMenu(save, selectHero, selectMap, selectThreat);
+  ui.setNewsBadge(save);
   ui.show('menu');
 }
 
@@ -359,6 +361,13 @@ document.getElementById('btn-missions').addEventListener('click', () => {
   ui.show('missions');
 });
 document.getElementById('btn-codex').addEventListener('click', openCodex);
+$('btn-news').addEventListener('click', () => {
+  ui.renderNews(save); // mostra o selo "nova" antes de marcar como visto
+  markNewsSeen(save);
+  writeSave(save);
+  ui.setNewsBadge(save);
+  ui.show('news');
+});
 document.getElementById('btn-hero-sheet').addEventListener('click', openHeroSheet);
 ui.bindTabKeys($('codex-tabs'));
 ui.bindTabKeys($('ranking-tabs'));
