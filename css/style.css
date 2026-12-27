@@ -2162,6 +2162,7 @@ h2[tabindex='-1']:focus {
 
 .news-entry {
   padding: 14px 16px;
+  text-align: left;
   border-radius: var(--radius);
   background: var(--panel);
   border: 1px solid var(--panel-border);
