@@ -26,6 +26,7 @@ const defaultSave = () => ({
   fixedJoystick: false, // joystick fixo no canto (celular)
   colorMode: 'padrao', // 'padrao' ou 'daltonismo' (js/cores.js)
   showFps: false,
+  challenge: null, // { week, runs, best, won }: desafio da semana (js/desafio.js)
   newsSeen: '', // data (AAAA-MM-DD) da atualização mais nova que já abriu em Novidades
 });
 

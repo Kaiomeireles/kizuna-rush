@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kizuna Rush" />
   <!-- ?v= muda junto com o CSS: o GitHub Pages guarda style.css por 10 min e a página nova não pode usar o estilo velho. -->
-  <link rel="stylesheet" href="css/style.css?v=2026-12-27b" />
+  <link rel="stylesheet" href="css/style.css?v=2026-12-28" />
 </head>
 <body>
   <canvas id="game" aria-label="Área do jogo"></canvas>
@@ -87,6 +87,20 @@
 
         <h2 class="section-title">Mapa</h2>
         <div id="map-list" class="map-strip"></div>
+
+        <h2 class="section-title">Desafio da semana</h2>
+        <section id="challenge-card" class="challenge" aria-labelledby="challenge-name">
+          <div class="challenge-head">
+            <span id="challenge-kanji" class="challenge-kanji" aria-hidden="true"></span>
+            <div>
+              <h3 id="challenge-name"></h3>
+              <p id="challenge-when" class="challenge-when"></p>
+            </div>
+          </div>
+          <ul id="challenge-rules" class="challenge-rules"></ul>
+          <p id="challenge-best" class="challenge-best"></p>
+          <button id="btn-challenge" class="btn">Jogar o desafio</button>
+        </section>
 
         <div class="menu-foot">
           <p class="hint">Mover: WASD, setas ou arraste o dedo · Especial: Espaço · Pausa: P · Som: M · FPS: F</p>

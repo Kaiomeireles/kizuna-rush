@@ -19,6 +19,7 @@ import { applyRunToMissions } from './missoes.js';
 import { checkAchievements, runFromResult, runSnapshot } from './conquistas.js';
 import { QualityGovernor } from './qualidade.js';
 import { markNewsSeen } from './novidades.js';
+import { CHALLENGE_MAP, applyChallengeRun, challengeOfWeek } from './desafio.js';
 import { UI } from './ui.js';
 
 const $ = (id) => document.getElementById(id);
@@ -48,6 +49,7 @@ function openMenu() {
   audio.stopAmbience();
   ui.setHudVisible(false);
   ui.renderMenu(save, selectHero, selectMap, selectThreat);
+  ui.renderChallenge(save);
   ui.setNewsBadge(save);
   ui.show('menu');
 }
@@ -175,8 +177,21 @@ async function openRanking(scope = 'local') {
 
 const haptics = createHaptics(globalThis.navigator);
 
+let lastChallenge = false; // a última partida foi o desafio da semana (para o "Jogar de novo")
+
 function startRun() {
+  beginRun(currentMap());
+}
+
+/** Desafio da semana: sempre em Asakusa e sem Ameaça, com as regras da semana (js/desafio.js). */
+function startChallenge() {
+  beginRun(mapById(CHALLENGE_MAP), { challenge: challengeOfWeek() });
+}
+
+function beginRun(map, options = {}) {
+  lastChallenge = Boolean(options.challenge);
   const hero = HEROES.find((h) => h.id === save.selectedHero) ?? HEROES[0];
+  renderer.map = map;
   game = new Game(
     hero,
     save,
@@ -188,12 +203,12 @@ function startRun() {
         if (name === 'hurt') haptics.hurt();
       },
     },
-    currentMap(),
+    map,
+    options,
   );
   game.spriteId = heroSpriteId(save, hero.id); // skin vestida (ou o próprio herói)
   liveAchievements = [];
   achievementClock = 0;
-  const map = currentMap();
   audio.resume();
   audio.startMusic('battle', map.id);
   audio.startAmbience(map.id);
@@ -224,8 +239,17 @@ async function handleGameOver(result) {
   addRunToTotals(save, result);
   addRunToHeroStats(save, result);
   save.bestTime = Math.max(save.bestTime, result.time);
-  save.bestTimeByMap[result.mapId] = Math.max(save.bestTimeByMap[result.mapId] ?? 0, Math.floor(result.time));
-  if (result.victory) {
+  if (result.challenge) {
+    // Desafio: tem recorde próprio da semana e não abre mapa nem Ameaça (as regras mudam a dificuldade).
+    const challenge = challengeOfWeek();
+    result.challengeName = challenge.name;
+    result.challengeBonus = challenge.id === result.challenge ? applyChallengeRun(save, result) : 0;
+    result.challengeBest = save.challenge?.best ?? Math.floor(result.time);
+    save.coins += result.challengeBonus;
+  } else {
+    save.bestTimeByMap[result.mapId] = Math.max(save.bestTimeByMap[result.mapId] ?? 0, Math.floor(result.time));
+  }
+  if (result.victory && !result.challenge) {
     save.wins[result.mapId] = true;
     save.threatCleared = Math.max(save.threatCleared ?? -1, result.threat ?? 0); // abre o próximo nível de Ameaça
     if (!mapById(result.mapId).test) save.heroWins[result.heroId] = true;
@@ -254,11 +278,13 @@ async function handleGameOver(result) {
     mapId: result.mapId,
     threat: result.threat ?? 0,
   };
-  const position = await leaderboard.submit(entry);
+  // Partidas de desafio têm regras próprias: não entram nos rankings do mapa.
+  const position = result.challenge ? null : await leaderboard.submit(entry);
   lastOnlineId = null;
-  ui.showGameOver(result, score, position, save.playerName, online.enabled);
-  // Mapas de teste não vão para o ranking do mundo.
-  if (online.enabled && !mapById(result.mapId).test) sendToWorld(entry);
+  const toWorld = online.enabled && !mapById(result.mapId).test && !result.challenge;
+  ui.showGameOver(result, score, position, save.playerName, toWorld);
+  // Mapas de teste e desafios não vão para o ranking do mundo.
+  if (toWorld) sendToWorld(entry);
 }
 
 /** Envia a partida ao ranking do mundo sem travar a tela: se falhar, fica só no aparelho. */
@@ -351,6 +377,7 @@ $('btn-sound-menu').addEventListener('click', toggleMuted);
 $('btn-joystick').addEventListener('click', toggleJoystick);
 $('btn-colors').addEventListener('click', toggleColorMode);
 document.getElementById('btn-start').addEventListener('click', startRun);
+$('btn-challenge').addEventListener('click', startChallenge);
 document.getElementById('btn-dojo').addEventListener('click', openDojo);
 document.getElementById('btn-skins').addEventListener('click', openSkins);
 document.getElementById('btn-ranking').addEventListener('click', () => openRanking());
@@ -385,7 +412,8 @@ $('ranking-tabs').addEventListener('click', (event) => {
   const scope = event.target.closest('[data-scope]')?.dataset.scope;
   if (scope) openRanking(scope);
 });
-document.getElementById('btn-again').addEventListener('click', startRun);
+// Jogar de novo repete o mesmo tipo de partida: desafio volta ao desafio.
+document.getElementById('btn-again').addEventListener('click', () => (lastChallenge ? startChallenge() : startRun()));
 document.getElementById('btn-menu').addEventListener('click', openMenu);
 document.getElementById('btn-resume').addEventListener('click', togglePause);
 document.getElementById('btn-pause').addEventListener('click', togglePause);

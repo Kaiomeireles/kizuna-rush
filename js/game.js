@@ -28,6 +28,7 @@ import { SpatialHash } from './spatial-hash.js';
 import { upgradeLevel } from './storage.js';
 import { HIT_FLASH, HURT_TIME, TAU, compact, dist2, lerp, pick, rand, shuffle } from './utils.js';
 import { updateWeapon } from './weapons.js';
+import { challengeMods } from './desafio.js';
 
 const PLAYER_RADIUS = 15;
 const ARENA_MARGIN = 36; // distância mínima do muro da arena (cada arena pode definir a sua em `margin`)
@@ -50,8 +51,9 @@ export class Game {
    * @param {object} save   progresso salvo (melhorias do Dojo)
    * @param {object} events { onLevelUp(choices), onGameOver(result), onSound(name) opcional }
    * @param {object} map    entrada de MAPS (ondas, chefes e eventos da partida); o primeiro mapa por padrão
+   * @param {object} [options] `{ challenge }`: desafio da semana (js/desafio.js), com regras que mudam os números
    */
-  constructor(hero, save, events, map = MAPS[0]) {
+  constructor(hero, save, events, map = MAPS[0], options = {}) {
     this.hero = hero;
     this.spriteId = hero.id; // pasta da arte (muda quando o herói veste uma skin)
     this.emote = null; // { id, t } enquanto o herói faz um emote
@@ -60,6 +62,9 @@ export class Game {
     this.rule = map.rule ?? null; // regra especial do mapa (Kyoto: corredores dos torii)
     this.events = events;
     this.view = { width: 800, height: 600 };
+    this.challenge = options.challenge ?? null; // Modo Desafio: regras da semana
+    const mods = challengeMods(this.challenge);
+    this.mods = mods;
 
     // Dojo: cada melhoria dá `nível x efeito` (veja META_UPGRADES em config.js).
     const meta = (id) => upgradeLevel(save, id);
@@ -67,22 +72,23 @@ export class Game {
     const mastery = meta(`mestre-${hero.id}`); // treino pessoal deste herói
     const belt = meta('faixa'); // Faixa Preta
     const stats = {
-      maxHp: hero.stats.maxHp + effect('vida') + mastery * 4 + belt * 4,
-      speed: hero.stats.speed * (1 + effect('rapidez') + belt * 0.015),
-      damage: hero.stats.damage * (1 + effect('poder') + mastery * 0.03 + belt * 0.015),
+      maxHp: Math.round((hero.stats.maxHp + effect('vida') + mastery * 4 + belt * 4) * mods.maxHp),
+      speed: hero.stats.speed * (1 + effect('rapidez') + belt * 0.015) * mods.speed,
+      damage: hero.stats.damage * (1 + effect('poder') + mastery * 0.03 + belt * 0.015) * mods.damage,
       area: hero.stats.area * (1 + effect('alcance')),
       cooldown: hero.stats.cooldown * (1 - effect('foco')),
       magnet: BASE_MAGNET * (1 + effect('ima')),
       regen: effect('cura'),
-      coinMultiplier: 1 + effect('fortuna'),
+      coinMultiplier: (1 + effect('fortuna')) * mods.coins,
       armor: effect('armadura'), // fração do dano recebido que não passa
       iframes: HIT_INVULNERABILITY + effect('folego'),
       critChance: RUN.critChance + effect('critico'),
-      xpMultiplier: 1 + effect('sabedoria'),
+      xpMultiplier: (1 + effect('sabedoria')) * mods.xp,
       ultimateGain: 1 + effect('kizuna'), // carga do especial por abate
       healLuck: 1 + effect('trevo'), // multiplica a chance de onigiri dos yokais
     };
-    this.threat = Math.max(0, Math.min(THREAT.max, save.threat ?? 0)); // nível de Ameaça
+    // Nível de Ameaça. O desafio tem as próprias regras e sempre joga sem Ameaça.
+    this.threat = this.challenge ? 0 : Math.max(0, Math.min(THREAT.max, save.threat ?? 0));
     stats.coinMultiplier += THREAT.coins * this.threat;
     this.revives = effect('fenix'); // vezes que o herói volta ao cair
     this.rerolls = effect('cartas'); // trocas de cartas ao subir de nível
@@ -196,7 +202,7 @@ export class Game {
     player.y += player.vy * dt;
     this.keepInArena(player);
     if (direction.x !== 0 || direction.y !== 0) player.facing = Math.atan2(direction.y, direction.x);
-    player.hp = Math.min(player.stats.maxHp, player.hp + player.stats.regen * dt);
+    player.hp = Math.min(player.stats.maxHp, player.hp + player.stats.regen * this.mods.heal * dt);
     player.hurtTimer = Math.max(0, player.hurtTimer - dt);
     player.invulnerable = Math.max(0, player.invulnerable - dt);
   }
@@ -237,7 +243,10 @@ export class Game {
     if (this.spawnTimer > 0 || this.enemies.length >= RUN.maxEnemies) return;
 
     // Quanto mais tempo de partida, mais rápido e em grupos maiores.
-    this.spawnTimer = Math.max(SPAWN.minInterval, SPAWN.startInterval - this.time * SPAWN.intervalDecay) * (1 - THREAT.spawn * this.threat);
+    this.spawnTimer =
+      Math.max(SPAWN.minInterval, SPAWN.startInterval - this.time * SPAWN.intervalDecay) *
+      (1 - THREAT.spawn * this.threat) *
+      this.mods.spawn;
     const batch = 1 + Math.floor(this.time / SPAWN.batchEvery);
     const pool = [...this.map.waves].reverse().find((wave) => this.time >= wave.from).pool;
     for (let i = 0; i < batch; i++) this.spawnEnemy(pick(pool));
@@ -301,8 +310,8 @@ export class Game {
     // Por padrão surge logo fora da borda da tela, em direção aleatória.
     if (x === undefined) ({ x, y } = this.edgePoint(rand(0, TAU)));
     const threatHp = 1 + THREAT.hp * this.threat * (def.boss ? 0.5 : 1);
-    const hpScale = (def.boss ? hpMult : 1 + this.progress * SCALING.hp) * threatHp;
-    const speedScale = def.boss ? 1 : 1 + this.progress * SCALING.speed;
+    const hpScale = (def.boss ? hpMult : 1 + this.progress * SCALING.hp) * threatHp * this.mods.enemyHp;
+    const speedScale = (def.boss ? 1 : 1 + this.progress * SCALING.speed) * this.mods.enemySpeed;
     const hp = def.hp * hpScale;
     this.enemies.push({
       type,
@@ -564,7 +573,7 @@ export class Game {
   /** Tira vida do herói e mostra o aviso na tela. Usado por golpes e áreas de perigo. */
   damagePlayer(amount) {
     const { player } = this;
-    amount *= 1 - player.stats.armor; // Couraça de Bambu
+    amount *= (1 - player.stats.armor) * this.mods.enemyDamage; // Couraça de Bambu e regra do desafio
     player.hp -= amount;
     this.damageTaken += amount;
     player.hurtTimer = HURT_TIME;
@@ -837,11 +846,11 @@ export class Game {
       this.pickups.push({ kind: 'coin', x: enemy.x + 8, y: enemy.y, value: enemy.def.coins ?? 1 });
     }
     const healChance = (HEAL_DROP.chance[enemy.type] ?? 0) * this.player.stats.healLuck;
-    if (!enemy.def.boss && this.player.hp < this.player.stats.maxHp && Math.random() < healChance) {
+    if (this.mods.heal > 0 && !enemy.def.boss && this.player.hp < this.player.stats.maxHp && Math.random() < healChance) {
       this.pickups.push({ kind: 'heal', x: enemy.x - 8, y: enemy.y + 6, value: HEAL_DROP.value });
     }
     if (enemy.def.boss) {
-      this.pickups.push({ kind: 'heal', x: enemy.x, y: enemy.y + 20, value: 40 });
+      if (this.mods.heal > 0) this.pickups.push({ kind: 'heal', x: enemy.x, y: enemy.y + 20, value: 40 });
       const chest = { kind: 'chest', x: enemy.x + 36, y: enemy.y - 12 };
       this.keepInArena(chest, CHEST.radius);
       this.pickups.push(chest);
@@ -1217,7 +1226,7 @@ export class Game {
       PASSIVES[choice.id].apply(this.player.stats, this.player);
     }
     if (choice.kind === 'reward') {
-      if (choice.id === 'onigiri') this.player.hp = Math.min(this.player.stats.maxHp, this.player.hp + 30);
+      if (choice.id === 'onigiri') this.player.hp = Math.min(this.player.stats.maxHp, this.player.hp + 30 * this.mods.heal);
       if (choice.id === 'bolsa') this.coins += 15;
     }
     if (choice.kind === 'chest') return this.applyChestReward(choice);
@@ -1269,6 +1278,7 @@ export class Game {
       heroId: this.hero.id,
       mapId: this.map.id,
       threat: this.threat,
+      challenge: this.challenge?.id ?? null, // Modo Desafio: id da regra da semana
       time: this.time,
       kills: this.kills,
       bosses: this.bossesDefeated,

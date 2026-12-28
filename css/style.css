@@ -2204,3 +2204,61 @@ h2[tabindex='-1']:focus {
 .page-screen .tagline a {
   color: var(--cyan);
 }
+
+/* ---------- Desafio da semana ---------- */
+
+.challenge {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 176, 32, 0.45);
+  background: linear-gradient(135deg, rgba(255, 176, 32, 0.12), rgba(8, 6, 18, 0.75));
+  text-align: left;
+}
+
+.challenge.won {
+  border-color: rgba(62, 207, 110, 0.6);
+}
+
+.challenge-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.challenge-kanji {
+  flex: none;
+  min-width: 52px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(255, 176, 32, 0.16);
+  color: #ffb020;
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.challenge h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.challenge-when,
+.challenge-best {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.challenge-rules {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.challenge .btn {
+  justify-self: start;
+}

@@ -29,6 +29,7 @@ import { formatPlayTime, formatTime, nextTabIndex } from './utils.js';
 import { missionRows, secondsToReset } from './missoes.js';
 import { ACHIEVEMENTS, achievementRows } from './conquistas.js';
 import { NEWS, NEWS_URL, newsDate, unseenNews } from './novidades.js';
+import { CHALLENGE_WIN_BONUS, challengeOfWeek } from './desafio.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -589,6 +590,24 @@ export class UI {
   }
 
   /** Missões diárias: uma linha por missão, com barra de progresso e a recompensa. */
+  // ---------- Desafio da semana ----------
+
+  /** Cartão do desafio no menu: nome, regras, quando troca e o melhor tempo desta semana. */
+  renderChallenge(save, now = new Date()) {
+    const challenge = challengeOfWeek(now);
+    const record = save.challenge?.week === challenge.week ? save.challenge : null;
+    const daysLeft = 8 - (now.getDay() || 7); // segunda = 7 dias até a próxima ... domingo = 1
+    $('challenge-kanji').textContent = challenge.kanji;
+    $('challenge-name').textContent = challenge.name;
+    $('challenge-when').textContent = `Em Asakusa, sem Ameaça · ${daysLeft === 1 ? 'troca à meia-noite' : `troca em ${daysLeft} dias`}`;
+    $('challenge-rules').replaceChildren(...challenge.rules.map((rule) => el('li', '', rule)));
+    $('challenge-best').textContent = !record?.runs
+      ? `Primeira vitória da semana: +${CHALLENGE_WIN_BONUS} moedas. Não vai para o ranking do mundo.`
+      : `Melhor desta semana: ${formatTime(record.best)}${record.won ? ' · vencido ✓' : ` · vencer dá +${CHALLENGE_WIN_BONUS} moedas`}`;
+    $('challenge-card').classList.toggle('won', Boolean(record?.won));
+    return challenge;
+  }
+
   // ---------- Novidades ----------
 
   /** Lista das atualizações, a mais nova primeiro. As que a pessoa ainda não tinha visto ganham o selo "nova". */
@@ -798,7 +817,14 @@ export class UI {
       ['Moedas ganhas', result.coinsEarned],
       ...(result.threat > 0 ? [['Ameaça', `${result.threat} · ${THREAT.names[result.threat]}`]] : []),
       ['Pontuação', score],
-      ['Ranking', position ? `${position}º lugar` : 'fora do top 10'],
+      ...(result.challenge
+        ? [
+            [
+              `Desafio: ${result.challengeName}`,
+              result.challengeBonus ? `vencido! +${result.challengeBonus} moedas` : `melhor ${formatTime(result.challengeBest)}`,
+            ],
+          ]
+        : [['Ranking', position ? `${position}º lugar` : 'fora do top 10']]),
       ...(result.missionsDone ?? []).map((mission) => [`Missão: ${mission.text}`, `+${mission.reward} moedas`]),
       ...(result.achievementsDone ?? []).map((achievement) => [`Conquista: ${achievement.name}`, `+${achievement.reward} moedas`]),
     ];
