@@ -47,6 +47,20 @@ Todo ataque marca o chão antes. Com metade da vida ela ataca mais rápido. Aind
 
 Na simulação de 25/12 (60 partidas em Kyoto, com bot), a vitória ficou em **45%** com a Jorōgumo e em **43%** com quatro Gashadokuro, então ela não deixou Kyoto mais fácil nem mais difícil. *Números de bot, não de gente: servem para comparar.*
 
+### 🎯 Modo Desafio (novo)
+Embaixo dos mapas, o cartão **Desafio da semana** abre uma partida em Asakusa, sem Ameaça, com uma regra que troca **toda segunda-feira**. A regra é a mesma para todo mundo. A primeira vitória de cada semana paga **+200 moedas**, e o cartão guarda o seu melhor tempo da semana. Partidas de desafio não entram nos rankings e não abrem mapa nem Ameaça.
+
+| Desafio | Regras | Vitória na simulação |
+|---|---|---|
+| 満月 **Lua Cheia** | yokais 25% mais rápidos · moedas +50% | 22% |
+| 断食 **Jejum do Templo** | onigiri e regeneração não curam · herói com +30% de vida · moedas +60% | 18% |
+| 魂の海 **Mar de Almas** | yokais chegam 40% mais rápido · experiência -30% · moedas +50% | 24% |
+| 硝子 **Lâmina de Vidro** | herói com metade da vida · dano +35% · moedas +60% | 29% |
+| 巨人 **Noite dos Gigantes** | yokais com 40% mais vida e 15% mais lentos · experiência +25% · moedas +50% | 42% |
+| 鬼の怒り **Fúria dos Oni** | yokais causam 50% mais dano · herói 15% mais rápido · moedas +50% | 27% |
+
+A simulação de 28/12 usou 15 partidas por herói, com bot e sem Dojo; Asakusa normal ficou em 38%. Dois desafios mudaram antes de sair: Mar de Almas dava 69% (mais yokais rendem mais experiência) e ganhou experiência -30%; Noite dos Gigantes dava 13% e a vida dos yokais caiu de 1,6x para 1,4x. *Números de bot, não de gente: servem para comparar.*
+
 ### 💀 Asakusa: último Gashadokuro mais fraco
 | Mudança | Valor | Por quê |
 |---|---|---|

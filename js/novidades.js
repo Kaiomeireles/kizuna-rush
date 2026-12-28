@@ -8,6 +8,15 @@ export const NEWS_URL = 'https://github.com/Kaiomeireles/kizuna-rush/blob/main/P
 
 export const NEWS = [
   {
+    id: '2026-12-28',
+    title: 'Desafio da semana',
+    items: [
+      'Cartão novo embaixo dos mapas: uma partida em Asakusa com uma regra que troca toda segunda.',
+      'Seis regras, como Lâmina de Vidro (metade da vida, mais dano) e Jejum do Templo (sem cura).',
+      'A primeira vitória de cada semana paga +200 moedas.',
+    ],
+  },
+  {
     id: '2026-12-27',
     title: 'Novidades dentro do jogo',
     items: ['Esta página: o que mudou em cada atualização, sem sair do jogo.'],
