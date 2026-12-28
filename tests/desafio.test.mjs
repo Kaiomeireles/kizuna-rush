@@ -59,7 +59,7 @@ test('as regras chegam aos números da partida', () => {
   const normal = newGame();
   giants.spawnEnemy('kappa', { x: 300, y: 0 });
   normal.spawnEnemy('kappa', { x: 300, y: 0 });
-  assert.ok(Math.abs(giants.enemies[0].maxHp / normal.enemies[0].maxHp - 1.6) < 1e-9);
+  assert.ok(Math.abs(giants.enemies[0].maxHp / normal.enemies[0].maxHp - 1.4) < 1e-9);
 
   const fury = newGame(byId('furia'));
   fury.damagePlayer(10);

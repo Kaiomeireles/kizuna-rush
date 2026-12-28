@@ -231,6 +231,7 @@ npm run lint
 npm run format
 npm run gifs
 npm run simular
+node tools/balanco.mjs 15 asakusa nenhum 0 vidro   # simula um desafio da semana
 npm run desempenho
 ```
 

@@ -1,6 +1,7 @@
 // Balanceamento por simulação: mede o que mata o herói e quanto cada coisa rende, sem navegador.
-// Uso: node tools/balanco.mjs [partidas por herói] [mapa] [dojo]     (padrão: 30, asakusa e nenhum)
+// Uso: node tools/balanco.mjs [partidas por herói] [mapa] [dojo] [ameaça] [desafio]     (padrão: 30, asakusa, nenhum, 0 e nenhum)
 // `dojo` é nenhum, metade ou tudo: simula uma conta sem treino, com metade dos níveis do Dojo ou com ele completo.
+// `desafio` é o id de uma regra do Modo Desafio (js/desafio.js), por exemplo vidro ou jejum.
 //
 // O bot desvia dos yokais e das áreas de perigo, busca orbes e escolhe cartas de forma razoável:
 // evolução primeiro, depois melhorar uma arma que já tem, depois arma nova ou passiva. Não joga como uma
@@ -12,11 +13,15 @@ globalThis.localStorage = { getItem: (k) => memory[k] ?? null, setItem: (k, v) =
 const { HEROES, ENEMIES, META_UPGRADES, WEAPONS, mapById } = await import('../js/config.js');
 const { Game } = await import('../js/game.js');
 const { loadSave } = await import('../js/storage.js');
+const { CHALLENGES } = await import('../js/desafio.js');
 
 const runs = Number(process.argv[2] ?? 30);
 const map = mapById(process.argv[3] ?? 'asakusa');
 const dojoMode = process.argv[4] ?? 'nenhum';
 const threat = Number(process.argv[5] ?? 0);
+const challenge = process.argv[6] ? CHALLENGES.find((c) => c.id === process.argv[6]) : null;
+if (process.argv[6] && !challenge)
+  throw new Error(`desafio desconhecido: ${process.argv[6]} (use ${CHALLENGES.map((c) => c.id).join(', ')})`);
 // `solo:cura` liga só uma melhoria no nível máximo: serve para medir quanto cada uma pesa.
 const dojoLevels = () =>
   Object.fromEntries(
@@ -111,6 +116,7 @@ for (const hero of HEROES) {
       { ...loadSave(), upgrades: dojoLevels(), threat },
       { onLevelUp: (c) => (pending = c), onGameOver: (r) => (result = r) },
       map,
+      { challenge },
     );
     game.view = { width: 1280, height: 720 };
     const original = game.damagePlayer.bind(game);
@@ -147,7 +153,7 @@ for (const hero of HEROES) {
 }
 
 const pad = (v, n) => String(v).padStart(n);
-console.log(`Mapa ${map.id} · ${runs} partidas por herói\n`);
+console.log(`Mapa ${map.id} · ${runs} partidas por herói${challenge ? ` · desafio ${challenge.name}` : ''}\n`);
 console.log('Heróis');
 for (const r of rows)
   console.log(
