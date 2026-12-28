@@ -30,11 +30,14 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - **Página Novidades** (`js/novidades.js`): botão no rodapé do menu com o resumo de cada atualização, da mais nova para a mais antiga, e link para as notas completas. Um ponto no botão avisa quando há atualização que a pessoa ainda não abriu; o save ganhou `newsSeen`. Testes em `tests/novidades.test.mjs`.
 - **Prettier no CI:** `.prettierrc.json`, `npm run format` e `npm run format:check`, com um passo no workflow de testes. O código foi formatado uma vez, sem mudar nenhuma regra.
 - **Documentação da arquitetura** em [docs/ARQUITETURA.md](docs/ARQUITETURA.md), com o diagrama dos módulos e o caminho de um quadro.
+- **Modo Desafio** (`js/desafio.js`): cartão "Desafio da semana" no menu, com uma partida em Asakusa sem Ameaça e uma de seis regras, que gira toda segunda (semana ISO do aparelho, igual para todos). A primeira vitória da semana paga +200 moedas; o save ganhou `challenge` com o melhor tempo da semana. Partidas de desafio não entram nos rankings nem abrem mapa ou Ameaça. `Game` recebe `{ challenge }` como quinto parâmetro. Testes em `tests/desafio.test.mjs`.
+- `tools/balanco.mjs` aceita um desafio como sexto argumento.
 
 ### Alterado
 - **Balanceamento:** o Gashadokuro dos 9:10 em Asakusa tem 1,2x de vida em vez de 1,4x. Detalhes nas [notas de atualização](PATCH_NOTES.md).
 
 ### Corrigido
+- O teste das pétalas falhava de vez em quando: um golpe crítico anotava um impacto mais fraco no mesmo lugar antes do abate.
 - Logo depois de uma atualização, o navegador podia juntar um arquivo de código novo com outro ainda guardado (o GitHub Pages deixa o código 10 minutos no cache). O service worker agora confere cada arquivo de código com o servidor, e o laço do jogo aguenta um renderer antigo.
 - Com o botão Missões, o contador de moedas do menu caía para uma segunda linha em telas de computador; o espaço entre os botões ficou menor.
 - README e `docs/MAPAS.md` diziam que os chefes vinham aos 5 e aos 9 minutos; são quatro, aos 3:30, 5:30, 7:30 e 9:10.
