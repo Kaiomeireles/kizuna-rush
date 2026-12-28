@@ -29,8 +29,8 @@ export const CHALLENGES = [
     id: 'mar-de-almas',
     name: 'Mar de Almas',
     kanji: '魂の海',
-    rules: ['Yokais chegam 35% mais rápido', 'Yokais com 25% menos vida', 'Moedas +50%'],
-    mods: { spawn: 0.65, enemyHp: 0.75, coins: 1.5 },
+    rules: ['Yokais chegam 40% mais rápido', 'Experiência -30%', 'Moedas +50%'],
+    mods: { spawn: 0.6, xp: 0.7, coins: 1.5 },
   },
   {
     id: 'vidro',
@@ -43,8 +43,8 @@ export const CHALLENGES = [
     id: 'gigantes',
     name: 'Noite dos Gigantes',
     kanji: '巨人',
-    rules: ['Yokais com 60% mais vida', 'Yokais 15% mais lentos', 'Experiência +25%', 'Moedas +50%'],
-    mods: { enemyHp: 1.6, enemySpeed: 0.85, xp: 1.25, coins: 1.5 },
+    rules: ['Yokais com 40% mais vida', 'Yokais 15% mais lentos', 'Experiência +25%', 'Moedas +50%'],
+    mods: { enemyHp: 1.4, enemySpeed: 0.85, xp: 1.25, coins: 1.5 },
   },
   {
     id: 'furia',
