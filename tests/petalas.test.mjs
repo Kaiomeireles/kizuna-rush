@@ -12,6 +12,7 @@ const quiet = { onLevelUp() {}, onGameOver() {} };
 
 test('abater um yokai anota um golpe no lugar dele, e o golpe some em menos de meio segundo', () => {
   const game = new Game(HEROES[0], { upgrades: {} }, quiet, mapById('asakusa'));
+  game.player.stats.critChance = 0; // um crítico anota um golpe mais fraco antes do abate
   game.spawnEnemy('hitodama', { x: 120, y: 40 });
   const enemy = game.enemies.at(-1);
   game.damageEnemy(enemy, 9999);
