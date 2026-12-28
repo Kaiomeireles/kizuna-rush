@@ -150,7 +150,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 
 ## Semana 12 · Temporada 1
 
-- [ ] Modo Desafio: partida com regras da semana
+- [x] Modo Desafio: partida com regras da semana (cartão no menu, seis regras que giram toda segunda)
 - [ ] Herói Nao Fujiwara, mecânica de Akihabara com drones
 - [ ] Mapa Parque dos Cervos (Nara)
 - [ ] Skins de cor desbloqueáveis no Dojo
