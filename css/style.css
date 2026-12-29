@@ -2262,3 +2262,33 @@ h2[tabindex='-1']:focus {
 .challenge .btn {
   justify-self: start;
 }
+
+/* Desafio na partida: selo no HUD e regras na pausa. */
+.hud-challenge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 176, 32, 0.6);
+  color: #ffb020;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pause-challenge {
+  width: min(420px, 100%);
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 176, 32, 0.45);
+  background: rgba(255, 176, 32, 0.1);
+  text-align: left;
+}
+
+.pause-challenge strong {
+  color: #ffb020;
+}
+
+.pause-challenge ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+}

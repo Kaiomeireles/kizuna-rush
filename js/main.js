@@ -215,6 +215,7 @@ function beginRun(map, options = {}) {
   input.reset();
   ui.hideScreens();
   ui.setHudVisible(true);
+  ui.setHudChallenge(options.challenge ?? null);
 }
 
 function handleLevelUp(choices) {

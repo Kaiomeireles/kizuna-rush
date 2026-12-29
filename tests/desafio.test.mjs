@@ -104,6 +104,8 @@ test('recorde da semana e bônus só na primeira vitória', () => {
 test('o cartão do desafio está no menu e o arquivo no service worker', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /id="btn-challenge"/);
+  assert.match(html, /id="hud-challenge"/, 'selo do desafio no HUD');
+  assert.match(html, /id="pause-challenge"/, 'regras do desafio na pausa');
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   assert.match(sw, /'js\/desafio\.js'/);
 });
