@@ -759,17 +759,18 @@ export class Renderer {
     const { ctx } = this;
     const { player, hero } = game;
     const { x, y, radius, facing } = player;
+    const aura = game.auraColor ?? hero.color; // cor escolhida no Dojo, ou a do herói
 
-    // Sombra e brilho na cor do herói.
+    // Sombra e brilho na cor da aura.
     const glow = ctx.createRadialGradient(x, y, radius * 0.5, x, y, radius * 3);
-    glow.addColorStop(0, hexToRgba(hero.color, 0.35));
-    glow.addColorStop(1, hexToRgba(hero.color, 0));
+    glow.addColorStop(0, hexToRgba(aura, 0.35));
+    glow.addColorStop(1, hexToRgba(aura, 0));
     ctx.fillStyle = glow;
     ctx.beginPath();
     ctx.arc(x, y, radius * 3, 0, TAU);
     ctx.fill();
 
-    this.drawHeroMarker(x, y, radius, hero.color, game.time);
+    this.drawHeroMarker(x, y, radius, aura, game.time);
 
     // Pisca enquanto está protegido depois de um golpe.
     const blinking = player.invulnerable > 0 && Math.floor(player.invulnerable * 20) % 2 === 0;

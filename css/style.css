@@ -2292,3 +2292,64 @@ h2[tabindex='-1']:focus {
   padding-left: 18px;
   font-size: 14px;
 }
+
+/* Cores de aura no Dojo: bolinhas com a cor do anel, as fechadas com a faixa que falta. */
+.aura-box {
+  width: min(720px, 100%);
+  margin: 12px auto 4px;
+  text-align: center;
+}
+
+.aura-box h3 {
+  margin: 0 0 2px;
+}
+
+.aura-box p {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+}
+
+.aura-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.aura {
+  --aura: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.aura i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--aura);
+  box-shadow: 0 0 8px var(--aura);
+}
+
+.aura.selected {
+  border-color: var(--aura);
+  background: color-mix(in srgb, var(--aura) 18%, transparent);
+  font-weight: 800;
+}
+
+.aura:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.aura:disabled i {
+  box-shadow: none;
+}
