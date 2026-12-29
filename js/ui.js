@@ -162,6 +162,15 @@ export class UI {
     this.hudCache = {};
   }
 
+  /** Selo do desafio no HUD (kanji e nome), para lembrar que a partida tem regras próprias. */
+  setHudChallenge(challenge) {
+    const badge = $('hud-challenge');
+    badge.classList.toggle('hidden', !challenge);
+    badge.textContent = challenge ? `${challenge.kanji} Desafio` : '';
+    badge.title = challenge ? `Desafio da semana: ${challenge.name}` : '';
+    badge.setAttribute('aria-label', challenge ? `Desafio da semana: ${challenge.name}` : '');
+  }
+
   // ---------- Menu principal ----------
 
   renderMenu(save, onSelectHero, onSelectMap, onThreat = () => {}) {
@@ -794,6 +803,14 @@ export class UI {
 
   showPause(game) {
     this.show('pause');
+    // No desafio, a pausa lembra as regras da semana.
+    const box = $('pause-challenge');
+    box.classList.toggle('hidden', !game.challenge);
+    if (game.challenge) {
+      const list = el('ul');
+      list.append(...game.challenge.rules.map((rule) => el('li', '', rule)));
+      box.replaceChildren(el('strong', '', `${game.challenge.kanji} Desafio da semana: ${game.challenge.name}`), list);
+    }
     const weapons = game.weapons.map(
       (w) =>
         `<span class="with-icon"><img class="icon-small" alt="" src="${WEAPON_ART.iconPath}/${w.id}.png" onerror="this.remove()">${WEAPONS[w.id].name}</span><strong>${WEAPONS[w.id].evolved ? 'Lendária' : `Nv ${w.level}`}</strong>`,

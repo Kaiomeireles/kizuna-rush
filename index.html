@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kizuna Rush" />
   <!-- ?v= muda junto com o CSS: o GitHub Pages guarda style.css por 10 min e a página nova não pode usar o estilo velho. -->
-  <link rel="stylesheet" href="css/style.css?v=2026-12-28" />
+  <link rel="stylesheet" href="css/style.css?v=2026-12-29" />
 </head>
 <body>
   <canvas id="game" aria-label="Área do jogo"></canvas>
@@ -27,6 +27,7 @@
         <span id="hud-time">00:00</span>
         <span id="hud-kills">0 abates</span>
         <span id="hud-coins">0 moedas</span>
+        <span id="hud-challenge" class="hud-challenge hidden"></span>
         <span id="hud-fps" class="hud-fps hidden" aria-hidden="true"></span>
         <button id="btn-sound" class="icon-btn" aria-label="Ligar ou desligar o som">♪</button>
         <button id="btn-emote" class="icon-btn" aria-label="Emotes (Z X C V)">☺</button>
@@ -226,6 +227,7 @@
 
     <section id="screen-pause" class="screen overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
       <h2 id="pause-title">Pausado</h2>
+      <div id="pause-challenge" class="pause-challenge hidden"></div>
       <div id="pause-build" class="build"></div>
       <div class="menu-actions">
         <button id="btn-resume" class="btn primary">Continuar</button>
