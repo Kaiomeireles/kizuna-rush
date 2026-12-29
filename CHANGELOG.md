@@ -31,6 +31,8 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - **Prettier no CI:** `.prettierrc.json`, `npm run format` e `npm run format:check`, com um passo no workflow de testes. O código foi formatado uma vez, sem mudar nenhuma regra.
 - **Documentação da arquitetura** em [docs/ARQUITETURA.md](docs/ARQUITETURA.md), com o diagrama dos módulos e o caminho de um quadro.
 - **Modo Desafio** (`js/desafio.js`): cartão "Desafio da semana" no menu, com uma partida em Asakusa sem Ameaça e uma de seis regras, que gira toda segunda (semana ISO do aparelho, igual para todos). A primeira vitória da semana paga +200 moedas; o save ganhou `challenge` com o melhor tempo da semana. Partidas de desafio não entram nos rankings nem abrem mapa ou Ameaça. `Game` recebe `{ challenge }` como quinto parâmetro. Testes em `tests/desafio.test.mjs`.
+- **Desafio à vista na partida:** selo com o kanji e "Desafio" no HUD e as regras da semana na tela de pausa.
+- **Cores de aura** (`js/auras.js`): caixa "Cor da aura" no Dojo para escolher a cor do anel e do brilho embaixo do herói. Cada faixa do Dojo abre uma cor, da branca ao carmim da Faixa Preta; só muda a aparência. O save ganhou `aura`. Testes em `tests/auras.test.mjs`.
 - `tools/balanco.mjs` aceita um desafio como sexto argumento.
 
 ### Alterado

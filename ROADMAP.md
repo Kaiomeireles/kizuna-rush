@@ -153,7 +153,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 - [x] Modo Desafio: partida com regras da semana (cartão no menu, seis regras que giram toda segunda)
 - [ ] Herói Nao Fujiwara, mecânica de Akihabara com drones
 - [ ] Mapa Parque dos Cervos (Nara)
-- [ ] Skins de cor desbloqueáveis no Dojo
+- [x] Cores de aura desbloqueáveis no Dojo (uma por faixa, só visual)
 - [x] Página de notas de atualização dentro do jogo (botão Novidades no menu)
 - [ ] Vídeo curto de gameplay no README
 - [ ] Lançamento da v1.0 com tag e release no GitHub

@@ -59,6 +59,11 @@ Embaixo dos mapas, o cartão **Desafio da semana** abre uma partida em Asakusa, 
 | 巨人 **Noite dos Gigantes** | yokais com 40% mais vida e 15% mais lentos · experiência +25% · moedas +50% | 42% |
 | 鬼の怒り **Fúria dos Oni** | yokais causam 50% mais dano · herói 15% mais rápido · moedas +50% | 27% |
 
+Na partida, um selo dourado no HUD lembra que é desafio, e a pausa mostra as regras da semana.
+
+### 🎨 Cores de aura (Dojo)
+O Dojo ganhou a caixa **Cor da aura**: escolha a cor do anel e do brilho embaixo do herói. Cada faixa nova do Dojo abre uma cor: branca, amarela, laranja, verde, azul, marrom, roxa e, na Faixa Preta, **carmim**. É só visual, não muda nenhum número.
+
 A simulação de 28/12 usou 15 partidas por herói, com bot e sem Dojo; Asakusa normal ficou em 38%. Dois desafios mudaram antes de sair: Mar de Almas dava 69% (mais yokais rendem mais experiência) e ganhou experiência -30%; Noite dos Gigantes dava 13% e a vida dos yokais caiu de 1,6x para 1,4x. *Números de bot, não de gente: servem para comparar.*
 
 ### 💀 Asakusa: último Gashadokuro mais fraco
