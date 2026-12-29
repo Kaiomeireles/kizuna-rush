@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kizuna Rush" />
   <!-- ?v= muda junto com o CSS: o GitHub Pages guarda style.css por 10 min e a página nova não pode usar o estilo velho. -->
-  <link rel="stylesheet" href="css/style.css?v=2026-12-29" />
+  <link rel="stylesheet" href="css/style.css?v=2026-12-29b" />
 </head>
 <body>
   <canvas id="game" aria-label="Área do jogo"></canvas>
@@ -122,6 +122,11 @@
           <span id="dojo-progress-text" class="muted"></span>
         </div>
       </div>
+      <section class="aura-box" aria-labelledby="aura-title">
+        <h3 id="aura-title">Cor da aura</h3>
+        <p class="muted">O anel embaixo do herói na partida. Cada faixa nova do Dojo abre uma cor.</p>
+        <div id="aura-list" class="aura-list" role="radiogroup" aria-labelledby="aura-title"></div>
+      </section>
       <div id="dojo-list" class="dojo-board"></div>
       <button class="btn" data-back>Voltar</button>
     </section>

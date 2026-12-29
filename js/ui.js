@@ -3,6 +3,7 @@
 import {
   ABILITY_ART,
   dojoBelt,
+  DOJO_BELTS,
   ENEMIES,
   EVOLUTIONS,
   HEROES,
@@ -30,6 +31,7 @@ import { missionRows, secondsToReset } from './missoes.js';
 import { ACHIEVEMENTS, achievementRows } from './conquistas.js';
 import { NEWS, NEWS_URL, newsDate, unseenNews } from './novidades.js';
 import { CHALLENGE_WIN_BONUS, challengeOfWeek } from './desafio.js';
+import { AURAS, isAuraUnlocked, selectedAura } from './auras.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -398,6 +400,30 @@ export class UI {
   }
 
   // ---------- Dojo ----------
+
+  /** Cores de aura no Dojo: as abertas para escolher, as outras com a faixa que falta. */
+  renderAuras(save, onChoose) {
+    const hero = HEROES.find((h) => h.id === save.selectedHero) ?? HEROES[0];
+    const current = selectedAura(save);
+    $('aura-list').replaceChildren(
+      ...AURAS.map((aura) => {
+        const open = isAuraUnlocked(save, aura);
+        const chosen = aura.id === current.id;
+        const button = el('button', `aura${chosen ? ' selected' : ''}`);
+        button.type = 'button';
+        button.setAttribute('role', 'radio');
+        button.setAttribute('aria-checked', String(chosen));
+        button.style.setProperty('--aura', aura.color ?? hero.color);
+        button.disabled = !open;
+        const belt = DOJO_BELTS[aura.belt];
+        button.title = open ? aura.name : `Abre na ${belt.name}`;
+        button.setAttribute('aria-label', open ? aura.name : `${aura.name}, abre na ${belt.name}`);
+        button.append(el('i'), el('span', '', open ? aura.name : `🔒 ${belt.name.replace('Faixa ', '')}`));
+        if (open) button.addEventListener('click', () => onChoose(aura.id));
+        return button;
+      }),
+    );
+  }
 
   renderDojo(save, onBuy, justBought = null) {
     $('dojo-coins').textContent = save.coins;

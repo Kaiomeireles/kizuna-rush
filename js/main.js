@@ -1,5 +1,6 @@
 // Ponto de entrada: liga controles, regras, desenho e telas, e roda o laço.
 
+import { auraColor, chooseAura } from './auras.js';
 import { COLOR_MODES, nextColorMode, setColorMode } from './cores.js';
 import { audio } from './audio.js';
 import { EMOTES, HEROES, THREAT, isMapUnlocked, mapById, metaLockedReason } from './config.js';
@@ -84,7 +85,14 @@ function selectMap(mapId) {
 
 function openDojo() {
   ui.renderDojo(save, buyUpgrade);
+  ui.renderAuras(save, pickAura);
   ui.show('dojo');
+}
+
+function pickAura(id) {
+  if (!chooseAura(save, id)) return;
+  writeSave(save);
+  ui.renderAuras(save, pickAura);
 }
 
 function buyUpgrade(upgrade, cost) {
@@ -97,6 +105,7 @@ function buyUpgrade(upgrade, cost) {
   audio.resume();
   audio.play('coin');
   ui.renderDojo(save, buyUpgrade, upgrade.id);
+  ui.renderAuras(save, pickAura); // uma faixa nova pode abrir uma cor
 }
 
 // ---------- Guarda-roupa (skins) ----------
@@ -207,6 +216,7 @@ function beginRun(map, options = {}) {
     options,
   );
   game.spriteId = heroSpriteId(save, hero.id); // skin vestida (ou o próprio herói)
+  game.auraColor = auraColor(save, hero); // cor do anel embaixo do herói, escolhida no Dojo
   liveAchievements = [];
   achievementClock = 0;
   audio.resume();
