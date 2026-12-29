@@ -8,6 +8,14 @@ export const NEWS_URL = 'https://github.com/Kaiomeireles/kizuna-rush/blob/main/P
 
 export const NEWS = [
   {
+    id: '2026-12-29',
+    title: 'Cores de aura',
+    items: [
+      'No Dojo, escolha a cor do anel embaixo do herói. Cada faixa nova abre uma cor, até o carmim da Faixa Preta.',
+      'Na partida de desafio, um selo no HUD e as regras da semana na pausa.',
+    ],
+  },
+  {
     id: '2026-12-28',
     title: 'Desafio da semana',
     items: [
