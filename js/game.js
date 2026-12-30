@@ -328,9 +328,11 @@ export class Game {
       dead: false,
       alpha: 1,
       phased: false, // sumida (Kitsune): não leva nem causa dano
-      timer: def.blink ? rand(...def.blink.interval) : def.dash ? rand(...def.dash.interval) : 0,
-      mode: 'walk', // Kitsune: walk | vanish | emerge. Tengu: walk | warn | dash
+      timer: def.blink ? rand(...def.blink.interval) : def.dash ? rand(...def.dash.interval) : def.neck ? rand(...def.neck.interval) : 0,
+      mode: 'walk', // Kitsune: walk | vanish | emerge. Tengu: walk | warn | dash. Rokurokubi: walk | aim | strike | retract
       dashAngle: 0,
+      neckLength: 0, // Rokurokubi: quanto o pescoço está esticado agora
+      neckHit: false, // já acertou neste bote
       // Só chefes: contagem para o próximo ataque e fase de fúria.
       attackTimer: def.boss ? 2.5 : 0,
       attackCount: 0,
@@ -414,7 +416,11 @@ export class Game {
         enemy.hitFlash = Math.max(0, enemy.hitFlash - dt);
         continue;
       }
-      const dashing = enemy.def.dash ? this.updateDash(enemy, dt) : null;
+      const dashing = enemy.def.dash
+        ? this.updateDash(enemy, dt)
+        : enemy.def.neck && this.updateNeck(enemy, dt, distance)
+          ? { vx: 0, vy: 0 }
+          : null;
       const enrageBoost = enemy.enraged ? enemy.def.attack.enrageSpeed : 1;
       const ruleSlow = !enemy.def.boss && this.inRuleZone(enemy.x, enemy.y) ? this.rule.yokaiSpeed : 1;
       let vx = (dx / distance) * enemy.speed * enrageBoost * ruleSlow;
@@ -545,6 +551,57 @@ export class Game {
       return null;
     }
     return { vx: Math.cos(enemy.dashAngle) * dash.speed, vy: Math.sin(enemy.dashAngle) * dash.speed };
+  }
+
+  /**
+   * Rokurokubi: anda até o cronômetro zerar com o herói ao alcance, mira parada (linha de aviso),
+   * estica o pescoço em linha reta e recolhe. Devolve true enquanto está parada nesse bote.
+   */
+  updateNeck(enemy, dt, distance) {
+    const neck = enemy.def.neck;
+    const { player } = this;
+    enemy.timer -= dt;
+    if (enemy.mode === 'walk') {
+      if (enemy.timer > 0 || distance > neck.range) return false;
+      enemy.mode = 'aim';
+      enemy.timer = neck.warn;
+      enemy.dashAngle = Math.atan2(player.y - enemy.y, player.x - enemy.x);
+      enemy.neckHit = false;
+      return true;
+    }
+    if (enemy.mode === 'aim') {
+      if (enemy.timer > 0) return true;
+      enemy.mode = 'strike';
+      enemy.timer = neck.strike;
+      this.sound('whoosh');
+    }
+    if (enemy.mode === 'strike') {
+      enemy.neckLength = neck.length * Math.min(1, 1 - enemy.timer / neck.strike);
+      if (!enemy.neckHit && player.invulnerable <= 0 && this.neckTouches(enemy, player)) {
+        enemy.neckHit = true;
+        const scale = (1 + this.progress * SCALING.damage) * (1 + THREAT.damage * this.threat);
+        this.damagePlayer(neck.damage * scale);
+        player.invulnerable = player.stats.iframes;
+      }
+      if (enemy.timer > 0) return true;
+      enemy.mode = 'retract';
+      enemy.timer = neck.retract;
+    }
+    enemy.neckLength = neck.length * Math.max(0, enemy.timer / neck.retract);
+    if (enemy.timer > 0) return true;
+    enemy.mode = 'walk';
+    enemy.neckLength = 0;
+    enemy.timer = rand(...neck.interval);
+    return false;
+  }
+
+  /** O pescoço (segmento da Rokurokubi até a cabeça) encosta no herói? */
+  neckTouches(enemy, player) {
+    const ax = Math.cos(enemy.dashAngle);
+    const ay = Math.sin(enemy.dashAngle);
+    const along = Math.max(0, Math.min(enemy.neckLength, (player.x - enemy.x) * ax + (player.y - enemy.y) * ay));
+    const reach = player.radius + enemy.def.neck.width / 2;
+    return dist2(player, { x: enemy.x + ax * along, y: enemy.y + ay * along }) <= reach * reach;
   }
 
   /** Fumaça curta de quando a Kitsune some e aparece. */

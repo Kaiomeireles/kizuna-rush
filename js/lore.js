@@ -26,6 +26,7 @@ export const LORE_ENEMIES = {
   karakasa: 'Um guarda-chuva esquecido num trem. Pula numa perna só, procurando o dono que o largou.',
   kitsune: 'Mensageira do santuário de Inari. Sem o santuário, perdeu também o motivo de ser fiel.',
   tengu: 'Guardião das montanhas de Kyoto. Orgulhoso, ataca de frente e sempre avisa antes.',
+  rokurokubi: 'De dia, uma moça comum na casa de chá. De noite, o pescoço estica pela janela atrás de quem anda sozinho no caminho.',
   oni: 'O ogro que as lendas culpam por tudo. Não conhece o próprio tamanho e carrega moedas por hábito antigo.',
   jorogumo: 'A aranha que vira moça bonita na beira das cachoeiras. Tece teia entre os torii e espera quem passa sem olhar para o alto.',
   gashadokuro: 'Feito dos ossos de quem morreu de fome sem ninguém. É o sentinela do Yomi: a fenda o chama, e ele vem.',
