@@ -45,10 +45,10 @@ export const YOKAI_SPRITES = {
   path: 'assets/sprites/yokai',
   animation: { frames: 6, fps: 10 },
   groundOffset: 0.5, // quanto os pés ficam abaixo do centro, em frações do raio
-  scale: { hitodama: 6.4, kappa: 5.8, karakasa: 6.2, oni: 5.0, gashadokuro: 4.3, jorogumo: 4.6, kitsune: 5.8, tengu: 5.4 },
+  scale: { hitodama: 6.4, kappa: 5.8, karakasa: 6.2, oni: 5.0, gashadokuro: 4.3, jorogumo: 4.6, kitsune: 5.8, tengu: 5.4, rokurokubi: 5.6 },
   // Yokais com o modelo pronto em tools/blender/yokai.py mas sem o PNG renderizado ainda: o jogo não tenta
   // baixar a arte e desenha a forma simples. Tire daqui quando o move.png existir.
-  pending: ['jorogumo'],
+  pending: ['jorogumo', 'rokurokubi'],
 };
 
 // Peças de cenário renderizadas do Blender (tools/blender/cenario.py): um PNG de uma vista por peça.
@@ -140,7 +140,7 @@ export const HEROES = [
 // não está com a vida cheia. É pouca vida de propósito: ajuda a aguentar, mas não substitui desviar.
 export const HEAL_DROP = {
   value: 2, // vida de cada onigiri pequeno
-  chance: { hitodama: 0.004, kappa: 0.008, karakasa: 0.008, kitsune: 0.012, tengu: 0.015, oni: 0.04 },
+  chance: { hitodama: 0.004, kappa: 0.008, karakasa: 0.008, kitsune: 0.012, tengu: 0.015, rokurokubi: 0.015, oni: 0.04 },
 };
 
 // ---------- Yokais ----------
@@ -224,6 +224,29 @@ export const ENEMIES = {
       warn: 0.65, // aviso parado, mostrando a direção
       speed: 440,
       duration: 0.55,
+    },
+  },
+  // Rokurokubi: para longe do herói, mira (linha de aviso) e estica o pescoço numa linha reta.
+  // O golpe acerta uma vez; depois o pescoço volta e ela segue andando devagar.
+  rokurokubi: {
+    name: 'Rokurokubi',
+    glyph: '首',
+    color: '#c79bff',
+    hp: 40,
+    speed: 58,
+    dps: 12,
+    radius: 14,
+    xp: 4,
+    coinChance: 0.08,
+    neck: {
+      interval: [3.4, 5.2], // segundos andando até o próximo bote
+      range: 230, // só mira se o herói estiver até esta distância
+      warn: 0.7, // parada mirando, com a linha de aviso
+      strike: 0.18, // tempo para o pescoço esticar até o fim
+      retract: 0.45, // tempo para o pescoço voltar
+      length: 260,
+      width: 16,
+      damage: 10,
     },
   },
   gashadokuro: {
@@ -417,7 +440,8 @@ export const MAPS = [
       { from: 25, pool: ['hitodama', 'kitsune'] },
       { from: 90, pool: ['hitodama', 'kitsune', 'tengu'] },
       { from: 190, pool: ['kitsune', 'tengu', 'oni', 'karakasa'] },
-      { from: 370, pool: ['tengu', 'kitsune', 'oni', 'kappa'] },
+      { from: 280, pool: ['kitsune', 'tengu', 'oni', 'karakasa', 'rokurokubi'] },
+      { from: 370, pool: ['tengu', 'kitsune', 'oni', 'kappa', 'rokurokubi'] },
     ],
     // Kyoto alterna: o esqueleto abre e fecha, a aranha dos torii aparece no meio.
     bosses: [

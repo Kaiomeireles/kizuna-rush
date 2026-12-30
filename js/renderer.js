@@ -662,6 +662,8 @@ export class Renderer {
       if (enemy.mode === 'emerge') this.drawEmergeWarning(enemy);
       if (enemy.alpha <= 0.02) continue; // Kitsune sumida
       if (enemy.mode === 'warn') this.drawDashWarning(enemy);
+      if (enemy.mode === 'aim') this.drawNeckWarning(enemy);
+      if (enemy.neckLength > 0) this.drawNeck(enemy);
       ctx.globalAlpha = enemy.alpha;
       const posed = this.beginPose(x, y, hurtPose(enemy.hitFlash, HIT_FLASH, def.boss ? 0.35 : 0.7));
       if (this.sprites.hasYokai(enemy.type)) {
@@ -714,6 +716,50 @@ export class Renderer {
     ctx.arc(enemy.x, enemy.y, radius, 0, TAU);
     ctx.fill();
     ctx.stroke();
+    ctx.restore();
+  }
+
+  /** Linha tracejada mostrando até onde o pescoço da Rokurokubi vai esticar. */
+  drawNeckWarning(enemy) {
+    const { ctx } = this;
+    const { neck } = enemy.def;
+    const t = 1 - Math.max(0, enemy.timer) / neck.warn; // 0 → 1
+    ctx.save();
+    ctx.strokeStyle = `rgba(255, 80, 80, ${0.3 + 0.5 * t})`;
+    ctx.lineWidth = neck.width;
+    ctx.lineCap = 'round';
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.moveTo(enemy.x, enemy.y);
+    ctx.lineTo(enemy.x + Math.cos(enemy.dashAngle) * neck.length, enemy.y + Math.sin(enemy.dashAngle) * neck.length);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /** Pescoço esticado da Rokurokubi, com a cabeça na ponta. */
+  drawNeck(enemy) {
+    const { ctx } = this;
+    const { neck, color } = enemy.def;
+    const tipX = enemy.x + Math.cos(enemy.dashAngle) * enemy.neckLength;
+    const tipY = enemy.y + Math.sin(enemy.dashAngle) * enemy.neckLength;
+    ctx.save();
+    ctx.strokeStyle = '#f3e6ff';
+    ctx.lineWidth = neck.width * 0.55;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(enemy.x, enemy.y);
+    // Leve curva, para parecer pescoço e não lança.
+    const side = Math.sin(enemy.neckLength * 0.04) * 10;
+    const midX = (enemy.x + tipX) / 2 - Math.sin(enemy.dashAngle) * side;
+    const midY = (enemy.y + tipY) / 2 + Math.cos(enemy.dashAngle) * side;
+    ctx.quadraticCurveTo(midX, midY, tipX, tipY);
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(tipX, tipY, neck.width * 0.75, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = '#1a0d2a';
+    ctx.fillRect(tipX - neck.width * 0.75, tipY - neck.width * 0.75, neck.width * 1.5, neck.width * 0.45); // franja
     ctx.restore();
   }
 
