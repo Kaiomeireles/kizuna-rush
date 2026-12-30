@@ -61,10 +61,19 @@ Embaixo dos mapas, o cartão **Desafio da semana** abre uma partida em Asakusa, 
 
 Na partida, um selo dourado no HUD lembra que é desafio, e a pausa mostra as regras da semana.
 
+A simulação de 28/12 usou 15 partidas por herói, com bot e sem Dojo; Asakusa normal ficou em 38%. Dois desafios mudaram antes de sair: Mar de Almas dava 69% (mais yokais rendem mais experiência) e ganhou experiência -30%; Noite dos Gigantes dava 13% e a vida dos yokais caiu de 1,6x para 1,4x. *Números de bot, não de gente: servem para comparar.*
+
 ### 🎨 Cores de aura (Dojo)
 O Dojo ganhou a caixa **Cor da aura**: escolha a cor do anel e do brilho embaixo do herói. Cada faixa nova do Dojo abre uma cor: branca, amarela, laranja, verde, azul, marrom, roxa e, na Faixa Preta, **carmim**. É só visual, não muda nenhum número.
 
-A simulação de 28/12 usou 15 partidas por herói, com bot e sem Dojo; Asakusa normal ficou em 38%. Dois desafios mudaram antes de sair: Mar de Almas dava 69% (mais yokais rendem mais experiência) e ganhou experiência -30%; Noite dos Gigantes dava 13% e a vida dos yokais caiu de 1,6x para 1,4x. *Números de bot, não de gente: servem para comparar.*
+### 🦒 Rokurokubi (yokai novo de Kyoto)
+A partir de **4:40** em Kyoto aparece a Rokurokubi (首). Ela anda devagar, mas quando o herói chega a uns 230 de distância ela para e mostra uma **linha tracejada vermelha**. Depois de 0,7 s o pescoço estica **260** em linha reta e acerta uma vez (10 de dano, que cresce com a partida e a Ameaça). Saia de lado da linha e o golpe passa reto.
+
+| | Vida | Velocidade | Dano do pescoço | Intervalo entre botes |
+|---|---|---|---|---|
+| 首 **Rokurokubi** | 40 | 58 | 10 | 3,4 a 5,2 s |
+
+Na simulação (bot sem Dojo, 15 partidas por herói), Kyoto ficou entre 36% e 52% de vitórias nas rodadas com a Rokurokubi, contra 49% antes, e ela responde por cerca de 6% do dano levado. A primeira versão (13 de dano, bote a cada 2,8 a 4,4 s) derrubava Kyoto para 29% e foi suavizada antes de sair.
 
 ### 💀 Asakusa: último Gashadokuro mais fraco
 | Mudança | Valor | Por quê |
