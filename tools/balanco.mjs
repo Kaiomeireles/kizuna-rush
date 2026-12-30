@@ -55,6 +55,21 @@ function direction(game) {
       y += (dy / d) * (reach - d);
     }
   }
+  // Rokurokubi mirando: sai de lado da linha do pescoço, como um jogador faria.
+  for (const enemy of game.enemies) {
+    if (enemy.mode !== 'aim') continue;
+    const ax = Math.cos(enemy.dashAngle);
+    const ay = Math.sin(enemy.dashAngle);
+    const along = (player.x - enemy.x) * ax + (player.y - enemy.y) * ay;
+    if (along < 0 || along > enemy.def.neck.length + player.radius) continue;
+    const side = (player.x - enemy.x) * -ay + (player.y - enemy.y) * ax; // distância com sinal até a linha
+    const reach = enemy.def.neck.width + player.radius + 30;
+    if (Math.abs(side) < reach) {
+      const sign = side >= 0 ? 1 : -1;
+      x += -ay * sign * (reach - Math.abs(side)) * 2;
+      y += ax * sign * (reach - Math.abs(side)) * 2;
+    }
+  }
   for (const hazard of game.hazards) {
     const dx = player.x - hazard.x;
     const dy = player.y - hazard.y;
@@ -89,6 +104,9 @@ function pick(choices) {
 
 /** Qual yokai está encostando no herói quando ele leva dano (o mais forte). */
 function culprit(game) {
+  // Pescoço esticado da Rokurokubi conta para ela, mesmo de longe.
+  const neck = game.enemies.find((e) => e.mode === 'strike' && !e.dead && game.neckTouches(e, game.player));
+  if (neck) return neck.type;
   let best = null;
   for (const enemy of game.enemies) {
     if (enemy.dead || enemy.phased) continue;
