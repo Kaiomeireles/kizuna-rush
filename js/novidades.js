@@ -8,6 +8,14 @@ export const NEWS_URL = 'https://github.com/Kaiomeireles/kizuna-rush/blob/main/P
 
 export const NEWS = [
   {
+    id: '2026-12-30',
+    title: 'Rokurokubi em Kyoto',
+    items: [
+      'Yokai novo a partir de 4:40 em Kyoto: para, mostra uma linha de aviso e estica o pescoço em linha reta.',
+      'Saia de lado da linha tracejada e o golpe passa reto.',
+    ],
+  },
+  {
     id: '2026-12-29',
     title: 'Cores de aura',
     items: [

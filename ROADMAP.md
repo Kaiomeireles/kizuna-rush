@@ -119,7 +119,7 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 
 - [ ] Cenário com canal, pontes e letreiros
 - [ ] Regra especial: água deixa o herói mais lento
-- [ ] Yokai Rokurokubi: ataca de longe com o pescoço
+- [x] Yokai Rokurokubi: ataca de longe com o pescoço (entrou antes, em Kyoto a partir de 4:40)
 - [ ] Chefe Ōmukade
 - [ ] Herói Gonta Ōyama, lutador de sumō
 - [x] Música de fundo gerada por código

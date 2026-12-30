@@ -33,6 +33,8 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - **Modo Desafio** (`js/desafio.js`): cartão "Desafio da semana" no menu, com uma partida em Asakusa sem Ameaça e uma de seis regras, que gira toda segunda (semana ISO do aparelho, igual para todos). A primeira vitória da semana paga +200 moedas; o save ganhou `challenge` com o melhor tempo da semana. Partidas de desafio não entram nos rankings nem abrem mapa ou Ameaça. `Game` recebe `{ challenge }` como quinto parâmetro. Testes em `tests/desafio.test.mjs`.
 - **Desafio à vista na partida:** selo com o kanji e "Desafio" no HUD e as regras da semana na tela de pausa.
 - **Cores de aura** (`js/auras.js`): caixa "Cor da aura" no Dojo para escolher a cor do anel e do brilho embaixo do herói. Cada faixa do Dojo abre uma cor, da branca ao carmim da Faixa Preta; só muda a aparência. O save ganhou `aura`. Testes em `tests/auras.test.mjs`.
+- **Yokai Rokurokubi** (首): anda devagar e, com o herói a até 230, para e mostra uma linha tracejada de aviso por 0,7 s; depois estica o pescoço 260 em linha reta. Acerta uma vez por bote (10 de dano, que sobe com a partida e a Ameaça). Entra em Kyoto a partir de 4:40. Arte ainda pendente (`YOKAI_SPRITES.pending`). Testes em `tests/rokurokubi.test.mjs`.
+- **Simulação** (`tools/balanco.mjs`): o bot desvia da linha do pescoço e o relatório de dano conta o golpe para a Rokurokubi.
 - `tools/balanco.mjs` aceita um desafio como sexto argumento.
 
 ### Alterado
