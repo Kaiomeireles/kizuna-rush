@@ -725,7 +725,7 @@ export class Renderer {
     const { neck } = enemy.def;
     const t = 1 - Math.max(0, enemy.timer) / neck.warn; // 0 → 1
     ctx.save();
-    ctx.strokeStyle = `rgba(255, 80, 80, ${0.3 + 0.5 * t})`;
+    ctx.strokeStyle = warningColor(0.3 + 0.5 * t);
     ctx.lineWidth = neck.width;
     ctx.lineCap = 'round';
     ctx.setLineDash([10, 8]);
@@ -770,7 +770,7 @@ export class Renderer {
     const length = dash.speed * dash.duration;
     const blink = 0.5 + 0.5 * Math.sin(enemy.timer * 30);
     ctx.save();
-    ctx.strokeStyle = `rgba(255, 80, 80, ${0.35 + 0.4 * blink})`;
+    ctx.strokeStyle = warningColor(0.35 + 0.4 * blink);
     ctx.lineWidth = enemy.radius * 1.6;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -1112,8 +1112,9 @@ export class Renderer {
         height / 2,
         Math.max(width, height) * 0.7,
       );
-      vignette.addColorStop(0, 'rgba(255, 0, 40, 0)');
-      vignette.addColorStop(1, `rgba(255, 0, 40, ${0.35 * (1 - hpRatio / 0.3)})`);
+      // Vida baixa e golpe: na cor de dano da paleta (vermelho, ou laranja no modo daltonismo).
+      vignette.addColorStop(0, hexToRgba(colors.damage, 0));
+      vignette.addColorStop(1, hexToRgba(colors.damage, 0.35 * (1 - hpRatio / 0.3)));
       ctx.fillStyle = vignette;
       ctx.fillRect(0, 0, width, height);
     }
@@ -1121,7 +1122,7 @@ export class Renderer {
     for (const e of game.effects) {
       const t = e.life / e.maxLife;
       if (e.kind === 'hurt') {
-        ctx.fillStyle = `rgba(255, 40, 60, ${0.22 * t})`;
+        ctx.fillStyle = hexToRgba(colors.damage, 0.22 * t);
         ctx.fillRect(0, 0, width, height);
       }
       if (e.kind === 'ultimate') {
@@ -1170,4 +1171,10 @@ function hexToRgba(hex, alpha) {
   const g = (value >> 8) & 255;
   const b = value & 255;
   return `rgba(${r}, ${g}, ${b}, ${Math.max(0, Math.min(1, alpha))})`;
+}
+
+/** Linha de aviso de golpe (mergulho do Tengu, pescoço da Rokurokubi), na cor de perigo da paleta. */
+export function warningColor(alpha) {
+  const [r, g, b] = colors.hazard;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
