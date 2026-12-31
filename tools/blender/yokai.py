@@ -533,6 +533,71 @@ def build_tengu():
     return root, pose
 
 
+# ---------------------------------------------------------------- Rokurokubi
+
+def build_rokurokubi():
+    """Moça de quimono lilás com o pescoço comprido em curva, a cabeça bem acima dos ombros.
+
+    O pescoço é uma corrente de juntas: cada uma gira um pouco, e no laço da animação
+    a curva balança como uma cobra. No jogo o pescoço estica de verdade só no golpe,
+    desenhado pelo renderer; aqui ele fica no tamanho de andar.
+    """
+    root = joint('root', None)
+    pel = joint('pelvis', root, (0, 0, 0.5))
+    kimono = mat('#c79bff', 0.55)
+    obi = mat('#4b2a7a', 0.45)
+    skin = mat('#f3e6ff', 0.5)
+    hair = mat('#1a0d2a', 0.5)
+    red = mat('#a0123a', 0.35)
+    torso = joint('torso', pel, (0, 0, 0.05))
+    part('frustum', pel, (0, 0, -0.2), (0.32, 0.36, 0.32), kimono, rot=(PI, 0, 0))  # saia do quimono
+    part('sphere', torso, (0, 0, 0.28), (0.26, 0.32, 0.34), kimono)
+    part('cyl', torso, (0, 0, 0.12), (0.27, 0.33, 0.07), obi)  # obi
+    part('cube', torso, (-0.26, 0, 0.14), (0.06, 0.16, 0.1), obi, smooth=False)  # laço nas costas
+    part('cone', torso, (0.2, 0, 0.42), (0.03, 0.14, 0.12), skin, rot=(0, -0.3, 0))  # gola em V
+    # mangas largas
+    sleeves = []
+    for s in (1, -1):
+        sl = joint(f'sleeve{s}', torso, (0, s * 0.3, 0.48))
+        part('sphere', sl, (0.02, s * 0.06, -0.22), (0.16, 0.14, 0.26), kimono)
+        part('sphere', sl, (0.08, s * 0.06, -0.44), (0.06, 0.06, 0.06), skin)  # mão
+        sleeves.append(sl)
+    # pescoço: corrente de juntas que sobe em curva
+    links = []
+    parent = torso
+    for k in range(6):
+        link = joint(f'neck{k}', parent, (0.02, 0, 0.62) if k == 0 else (0, 0, 0.16))
+        part('sphere', link, (0, 0, 0.08), (0.07, 0.07, 0.11), skin)
+        links.append(link)
+        parent = link
+    head = joint('head', parent, (0, 0, 0.2))
+    part('sphere', head, (0, 0, 0), (0.2, 0.19, 0.22), skin)
+    part('sphere', head, (-0.05, 0, 0.06), (0.2, 0.21, 0.21), hair)
+    part('cube', head, (0.12, 0, 0.13), (0.06, 0.17, 0.05), hair, smooth=False)  # franja reta
+    part('sphere', head, (-0.14, 0, 0.24), (0.1, 0.1, 0.09), hair)  # coque
+    part('cyl', head, (-0.14, 0, 0.32), (0.012, 0.012, 0.16), red, rot=(PI / 2, 0, 0))  # kanzashi
+    for s in (-1, 1):
+        eye(head, (0.16, s * 0.07, 0.02), r=0.045, pupil='#5a1a8a', look=0.4)
+    part('sphere', head, (0.19, 0, -0.08), (0.02, 0.04, 0.012), red)  # boca
+    root.scale = (0.9, 0.9, 0.9)
+
+    def pose(f):
+        p = 2 * PI * f / FRAMES
+        pel.location.z = 0.5 + 0.02 * math.cos(2 * p)
+        pel.rotation_euler = (0.05 * math.sin(p), 0, 0)  # passinho curto de quimono
+        torso.rotation_euler = (-0.03 * math.sin(p), 0.04, 0)
+        for k, link in enumerate(links):
+            # onda que sobe pelo pescoço: inclina para a frente e balança de lado
+            wave = math.sin(p - k * 0.9)
+            link.rotation_euler = (0.18 * wave, 0.12 + 0.05 * math.cos(p - k * 0.7), 0)
+        head.rotation_euler = (-0.1 * math.sin(p - 6 * 0.9), -0.5, 0)  # olha para a frente
+        for i, sl in enumerate(sleeves):
+            s = 1 if i == 0 else -1
+            sl.rotation_euler = (0, 0.25 * math.sin(p + (PI if i else 0)), s * 0.05)
+
+    return root, pose
+
+
 BUILDERS = {
     'hitodama': build_hitodama,
     'kappa': build_kappa,
@@ -542,6 +607,7 @@ BUILDERS = {
     'jorogumo': build_jorogumo,
     'kitsune': build_kitsune,
     'tengu': build_tengu,
+    'rokurokubi': build_rokurokubi,
 }
 
 

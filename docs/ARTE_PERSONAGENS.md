@@ -130,6 +130,8 @@ Monte cada um com `magick montage move_d*_f*.png -tile 6x8 -geometry 128x128+0+0
 
 A **Jorōgumo** já tem modelo (`build_jorogumo` em `tools/blender/yokai.py`) e está em `YOKAI_SPRITES.pending` no config.js, então o jogo desenha uma aranha simples no lugar. Depois de renderizar com `blender -b -P tools/blender/yokai.py -- jorogumo saida/jorogumo` e montar o `move.png`, tire `'jorogumo'` dessa lista.
 
+A **Rokurokubi** está no mesmo caso: modelo pronto (`build_rokurokubi`, moça de quimono lilás com o pescoço em curva que balança como cobra) e na lista `pending`, então o jogo desenha um círculo com 首 e o pescoço do golpe por cima. Renderize com `blender -b -P tools/blender/yokai.py -- rokurokubi saida/rokurokubi`, monte o `move.png` e tire `'rokurokubi'` da lista. O pescoço esticado do golpe continua desenhado pelo renderer, então o sprite só precisa do andar.
+
 ## Peso dos arquivos
 
 Cada PNG deve ficar abaixo de uns **300 KB**. Passe por `oxipng` ou `pngquant` se passar disso. O jogo baixa tudo antes de usar o herói e roda no celular.
