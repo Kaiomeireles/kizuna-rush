@@ -75,6 +75,9 @@ A partir de **4:40** em Kyoto aparece a Rokurokubi (首). Ela anda devagar, mas 
 
 Na simulação (bot sem Dojo, 15 partidas por herói), Kyoto ficou entre 36% e 52% de vitórias nas rodadas com a Rokurokubi, contra 49% antes, e ela responde por cerca de 6% do dano levado. A primeira versão (13 de dano, bote a cada 2,8 a 4,4 s) derrubava Kyoto para 29% e foi suavizada antes de sair.
 
+### 👁️ Daltonismo: avisos de golpe em laranja
+Com **Cores: daltonismo**, a linha de mergulho do Tengu, a linha do pescoço da Rokurokubi, a borda que avisa vida baixa e o clarão de golpe agora ficam **laranja**, como as áreas de perigo. Antes continuavam vermelhos, difíceis de ver para quem não separa vermelho de verde.
+
 ### 💀 Asakusa: último Gashadokuro mais fraco
 | Mudança | Valor | Por quê |
 |---|---|---|
