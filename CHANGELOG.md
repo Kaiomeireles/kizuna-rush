@@ -35,12 +35,15 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - **Cores de aura** (`js/auras.js`): caixa "Cor da aura" no Dojo para escolher a cor do anel e do brilho embaixo do herói. Cada faixa do Dojo abre uma cor, da branca ao carmim da Faixa Preta; só muda a aparência. O save ganhou `aura`. Testes em `tests/auras.test.mjs`.
 - **Yokai Rokurokubi** (首): anda devagar e, com o herói a até 230, para e mostra uma linha tracejada de aviso por 0,7 s; depois estica o pescoço 260 em linha reta. Acerta uma vez por bote (10 de dano, que sobe com a partida e a Ameaça). Entra em Kyoto a partir de 4:40. Arte ainda pendente (`YOKAI_SPRITES.pending`). Testes em `tests/rokurokubi.test.mjs`.
 - **Simulação** (`tools/balanco.mjs`): o bot desvia da linha do pescoço e o relatório de dano conta o golpe para a Rokurokubi.
+- **Modelo da Rokurokubi** (`build_rokurokubi` em `tools/blender/yokai.py`): quimono lilás e pescoço de seis juntas que balança no andar. Falta renderizar; como fazer está em `docs/ARTE_PERSONAGENS.md`.
+- **Retrospectiva de 2026** (`docs/RETROSPECTIVA_2026.md`): o balanço do primeiro mês.
 - `tools/balanco.mjs` aceita um desafio como sexto argumento.
 
 ### Alterado
 - **Balanceamento:** o Gashadokuro dos 9:10 em Asakusa tem 1,2x de vida em vez de 1,4x. Detalhes nas [notas de atualização](PATCH_NOTES.md).
 
 ### Corrigido
+- No modo daltonismo, a linha de aviso do Tengu e da Rokurokubi, a borda de vida baixa e o clarão de golpe continuavam vermelhos; agora seguem a paleta (laranja). Testes em `tests/avisos-cores.test.mjs`.
 - O teste das pétalas falhava de vez em quando: um golpe crítico anotava um impacto mais fraco no mesmo lugar antes do abate.
 - Logo depois de uma atualização, o navegador podia juntar um arquivo de código novo com outro ainda guardado (o GitHub Pages deixa o código 10 minutos no cache). O service worker agora confere cada arquivo de código com o servidor, e o laço do jogo aguenta um renderer antigo.
 - Com o botão Missões, o contador de moedas do menu caía para uma segunda linha em telas de computador; o espaço entre os botões ficou menor.

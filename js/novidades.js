@@ -8,6 +8,14 @@ export const NEWS_URL = 'https://github.com/Kaiomeireles/kizuna-rush/blob/main/P
 
 export const NEWS = [
   {
+    id: '2026-12-31',
+    title: 'Avisos no modo daltonismo',
+    items: [
+      'Com Cores: daltonismo, a linha do Tengu e da Rokurokubi, a borda de vida baixa e o clarão de golpe ficam laranja.',
+      'Feliz ano novo! O balanço do primeiro mês está na retrospectiva, no GitHub do jogo.',
+    ],
+  },
+  {
     id: '2026-12-30',
     title: 'Rokurokubi em Kyoto',
     items: [
