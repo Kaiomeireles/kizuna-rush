@@ -283,6 +283,7 @@ Para ideias grandes, abra uma issue antes. Ao participar, você concorda com o [
 - [Notas de atualização (buffs e nerfs)](PATCH_NOTES.md)
 - [CHANGELOG](CHANGELOG.md)
 - [Roadmap](ROADMAP.md)
+- [Retrospectiva de 2026](docs/RETROSPECTIVA_2026.md)
 - [Como contribuir](CONTRIBUTING.md)
 - [Código de conduta](CODE_OF_CONDUCT.md) · [Segurança](SECURITY.md) · [Licença MIT](LICENSE)
 
