@@ -117,8 +117,8 @@ Lançado na v0.3.0: skins, loja, emotes, Dojo com faixas e ranking por mapa e Am
 
 ## Semana 9 · Mapa 3: Dōtonbori (Osaka)
 
-- [ ] Cenário com canal, pontes e letreiros
-- [ ] Regra especial: água deixa o herói mais lento
+- [ ] Cenário com canal, pontes e letreiros (cena do Blender pronta em `tools/blender/dotonbori.py`; falta renderizar. Prévia com `?dev`)
+- [x] Regra especial: água deixa o herói mais lento (o kappa nada mais rápido; pontes livres)
 - [x] Yokai Rokurokubi: ataca de longe com o pescoço (entrou antes, em Kyoto a partir de 4:40)
 - [ ] Chefe Ōmukade
 - [ ] Herói Gonta Ōyama, lutador de sumō
