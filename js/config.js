@@ -2,6 +2,7 @@
 // Para criar um inimigo, arma ou herói novo, basta adicionar uma entrada.
 
 import { ASAKUSA_ARENA } from './data/asakusa.js';
+import { DOTONBORI_ARENA } from './data/dotonbori.js';
 import { KYOTO_ARENA } from './data/kyoto.js';
 import { PATIO_ARENA } from './data/patio.js';
 
@@ -484,10 +485,71 @@ MAPS.push({
   ambient: 'fireflies',
 });
 
-export const mapById = (id) => MAPS.find((map) => map.id === id) ?? MAPS[0];
+/**
+ * Mapas em obras: ficam fora de MAPS (o menu normal não mostra) e só aparecem com `?dev` no endereço.
+ * São como o Pátio (`test`): não contam para missões, conquistas nem ranking. Quando a arte estiver
+ * pronta, o mapa passa para MAPS e perde `wip` e `test`.
+ */
+export const WIP_MAPS = [
+  {
+    id: 'dotonbori',
+    name: 'Canal de Dōtonbori',
+    city: 'Osaka',
+    description: 'Letreiros de neon refletidos no canal e a rua das barracas. Na água, quem manda é o kappa.',
+    scenery: 'dotonbori',
+    arena: DOTONBORI_ARENA,
+    // Regra especial: a água do canal deixa todo mundo lento, menos o kappa, que nada. As pontes são terra firme.
+    rule: {
+      id: 'agua-canal',
+      name: 'Água do canal',
+      text: 'Na água do canal o herói anda 30% mais devagar e os yokais 20%, mas o kappa nada 30% mais rápido. As pontes são terra firme.',
+      heroSpeed: 0.7,
+      yokaiSpeed: 0.8,
+      swimmers: { kappa: 1.3 },
+      color: '#4cc3ff',
+      tint: [76, 195, 255],
+      zones: DOTONBORI_ARENA.canal,
+      gaps: DOTONBORI_ARENA.pontes,
+    },
+    ambient: 'rain',
+    palette: {
+      skyTop: '#0c0a24',
+      skyBottom: '#05040f',
+      grid: 'rgba(55, 230, 255, 0.10)',
+      petal: 'rgba(255, 90, 150, 0.8)',
+      accent: '#37e6ff',
+    },
+    victoryText: 'Vitória! As luzes de Dōtonbori seguem acesas',
+    waves: [
+      { from: 0, pool: ['hitodama'] },
+      { from: 25, pool: ['hitodama', 'hitodama', 'kappa'] },
+      { from: 100, pool: ['hitodama', 'kappa', 'karakasa', 'kitsune'] },
+      { from: 200, pool: ['kappa', 'karakasa', 'oni', 'kitsune', 'rokurokubi'] },
+      { from: 330, pool: ['kappa', 'oni', 'tengu', 'rokurokubi', 'karakasa'] },
+    ],
+    // Até a Ōmukade chegar, os chefes de Tóquio e de Kyoto seguram o canal.
+    bosses: [
+      { at: 210, type: 'gashadokuro', hpMult: 0.25 },
+      { at: 330, type: 'jorogumo', hpMult: 0.75 },
+      { at: 450, type: 'gashadokuro', hpMult: 1.1 },
+      { at: 550, type: 'jorogumo', hpMult: 1.5 },
+    ],
+    events: [
+      { at: 120, enemy: 'kappa', count: 28, label: 'Cardume de Kappa!' },
+      { at: 250, enemy: 'oni', count: 16, label: 'Cerco de Oni!' },
+      { at: 360, kind: 'horde', enemy: 'hitodama', count: 40, label: 'Horda de almas!' },
+      { at: 480, enemy: 'kappa', count: 34, label: 'Cardume de Kappa!' },
+    ],
+    unlock: { type: 'vitoria', map: 'kyoto' },
+    wip: true,
+    test: true,
+  },
+];
 
-/** Mapa liberado? Sem `unlock`, sim; com `unlock`, só depois de vencer o mapa pedido. */
-export const isMapUnlocked = (map, wins = {}) => !map.unlock || Boolean(wins[map.unlock.map]);
+export const mapById = (id) => MAPS.find((map) => map.id === id) ?? WIP_MAPS.find((map) => map.id === id) ?? MAPS[0];
+
+/** Mapa liberado? Sem `unlock`, sim; com `unlock`, só depois de vencer o mapa pedido. Mapa em obras: sempre (é prévia). */
+export const isMapUnlocked = (map, wins = {}) => Boolean(map.wip) || !map.unlock || Boolean(wins[map.unlock.map]);
 
 // ---------- Armas ----------
 // Cada nível é uma linha com os atributos daquele nível (1 a 5).

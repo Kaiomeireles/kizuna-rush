@@ -8,6 +8,7 @@ import {
   EVOLUTIONS,
   HEROES,
   MAPS,
+  WIP_MAPS,
   META_BRANCHES,
   META_UPGRADES,
   PASSIVES,
@@ -34,6 +35,10 @@ import { CHALLENGE_WIN_BONUS, challengeOfWeek } from './desafio.js';
 import { AURAS, isAuraUnlocked, selectedAura } from './auras.js';
 
 const $ = (id) => document.getElementById(id);
+
+/** Com `?dev` no endereço, o menu mostra também os mapas em obras (WIP_MAPS), para testar antes da arte. */
+const DEV = typeof window !== 'undefined' && new URL(window.location.href).searchParams.has('dev');
+const menuMaps = () => (DEV ? [...MAPS, ...WIP_MAPS] : MAPS);
 
 const SCREENS = ['menu', 'dojo', 'skins', 'codex', 'missions', 'news', 'ranking', 'levelup', 'pause', 'gameover'];
 
@@ -182,7 +187,7 @@ export class UI {
     $('missions-badge').textContent = `${missionsDone}/${missions.length}`;
     $('missions-badge').classList.toggle('complete', missionsDone === missions.length);
     const hero = HEROES.find((h) => h.id === save.selectedHero) ?? HEROES[0];
-    const chosen = MAPS.find((m) => m.id === save.selectedMap);
+    const chosen = menuMaps().find((m) => m.id === save.selectedMap);
     const map = chosen && isMapUnlocked(chosen, save.wins) ? chosen : MAPS[0];
     const menu = $('screen-menu');
     menu.style.setProperty('--hero-color', hero.color);
@@ -375,7 +380,7 @@ export class UI {
   /** Cartas dos mapas, com a foto de cada um: o mapa trancado fica apagado e mostra o que falta para liberar. */
   renderMaps(save, onSelectMap) {
     $('map-list').replaceChildren(
-      ...MAPS.map((map) => {
+      ...menuMaps().map((map) => {
         const unlocked = isMapUnlocked(map, save.wins);
         const best = save.bestTimeByMap?.[map.id];
         const card = el('button', 'map-card');
@@ -390,7 +395,17 @@ export class UI {
         info.append(
           el('span', 'city', map.city),
           el('h3', '', map.name),
-          el('p', 'state', unlocked ? (best ? `Melhor tempo: ${formatTime(best)}` : 'Ainda sem recorde') : `🔒 Vença em ${lockedBy}`),
+          el(
+            'p',
+            'state',
+            map.wip
+              ? '🚧 Em obras: prévia sem arte'
+              : unlocked
+                ? best
+                  ? `Melhor tempo: ${formatTime(best)}`
+                  : 'Ainda sem recorde'
+                : `🔒 Vença em ${lockedBy}`,
+          ),
         );
         card.append(info);
         card.addEventListener('click', () => onSelectMap(map.id));

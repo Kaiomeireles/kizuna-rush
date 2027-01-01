@@ -34,6 +34,7 @@ export const LORE_ENEMIES = {
 
 export const LORE_MAPS = {
   asakusa: 'Onde tudo começou: neon, lanternas e o rio onde a última lanterna não apagou.',
+  dotonbori: 'O canal onde Osaka janta tarde e ri alto. Os kappa subiram o rio atrás do cheiro das barracas e não querem mais ir embora.',
   kyoto: 'Mil portões vermelhos subindo a montanha, cada um dado em agradecimento. Os guardas do caminho agora recebem ordens de alguém.',
   patio: 'O pátio de treino da Academia, usado para testar o dojo. Tem pilares, pedras e um lago.',
 };
