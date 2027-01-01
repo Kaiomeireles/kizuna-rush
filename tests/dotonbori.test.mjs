@@ -13,13 +13,15 @@ const { LORE_MAPS } = await import('../js/lore.js');
 const quiet = { onLevelUp() {}, onGameOver() {} };
 const map = mapById('dotonbori');
 
-test('Dōtonbori está em obras: fora do menu normal, sem valer ranking, e abre depois de Kyoto', () => {
+test('Dōtonbori está em obras: fora do menu normal, sem valer ranking, e só abre com ?dev', () => {
   assert.equal(map.id, 'dotonbori');
   assert.ok(WIP_MAPS.includes(map));
   assert.ok(!MAPS.includes(map), 'não aparece no menu normal');
   assert.ok(map.wip && map.test, 'prévia: não conta para missões, conquistas e ranking');
   assert.equal(map.unlock.map, 'kyoto');
-  assert.equal(isMapUnlocked(map, {}), true, 'a prévia abre sem vitória');
+  assert.equal(isMapUnlocked(map, {}), false, 'sem ?dev a prévia fica trancada');
+  assert.equal(isMapUnlocked(map, { kyoto: true }), false, 'nem vencendo Kyoto, enquanto estiver em obras');
+  assert.equal(isMapUnlocked(map, {}, true), true, 'com ?dev abre sem vitória');
   assert.ok(LORE_MAPS.dotonbori);
 });
 

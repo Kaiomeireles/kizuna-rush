@@ -546,10 +546,17 @@ export const WIP_MAPS = [
   },
 ];
 
+/** `?dev` no endereço: liga a prévia dos mapas em obras. Fora do navegador (testes, ferramentas), desligado. */
+export const DEV_MODE = typeof window !== 'undefined' && new URL(window.location.href).searchParams.has('dev');
+
 export const mapById = (id) => MAPS.find((map) => map.id === id) ?? WIP_MAPS.find((map) => map.id === id) ?? MAPS[0];
 
-/** Mapa liberado? Sem `unlock`, sim; com `unlock`, só depois de vencer o mapa pedido. Mapa em obras: sempre (é prévia). */
-export const isMapUnlocked = (map, wins = {}) => Boolean(map.wip) || !map.unlock || Boolean(wins[map.unlock.map]);
+/**
+ * Mapa liberado? Sem `unlock`, sim; com `unlock`, só depois de vencer o mapa pedido.
+ * Mapa em obras: só com `?dev` (e aí sem pedir vitória). Assim um save que escolheu a prévia volta para
+ * Asakusa quando o jogo abre sem `?dev`.
+ */
+export const isMapUnlocked = (map, wins = {}, dev = DEV_MODE) => (map.wip ? dev : !map.unlock || Boolean(wins[map.unlock.map]));
 
 // ---------- Armas ----------
 // Cada nível é uma linha com os atributos daquele nível (1 a 5).

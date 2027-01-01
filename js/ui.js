@@ -7,6 +7,7 @@ import {
   ENEMIES,
   EVOLUTIONS,
   HEROES,
+  DEV_MODE,
   MAPS,
   WIP_MAPS,
   META_BRANCHES,
@@ -37,8 +38,7 @@ import { AURAS, isAuraUnlocked, selectedAura } from './auras.js';
 const $ = (id) => document.getElementById(id);
 
 /** Com `?dev` no endereço, o menu mostra também os mapas em obras (WIP_MAPS), para testar antes da arte. */
-const DEV = typeof window !== 'undefined' && new URL(window.location.href).searchParams.has('dev');
-const menuMaps = () => (DEV ? [...MAPS, ...WIP_MAPS] : MAPS);
+const menuMaps = () => (DEV_MODE ? [...MAPS, ...WIP_MAPS] : MAPS);
 
 const SCREENS = ['menu', 'dojo', 'skins', 'codex', 'missions', 'news', 'ranking', 'levelup', 'pause', 'gameover'];
 
