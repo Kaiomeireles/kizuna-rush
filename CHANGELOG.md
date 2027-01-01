@@ -7,6 +7,9 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 ## [Não lançado]
 
 ### Adicionado
+- **Mapa 3, Canal de Dōtonbori (Osaka), em prévia:** só aparece com `?dev` no endereço e não conta para missões, conquistas e ranking até o chão ser renderizado. Cena do Blender em `tools/blender/dotonbori.py`; detalhes em [docs/MAPAS.md](docs/MAPAS.md). Testes em `tests/dotonbori.test.mjs`.
+- **Regra de água** para mapas com canal: buracos na zona da regra (as pontes), yokais que nadam com velocidade própria (o kappa) e cor do aviso por mapa. Testes em `tests/regra-agua.test.mjs`.
+- `tools/blender/dados.py`: os dados de um mapa (`js/data/<mapa>.js`) agora saem com o Python comum, sem o Blender.
 - **Resumo da build** na tela de fim de partida: ícones das armas e passivas com o nível num selo; arma evoluída com borda dourada e estrela.
 - **Joystick fixo no canto** (celular): botão "Joystick: livre/fixo" no menu, só em tela de toque. Fixo, ele fica no canto de baixo à esquerda e só a metade esquerda da tela comanda ele. O save ganhou `fixedJoystick`. Testes em `tests/joystick.test.mjs`.
 - **Ícone do app e manifesto** (`manifest.webmanifest`, `assets/icons/`): "Adicionar à tela inicial" instala o jogo com ícone, nome e tela cheia. Testes em `tests/manifesto.test.mjs`.
