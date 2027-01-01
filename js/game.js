@@ -190,7 +190,7 @@ export class Game {
     if (inZone && !this.ruleZoneSeen) {
       // Primeira entrada no corredor nesta partida: um aviso rápido para o jogador entender o bônus.
       this.ruleZoneSeen = true;
-      this.floatText(player.x, player.y - 34, this.rule.name, '#ff8a4c', { big: true });
+      this.floatText(player.x, player.y - 34, this.rule.name, this.rule.color ?? '#ff8a4c', { big: true });
     }
     // Rede da Jorōgumo: preso, não anda. Teia no chão: anda devagar.
     player.rooted = Math.max(0, player.rooted - dt);
@@ -211,11 +211,21 @@ export class Game {
   // Yokais
   // ---------------------------------------------------------------
 
-  /** Diz se um ponto está numa zona da regra especial do mapa (em Kyoto, dentro de um corredor de torii). */
+  /**
+   * Diz se um ponto está numa zona da regra especial do mapa (em Kyoto, dentro de um corredor de torii;
+   * num mapa com canal, dentro da água). `gaps` são buracos nas zonas, como as pontes sobre o canal.
+   */
   inRuleZone(x, y) {
     const zones = this.rule?.zones;
     if (!zones) return false;
-    return zones.some((z) => Math.abs(x - z.x) <= z.w / 2 && Math.abs(y - z.y) <= z.h / 2);
+    const inside = (z) => Math.abs(x - z.x) <= z.w / 2 && Math.abs(y - z.y) <= z.h / 2;
+    return zones.some(inside) && !(this.rule.gaps ?? []).some(inside);
+  }
+
+  /** Quanto a regra do mapa muda a velocidade deste yokai na zona. Quem nada (`swimmers`) tem o seu próprio valor. */
+  ruleSpeedFor(enemy) {
+    if (enemy.def.boss || !this.inRuleZone(enemy.x, enemy.y)) return 1;
+    return this.rule.swimmers?.[enemy.type] ?? this.rule.yokaiSpeed;
   }
 
   /** Quanto da partida já passou, de 0 a 1. */
@@ -422,7 +432,7 @@ export class Game {
           ? { vx: 0, vy: 0 }
           : null;
       const enrageBoost = enemy.enraged ? enemy.def.attack.enrageSpeed : 1;
-      const ruleSlow = !enemy.def.boss && this.inRuleZone(enemy.x, enemy.y) ? this.rule.yokaiSpeed : 1;
+      const ruleSlow = this.ruleSpeedFor(enemy);
       let vx = (dx / distance) * enemy.speed * enrageBoost * ruleSlow;
       let vy = (dy / distance) * enemy.speed * enrageBoost * ruleSlow;
       if (dashing) {
