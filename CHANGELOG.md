@@ -7,6 +7,8 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 ## [Não lançado]
 
 ### Adicionado
+- **Chefe Ōmukade** (蜈): centopeia do canal de Dōtonbori, com 8.500 de vida. Alterna três ataques que avisam no chão: um cerco de nove marcas em volta do herói com uma saída só, uma investida em fila do chefe até depois do herói que explode da cabeça para a cauda, e um chamado de quatro kappa com uma marca sob o herói. Com metade da vida, ataca mais rápido. Fecha a noite em Dōtonbori (7:30 e 9:10). Modelo em `tools/blender/yokai.py` (`build_omukade`); até o `move.png` existir, o jogo desenha uma centopeia simples. Testes em `tests/omukade.test.mjs`.
+- **Tecla B no `?dev`:** chama um chefe perto do herói, um de cada vez, para testar ataques e arte. A partida vira teste e não conta para ranking, missões, conquistas, recorde nem para abrir mapas. Testes em `tests/chefe-de-teste.test.mjs`.
 - **Mapa 3, Canal de Dōtonbori (Osaka), em prévia:** só aparece com `?dev` no endereço e não conta para missões, conquistas e ranking até o chão ser renderizado. Cena do Blender em `tools/blender/dotonbori.py`; detalhes em [docs/MAPAS.md](docs/MAPAS.md). Testes em `tests/dotonbori.test.mjs`.
 - **Regra de água** para mapas com canal: buracos na zona da regra (as pontes), yokais que nadam com velocidade própria (o kappa) e cor do aviso por mapa. Testes em `tests/regra-agua.test.mjs`.
 - `tools/blender/dados.py`: os dados de um mapa (`js/data/<mapa>.js`) agora saem com o Python comum, sem o Blender.
@@ -43,6 +45,7 @@ Até a 1.0, cada versão é uma demo com nome de yokai. Mudanças de balanceamen
 - `tools/balanco.mjs` aceita um desafio como sexto argumento.
 
 ### Alterado
+- **Dōtonbori (prévia) mais justo no começo da noite:** a Rokurokubi entra às 4:40 (era 3:20), o primeiro Gashadokuro tem 20% da vida (era 25%) e o cerco de Oni traz 12 (eram 16). Vitórias na simulação: de uns 25% para uns 32%.
 - **Balanceamento:** o Gashadokuro dos 9:10 em Asakusa tem 1,2x de vida em vez de 1,4x. Detalhes nas [notas de atualização](PATCH_NOTES.md).
 
 ### Corrigido

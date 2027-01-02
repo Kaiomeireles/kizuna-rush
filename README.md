@@ -125,6 +125,7 @@ História completa de cada um e os próximos heróis em [Personagens](docs/PERSO
 | 鬼 | **Oni** | Lento, aguenta muito e bate forte. Às vezes larga moedas. |
 | 骸 | **Gashadokuro** | Chefe esqueleto gigante, quatro vezes por partida. Ataca marcando o chão e enfurece com metade da vida. |
 | 蜘 | **Jorōgumo** | Chefe aranha de Kyoto. Lança teias que deixam o herói lento e uma rede que o prende por um instante. |
+| 蜈 | **Ōmukade** | Chefe centopeia do canal de Dōtonbori (mapa em prévia). Cerca o herói com marcas e uma saída só, e avança em linha reta pelo chão. |
 
 Todos vêm do folclore japonês tradicional. Nada é tirado de anime ou jogo existente.
 
