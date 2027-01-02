@@ -572,19 +572,20 @@ export const WIP_MAPS = [
       { from: 0, pool: ['hitodama'] },
       { from: 25, pool: ['hitodama', 'hitodama', 'kappa'] },
       { from: 100, pool: ['hitodama', 'kappa', 'karakasa', 'kitsune'] },
-      { from: 200, pool: ['kappa', 'karakasa', 'oni', 'kitsune', 'rokurokubi'] },
+      { from: 200, pool: ['kappa', 'karakasa', 'oni', 'kitsune'] },
+      { from: 280, pool: ['kappa', 'karakasa', 'oni', 'kitsune', 'rokurokubi'] },
       { from: 330, pool: ['kappa', 'oni', 'tengu', 'rokurokubi', 'karakasa'] },
     ],
     // Os chefes de Tóquio e de Kyoto abrem caminho; a Ōmukade é a dona do canal e fecha a noite.
     bosses: [
-      { at: 210, type: 'gashadokuro', hpMult: 0.25 },
+      { at: 210, type: 'gashadokuro', hpMult: 0.2 },
       { at: 330, type: 'jorogumo', hpMult: 0.75 },
       { at: 450, type: 'omukade', hpMult: 0.9 },
       { at: 550, type: 'omukade', hpMult: 1.4 },
     ],
     events: [
       { at: 120, enemy: 'kappa', count: 28, label: 'Cardume de Kappa!' },
-      { at: 250, enemy: 'oni', count: 16, label: 'Cerco de Oni!' },
+      { at: 250, enemy: 'oni', count: 12, label: 'Cerco de Oni!' },
       { at: 360, kind: 'horde', enemy: 'hitodama', count: 40, label: 'Horda de almas!' },
       { at: 480, enemy: 'kappa', count: 34, label: 'Cardume de Kappa!' },
     ],
