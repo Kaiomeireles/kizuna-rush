@@ -659,6 +659,54 @@ export class Renderer {
     ctx.fillText(def.glyph, x, y + radius * 0.3);
   }
 
+  /** Ōmukade sem o modelo renderizado: cabeça virada para o herói e o corpo em gomos que ondulam atrás. */
+  drawCentipede(enemy, game) {
+    const { ctx } = this;
+    const { x, y, radius, def } = enemy;
+    const facing = Math.atan2(game.player.y - y, game.player.x - x);
+    const back = facing + Math.PI;
+    const flash = enemy.hitFlash > 0;
+    const segments = 7;
+    for (let i = segments; i >= 1; i--) {
+      const wave = Math.sin(game.time * 6 - i * 0.9) * radius * 0.35;
+      const d = i * radius * 0.78;
+      const sx = x + Math.cos(back) * d + Math.cos(back + Math.PI / 2) * wave;
+      const sy = y + Math.sin(back) * d + Math.sin(back + Math.PI / 2) * wave;
+      const r = radius * (0.62 - i * 0.035);
+      ctx.strokeStyle = '#3b1a0c';
+      ctx.lineWidth = Math.max(2, radius * 0.08);
+      ctx.lineCap = 'round';
+      const leg = Math.sin(game.time * 14 + i) * 0.35;
+      for (const side of [-1, 1]) {
+        const a = back + side * (Math.PI / 2 + leg * side);
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + Math.cos(a) * r * 1.7, sy + Math.sin(a) * r * 1.7);
+        ctx.stroke();
+      }
+      ctx.fillStyle = flash ? '#ffffff' : i % 2 ? '#8e3d1c' : def.color;
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, TAU);
+      ctx.fill();
+    }
+    ctx.fillStyle = flash ? '#ffffff' : def.color;
+    ctx.beginPath();
+    ctx.arc(x, y, radius * 0.75, 0, TAU); // cabeça
+    ctx.fill();
+    ctx.strokeStyle = '#f2d06b';
+    ctx.lineWidth = Math.max(2, radius * 0.07);
+    for (const side of [-1, 1]) {
+      const a = facing + side * 0.45; // presas
+      ctx.beginPath();
+      ctx.moveTo(x + Math.cos(a) * radius * 0.6, y + Math.sin(a) * radius * 0.6);
+      ctx.lineTo(x + Math.cos(facing + side * 0.15) * radius * 1.15, y + Math.sin(facing + side * 0.15) * radius * 1.15);
+      ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(13, 10, 26, 0.8)';
+    ctx.font = `700 ${Math.round(radius * 0.8)}px "Hiragino Sans", "Noto Sans JP", sans-serif`;
+    ctx.fillText(def.glyph, x, y + 1);
+  }
+
   drawEnemies(game) {
     const { ctx } = this;
     ctx.textAlign = 'center';
@@ -684,6 +732,8 @@ export class Renderer {
         });
       } else if (enemy.type === 'jorogumo') {
         this.drawSpider(enemy, game);
+      } else if (enemy.type === 'omukade') {
+        this.drawCentipede(enemy, game);
       } else {
         ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : def.color;
         ctx.beginPath();
