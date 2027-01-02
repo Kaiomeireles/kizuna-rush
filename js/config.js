@@ -46,10 +46,21 @@ export const YOKAI_SPRITES = {
   path: 'assets/sprites/yokai',
   animation: { frames: 6, fps: 10 },
   groundOffset: 0.5, // quanto os pés ficam abaixo do centro, em frações do raio
-  scale: { hitodama: 6.4, kappa: 5.8, karakasa: 6.2, oni: 5.0, gashadokuro: 4.3, jorogumo: 4.6, kitsune: 5.8, tengu: 5.4, rokurokubi: 5.6 },
+  scale: {
+    hitodama: 6.4,
+    kappa: 5.8,
+    karakasa: 6.2,
+    oni: 5.0,
+    gashadokuro: 4.3,
+    jorogumo: 4.6,
+    omukade: 4.4,
+    kitsune: 5.8,
+    tengu: 5.4,
+    rokurokubi: 5.6,
+  },
   // Yokais com o modelo pronto em tools/blender/yokai.py mas sem o PNG renderizado ainda: o jogo não tenta
   // baixar a arte e desenha a forma simples. Tire daqui quando o move.png existir.
-  pending: ['jorogumo', 'rokurokubi'],
+  pending: ['jorogumo', 'rokurokubi', 'omukade'],
 };
 
 // Peças de cenário renderizadas do Blender (tools/blender/cenario.py): um PNG de uma vista por peça.
@@ -313,6 +324,43 @@ export const ENEMIES = {
       summonType: 'kitsune',
     },
   },
+  omukade: {
+    name: 'Ōmukade',
+    glyph: '蜈',
+    color: '#c9612f',
+    hp: 8500,
+    speed: 70,
+    dps: 45,
+    radius: 48,
+    xp: 70,
+    coinChance: 1,
+    coins: 30,
+    boss: true,
+    // A centopeia não prende nem explode o chão em volta de si: ela cerca. Enrola o corpo em volta do herói
+    // com uma saída só, avança em linha reta pelo chão e chama kappa do canal.
+    attack: {
+      kind: 'cerco',
+      interval: 4.6,
+      enragedInterval: 3.0,
+      enrageAt: 0.5,
+      enrageSpeed: 1.25,
+      coilCount: 12, // marcas em volta do herói
+      coilGap: 3, // marcas seguidas que ficam de fora: a saída do cerco
+      coilDistance: 165,
+      coilRadius: 58,
+      coilDelay: 1.5,
+      coilDamage: 20,
+      chargeLength: 560, // investida: fila de marcas do chefe até depois do herói
+      chargeRadius: 52,
+      chargeDelay: 1.0,
+      chargeStagger: 0.06, // cada marca da fila explode um pouco depois da anterior, como o corpo passando
+      chargeDamage: 24,
+      summon: 4, // kappa chamados a cada terceiro ataque
+      summonType: 'kappa',
+      poolDuration: 3,
+      poolDps: 10,
+    },
+  },
 };
 
 // Quanto os yokais comuns ficam mais fortes com o tempo de partida.
@@ -527,12 +575,12 @@ export const WIP_MAPS = [
       { from: 200, pool: ['kappa', 'karakasa', 'oni', 'kitsune', 'rokurokubi'] },
       { from: 330, pool: ['kappa', 'oni', 'tengu', 'rokurokubi', 'karakasa'] },
     ],
-    // Até a Ōmukade chegar, os chefes de Tóquio e de Kyoto seguram o canal.
+    // Os chefes de Tóquio e de Kyoto abrem caminho; a Ōmukade é a dona do canal e fecha a noite.
     bosses: [
       { at: 210, type: 'gashadokuro', hpMult: 0.25 },
       { at: 330, type: 'jorogumo', hpMult: 0.75 },
-      { at: 450, type: 'gashadokuro', hpMult: 1.1 },
-      { at: 550, type: 'jorogumo', hpMult: 1.5 },
+      { at: 450, type: 'omukade', hpMult: 0.9 },
+      { at: 550, type: 'omukade', hpMult: 1.4 },
     ],
     events: [
       { at: 120, enemy: 'kappa', count: 28, label: 'Cardume de Kappa!' },

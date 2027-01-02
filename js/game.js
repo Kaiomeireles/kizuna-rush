@@ -785,6 +785,10 @@ export class Game {
       this.spiderAttack(boss, step);
       return;
     }
+    if (attack.kind === 'cerco') {
+      this.centipedeAttack(boss, step);
+      return;
+    }
     const { player } = this;
     const delay = attack.slamDelay * (boss.enraged ? 0.85 : 1);
     const hazard = (x, y, pool = 0) =>
@@ -870,6 +874,60 @@ export class Game {
         this.spawnEnemy(attack.summonType, { x: boss.x + Math.cos(a) * (boss.radius + 34), y: boss.y + Math.sin(a) * (boss.radius + 34) });
       }
       web(player.x, player.y);
+    }
+  }
+
+  /**
+   * Ōmukade: 0 = cerco de marcas em volta do herói, com uma saída só; 1 = investida, uma fila de marcas
+   * do chefe até depois do herói que explode em sequência; 2 = chama kappa e marca o chão sob o herói.
+   */
+  centipedeAttack(boss, step) {
+    const attack = boss.def.attack;
+    const { player } = this;
+    const quick = boss.enraged ? 0.85 : 1;
+
+    if (step === 0) {
+      const delay = attack.coilDelay * quick;
+      const cx = player.x + player.vx * delay * 0.5;
+      const cy = player.y + player.vy * delay * 0.5;
+      const offset = rand(0, TAU);
+      for (let i = attack.coilGap; i < attack.coilCount; i++) {
+        const angle = offset + (i / attack.coilCount) * TAU;
+        this.addHazard({
+          x: cx + Math.cos(angle) * attack.coilDistance,
+          y: cy + Math.sin(angle) * attack.coilDistance,
+          radius: attack.coilRadius,
+          delay,
+          damage: attack.coilDamage,
+        });
+      }
+    } else if (step === 1) {
+      const angle = Math.atan2(player.y - boss.y, player.x - boss.x);
+      const spacing = attack.chargeRadius * 1.5;
+      const count = Math.max(2, Math.round(attack.chargeLength / spacing));
+      for (let i = 1; i <= count; i++) {
+        this.addHazard({
+          x: boss.x + Math.cos(angle) * spacing * i,
+          y: boss.y + Math.sin(angle) * spacing * i,
+          radius: attack.chargeRadius,
+          delay: (attack.chargeDelay + i * attack.chargeStagger) * quick,
+          damage: attack.chargeDamage,
+        });
+      }
+    } else {
+      for (let i = 0; i < attack.summon; i++) {
+        const a = (i / attack.summon) * TAU;
+        this.spawnEnemy(attack.summonType, { x: boss.x + Math.cos(a) * (boss.radius + 34), y: boss.y + Math.sin(a) * (boss.radius + 34) });
+      }
+      this.addHazard({
+        x: player.x,
+        y: player.y,
+        radius: attack.coilRadius,
+        delay: attack.coilDelay * quick,
+        damage: attack.coilDamage,
+        pool: attack.poolDuration,
+        poolDps: attack.poolDps,
+      });
     }
   }
 
