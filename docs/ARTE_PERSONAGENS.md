@@ -132,6 +132,8 @@ A **Jorōgumo** já tem modelo (`build_jorogumo` em `tools/blender/yokai.py`) e 
 
 A **Rokurokubi** está no mesmo caso: modelo pronto (`build_rokurokubi`, moça de quimono lilás com o pescoço em curva que balança como cobra) e na lista `pending`, então o jogo desenha um círculo com 首 e o pescoço do golpe por cima. Renderize com `blender -b -P tools/blender/yokai.py -- rokurokubi saida/rokurokubi`, monte o `move.png` e tire `'rokurokubi'` da lista. O pescoço esticado do golpe continua desenhado pelo renderer, então o sprite só precisa do andar.
 
+A **Ōmukade**, chefe do canal de Dōtonbori, também: modelo pronto (`build_omukade`, centopeia cor de ferrugem com presas douradas e oito gomos que ondulam da cabeça até a cauda) e na lista `pending`, então o jogo desenha uma centopeia simples. Renderize com `blender -b -P tools/blender/yokai.py -- omukade saida/omukade`, monte o `move.png` e tire `'omukade'` da lista. O corpo é comprido, então confira no preview se a cauda cabe no quadro de 128 px; se não couber, diminua `root.scale` em `build_omukade`.
+
 ## Peso dos arquivos
 
 Cada PNG deve ficar abaixo de uns **300 KB**. Passe por `oxipng` ou `pngquant` se passar disso. O jogo baixa tudo antes de usar o herói e roda no celular.
