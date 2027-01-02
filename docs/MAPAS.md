@@ -45,9 +45,9 @@ Com `?dev` também vale a tecla **B** durante a partida, em qualquer mapa: ela c
 | --- | --- |
 | Paleta | azul-noite `#0c0a24`, ciano do neon e vermelho das lanternas |
 | Cenário | canal de leste a oeste ao norte do centro, três pontes, passeios de madeira com lanternas, rua das barracas ao sul e fachadas com letreiros gigantes |
-| Yokais | Hitodama, Kappa (desde 0:25), Karakasa, Kitsune, Oni, Rokurokubi, Tengu |
-| Chefes | Gashadokuro (3:30 e 7:30) e Jorōgumo (5:30 e 9:10), até a Ōmukade ficar pronta |
-| Eventos | Cardume de Kappa (2:00 e 8:00), cerco de Oni (4:10), horda de almas (6:00) |
+| Yokais | Hitodama, Kappa (desde 0:25), Karakasa, Kitsune, Oni, Rokurokubi (desde 4:40), Tengu |
+| Chefes | Gashadokuro (3:30), Jorōgumo (5:30) e a dona do canal, a Ōmukade (7:30 e 9:10), centopeia que cerca o herói com marcas e uma saída só, avança em fila pelo chão e chama kappa |
+| Eventos | Cardume de Kappa (2:00 e 8:00), cerco de 12 Oni (4:10), horda de almas (6:00) |
 | Como liberar | vencer uma partida em Kyoto (quando sair da prévia) |
 | Regra especial | água do canal: o herói anda 30% mais devagar e os yokais 20%, mas o kappa nada 30% mais rápido. As pontes são terra firme. A água brilha em azul e acende mais com o herói dentro |
 
@@ -56,7 +56,8 @@ Com `?dev` também vale a tecla **B** durante a partida, em qualquer mapa: ela c
 1. Renderizar o chão: `blender -b -P tools/blender/dotonbori.py -- chao` (gera `assets/maps/dotonbori.png`).
 2. Gerar a miniatura e o fundo do menu com os dois comandos `magick` de [MENU.md](MENU.md).
 3. Passar a entrada de `WIP_MAPS` para `MAPS` e tirar `wip` e `test`.
-4. Chefe Ōmukade e balanceamento: na simulação de 01/01 (8 partidas por herói) só 13% das partidas venceram, contra uns 22% em Kyoto na mesma rodada.
+4. Renderizar a Ōmukade (`blender -b -P tools/blender/yokai.py -- omukade saida/omukade`) e tirar ela de `YOKAI_SPRITES.pending`.
+5. Fechar o balanceamento com partidas de verdade. Na simulação de 02/01, já com a Ōmukade e o ajuste de sábado (32 partidas por herói), uns 32% das partidas venceram, contra uns 43% em Kyoto na mesma rodada. O mapa 3 pode ser mais difícil que Kyoto, mas a Akari ficou atrás (22%).
 
 Os dados da arena (`js/data/dotonbori.js`, com a água e as pontes) saem sem o Blender: `python3 tools/blender/dotonbori.py dados`.
 
