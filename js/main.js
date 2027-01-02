@@ -3,7 +3,7 @@
 import { auraColor, chooseAura } from './auras.js';
 import { COLOR_MODES, nextColorMode, setColorMode } from './cores.js';
 import { audio } from './audio.js';
-import { EMOTES, HEROES, THREAT, isMapUnlocked, mapById, metaLockedReason } from './config.js';
+import { DEV_MODE, EMOTES, HEROES, THREAT, isMapUnlocked, mapById, metaLockedReason } from './config.js';
 import { Game } from './game.js';
 import { createHaptics } from './haptics.js';
 import { preloadArt } from './preload.js';
@@ -257,20 +257,20 @@ async function handleGameOver(result) {
     result.challengeBonus = challenge.id === result.challenge ? applyChallengeRun(save, result) : 0;
     result.challengeBest = save.challenge?.best ?? Math.floor(result.time);
     save.coins += result.challengeBonus;
-  } else {
+  } else if (!result.test || mapById(result.mapId).test) {
     save.bestTimeByMap[result.mapId] = Math.max(save.bestTimeByMap[result.mapId] ?? 0, Math.floor(result.time));
   }
-  if (result.victory && !result.challenge) {
+  if (result.victory && !result.challenge && (!result.test || mapById(result.mapId).test)) {
     save.wins[result.mapId] = true;
     save.threatCleared = Math.max(save.threatCleared ?? -1, result.threat ?? 0); // abre o próximo nível de Ameaça
     if (!mapById(result.mapId).test) save.heroWins[result.heroId] = true;
   }
   for (const id of result.evolutions ?? []) save.evolutions[id] = true;
-  // Missões diárias: o Pátio da Academia é mapa de teste e não conta.
-  result.missionsDone = mapById(result.mapId).test ? [] : applyRunToMissions(save, result);
-  // Conquistas: o Pátio da Academia é mapa de teste e também não conta.
+  // Missões diárias: o Pátio da Academia e as partidas com chefe chamado no ?dev são teste e não contam.
+  result.missionsDone = result.test ? [] : applyRunToMissions(save, result);
+  // Conquistas: também não contam nos testes.
   // As que já saíram durante a partida entram na lista sem pagar de novo.
-  result.achievementsDone = [...liveAchievements, ...(mapById(result.mapId).test ? [] : checkAchievements(save, runFromResult(result)))];
+  result.achievementsDone = [...liveAchievements, ...(result.test ? [] : checkAchievements(save, runFromResult(result)))];
   liveAchievements = [];
   writeSave(save);
   recordRun(result);
@@ -289,10 +289,11 @@ async function handleGameOver(result) {
     mapId: result.mapId,
     threat: result.threat ?? 0,
   };
-  // Partidas de desafio têm regras próprias: não entram nos rankings do mapa.
-  const position = result.challenge ? null : await leaderboard.submit(entry);
+  // Partidas de desafio têm regras próprias e as de teste no ?dev trapaceiam: nenhuma entra nos rankings do mapa.
+  const devRun = result.test && !mapById(result.mapId).test; // chefe chamado com a tecla B no ?dev
+  const position = result.challenge || devRun ? null : await leaderboard.submit(entry);
   lastOnlineId = null;
-  const toWorld = online.enabled && !mapById(result.mapId).test && !result.challenge;
+  const toWorld = online.enabled && !result.test && !result.challenge;
   ui.showGameOver(result, score, position, save.playerName, toWorld);
   // Mapas de teste e desafios não vão para o ranking do mundo.
   if (toWorld) sendToWorld(entry);
@@ -445,6 +446,8 @@ window.addEventListener('keydown', (event) => {
   const key = event.key.toLowerCase();
   if (key === 'm') toggleMuted();
   if (key === 'f') toggleFps();
+  // Só com ?dev no endereço: chama um chefe perto do herói. A partida deixa de contar para ranking e progresso.
+  if (key === 'b' && DEV_MODE && game?.state === 'playing') game.summonBossForTest();
 });
 
 // ---------- Contador de FPS (tecla F) ----------
@@ -511,7 +514,7 @@ let lastError = '';
 
 /** Confere as conquistas duas vezes por segundo durante a partida e avisa as que saírem. */
 function checkLiveAchievements(dt) {
-  if (game.state !== 'playing' || game.map.test) return;
+  if (game.state !== 'playing' || game.map.test || game.devBosses > 0) return;
   achievementClock += dt;
   if (achievementClock < 0.5) return;
   achievementClock = 0;
