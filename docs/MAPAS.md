@@ -39,6 +39,8 @@ A arte do cenário vem de `tools/blender/cenario.py` (torii, lanterna de pedra, 
 
 Mapa 3, ainda em prévia: está em `WIP_MAPS` no [config.js](../js/config.js), fora do menu normal. Para jogar, abra o jogo com `?dev` no endereço (por exemplo `https://kaiomeireles.github.io/kizuna-rush/?dev`). Na prévia ele não pede vitória em Kyoto e não conta para missões, conquistas nem ranking.
 
+Com `?dev` também vale a tecla **B** durante a partida, em qualquer mapa: ela chama um chefe perto do herói (Gashadokuro, Jorōgumo e Ōmukade, um por vez). Serve para testar os ataques e a arte sem esperar o minuto certo. A partida em que a tecla foi usada vira teste e não conta para ranking, missões, conquistas nem para abrir mapas.
+
 | Item | Valor |
 | --- | --- |
 | Paleta | azul-noite `#0c0a24`, ciano do neon e vermelho das lanternas |

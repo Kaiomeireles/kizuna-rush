@@ -121,6 +121,7 @@ export class Game {
     this.time = 0;
     this.kills = 0;
     this.bossesDefeated = 0;
+    this.devBosses = 0; // chefes chamados com a tecla B no ?dev: a partida vira teste
     this.chestsOpened = 0; // baús dourados abertos (conquistas)
     this.specialsUsed = 0; // vezes que o especial Kizuna foi usado (conquistas)
     this.damageTaken = 0; // vida perdida na partida (conquistas)
@@ -226,6 +227,17 @@ export class Game {
   ruleSpeedFor(enemy) {
     if (enemy.def.boss || !this.inRuleZone(enemy.x, enemy.y)) return 1;
     return this.rule.swimmers?.[enemy.type] ?? this.rule.yokaiSpeed;
+  }
+
+  /** Só com ?dev: chama o próximo chefe do jogo perto do herói, para testar ataques e arte sem esperar. */
+  summonBossForTest() {
+    const types = Object.keys(ENEMIES).filter((id) => ENEMIES[id].boss);
+    const type = types[this.devBosses++ % types.length];
+    const angle = rand(0, TAU);
+    this.spawnEnemy(type, { x: this.player.x + Math.cos(angle) * 360, y: this.player.y + Math.sin(angle) * 360 });
+    this.announce(`${ENEMIES[type].name} apareceu!`, '#ff5b4a');
+    this.sound('boss');
+    return type;
   }
 
   /** Quanto da partida já passou, de 0 a 1. */
@@ -1404,6 +1416,7 @@ export class Game {
       mapId: this.map.id,
       threat: this.threat,
       challenge: this.challenge?.id ?? null, // Modo Desafio: id da regra da semana
+      test: this.map.test || this.devBosses > 0, // mapa de teste ou chefe chamado no ?dev: não conta
       time: this.time,
       kills: this.kills,
       bosses: this.bossesDefeated,
