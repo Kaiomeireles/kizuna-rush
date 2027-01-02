@@ -598,6 +598,59 @@ def build_rokurokubi():
     return root, pose
 
 
+
+def build_omukade():
+    """Centopeia gigante cor de ferrugem: cabeça com presas douradas e antenas, oito gomos com patas.
+
+    O corpo é uma corrente de juntas que vai para trás (-X). No laço de andar, uma onda
+    corre da cabeça para a cauda, de lado, e as patas de cada gomo remam fora de fase.
+    """
+    root = joint('root', None)
+    rust = mat('#c9612f', 0.4)
+    dark = mat('#8e3d1c', 0.45)
+    leg = mat('#3b1a0c', 0.5)
+    gold = mat('#f2d06b', 0.3, 1.5)
+    head = joint('head', root, (0.55, 0, 0.32))
+    part('sphere', head, (0, 0, 0), (0.24, 0.22, 0.17), rust)
+    part('sphere', head, (-0.02, 0, 0.08), (0.2, 0.19, 0.08), dark)  # placa da cabeça
+    for s in (-1, 1):
+        eye(head, (0.16, s * 0.1, 0.06), r=0.04, pupil='#1b1020', white='#ffd23f')
+        part('cone', head, (0.26, s * 0.1, -0.06), (0.035, 0.035, 0.12), gold, rot=(0, PI / 2 + 0.3, -s * 0.6))  # presa
+        part('cyl', head, (0.18, s * 0.12, 0.2), (0.012, 0.012, 0.2), leg, rot=(0, 0.8, -s * 0.5))  # antena
+    segments = []
+    parent = head
+    for k in range(8):
+        seg = joint(f'seg{k}', parent, (-0.3, 0, 0))
+        size = 0.2 - k * 0.012
+        part('sphere', seg, (0, 0, 0), (size * 1.1, size * 1.05, size * 0.75), dark if k % 2 else rust)
+        part('sphere', seg, (0, 0, size * 0.45), (size * 0.9, size * 0.85, size * 0.25), rust if k % 2 else dark)  # carapaça
+        legs = []
+        for s in (-1, 1):
+            hip = joint(f'leg{k}{s}', seg, (0, s * size * 0.9, -0.02))
+            part('cyl', hip, (0, s * 0.11, -0.1), (0.022, 0.022, 0.15), leg, rot=(-s * 0.75, 0, 0))
+            legs.append((hip, s))
+        segments.append((seg, legs))
+        parent = seg
+    tail = joint('tail', parent, (-0.24, 0, 0))
+    for s in (-1, 1):
+        part('cyl', tail, (-0.08, s * 0.06, 0.02), (0.015, 0.015, 0.14), leg, rot=(0, -PI / 2 + 0.2, s * 0.4))  # ferrões da cauda
+    root.scale = (0.75, 0.75, 0.75)
+
+    def pose(f):
+        p = 2 * PI * f / FRAMES
+        head.location.z = 0.32 + 0.02 * math.cos(2 * p)
+        head.rotation_euler = (0, 0, 0.12 * math.sin(p))
+        for k, (seg, legs) in enumerate(segments):
+            # onda de lado que desce da cabeça até a cauda
+            seg.rotation_euler = (0, 0, 0.22 * math.sin(p - (k + 1) * 0.8))
+            for hip, s in legs:
+                ph = p + k * 0.9 + (PI if s > 0 else 0)
+                hip.rotation_euler = (s * 0.2 * max(0.0, math.cos(ph)), 0, 0.45 * math.sin(ph))
+        tail.rotation_euler = (0, 0, 0.3 * math.sin(p - 9 * 0.8))
+
+    return root, pose
+
+
 BUILDERS = {
     'hitodama': build_hitodama,
     'kappa': build_kappa,
@@ -608,6 +661,7 @@ BUILDERS = {
     'kitsune': build_kitsune,
     'tengu': build_tengu,
     'rokurokubi': build_rokurokubi,
+    'omukade': build_omukade,
 }
 
 
